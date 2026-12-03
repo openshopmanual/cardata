@@ -1,12 +1,21 @@
 ---
 import Base from "../../layouts/Base.astro";
-import StatusBadge from "../../components/StatusBadge.astro";
-import { getData, issueUrl, links, url } from "../../lib/data";
+import LearnCards from "../../components/LearnCards.astro";
+import { getData, issueUrl, url } from "../../lib/data";
 const d = await getData();
-const groups = [
-  { kind: "how-it-works", title: "How it works", blurb: "What's going on inside the car, with animations you can play, pause and step through." },
-  { kind: "tutorial", title: "Tutorials", blurb: "Skills to start with, explained from the beginning, with videos." },
-] as const;
+type Group = { title: string; blurb: string; list: typeof d.articles; sub?: boolean };
+const tutorials = d.articles.filter((a) => a.data.kind === "tutorial");
+const groups: Group[] = [
+  {
+    title: "How it works",
+    blurb: "What's going on inside the car, with animations you can play, pause and step through.",
+    list: d.articles.filter((a) => a.data.kind === "how-it-works"),
+  },
+  { title: "Tutorials", blurb: "Skills to start with, explained from the beginning, with videos.", list: [] },
+  { title: "Roadside and emergency essentials", blurb: "A dead battery, a flat tire, and the quick checks that keep you off the shoulder.", list: tutorials.filter((a) => a.data.topic === "roadside"), sub: true },
+  { title: "Routine DIY maintenance", blurb: "Small jobs that take minutes at home and save a shop visit.", list: tutorials.filter((a) => a.data.topic === "maintenance"), sub: true },
+  { title: "Diagnosis and ownership habits", blurb: "Reading what the car is telling you, before it gets expensive.", list: tutorials.filter((a) => a.data.topic === "checks"), sub: true },
+];
 ---
 <Base title="Learn" section="learn" description="How car systems work, with interactive animations, and beginner tutorials with videos.">
   <div class="wrap">
@@ -17,29 +26,21 @@ const groups = [
         For the repair jobs themselves, see the <a href={url("procedures/")}>procedures</a>.
       </p>
     </header>
-    {groups.map((g) => {
-      const list = d.articles.filter((a) => a.data.kind === g.kind);
-      return (
+    {groups.map((g) => (
+      g.sub ? (
+        <section class="learn-group">
+          <h3>{g.title}</h3>
+          <p class="muted">{g.blurb}</p>
+          {g.list.length ? <LearnCards list={g.list} /> : <p>Nothing here yet.</p>}
+        </section>
+      ) : (
         <section class="section">
           <div class="section-head"><h2>{g.title}</h2></div>
           <p class="muted" style="margin-top:0">{g.blurb}</p>
-          {list.length ? (
-            <div class="grid">
-              {list.map((a) => (
-                <a class="card" href={links.article(a)}>
-                  <div class="fig-label">{d.system.get(a.data.system)?.data.title}</div>
-                  <h3>{a.data.title}</h3>
-                  <p>{a.data.summary}</p>
-                  <StatusBadge status={a.data.status} />
-                </a>
-              ))}
-            </div>
-          ) : (
-            <p>Nothing here yet.</p>
-          )}
+          {g.list.length ? <LearnCards list={g.list} /> : g.title === "How it works" && <p>Nothing here yet.</p>}
         </section>
-      );
-    })}
+      )
+    ))}
     <p class="section">
       <a class="btn" href={issueUrl("idea", { title: "[Idea] Article: " })} rel="nofollow">Suggest an article</a>
     </p>

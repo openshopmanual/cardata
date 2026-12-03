@@ -1,0 +1,327 @@
+---
+title: How regenerative braking works
+kind: how-it-works
+summary: >-
+  Hybrids and electric cars slow down by running their drive motor as a generator, which puts
+  part of the car's motion back into the battery. The friction brakes still handle hard stops,
+  the last few miles per hour, and whatever a full or cold battery can't take.
+system: brakes
+related_procedures: [front-brake-pad-replacement, wheel-removal-and-installation]
+status: draft
+tags: [regenerative braking, regen, brake blending, brake-by-wire, one-pedal driving, hybrid, electric vehicle, ev, brake maintenance]
+sources:
+  - title: "Where the Energy Goes: Electric Cars"
+    url: https://www.fueleconomy.gov/feg/atv-ev.shtml
+    publisher: U.S. Department of Energy (fueleconomy.gov)
+    type: article
+    locator: City, highway and combined energy-flow diagrams
+    notes: >-
+      Estimates based mainly on a 2012 Nissan Leaf. Energy regained by regenerative braking:
+      32% on the EPA city cycle, 6% on the highway cycle, 22% combined.
+    accessed: 2026-12-03
+  - title: "Where the Energy Goes: Hybrids"
+    url: https://www.fueleconomy.gov/feg/atv-hev.shtml
+    publisher: U.S. Department of Energy (fueleconomy.gov)
+    type: article
+    accessed: 2026-12-03
+  - title: How Do Hybrid Electric Cars Work?
+    url: https://afdc.energy.gov/vehicles/how-do-hybrid-electric-cars-work
+    publisher: U.S. Department of Energy, Alternative Fuels Data Center
+    type: article
+    locator: Key components
+    accessed: 2026-12-03
+  - title: Maintenance and Safety of Electric Vehicles
+    url: https://afdc.energy.gov/vehicles/electric-maintenance
+    publisher: U.S. Department of Energy, Alternative Fuels Data Center
+    type: article
+    accessed: 2026-12-03
+  - title: Analysis of the Regenerative Braking Efficiency of a Latest Electric Vehicle (SAE 2013-01-2872)
+    url: https://saemobilus.sae.org/content/2013-01-2872
+    publisher: SAE International
+    type: article
+    locator: Abstract
+    notes: >-
+      A. Boretti. Nissan Leaf on the UDDS city cycle: round-trip regenerative braking efficiency
+      reaches about 70%, propulsion efficiency approaches 90%. The animation's 84% wheel-to-battery
+      figure is the square root of this round trip.
+    accessed: 2026-12-03
+  - title: Characterizing Regenerative Braking of the Tesla Model 3 Using Chassis Dynamometer Testing (SAE 2026-01-0453)
+    url: https://saemobilus.sae.org/papers/characterizing-regenerative-braking-tesla-model-3-using-chassis-dynamometer-testing-2026-01-0453
+    publisher: SAE International / Argonne National Laboratory
+    type: article
+    locator: Abstract
+    accessed: 2026-12-03
+  - title: Vehicle and method for controlling regenerative braking (US 9,211,871 B2)
+    url: https://patents.google.com/patent/US9211871B2/en
+    publisher: Ford Global Technologies (via Google Patents)
+    type: other
+    notes: >-
+      Patent. Motor torque at low speed comes with poor efficiency, so regen is blended out;
+      example blend-out from 15 mph at 0.4 g or 25 mph at 0.8 g, ending at 5 mph.
+    accessed: 2026-12-03
+  - title: iBooster
+    url: https://bosch-mobility.com/en/solutions/driving-safety/ibooster
+    publisher: Bosch Mobility
+    type: parts-maker
+    accessed: 2026-12-03
+  - title: ESP hev module
+    url: https://bosch-mobility.com/en/solutions/driving-safety/esp-hev-module/
+    publisher: Bosch Mobility
+    type: parts-maker
+    accessed: 2026-12-03
+  - title: "e-Pedal: Easy driving using only the accelerator pedal"
+    url: https://global.nissannews.com/en/releases/e-pedal-easy-driving-using-only-the-accelerator-pedal
+    publisher: Nissan
+    type: oem-website
+    notes: Press release, December 6, 2017.
+    accessed: 2026-12-03
+  - title: Nissan Leaf Owner's Manual (2023)
+    url: https://www.nissan.com.mt/ownership/owners-manuals/manuals.html/iom/leaf/0ze1/e0/2023/regenerative-brake-system-1.shtml
+    publisher: Nissan
+    type: owners-manual
+    locator: 9.23.4 Regenerative brake system
+    accessed: 2026-12-03
+  - title: Kia Niro Plug-in Hybrid Owner's Manual (2024)
+    url: https://ownersmanual.kia.com/full_webhelp/SG2/2024/en_US/topics/t00389.html
+    publisher: Kia
+    type: owners-manual
+    locator: "Driving your vehicle: Paddle shifter, Regenerative braking mode"
+    notes: The manual's header reads SG2_PHEV_US_24MY (SG2 is the second-generation Niro).
+    accessed: 2026-12-03
+  - title: Kia EV6 Owner's Manual
+    url: https://www.kia.com/content/dam/kia2/in/en/content/ev6-manual/topics/chapter6_6_2.html
+    publisher: Kia India
+    type: owners-manual
+    locator: "Driving your vehicle: Brake system, Brake disc cleaning"
+    accessed: 2026-12-03
+  - title: Kia EV6 Owner's Manual
+    url: https://www.kia.com/content/dam/kia2/in/en/content/ev6-manual/topics/chapter8_4.html
+    publisher: Kia India
+    type: owners-manual
+    locator: "Maintenance: Scheduled maintenance service"
+    notes: Indian-market schedule. Brake fluid replaced at 36 months / 30,000 km; discs, pads and calipers inspected at every service, more often on salted roads or in very cold weather.
+    accessed: 2026-12-03
+  - title: The Effects of Corrosion on Particle Emissions from a Grey Cast Iron Brake Disc (SAE 2022-01-1178)
+    url: https://eprints.whiterose.ac.uk/193394/
+    publisher: University of Leeds (White Rose Research Online)
+    type: article
+    notes: I. Ghouri, R. Barker, P. Brooks, S. Kosarieh, D. Barton. Accepted version of the SAE Brake Colloquium 2022 paper.
+    accessed: 2026-12-03
+  - title: "ODI Resume PE10-006: Braking Performance, Hybrid Vehicle (2010 Toyota Prius)"
+    url: https://static.nhtsa.gov/odi/inv/2010/INCLA-PE10006-1281.pdf
+    publisher: NHTSA Office of Defects Investigation
+    type: recall
+    notes: Closed with Toyota's safety recall 10V-039, which reprogrammed the ABS control unit.
+    accessed: 2026-12-03
+  - title: Updated Statement From Toyota Regarding Prius Brake Issue
+    url: https://pressroom.toyota.com/updated-statement-from-toyota-regarding-prius-brake-issue/
+    publisher: Toyota Pressroom
+    type: oem-website
+    notes: February 4, 2010. ABS "engages and disengages rapidly (many times per second)".
+    accessed: 2026-12-03
+  - title: Bronco Raptor Half Shaft Kit, instruction sheet M-3429-WU
+    url: https://performanceparts.ford.com/download/instructionsheets/IS_M-3429-WU_061324.PDF
+    publisher: Ford Performance Parts
+    type: other
+    locator: "Step 1: Activate the brake service mode (warnings)"
+    notes: Ford installation instructions that reproduce the workshop manual's brake service mode warnings for vehicles with an electronic brake booster and electronic parking brake.
+    accessed: 2026-12-03
+  - title: "SSM 51217: 2022 Maverick, Brake Service Mode Inoperative"
+    url: https://static.nhtsa.gov/odi/tsbs/2022/MC-10226771-0001.pdf
+    publisher: Ford Motor Company (via NHTSA)
+    type: tsb
+    accessed: 2026-12-03
+  - title: "Model 3 Service Manual (2017-2023): Brake Pad Kit - Rear (Base Brakes) (Remove and Replace)"
+    url: https://service.tesla.com/docs/Model3/ServiceManual/en-us/GUID-C039ADBE-F3D8-4FFA-BC8E-9D7B9F241978.html
+    publisher: Tesla
+    type: service-manual
+    locator: "Removal, step 2: EPB Service Mode"
+    accessed: 2026-12-03
+  - title: "Model 3 Service Manual (2017-2023): Clean and Lubricate Brake Calipers (Performance Brakes)"
+    url: https://service.tesla.com/docs/Model3/ServiceManual/en-us/GUID-560908FA-972B-4ADC-9C29-DECF8D78D375.html
+    publisher: Tesla
+    type: service-manual
+    accessed: 2026-12-03
+---
+
+Ordinary brakes stop a car by squeezing pads against a disc, turning the car's motion into heat
+that blows away in the air. A hybrid or electric car can do better. Its drive motor can run
+backwards as a generator, slowing the car while it charges the battery. That is regenerative
+braking, or "regen". It recovers a useful share of the energy, though never all of it, and it
+never replaces the friction brakes.
+
+<RegenBraking />
+
+## What the animation shows
+
+An electric car cruises at 80 km/h (50 mph). The battery feeds the motor through the inverter,
+and the motor drives the front wheels: the blue lines. Then the driver slows down, and the flow
+reverses. The wheels now turn the motor, the motor works as a generator, and its current goes back
+through the inverter into the battery: the green lines. The thicker the line, the more power is
+flowing. When the friction brakes help, the brake discs glow orange.
+
+The top bar shows braking power right now: green for regen, orange for the friction brakes. The
+dashed line marks the most regen the motor and battery can take at that moment. The bottom bar
+shows where the car's motion energy has gone so far: into the battery (green), lost as heat in the
+motor, inverter and battery (yellow), lost as heat in the brakes (orange), or spent pushing air
+and flexing tyres (grey). By the time the car stops, the bar is full.
+
+You can pick how hard the driver brakes, try one-pedal driving, and make the battery nearly full
+or cold. The numbers come from a simple model of a 1,800 kg electric car, described under the
+animation. Its limits are round, illustrative numbers rather than one real car's.
+
+## A motor run backwards is a generator
+
+An electric motor and a generator are the same machine. Feed it current and it makes torque; turn
+its shaft from outside and it makes current. In hybrids and EVs the traction motor is a
+"motor-generator" that does both jobs. When you brake, the car's momentum turns the motor through
+the wheels, and the motor turns that motion into electricity for the battery. The work of
+generating that current is what slows the car down. Most traction motors run on alternating current, so the inverter (the power
+electronics between motor and battery) turns the battery's direct current into AC for driving, and
+the motor's AC back into DC for charging.
+
+Two pieces of physics set the limits:
+
+- **Kinetic energy is ½mv².** An 1,800 kg car at 80 km/h carries about 444 kJ, or 123 Wh.
+  Doubling the speed quadruples it. One stop from 80 km/h is worth about 0.2% of a 60 kWh
+  battery: small on its own, but a city drive has a great many stops.
+- **Braking power is force × speed.** Slowing that car at 0.3 g takes about 5.3 kN of force. At
+  80 km/h (22 m/s) that is about 118 kW, more than the 75 kW the model's motor can absorb. So at
+  high speed, firm braking already needs friction help. As the car slows, the same force takes
+  less power, and regen can carry it alone; in the animation's medium stop, from about 53 km/h.
+
+## How the car shares the work: brake blending
+
+In a regenerative car, a sensor reads how hard you press the brake pedal, and the brake controller
+decides how to deliver it: as much regen as the motor and battery can take right now, and the
+hydraulic friction brakes for the rest. This is called brake blending, and the
+pedal is meant to feel the same whatever the mix. To do it, the car needs a brake system that can
+build hydraulic pressure on its own instead of only from your foot. Bosch's electric brake booster
+(iBooster), for example, uses an electric motor to build pressure, and Bosch says that with its
+regenerative ESP unit it allows almost entirely regenerative braking up to 0.3 g. With a
+conventional vacuum booster, the same ESP unit manages 0.2 g.
+
+Blending is not always seamless. Nissan's Leaf manual warns that the brake pedal can feel less
+smooth, or change, when regen comes in, and says this is normal.
+
+## Why the friction brakes still matter
+
+Regen works only within limits, and the friction brakes cover everything outside them.
+
+- **Hard stops.** A motor can only absorb so much power and force, and it brakes only the wheels
+  it drives. In Argonne National Laboratory's tests of a dual-motor Tesla Model 3, the rear motor
+  did all the regenerating. In a hard stop most of the energy goes into the discs. Try the "Hard
+  brake" button: in the model, less than a third of the energy reaches the battery.
+- **Low speed.** A motor makes strong torque at low speed only with poor efficiency, so the
+  controller ramps regen out and the friction brakes finish the stop and hold the car still. A
+  Ford patent gives an example: regen starts fading at 15 mph during a 0.4 g stop (25 mph at
+  0.8 g) and is gone by 5 mph. The animation uses those numbers.
+- **A full or cold battery.** A battery can only take charge so fast. Nissan's Leaf manual says
+  regen is reduced when the battery is fully charged, to avoid overcharging it, and when the
+  battery is too hot or too cold. Kia's Niro Plug-in Hybrid shows "Regeneration unavailable.
+  Battery full" when the battery is charged. So if you charge to 100% and then set off down a
+  hill, expect little regen until some charge has been used.
+- **ABS and stability control.** When a wheel starts to lock or the car starts to slide, the
+  brakes have to be controlled wheel by wheel; Toyota describes ABS engaging and releasing many
+  times a second. Kia's Niro manual says ABS and ESC (stability control) switch regenerative
+  braking off. Getting the hand-over right is hard:
+  in 2010 Toyota recalled the new Prius to reprogram its ABS after owners reported inconsistent
+  brake feel and longer stops on rough or slippery roads. NHTSA noted that managing the two
+  braking systems during ABS braking is complex.
+
+## One-pedal driving
+
+Many EVs can regen hard as soon as you lift off the accelerator, so you can drive much of the
+time without touching the brake pedal. Nissan's e-Pedal, for example, slows the car at up to
+0.2 g when you lift off, "comparable to stepping on the brake pedal" in Nissan's words, using both
+regenerative and friction brakes. It brings the car to a full stop and then uses the hydraulic
+brakes to hold it, even on steep slopes. Other makers do the same with paddles or drive modes;
+Kia's Niro lets you hold a paddle to reach the strongest regen and stop the car.
+
+The limits above still apply. With a full or cold battery there is less regen to give, and Nissan
+reminds drivers to use the brake pedal when traffic or the road calls for it. What a car does
+when regen is limited in one-pedal mode varies, so check the owner's manual. In the animation's
+one-pedal mode, the model holds 0.2 g and adds friction braking when regen falls short.
+
+## Hybrids vs. EVs
+
+The idea is the same in both: the motor-generator turns braking into electricity for the battery.
+The differences are in what's around it.
+
+- A regular hybrid can't be plugged in. Its battery is charged by regen and by the engine, and it
+  is small: it's there to soak up stops and give the energy back when the car pulls away, not to
+  drive far. A small battery fills quickly, so on a long descent a hybrid soon runs out of room
+  for regen and relies more on engine braking and the friction brakes.
+- An EV's battery is large, so it is rarely too full to accept charge, except just after a charge
+  to 100%. Its motor is the only thing driving the car, and EVs often let you choose how strong
+  regen is, up to one-pedal driving.
+- Plug-in hybrids sit in between.
+
+Both gain most in stop-and-go city driving. On the highway there is little braking, so regen
+helps little, as the DOE notes for both hybrids and EVs.
+
+## How much energy does it really recover?
+
+Some, never all. Energy leaks away at every step: tyres and air take their share before the
+brakes do, the friction brakes take what regen can't, and the motor, inverter and battery each
+lose some as heat. Then using that energy later loses some more.
+
+- **Round trip about 70%.** An SAE study of a Nissan Leaf found a round-trip regenerative braking
+  efficiency of about 70%: of the braking energy the motor captured, about 70% came back as
+  driving force at the wheels later. The animation assumes the losses split evenly between the
+  trip into the battery and the trip back out, so 84% of the regen power at the wheels reaches the
+  battery.
+- **City vs. highway.** In the DOE's energy-flow estimate for a 2012 Nissan Leaf, the energy that
+  regenerative braking returns to the battery, and later to the road, comes to 32% on the EPA
+  city test but only 6% on the highway test (22% combined).
+- **Range.** A University of Leeds paper, citing earlier studies, puts the range gained from
+  regenerative braking at 8 to 25%.
+
+The animation's model shows why the answer depends so much on how you drive. From 80 km/h, the
+share of the car's motion energy that ends up in the battery is:
+
+| Driver | Normal battery | Cold battery | Nearly full battery |
+| --- | --- | --- | --- |
+| Light braking (0.15 g) | 75% | 52% | 15% |
+| One-pedal (0.2 g) | 76% | 41% | 11% |
+| Medium braking (0.3 g) | 69% | 28% | 7% |
+| Hard braking (0.7 g) | 28% | 10% | 3% |
+
+Moderate, early slowing with a battery that has room to spare is what regen does best. The very
+gentlest stop isn't quite the best, because it takes longer and loses a little more to air and
+tyres on the way.
+
+## What it means for maintenance
+
+Regen changes how the brakes wear, but it doesn't remove them, and the friction brakes must work
+perfectly the moment they're needed.
+
+- **Pads last much longer.** The US Department of Energy says brake wear is significantly reduced
+  in EVs, and that hybrid brake systems generally last longer than conventional ones, because of
+  regenerative braking.
+- **Discs rust from lack of use.** Brakes that are used rarely and gently don't scrub their discs
+  clean. A University of Leeds study warns that because EV friction brakes are used less often and
+  less hard, the discs are more likely to corrode and stay corroded, and in its tests corrosion
+  lowered the brake's friction. Kia's EV6 has a "brake disc cleaning" mode for this: if the discs
+  show surface rust or squeal, you turn regen to level 0 and brake about ten times while driving,
+  so the friction brakes do the work. If your car has no such mode, a few firm stops in a safe
+  place now and then do much the same job.
+- **Calipers still need checking.** Kia's EV6 schedule has the discs, pads and calipers inspected
+  at every service, and more often on salted roads or in very cold weather. Tesla's Model 3
+  service manual has a separate procedure for cleaning and lubricating the calipers, and says to
+  rinse the suspension at each wheel with clean water where roads are salted. When you inspect,
+  look for seized or sticky caliper slides and uneven pad wear, not only pad thickness: see
+  [front brake pad replacement](/procedures/front-brake-pad-replacement/) for servicing the guide
+  pins.
+- **Brake fluid still needs changing.** The hydraulic system is the same as in any car, and so is
+  its fluid change. Kia's EV6 schedule, for example, replaces the brake fluid every 36 months or
+  30,000 km. Follow your own car's schedule.
+- **Some cars need a service mode before brake work.** An electric brake booster can build brake
+  pressure by itself, and an electric parking brake clamps the rear pads with a motor. Ford's
+  service instructions warn that working on a car with an electronic brake booster without first
+  putting it in "brake service mode" can cause unexpected hydraulic brake application. They also
+  warn that the electric parking brake can apply unexpectedly and injure hands or fingers. Ford
+  has had to issue a bulletin because the mode wouldn't switch on with the manual's procedure on
+  some 2022 Mavericks, and needed its scan tool instead. Tesla's Model 3 procedure starts rear pad
+  replacement by putting the car in "EPB Service Mode". Look up your car's procedure before
+  opening the brakes. On some cars the mode needs a scan tool.
