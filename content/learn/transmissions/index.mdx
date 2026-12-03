@@ -1,0 +1,505 @@
+---
+title: "How transmissions work: manual, automatic and CVT"
+kind: how-it-works
+summary: >-
+  An engine only works within a narrow band of speeds, but the wheels have to turn anywhere from a
+  crawl to highway speed. The transmission bridges that gap. Here is how a manual, an automatic and
+  a CVT each do it, what each one is good and bad at, and why their fluids are not interchangeable.
+system: transmission
+related_procedures: [reading-obd2-trouble-codes]
+related_codes: [P0700, P0715, P0741]
+related_articles: [reading-check-engine-codes]
+status: draft
+tags: [transmission, gearbox, manual transmission, automatic transmission, cvt, torque converter, planetary gear, clutch, synchro, dual-clutch, dct, gear ratio, final drive, atf, transmission fluid]
+sources:
+  - title: 2016 Honda Civic Sedan Press Kit - Powertrain
+    url: https://hondanews.com/en-US/releases/2016-honda-civic-sedan-press-kit-powertrain
+    publisher: American Honda Motor Co. (hondanews.com)
+    type: oem-website
+    locator: Engine specifications; manual and CVT gear ratio tables; G-Design Shift Feature
+    notes: >-
+      2.0-liter engine: 158 hp at 6500 rpm, 138 lb-ft at 4200 rpm. 6-speed manual: 3.643, 2.080,
+      1.361, 1.024, 0.830, 0.686, final drive 4.105. CVT: 2.526 to 0.408, final drive 4.680. The
+      animation uses these numbers.
+    accessed: 2026-12-03
+  - title: 2016 Honda Civic Sedan Press Kit - Chassis
+    url: https://hondanews.com/en-US/releases/2016-honda-civic-sedan-press-kit-chassis
+    publisher: American Honda Motor Co. (hondanews.com)
+    type: oem-website
+    locator: Wheels and tires (P215/55R16)
+    accessed: 2026-12-03
+  - title: 2019 Civic Sedan Owner's Manual
+    url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATBA1919OM/enu/ATBA1919OM.pdf
+    publisher: American Honda Motor Co.
+    type: owners-manual
+    locator: "Shifting (manual transmission), p. 450; Maintenance Minder, p. 554; Transmission Fluid, p. 569"
+    accessed: 2026-12-03
+  - title: 2023 Nissan Sentra Owner's Manual
+    url: https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2023/2023-nissan-sentra-owner-manual.pdf
+    publisher: Nissan North America
+    type: owners-manual
+    locator: "Continuously variable transmission (CVT) fluid, p. 8-10; maintenance schedules, p. 9-7"
+    accessed: 2026-12-03
+  - title: 2023 Corolla Owner's Manual (OM02525U)
+    url: https://assets.sipb.toyota.com/publications/en/om-s/OM02525U/pdf/OM02525U.pdf
+    publisher: Toyota Motor Sales, U.S.A.
+    type: owners-manual
+    locator: "8-1. Specifications: continuously variable transmission, p. 396"
+    accessed: 2026-12-03
+  - title: 2023 Corolla Warranty & Maintenance Guide
+    url: https://assets.sipb.toyota.com/publications/en/omms-s/T-MMS-23Corolla/pdf/T-MMS-23Corolla.pdf
+    publisher: Toyota Motor Sales, U.S.A.
+    type: owners-manual
+    locator: "Maintenance schedule: 60,000 and 120,000 miles, Additional Maintenance Items for Special Operating Conditions"
+    accessed: 2026-12-03
+  - title: "LuK Failure Diagnosis: Guidelines for Evaluating Clutch System Malfunctions"
+    url: https://www.phoenixfriction.com/images/LuK%20Failure%20Guide.pdf
+    publisher: Schaeffler Automotive Aftermarket (copy hosted by Phoenix Friction)
+    type: parts-maker
+    locator: "1 Assessing Clutch System Malfunctions, p. 6; 1.1 Slipping, p. 10; 1.2 Grabbing, p. 16; 1.3 Will Not Disengage, p. 23"
+    accessed: 2026-12-03
+  - title: Clutch Slipping
+    url: https://aftermarket.zf.com/en/aftermarket-portal/knowledge-hub/clutch-slipping/
+    publisher: ZF Aftermarket
+    type: parts-maker
+    accessed: 2026-12-03
+  - title: The fluid transmission
+    url: https://www.stle.org/files/TLTArchives/2019/10_October/Feature.aspx
+    publisher: "Society of Tribologists and Lubrication Engineers, TLT (October 2019)"
+    type: article
+    notes: Mary Beckman. Friction needs of step automatics, CVTs and DCTs; why their fluids differ.
+    accessed: 2026-12-03
+  - title: What Happens If You Use the Wrong Transmission Fluid?
+    url: https://www.valvolineglobal.com/en/blog/frequently-asked-questions/what-should-you-do-if-you-put-the-wrong-transmission-fluid/
+    publisher: Valvoline Global
+    type: article
+    accessed: 2026-12-03
+  - title: ZF's transmission oil change kit range continues to grow
+    url: https://press.zf.com/press/en/releases/release_99650.html
+    publisher: ZF Friedrichshafen AG
+    type: parts-maker
+    accessed: 2026-12-03
+  - title: Q&A about Transmission
+    url: https://www.jatco.co.jp/english/innovation/introduction/qa.html
+    publisher: JATCO Ltd
+    type: parts-maker
+    accessed: 2026-12-03
+  - title: Introduction to Transmissions
+    url: https://www.jatco.co.jp/english/innovation/introduction/glossary.html
+    publisher: JATCO Ltd
+    type: parts-maker
+    accessed: 2026-12-03
+  - title: New 8-speed and 10-speed Automatic Transmissions (Direct Shift-8AT & Direct Shift-10AT)
+    url: https://global.toyota/en/powertrain/transmission/
+    publisher: Toyota Motor Corporation
+    type: oem-website
+    accessed: 2026-12-03
+  - title: The New Polo GTI - Engine and Gearbox
+    url: https://www.volkswagen-newsroom.com/en/the-new-polo-gti-2333/the-new-polo-gti-engine-and-gearbox-2336
+    publisher: Volkswagen Newsroom
+    type: oem-website
+    locator: 7-speed DSG
+    accessed: 2026-12-03
+  - title: Components for automatic transmissions
+    url: https://www.bosch-mobility.com/en/solutions/transmission-technology/automatic-transmissions/
+    publisher: Bosch Mobility
+    type: parts-maker
+    accessed: 2026-12-03
+  - title: Pushbelt
+    url: https://www.bosch-mobility.com/en/solutions/transmission-technology/pushbelt/
+    publisher: Bosch Mobility
+    type: parts-maker
+    accessed: 2026-12-03
+  - title: Advanced Transmission Technologies
+    url: https://www.fueleconomy.gov/feg/tech_transmission.shtml
+    publisher: U.S. Department of Energy (fueleconomy.gov)
+    type: article
+    accessed: 2026-12-03
+  - title: Gear Systems (Gear Technical Reference)
+    url: https://khkgears.net/new/gear_knowledge/gear_technical_reference/gear_systems.html
+    publisher: KHK Gears
+    type: parts-maker
+    locator: "17.1 (2) Transmission Ratio of Planetary Gear System"
+    accessed: 2026-12-03
+  - title: Open-loop clutch-to-clutch upshift control having clutch overlap regulation (US 5,119,695 A)
+    url: https://patents.google.com/patent/US5119695A/en
+    publisher: Saturn Corporation (via Google Patents)
+    type: other
+    notes: Patent, 1992. Describes the fill, torque and inertia phases of a clutch-to-clutch upshift.
+    accessed: 2026-12-03
+  - title: Transmission (mechanical device)
+    url: https://en.wikipedia.org/wiki/Transmission_(mechanical_device)
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-03
+  - title: Manual transmission
+    url: https://en.wikipedia.org/wiki/Manual_transmission
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-03
+  - title: Torque converter
+    url: https://en.wikipedia.org/wiki/Torque_converter
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-03
+  - title: Epicyclic gearing
+    url: https://en.wikipedia.org/wiki/Epicyclic_gearing
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-03
+  - title: ZF 8HP transmission
+    url: https://en.wikipedia.org/wiki/ZF_8HP_transmission
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-03
+  - title: Ford–GM 10-speed automatic transmission
+    url: https://en.wikipedia.org/wiki/Ford%E2%80%93GM_10-speed_automatic_transmission
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-03
+  - title: Hybrid Synergy Drive
+    url: https://en.wikipedia.org/wiki/Hybrid_Synergy_Drive
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-03
+---
+
+An engine can't drive the wheels directly. Below idle it stalls, above its redline it can't go any
+faster, and it pulls best in a band between the two. The wheels, meanwhile, have to turn at every
+speed from a standstill to the highway. The transmission sits between them and sets how many times
+the engine turns for each turn of the wheels. A manual does this with pairs of gears that you pick
+by hand. A conventional automatic uses planetary gears and hydraulic clutches, and a CVT uses two
+pulleys and a steel belt.
+
+<Transmissions />
+
+## What the animation shows
+
+All three tabs drive the same car from a standstill to 110 km/h (68 mph) and then cruise. The car
+is based on a 2016–2021 Honda Civic with the 2.0-liter engine (158 hp at 6,500 rpm, 138 lb-ft or
+187 N·m at 4,200 rpm) on 215/55R16 tires. The manual uses that Civic's six-speed gear ratios, and
+the CVT uses the range of the Civic's CVT. The automatic is a simple three-speed made up for
+teaching, because a real eight- or ten-speed has too many parts to follow. The engine's torque
+curve and the car's weight and drag are rounded estimates.
+
+The chart plots engine rpm against road speed. In a fixed gear, rpm and speed rise together along
+a straight line from zero, and each dashed line is one gear. Every upshift drops the engine onto
+the next, flatter line, so a run through the gears draws a sawtooth. The CVT can use any ratio
+inside its shaded wedge, so its line can run flat while the car speeds up. The bar on the right
+shows how hard the tires are pushing the car forward.
+
+With light throttle the manual shifts at about 3,000 rpm and the CVT holds the engine near
+2,400 rpm. With full throttle the manual runs each gear to about 6,300 rpm, close to where the
+engine makes its peak power, and the CVT holds about 6,200 rpm. The parts turn about 200 times
+slower than real ones, and the steady stretches between shifts play faster than real time.
+
+## Why a car needs a transmission
+
+Car engines typically run between roughly 600 and 7,000 rpm, while a car's wheels turn from
+0 to about 1,800 rpm. Try bolting the Civic's wheels straight to the crankshaft and the mismatch is
+obvious. Its tires are about 2.02 m (6.6 ft) around, so at a 750 rpm idle the car would already
+be doing 91 km/h (57 mph), and at 6,500 rpm, 790 km/h. It could never pull away or drive slowly.
+
+Gears fix this by trading speed for torque. In first gear the Civic's gearbox and final drive
+together turn the engine 14.95 times for every turn of the wheels (3.643 × 4.105). The wheels then
+get about 15 times the engine's torque, minus friction losses: about 2,800 N·m from the engine's
+187 N·m. That is what gets a car moving, or up a steep hill. JATCO, which builds automatic
+transmissions, puts it this way: the transmission has to make a very large driving force to start
+off or climb, and only as much as needed when cruising.
+
+At cruising speed the opposite applies. The car needs little force, so a tall top gear lets the
+engine turn slowly, which is quieter and usually more economical. Every transmission type is a
+different way of moving between those two extremes.
+
+Every type also needs a way to keep the engine turning while the car stands still. A manual uses a
+clutch, which the driver lets slip with the pedal. Automatics, and CVTs like the Civic's, use a
+torque converter.
+
+## The manual gearbox
+
+### The clutch
+
+The flywheel is bolted to the end of the crankshaft. The clutch disc, lined with friction material,
+sits between the flywheel and the spring-loaded pressure plate, and its splined hub drives the
+gearbox's input shaft. With the pedal up, the springs clamp the disc and the engine drives the
+gearbox. Pressing the pedal lifts the pressure plate off the disc and disconnects the two.
+
+Even in first gear, the Civic would roll at about 6 km/h (4 mph) with the engine at idle and the
+clutch fully engaged. Starting from zero, the clutch has to slip, letting the engine turn faster
+than the gearbox until the car catches up. That is the start of each drive in the animation.
+
+### Gears that are always in mesh
+
+In the animation's layout the input shaft drives a countershaft below it through a pair of gears
+that are always in mesh. The countershaft carries one gear for each ratio, and each meshes with a
+gear on the output shaft. All the gears turn all the time, but the output shaft's gears are not
+fixed to it: they sit on bearings and spin freely.
+
+Between neighboring gears on the output shaft is a collar that is splined to the shaft and slides
+along it. Moving the gear lever slides a collar sideways until its teeth lock into a gear, and from
+then on that gear drives the shaft. In the animation the collars are blue, the locked gear is
+green, and the gears spinning freely are gray.
+
+A front-wheel-drive car's gearbox usually puts the same idea on two parallel shafts instead of
+three, with the gears paired directly between them. The gear pairs, collars and shifting work the
+same way.
+
+### Synchros
+
+A collar can only slide into a gear that's turning at the same speed as the shaft. When you shift
+up, the next gear is turning at a different speed. The synchronizer (synchro) fixes this. A ring
+with a cone-shaped friction face rubs against a matching cone on the gear and brings it to the
+shaft's speed. Until the speeds match, this blocker (or baulk) ring holds the collar back. Most cars
+before the 1950s did without synchros.
+
+### Why the drive stops during a shift
+
+Before the collar can leave one gear, the load has to come off it, so the driver presses the clutch.
+For the length of the shift no power reaches the wheels: watch the push bar drop to zero. The driver
+then releases the clutch, which slips briefly as the engine settles to the new gear's speed. That
+gap is the price of the manual's simplicity.
+
+### Ratios and final drive
+
+The gearbox's ratio is only part of the story. A final drive gear, ahead of the differential,
+multiplies it again. For the Civic in sixth at 110 km/h:
+
+- The tires turn about 908 times a minute.
+- The final drive (4.105) means the gearbox's output shaft turns 3,727 times a minute.
+- Sixth gear (0.686) means the engine turns only 0.686 times for each turn of that shaft:
+  2,556 rpm.
+
+The same sum for fifth gear (0.830) gives 3,093 rpm. Fifth and sixth are both overdrives: the
+engine turns more slowly than the gearbox's output shaft. Their job is quiet, economical cruising,
+not acceleration. The animation computes engine rpm this way at every moment, from road speed,
+tire size and the overall ratio.
+
+<YouTube url="https://www.youtube.com/watch?v=vOo3TLgL0kM" title="Manual Transmission Operation" channel="WeberAuto" />
+
+## The automatic: torque converter
+
+A conventional automatic has no clutch pedal. In its place, between the engine and the gears, is a
+torque converter: a sealed, fluid-filled doughnut with three main parts.
+
+- The **impeller** (or pump) is part of the housing and turns with the engine. Its vanes fling
+  transmission fluid outward and across.
+- The **turbine** faces it and drives the gearbox. The flung fluid pushes on the turbine's vanes
+  and turns it.
+- The **stator** sits between them on a one-way clutch. Fluid leaving the turbine would otherwise
+  hit the impeller head-on and slow it down. The stator turns that flow back into the direction the
+  impeller is already spinning.
+
+With the car stopped in Drive, the turbine stands still and the impeller slips past it: the car
+idles in gear without stalling. Press the throttle and the fluid drives the turbine harder. While
+the turbine is much slower than the impeller, the stator's help makes the turbine's torque larger
+than the engine's. This is called torque multiplication, and for most cars it is between about
+1.8 and 2.5 to 1 at stall, when the turbine isn't moving yet. In the animation it is 2.0. The
+multiplication fades as the turbine catches up. Once the turbine reaches about 90% of the
+impeller's speed, the stator freewheels and the converter acts like a simple fluid coupling.
+
+A fluid coupling always slips a little, and that slip turns fuel into heat. So converters typically
+also have a **lock-up clutch** that clamps the turbine to the housing at steady speeds, making the
+connection solid. In the animation it locks once the car settles at cruising speed (with light
+throttle, from about 75 km/h). Toyota, for example, widened the lock-up range of its Direct
+Shift-8AT, to cut energy losses and give the car a more direct feel.
+
+## The automatic: planetary gears
+
+Instead of pairs of gears on parallel shafts, an automatic uses planetary gearsets. Each set has
+three members on one axis:
+
+- the **sun gear** in the middle,
+- the **ring gear** around the outside, with its teeth on the inside,
+- the **planet carrier**, which holds a few small planet gears that mesh with both.
+
+Which member is driven, which is held still and which drives the wheels sets the ratio. One set
+gives several ratios this way. The animation's set has a 30-tooth sun, three 15-tooth planets and
+a 60-tooth ring. Their speeds always obey one rule (the Willis equation):
+
+30 × sun speed + 60 × ring speed = 90 × carrier speed
+
+With the carrier driving the wheels:
+
+- **1st, 3.0 to 1.** The sun is driven and the ring is held still by a band. The carrier turns at
+  a third of the sun's speed.
+- **2nd, 1.5 to 1.** The ring is driven and the sun is held. The carrier turns at two thirds of
+  the ring's speed.
+- **3rd, 1 to 1.** The sun and ring are driven together. No gear in the set can turn against
+  another, so the whole set turns as one solid block.
+
+The same set can do more. Hold the carrier and drive the sun, and the ring turns backwards at half
+speed: that's reverse. Hold the sun and drive the carrier, and the ring turns faster than the
+carrier: an overdrive, 0.67 to 1. KHK's gear reference works through the same cases.
+
+What holds a member, or joins it to the input, are **multi-plate clutches and bands**. A clutch
+locks two turning parts together. A brake or band clamps a part to the case so it can't turn.
+Each is applied by fluid pressure that the transmission's control unit directs through a valve
+body.
+
+### Shifting without a gap
+
+The animation's automatic finishes cruising in 3rd at 2,723 rpm at 110 km/h. That is more than the
+Civic manual's 2,556 rpm in 6th, because the teaching box has only three gears and no overdrive. It
+is one reason why real automatics have far more.
+
+In an automatic upshift, one clutch or brake lets go while the next one takes the load. The
+handover happens in two phases, as a 1992 patent from Saturn describes:
+
+1. In the **torque phase**, the oncoming clutch takes over the torque while the speeds don't change
+   yet.
+2. In the **inertia phase**, the engine and turbine slow down to the new gear's speed.
+
+Timing matters. Too little overlap and the engine flares up in revs. Too much and the output
+torque sags further, because both clutches are holding at once. At no point, though, is the engine
+disconnected from the wheels the way a manual's clutch disconnects it. In the animation, the push
+bar dips but never drops to zero. (For simplicity, the teaching box releases a clutch and a brake
+and applies another pair at once in its 1–2 shift.)
+
+## Eight, nine and ten speeds
+
+Modern automatics combine several planetary sets so that a handful of clutches and brakes give
+many ratios. ZF's 8HP, used by BMW, Stellantis and others, gets eight forward gears from four
+planetary gearsets, two brakes and three clutches. Toyota has eight- and ten-speed units (Direct
+Shift-8AT and Direct Shift-10AT), and Ford and GM developed a ten-speed in a joint venture.
+
+More gears let the engine stay closer to its most efficient speed. The DOE's fueleconomy.gov
+estimates that, compared with a four-speed automatic, a six-speed is about 2% more efficient and an
+eight-speed 3–4%. Closer steps also make each shift smaller, and a tall top gear keeps highway rpm
+low.
+
+### Dual-clutch transmissions
+
+A dual-clutch transmission (DCT) is built like two manual gearboxes in one case, each with its own
+clutch. In Volkswagen's seven-speed DSG, clutch I drives the odd gears and clutch II the even gears
+and reverse. While the car drives in sixth, seventh is already selected on the other shaft but
+inactive. To shift, one clutch opens while the other closes, with an overlap. Shifts are fast, and
+there is no torque converter slip. Fueleconomy.gov describes DCTs as combining a manual's
+efficiency with an automatic's convenience, though generally not quite as smooth as a regular
+automatic.
+
+## The CVT
+
+A continuously variable transmission (CVT) has no fixed gears at all. Each of its two pulleys is a
+pair of cone-shaped halves facing each other on a shaft, with a steel belt running in the V
+between them. Squeeze a pulley's halves together and the belt is pushed outward, onto a bigger
+circle. Pull them apart and the belt sinks inward, onto a smaller one.
+
+The belt can't stretch, so the two pulleys always move together. When the drive pulley closes and
+the belt climbs, the driven pulley opens and lets it sink. At the start, the belt runs on a small
+circle on the drive pulley and a large one on the driven pulley, like a low gear. As the car speeds
+up, the drive circle grows and the driven circle shrinks, through every ratio in between. In the
+animation, the cut-aways under each pulley show one half sliding (in blue), and the belt keeps the
+same length at every ratio, as a real one must.
+
+The Civic's CVT runs from 2.526 to 0.408. That spread of 6.2 is wider than the six-speed manual's
+5.3 (3.643 to 0.686). At 110 km/h it can cruise at about 1,730 rpm, against the manual's 2,556 in
+sixth. Honda puts a torque converter in front of the pulleys to pull away with; the animation
+leaves it out of the drawing to save space.
+
+Bosch's pushbelt is made of hundreds of thin steel elements strung on two bands of steel loops,
+and the grip between steel belt and steel pulley is what carries the power. Some CVTs use a chain
+instead. JATCO says its steel belts are designed to last the life of the vehicle, without
+replacement in typical use.
+
+<YouTube url="https://www.youtube.com/watch?v=QqTWY0lbT1A" title="How Does a CVT Work?" channel="JATCO Official Channel" />
+
+### Why a CVT can drone
+
+Floor the throttle in the CVT tab and look at the chart. The engine climbs straight to about
+6,200 rpm, near its power peak, and stays there. The ratio then changes while the car catches up.
+This is the quickest way to accelerate with that engine, but it sounds strange: the engine holds
+one loud, steady note while the car gains speed, instead of rising and falling through the gears.
+It is often described as a drone, and Honda calls the effect a disconnected "rubber-band" feel.
+
+Makers now often mimic steps on purpose. Honda's G-Design shift logic in the Civic uses stepped
+ratios under full throttle, so engine speed and road speed rise together, and STLE's magazine notes
+that some makers have deliberately programmed shift shock back in. In gentle driving the drone
+doesn't arise: the CVT can keep the engine low and quiet, as the light-throttle run in the
+animation shows.
+
+### Hybrids' eCVT is something else
+
+Many hybrids, Toyota's among them, are listed as having an "eCVT", but there is no belt inside. The
+engine drives the carrier of a planetary gearset, and the ring gear is connected to the wheels and
+to the traction motor. A second motor-generator on the sun gear absorbs the difference between
+engine and wheel speed. By changing its speed, the car's computer changes the ratio between engine
+and wheels continuously.
+
+## Pros and cons
+
+| Type | Good at | Trade-offs |
+| --- | --- | --- |
+| Manual | Simple; efficient, with no fluid coupling to slip; the driver chooses the gear | Needs skill; the drive stops during each shift; the clutch is a wear part |
+| Automatic (torque converter) | Smooth; strong pull from a stop thanks to torque multiplication; nothing to do but steer | Converter slip wastes energy until lock-up; many parts; needs the right fluid |
+| Dual-clutch (DCT) | Very fast shifts; efficient | Generally not as smooth as a regular automatic |
+| CVT | No shift jolts; keeps the engine at its best speed; no gear hunting on hills | Engine drone under hard acceleration; can feel disconnected; sensitive to the exact fluid |
+
+These are general traits, and a given car can be better or worse than its type.
+
+## Looking after a transmission
+
+### Use exactly the fluid your manual names
+
+Manual transmission fluid (MTF), automatic transmission fluid (ATF) and CVT fluid are not
+interchangeable, and the difference is mostly about friction, not thickness. A stepped automatic's
+clutches have paper or carbon-fiber linings. A CVT's power passes through steel on steel, which
+needs a higher friction coefficient than a stepped automatic's fluid gives. A fluid made for a
+dual-clutch gearbox can contain additives that attack the copper alloys in a stepped automatic. The
+manuals are blunt:
+
+- Nissan says to use only its NS-3 fluid (or an equivalent) in its CVTs, and never ATF or MTF, as
+  either may damage the CVT.
+- Honda specifies its HCF-2 fluid for the Civic's CVT, says not to mix it with other fluids, and
+  warns that another fluid can damage the transmission. For the manual it specifies Honda MTF. It
+  allows SAE 0W-20 or 5W-20 motor oil only as a temporary measure, to be replaced with MTF as soon as
+  possible.
+- Toyota specifies its CVT Fluid FE for the 2023 Corolla. It warns that another fluid can cause
+  noise, vibration or damage.
+
+The label on the bottle is not a safe guide on its own. Valvoline notes that some manual gearboxes
+are filled with ATF, and maker-specific fluids differ from one another. Look up what your car takes
+in its owner's manual. Many of our [vehicle pages](/vehicles/) also list the transmission fluid,
+with the source it comes from.
+
+### Change intervals vary a lot
+
+There is no universal interval, even among CVTs:
+
+- **Honda Civic:** the Maintenance Minder decides when the transmission fluid is due (code 3).
+  Honda adds that regular driving in mountainous areas at very low speeds heats the CVT. Under those
+  conditions, change its fluid every 25,000 miles (40,000 km).
+- **Nissan Sentra (2023):** in severe conditions, such as using a roof carrier or driving on rough
+  or muddy roads, replace the CVT fluid every 60,000 miles (96,000 km). Alternatively, the dealer
+  can read the fluid's deterioration data. Otherwise, inspect it for leaks.
+- **Toyota Corolla (2023):** the normal schedule only inspects for leaks. Replace the fluid at
+  60,000 and 120,000 miles when towing, using a car-top carrier, carrying heavy loads, or doing a lot
+  of idling and low-speed driving.
+
+Transmission makers differ too. JATCO says an automatic's oil typically doesn't need replacing,
+though for some vehicles it may be advisable. ZF's aftermarket arm recommends regular changes for
+all types of automatic, especially for hard use or an unknown history. Both point you back to the
+carmaker's own advice. Honda goes as far as telling Civic owners not to check or change either
+transmission's fluid themselves, and to have a dealer do it.
+
+### Signs of a worn clutch
+
+A clutch disc wears every time it slips. Schaeffler's LuK clutch guide treats faults that appear
+after about 150,000 km (93,000 miles) as normal wear. Things to watch for:
+
+- **Slipping:** the engine revs rise when you pull away or accelerate, but the car speeds up only
+  slowly, or not at all. ZF notes that some clutches slip only at certain times: at high speed,
+  when cold, or when pulling away.
+- **Grabbing or judder:** the car shudders, and the driveline makes noise as you move off.
+- **Not disengaging:** with the pedal down the car still tries to move, and gears crunch as you
+  shift.
+
+Honda's advice for making a clutch last: don't rest your foot on the pedal when you're not
+shifting, because that can make the clutch wear out faster.
+
+### Warning lights
+
+When an automatic or CVT develops a fault, its control unit stores a code and can light the
+check engine light. Generic code [P0700](/codes/P0700/) means exactly that. Others point to
+specific parts, such as the turbine speed sensor ([P0715](/codes/P0715/)), or a torque converter
+clutch that doesn't lock up ([P0741](/codes/P0741/)), which shows as higher rpm at cruise. See
+[reading OBD-II trouble codes](/procedures/reading-obd2-trouble-codes/) for how to read them.

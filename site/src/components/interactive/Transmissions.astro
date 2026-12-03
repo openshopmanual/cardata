@@ -1,9 +1,200 @@
 ---
-// Placeholder: replaced by the real animation.
+/**
+ * A manual, an automatic and a CVT on the same drive: pull away, speed up to 110 km/h, cruise.
+ * Everything drawn comes from the scene in lib/interactive/transmissions.ts: this file holds the
+ * controls, the captions and the script that applies frame() to the SVG on every animation frame.
+ */
 import Interactive from "./Interactive.astro";
+import { CSS, MODES, SLOWDOWN, drive, frame, readout, serialize, stateAt } from "../../lib/interactive/transmissions";
+
+const first = Object.fromEntries(
+  MODES.map((m) => {
+    const d = drive(m, "light"), s = stateAt(d, 0);
+    return [m, { svg: serialize(frame(d, s)), readout: readout(d, s), phase: s.phase }];
+  }),
+);
+const NAME = { manual: "Manual", automatic: "Automatic", cvt: "CVT" } as const;
 ---
-<Interactive label="Manual, automatic and CVT transmissions (animation coming)">
-  <svg viewBox="0 0 400 120" role="img" aria-label="Manual, automatic and CVT transmissions: animation coming soon">
-    <text x="200" y="66" text-anchor="middle" class="ix-label">Manual, automatic and CVT transmissions: animation coming soon</text>
-  </svg>
-</Interactive>
+<div class="tx" data-ix="transmissions">
+  <Fragment set:html={`<style>${CSS}</style>`} />
+  <Interactive label="Animation: a manual, an automatic and a CVT on the same drive from standstill to highway speed">
+    <svg viewBox="0 0 600 400" role="img">
+      <title>A transmission on a drive from standstill to 110 km/h, with a chart of engine rpm against road speed</title>
+      {MODES.map((m, i) => <g data-mode={m} display={i === 0 ? "inline" : "none"} set:html={first[m].svg} />)}
+    </svg>
+
+    <Fragment slot="controls">
+      <div class="tx-group" role="group" aria-label="Transmission">
+        {MODES.map((m, i) => <button type="button" data-set-mode={m} aria-pressed={i === 0 ? "true" : "false"}>{NAME[m]}</button>)}
+      </div>
+      <button type="button" data-play>Play</button>
+      <label>Time <input type="range" data-scrub min="0" max="1000" step="1" value="0" /></label>
+      <div class="tx-group" role="group" aria-label="Throttle">
+        <span class="tx-k" aria-hidden="true">Throttle</span>
+        <button type="button" data-set-throttle="light" aria-pressed="true">Light</button>
+        <button type="button" data-set-throttle="full" aria-pressed="false">Full</button>
+      </div>
+      <button type="button" data-slow aria-pressed="false">Slow motion</button>
+      <span class="interactive-readout" data-readout>{first.manual.readout}</span>
+    </Fragment>
+
+    <Fragment slot="caption">
+      <p class="tx-status" aria-live="polite" data-live>{first.manual.phase}</p>
+      <p data-caption="manual">
+        A simplified six-speed manual from the side, with the Honda Civic 2.0's gear ratios. The engine
+        turns the flywheel and pressure plate; the clutch disc between them drives the input shaft. The
+        first pair of gears is always in mesh and turns the countershaft below, and the countershaft
+        turns all six gears on the output shaft. They spin freely until a blue collar slides over and
+        locks one of them to the shaft. In a shift the clutch opens, the collar leaves one gear, a
+        synchro ring matches the speeds, the collar locks the next gear and the clutch closes: for that
+        moment nothing drives the wheels.
+      </p>
+      <p data-caption="automatic" hidden>
+        Left: a torque converter cut in half. The engine spins the cover and the impeller (orange),
+        which throws fluid (blue) at the turbine (green). The stator between them (the small block, dark
+        while it is held) redirects the returning fluid, which multiplies torque while the turbine is much
+        slower than the impeller. At cruise the lock-up clutch (the bar on the left) clamps the turbine to
+        the cover. Right: the one planetary gearset of a teaching three-speed, end on. The carrier with the
+        three planets (green triangle and pins) drives the wheels; which member the turbine drives and
+        which one is held (dark; a band clamps the ring) sets the gear.
+      </p>
+      <p data-caption="cvt" hidden>
+        Two pulleys end on, joined by a steel belt, with the Honda Civic CVT's range of 2.53 to 0.41.
+        Under each pulley is a cut through it: one half (blue) slides along the shaft. Squeezing the drive
+        pulley's halves together pushes the belt out onto a bigger circle while the driven pulley's halves
+        open and let it sink in, and the belt stays the same length. Not drawn: the torque converter in
+        front of the pulleys, which lets the car pull away.
+      </p>
+      <p>
+        The chart plots engine rpm against road speed. Dashed lines are the gears; the shaded wedge is
+        every ratio the CVT can reach. The bar shows how hard the tires push the car. Parts turn about
+        {SLOWDOWN} times slower than real ones, and the steady stretches between shifts play faster.
+      </p>
+      <ul class="interactive-legend">
+        <li><span class="sw" style="background: var(--ix-burn)"></span>Turns with the engine</li>
+        <li><span class="sw" style="background: var(--ix-energy)"></span>Carrying drive</li>
+        <li><span class="sw" style="background: var(--ix-metal)"></span>Turning freely</li>
+        <li><span class="sw" style="background: var(--ix-metal-3)"></span>Held still</li>
+        <li><span class="sw" style="background: var(--ix-intake)"></span>Moves to shift, or fluid</li>
+      </ul>
+    </Fragment>
+  </Interactive>
+</div>
+
+<style>
+  .tx-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .tx-k {
+    font-size: 0.85rem;
+    color: var(--ink-2);
+  }
+  .tx-status {
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 0.4rem;
+    min-height: 2.8em;
+  }
+  [data-caption] {
+    margin: 0 0 0.4rem;
+  }
+  [data-caption][hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  import { Player } from "../../lib/interactive/player";
+  import { attr, drive, frame, readout, stateAt, type Mode, type Throttle } from "../../lib/interactive/transmissions";
+
+  /** Seconds the end of the drive stays on screen before it starts again. */
+  const HOLD = 2.5;
+  const SLOW = 0.3;
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-ix=transmissions]")) {
+    const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
+    const svg = $<SVGSVGElement>("svg");
+    const groups = [...svg.querySelectorAll<SVGGElement>("g[data-mode]")];
+    const nodes = new Map(groups.map((g) => [g.dataset.mode, new Map([...g.querySelectorAll("[data-k]")].map((e) => [e.getAttribute("data-k")!, e]))]));
+    const written = new WeakMap<Element, Record<string, string>>();
+    const scrub = $<HTMLInputElement>("[data-scrub]");
+    const play = $<HTMLButtonElement>("[data-play]");
+    const slow = $<HTMLButtonElement>("[data-slow]");
+    const out = $<HTMLElement>("[data-readout]");
+    const live = $<HTMLElement>("[data-live]");
+
+    let mode: Mode = "manual";
+    let throttle: Throttle = "light";
+    let d = drive(mode, throttle);
+    let said = live.textContent ?? "";
+    let seeking = false;
+
+    /** Player time loops over the drive, holding the last moment for a while. */
+    const local = (t: number) => {
+      const loop = d.duration + HOLD;
+      return Math.min(((t % loop) + loop) % loop, d.duration);
+    };
+
+    function draw(t: number) {
+      const s = stateAt(d, local(t));
+      const map = nodes.get(mode)!;
+      for (const e of frame(d, s)) {
+        const node = map.get(e.k);
+        if (!node) continue;
+        let last = written.get(node);
+        if (!last) written.set(node, (last = {}));
+        for (const name in e.a) {
+          const v = attr(e.a[name]);
+          if (last[name] !== v) {
+            node.setAttribute(name, v);
+            last[name] = v;
+          }
+        }
+        if (e.text !== undefined && node.textContent !== e.text) node.textContent = e.text;
+      }
+      out.textContent = readout(d, s);
+      if (!seeking) scrub.value = String(Math.round((s.t / d.duration) * 1000));
+      if (s.phase !== said) live.textContent = said = s.phase;
+    }
+
+    const player = new Player(svg, draw);
+    player.onChange((playing) => (play.textContent = playing ? "Pause" : "Play"));
+    play.addEventListener("click", () => player.toggle());
+
+    function choose() {
+      d = drive(mode, throttle);
+      for (const g of groups) g.setAttribute("display", g.dataset.mode === mode ? "inline" : "none");
+      for (const b of root.querySelectorAll<HTMLButtonElement>("[data-set-mode]")) b.setAttribute("aria-pressed", String(b.dataset.setMode === mode));
+      for (const b of root.querySelectorAll<HTMLButtonElement>("[data-set-throttle]")) b.setAttribute("aria-pressed", String(b.dataset.setThrottle === throttle));
+      for (const p of root.querySelectorAll<HTMLElement>("[data-caption]")) p.hidden = p.dataset.caption !== mode;
+      player.seek(0);
+    }
+    for (const b of root.querySelectorAll<HTMLButtonElement>("[data-set-mode]")) {
+      b.addEventListener("click", () => {
+        mode = b.dataset.setMode as Mode;
+        choose();
+      });
+    }
+    for (const b of root.querySelectorAll<HTMLButtonElement>("[data-set-throttle]")) {
+      b.addEventListener("click", () => {
+        throttle = b.dataset.setThrottle as Throttle;
+        choose();
+      });
+    }
+    slow.addEventListener("click", () => {
+      const on = slow.getAttribute("aria-pressed") !== "true";
+      slow.setAttribute("aria-pressed", String(on));
+      player.speed = on ? SLOW : 1;
+    });
+    scrub.addEventListener("input", () => {
+      player.pause();
+      seeking = true;
+      player.seek((Number(scrub.value) / 1000) * d.duration);
+      seeking = false;
+      scrub.setAttribute("aria-valuetext", out.textContent ?? "");
+    });
+  }
+</script>
