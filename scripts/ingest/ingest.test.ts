@@ -36,11 +36,12 @@ function fakeNet(over: Partial<Net> = {}): Net {
   };
 }
 
-async function run(form: string, values: Record<string, string>, opts: { net?: Net; title?: string; body?: string } = {}) {
+async function run(form: string, values: Record<string, string>, opts: { net?: Net; title?: string; body?: string; prepare?: (c: Changes) => void } = {}) {
   const template = templates.get(form)!;
   const body = opts.body ?? renderBody(template, values);
   const issue = { number: 42, title: opts.title ?? `[${form}] test`, body, url: "https://github.com/openshopmanual/cardata/issues/42", author: { login: "tester", id: 1 }, labels: template.labels };
   const changes = new Changes(root);
+  opts.prepare?.(changes);
   const outcome = await convert({ issue, template, form: parseBody(body, template), content, changes, net: opts.net ?? fakeNet(), today: "2026-12-03" });
   return { outcome, changes };
 }
@@ -337,16 +338,37 @@ test("dead link: a link that works is sent back; a blocked one goes to a maintai
 
 test("dead image: a reported photo is taken off its step", async () => {
   const { outcome, changes } = await run("dead-link", {
-    url: "https://openshopmanual.github.io/cardata/_astro/step-2.abc.jpg",
+    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Kreuzschl%C3%BCssel.jpg?width=1280",
     problem: "The image is wrong, or shows a face or licence plate",
     reference: "procedures/wheel-removal-and-installation#step-2",
   });
   asChange(outcome);
-  assert.ok(changes.files.some(([p, d]) => p === "content/procedures/wheel-removal-and-installation/images/step-2.jpg" && d === null));
+  // A linked photo has no file to delete; only the step changes.
+  assert.deepEqual(changes.files.map(([p]) => p), ["content/procedures/wheel-removal-and-installation/index.md"]);
   const step = getIn(splitFrontMatter(changes.read("content/procedures/wheel-removal-and-installation/index.md")).yaml, ["steps", 1]) as Record<string, string>;
-  assert.equal(step.image, undefined);
-  assert.equal(step.image_credit, undefined);
+  for (const k of ["image", "image_credit", "image_source", "image_width", "image_height"]) assert.equal(step[k], undefined, k);
   assert.equal(step.photo_query, "break the lug nuts loose");
+});
+
+test("dead image: a stored photo's file is deleted too", async () => {
+  const file = "content/procedures/wheel-removal-and-installation/index.md";
+  const { outcome, changes } = await run(
+    "dead-link",
+    {
+      url: "https://openshopmanual.github.io/cardata/_astro/step-2.abc.jpg",
+      problem: "The image is wrong, or shows a face or licence plate",
+      reference: "procedures/wheel-removal-and-installation#step-2",
+    },
+    {
+      // The same step with a photo stored next to the procedure, as contributors' photos are.
+      prepare: (c) => {
+        c.write(file, c.read(file).replace(/image: https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/Kreuzschl%C3%BCssel\.jpg\?width=1280/, "image: ./images/step-2.jpg"));
+        c.write("content/procedures/wheel-removal-and-installation/images/step-2.jpg", Buffer.from([0xff, 0xd8, 0xff]));
+      },
+    },
+  );
+  asChange(outcome);
+  assert.ok(changes.files.some(([p, d]) => p === "content/procedures/wheel-removal-and-installation/images/step-2.jpg" && d === null));
 });
 
 test("forms a person must handle go to a maintainer", async () => {

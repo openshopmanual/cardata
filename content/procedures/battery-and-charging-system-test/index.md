@@ -25,11 +25,13 @@ steps:
     callout:
       type: note
       text: "Approximate state of charge for a typical 12 V flooded or AGM battery at about 70 °F (21 °C): 12.6 V or more ≈ 100%, 12.4 V ≈ 75%, 12.2 V ≈ 50%, 12.0 V ≈ 25%, 11.9 V or less is discharged. Charge a low battery fully before judging it."
-    image: ./images/step-2.jpg
+    image: https://live.staticflickr.com/65535/50189009628_c6bb801991_b.jpg
     image_alt: Multimeter on a car battery's terminals reading its voltage
     image_credit: techmsg / Flickr
     image_license: CC-BY-2.0
     image_source: https://www.flickr.com/photos/17966142@N08/50189009628
+    image_width: 1024
+    image_height: 768
   - title: Check cranking voltage
     photo_query: multimeter car battery
     text: Have a helper crank the engine for a few seconds (or disable the fuel pump fuse to prevent starting) while you watch the meter on the battery posts. Voltage should not drop below about 9.6 V while cranking. Lower readings point to a weak battery or a high-resistance connection.

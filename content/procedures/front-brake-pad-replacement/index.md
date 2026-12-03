@@ -32,11 +32,13 @@ warnings:
 steps:
   - title: Lower the brake fluid level
     text: Open the hood and check the brake fluid reservoir. If it is at or near MAX, remove some fluid with a clean syringe. Pushing the caliper pistons back will raise the level and can overflow the reservoir. Discard the removed fluid.
-    image: ./images/step-1.jpg
+    image: https://commons.wikimedia.org/wiki/Special:FilePath/Brake_fluid_reservoir_in_%C5%A0koda_Fabia_I.jpg?width=1280
     image_alt: Brake fluid reservoir with MIN and MAX marks
     image_credit: Frettie / Wikimedia Commons
     image_license: CC-BY-3.0
     image_source: https://commons.wikimedia.org/wiki/File:Brake_fluid_reservoir_in_%C5%A0koda_Fabia_I.jpg
+    image_width: 1280
+    image_height: 853
   - title: Remove the wheel
     photo_query: car disc brake wheel removed
     text: Loosen the lug nuts, raise the front of the vehicle, support it on jack stands and remove the wheel. Turning the steering toward the side you're working on gives better access to the caliper.
@@ -51,11 +53,13 @@ steps:
     callout:
       type: caution
       text: Never let the caliper hang by its rubber brake hose. Hang it from the coil spring or upper control arm with a bungee or wire.
-    image: ./images/step-4.jpg
+    image: https://commons.wikimedia.org/wiki/Special:FilePath/Caliper_bolts_(5049987998).jpg?width=1280
     image_alt: Socket going onto the caliper's upper guide pin bolt
     image_credit: dave_7 from Lethbridge, Canada / Wikimedia Commons
     image_license: CC-BY-2.0
     image_source: https://commons.wikimedia.org/wiki/File:Caliper_bolts_(5049987998).jpg
+    image_width: 1280
+    image_height: 960
   - title: Remove the pads and hardware
     photo_query: disc brake pads caliper bracket
     text: Lift the pads out of the caliper bracket, noting which side the wear indicator tab is on. Remove the abutment clips (pad hardware) from the bracket.
@@ -83,11 +87,13 @@ steps:
   - title: Refit the caliper
     text: Lower the caliper over the pads, making sure the hose is not twisted. Install the guide pin bolt(s) — with threadlocker if the manufacturer specifies — and tighten to the specified torque. If you removed the bracket, torque its bolts to spec as well.
     torque: torque.caliper-guide-pin-front
-    image: ./images/step-11.jpg
+    image: https://commons.wikimedia.org/wiki/Special:FilePath/Passenger_side_brake_put_together_(4857792381).jpg?width=1280
     image_alt: Floating caliper refitted over the rotor and bracket, wheel off
     image_credit: dave_7 from Lethbridge, Canada / Wikimedia Commons
     image_license: CC-BY-2.0
     image_source: https://commons.wikimedia.org/wiki/File:Passenger_side_brake_put_together_(4857792381).jpg
+    image_width: 1280
+    image_height: 960
   - title: Repeat on the other side
     photo_query: car disc brake caliper
     text: Always replace pads on both sides of an axle at the same time so the vehicle brakes evenly.

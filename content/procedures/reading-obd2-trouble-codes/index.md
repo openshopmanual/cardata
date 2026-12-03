@@ -16,28 +16,34 @@ warnings:
 steps:
   - title: Find the diagnostic connector
     text: Every car and light truck sold in the US since the 1996 model year has a 16-pin OBD-II connector, usually under the dashboard on the driver's side within about two feet of the steering column. Look near the knee bolster, above the pedals, or behind a small cover.
-    image: ./images/step-1.jpg
+    image: https://commons.wikimedia.org/wiki/Special:FilePath/Obd_classe_a.jpg
     image_alt: 16-pin OBD-II diagnostic connector under the dash, cover open
     image_credit: Brunocip / Wikimedia Commons
     image_license: PD
     image_source: https://commons.wikimedia.org/wiki/File:Obd_classe_a.jpg
+    image_width: 500
+    image_height: 378
   - title: Connect the scan tool
     text: With the ignition off, plug the scan tool into the connector. It only fits one way — the wider row of pins goes on top.
-    image: ./images/step-2.jpg
+    image: https://commons.wikimedia.org/wiki/Special:FilePath/OBD-II_Connector_09911-01.jpg
     image_alt: Scan tool side of the 16-pin OBD-II plug, pins numbered 9 to 16 on the lower row
     image_credit: SparkFun Electronics / Wikimedia Commons
     image_license: CC-BY-2.0
     image_source: https://commons.wikimedia.org/wiki/File:OBD-II_Connector_09911-01.jpg
+    image_width: 600
+    image_height: 600
   - title: Switch the ignition on
     photo_query: car ignition key
     text: Turn the ignition on with the engine off (on push-button vehicles, press the start button twice without your foot on the brake). Most tools power up from pin 16 of the connector. Let the tool establish communication.
   - title: Read the codes
     text: Choose "Read codes" or "DTCs". Write down every code, including **pending** codes — they show a fault the computer has seen once but not yet confirmed. Note which codes are flagged as stored, pending or permanent.
-    image: ./images/step-4.jpg
+    image: https://commons.wikimedia.org/wiki/Special:FilePath/MaxScan_OE509_img06.jpg?width=1280
     image_alt: Handheld OBD-II code reader with its cable and connector
     image_credit: Arp / Wikimedia Commons
     image_license: PD
     image_source: https://commons.wikimedia.org/wiki/File:MaxScan_OE509_img06.jpg
+    image_width: 1280
+    image_height: 960
   - title: Record the freeze-frame data
     photo_query: OBD-II scan tool
     text: If the tool supports it, view the **freeze frame**. It is a snapshot of engine speed, load, coolant temperature, fuel trims and vehicle speed taken the moment the code set, and it is often the best clue to the cause.

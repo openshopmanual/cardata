@@ -5,6 +5,7 @@
  */
 import { getCollection, type CollectionEntry } from "astro:content";
 import { GITHUB_BRANCH, GITHUB_REPO } from "./config";
+import { isLinkedPhoto, LINKABLE_PHOTO } from "./photos";
 
 export type Vehicle = CollectionEntry<"vehicles">;
 export type Procedure = CollectionEntry<"procedures">;
@@ -139,6 +140,11 @@ function validate(d: Data) {
       if ((s.image_source || s.image_license || s.image_credit) && !s.image) errors.push(`${step} has image credit/license/source but no image`);
       // Imported photos must carry their license and attribution (CC BY requires credit).
       if (s.image_source && (!s.image_license || !s.image_credit)) errors.push(`${step} imports a photo from ${s.image_source}: set image_license and image_credit`);
+      if (isLinkedPhoto(s.image)) {
+        if (!LINKABLE_PHOTO.test(s.image))
+          errors.push(`${step} links its photo from ${new URL(s.image).host}, which isn't a host that allows it (Wikimedia Commons' Special:FilePath or Flickr): copy the photo with npm run import-photo -- --download, or link the page as a reference`);
+        if (!s.image_source || !s.image_license || !s.image_credit) errors.push(`${step} links a photo: set image_source, image_license and image_credit`);
+      }
     });
     for (const g of p.data.diagrams) if (!d.diagram.has(g)) errors.push(`${where(p)}: unknown diagram "${g}"`);
     checkApplies(p, p.data.applies_to);

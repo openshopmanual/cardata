@@ -120,7 +120,8 @@ long as we **cite and link** what other people made and **copy only** what is op
 | --- | --- | --- |
 | A fact (torque value, capacity, fluid type, bolt size) in a forum post, video, owner's manual or TSB | Write the value in your own words and cite the page | a `sources` entry on the spec, with `type`, `publisher`, `locator` and `url` |
 | A forum thread or video with good photos of a job on a specific vehicle | **Link** to it | a `references` entry on the vehicle, with `procedure:` set, so it appears on that procedure for that vehicle |
-| A photo on Wikimedia Commons, or on Flickr under CC BY, CC BY-SA, CC0 or public domain | **Copy** it, with credit | `npm run import-photo` (below), which records `image_credit`, `image_license` and `image_source` |
+| A photo on Wikimedia Commons, or on Flickr under CC BY, CC BY-SA, CC0 or public domain | **Link** it, with credit: both sites allow other sites to show their photos, so nothing is copied into the repository | `npm run import-photo` (below), which links it and records `image_credit`, `image_license` and `image_source`. Use `--download` to copy it instead |
+| An openly licensed photo from anywhere else (a museum collection on Openverse, say) | **Copy** it, with credit | `npm run import-photo`, which copies it next to the procedure |
 | A Wikipedia article | Adapt its text with attribution (it is CC BY-SA, like ours) | a `sources` entry with `type: wiki` |
 | A photo in a forum post, on a blog, in a video or on a manufacturer site | Link it only, unless the author agrees to license it under CC BY-SA 4.0 (put their written OK in the pull request) | a `references` entry |
 | Anything from Haynes, Chilton, AllData, Mitchell, Identifix or a factory service manual | Cite an individual value. Don't copy text, tables, illustrations or photos, and don't trace diagrams. | a `sources` entry with `type: service-manual` |
