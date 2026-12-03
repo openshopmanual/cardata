@@ -83,7 +83,23 @@ passed on by the MCP server:
 | `verified` | Backed by a cited primary source: the owner's manual or factory service information. |
 
 Only mark something `verified` when you have the primary source in front of you. A value that
-agrees across three forum threads is still `unverified`, but it is a well-supported one.
+agrees across three forum threads is still `unverified`, but it is a well-supported one. The
+build enforces this: a `verified` spec needs a source of type `owners-manual`, `service-manual` or
+`tsb` with a `locator` (the page or section).
+
+Owner's manuals are the easiest primary source. Most makers publish them free:
+
+| Make | Where |
+| --- | --- |
+| Honda / Acura | [owners.honda.com](https://owners.honda.com) (PDFs are served from `techinfo.honda.com`) |
+| Toyota / Lexus | [toyota.com/owners](https://www.toyota.com/owners/warranty-owners-manuals/) (PDFs from `assets.sipb.toyota.com`) |
+| Ford / Lincoln | [ford.com owner manuals](https://www.ford.com/support/owner-manuals/) (PDFs from `fordservicecontent.com`, which refuses scripts: download in a browser) |
+
+Owner's manuals cover fluids, capacities, fuel, tire pressures and lug nut torque. Brake caliper
+torques, most drain plug torques and anything deeper are in service information, which is usually
+paid. Check the year you cite: values do change mid-generation. The 2024 Camry's 2.5L takes less
+oil than the 2018–2023 cars, for example. When a value holds for several years, say which manuals you
+checked in the source's `notes`.
 
 ## Using outside sources
 

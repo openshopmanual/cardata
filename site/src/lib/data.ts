@@ -73,6 +73,12 @@ async function load(): Promise<Data> {
   return data;
 }
 
+/** Sources that can back a "verified" value: the manufacturer's own documentation. */
+const PRIMARY_SOURCE = new Set<Source["type"]>(["owners-manual", "service-manual", "tsb"]);
+
+/** Short name for an inline citation: which manual or TSB matters more than who published it. */
+export const citeName = (s: Source) => (PRIMARY_SOURCE.has(s.type) ? s.title : (s.publisher ?? s.title));
+
 function validate(d: Data) {
   const errors: string[] = [];
   const where = (e: { filePath?: string; id: string }) => e.filePath ?? e.id;
@@ -101,6 +107,10 @@ function validate(d: Data) {
       if (s.engine && !engines.has(s.engine)) errors.push(`${where(v)}: spec ${s.key} names unknown engine "${s.engine}"`);
       if (s.transmission && !trans.has(s.transmission))
         errors.push(`${where(v)}: spec ${s.key} names unknown transmission "${s.transmission}"`);
+      if (s.status === "verified" && !s.sources.some((x) => PRIMARY_SOURCE.has(x.type) && x.locator))
+        errors.push(
+          `${where(v)}: spec ${s.key} is marked verified: cite an owner's manual, service manual or TSB with a locator (page or section), or mark it unverified`,
+        );
     }
     for (const k of v.data.known_issues) {
       for (const eng of k.engines ?? []) {

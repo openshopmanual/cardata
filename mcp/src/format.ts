@@ -5,11 +5,14 @@ export const CHARACTER_LIMIT = 25_000;
 
 const STATUS_NOTE: Record<Status, string> = {
   draft: "draft — not yet reviewed",
-  unverified: "unverified — no source cited",
+  unverified: "unverified — not yet confirmed against the owner's manual or service information",
   reviewed: "community reviewed",
-  verified: "verified against a cited source",
+  verified: "verified against the owner's manual or factory service information (see sources)",
 };
 export const statusNote = (s: Status) => STATUS_NOTE[s];
+
+/** Manufacturer documents are cited by title (which manual matters); other sources by publisher. */
+const PRIMARY = new Set<Source["type"]>(["owners-manual", "service-manual", "tsb"]);
 
 const DIFFICULTY = ["", "beginner", "easy", "intermediate", "advanced", "expert"];
 
@@ -28,7 +31,7 @@ export function specLine(v: Vehicle, s: SpecItem): string {
     .filter(Boolean)
     .join(", ");
   const src = s.sources.length
-    ? ` Source: ${s.sources.map((x) => `${x.publisher ?? x.title}${x.locator ? ` (${x.locator})` : ""}${x.url ? ` <${x.url}>` : ""}`).join("; ")}.`
+    ? ` Source: ${s.sources.map((x) => `${PRIMARY.has(x.type) ? x.title : (x.publisher ?? x.title)}${x.locator ? `, ${x.locator}` : ""}${x.url ? ` <${x.url}>` : ""}`).join("; ")}.`
     : "";
   return `- **${s.label}**: ${s.value}${q ? ` (${q})` : ""} [${s.status}]${s.notes ? ` — ${s.notes}` : ""}${src}`;
 }

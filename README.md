@@ -51,8 +51,10 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). In short:
 - Cite where values come from.
 - Link outside photos and threads; copy only openly licensed material.
 
-The seed specs were entered from general knowledge and are all marked **unverified**. Checking
-them against an owner's manual is the most useful first contribution.
+The Civic and Camry fluids, capacities, fuel and lug nut torque are **verified** against the
+manufacturers' owner's manuals, with page numbers. The F-150 seed specs and the brake and wheel
+specs are still **unverified**. Checking them against an owner's manual or service information
+is the most useful first contribution.
 
 ## Safety
 

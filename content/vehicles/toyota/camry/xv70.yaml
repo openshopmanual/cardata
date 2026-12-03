@@ -1,5 +1,7 @@
-# Seed data. Every value below is marked `unverified` until someone attaches a
-# source (owner's manual page, service information, TSB) and flips its status.
+# Fluids, capacities, fuel and lug nut torque: verified against Toyota's owner's
+# manuals for every model year 2018–2024 (gas), plus the 2018, 2019, 2023 and 2024
+# Camry HV manuals, published through toyota.com/owners. Everything else is
+# `unverified` until someone attaches a primary source and flips its status.
 make: Toyota
 model: Camry
 generation: XV70
@@ -40,39 +42,179 @@ specs:
   - key: oil.viscosity
     value: SAE 0W-16
     engine: 2.5l-i4
-    notes: 0W-20 is allowed if 0W-16 is unavailable; switch back to 0W-16 at the next change.
-    status: unverified
+    notes: >-
+      0W-20 is allowed if 0W-16 is unavailable; switch back to 0W-16 at the next change. Oil
+      standard: API SN/RC in the 2018–2021 manuals, ILSAC GF-6B from 2022.
+    status: verified
+    sources:
+      - title: 2019 Camry Owner's Manual (OM06142U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM06142U/pdf/OM06142U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 543"
+        accessed: 2026-12-03
+        notes: Same in the 2018–2024 manuals.
+  - key: oil.viscosity
+    value: SAE 0W-16
+    engine: 2.5l-hybrid
+    notes: >-
+      0W-20 is allowed if 0W-16 is unavailable; switch back to 0W-16 at the next change. Oil
+      standard: API SN/RC in the 2018 and 2019 manuals, ILSAC GF-6B in 2023 and 2024.
+    status: verified
+    sources:
+      - title: 2019 Camry HV Owner's Manual (OM06143U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM06143U/pdf/OM06143U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 525"
+        accessed: 2026-12-03
+        notes: Same in the 2018, 2023 and 2024 Camry HV manuals.
   - key: oil.viscosity
     value: SAE 0W-20
     engine: 3.5l-v6
-    status: unverified
+    notes: >-
+      5W-20 is allowed if 0W-20 is unavailable; switch back to 0W-20 at the next change. Oil
+      standard: ILSAC GF-5 in the 2018–2021 manuals, ILSAC GF-6A from 2022.
+    status: verified
+    sources:
+      - title: 2019 Camry Owner's Manual (OM06142U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM06142U/pdf/OM06142U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 544"
+        accessed: 2026-12-03
+        notes: Same in the 2018–2024 manuals.
   - key: oil.capacity
     value: 4.8 US qt (4.5 L)
     engine: 2.5l-i4
-    status: unverified
+    years: { from: 2018, to: 2023 }
+    status: verified
+    sources:
+      - title: 2019 Camry Owner's Manual (OM06142U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM06142U/pdf/OM06142U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 543"
+        accessed: 2026-12-03
+        notes: Same in the 2018 to 2023 manuals. Toyota calls it a reference quantity; finish by checking the dipstick.
+  - key: oil.capacity
+    value: 4.5 US qt (4.3 L)
+    engine: 2.5l-i4
+    years: { from: 2024, to: 2024 }
+    status: verified
+    notes: Lower than the 4.8 US qt listed for 2018–2023.
+    sources:
+      - title: 2024 Camry Owner's Manual (OM06291U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM06291U/pdf/OM06291U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 578"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 4.8 US qt (4.5 L)
+    engine: 2.5l-hybrid
+    years: { from: 2018, to: 2023 }
+    status: verified
+    sources:
+      - title: 2019 Camry HV Owner's Manual (OM06143U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM06143U/pdf/OM06143U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 525"
+        accessed: 2026-12-03
+        notes: Same in the 2018 and 2023 Camry HV manuals.
+  - key: oil.capacity
+    value: 4.5 US qt (4.3 L)
+    engine: 2.5l-hybrid
+    years: { from: 2024, to: 2024 }
+    status: verified
+    sources:
+      - title: 2024 Camry HV Owner's Manual (OM06293U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM06293U/pdf/OM06293U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 547"
+        accessed: 2026-12-03
   - key: oil.capacity
     value: 5.7 US qt (5.4 L)
     engine: 3.5l-v6
-    status: unverified
+    status: verified
+    sources:
+      - title: 2019 Camry Owner's Manual (OM06142U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM06142U/pdf/OM06142U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 543"
+        accessed: 2026-12-03
+        notes: Same in the 2018–2024 manuals.
   - key: coolant.type
-    value: Toyota Super Long Life Coolant (pink, pre-mixed 50/50)
-    status: unverified
+    value: Toyota Super Long Life Coolant (pre-mixed 50/50 in the U.S., 55/45 in Canada)
+    status: verified
+    sources:
+      - title: 2019 Camry Owner's Manual (OM06142U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM06142U/pdf/OM06142U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 545"
+        accessed: 2026-12-03
+        notes: Same in the 2018–2024 manuals, gas and hybrid.
   - key: atf.type
     value: Toyota Genuine ATF WS
-    status: unverified
+    status: verified
+    notes: Specified for both the 8-speed automatic and the hybrid transaxle.
+    sources:
+      - title: 2019 Camry Owner's Manual (OM06142U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM06142U/pdf/OM06142U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 546"
+        accessed: 2026-12-03
+        notes: Same in the 2018–2024 manuals.
+      - title: 2019 Camry HV Owner's Manual (OM06143U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM06143U/pdf/OM06143U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 527"
+        accessed: 2026-12-03
   - key: brake-fluid.type
-    value: DOT 3 (SAE J1703 / FMVSS 116)
-    status: unverified
+    value: DOT 3 (FMVSS No. 116 / SAE J1703). The 2019 and later manuals also allow DOT 4 (SAE J1704).
+    status: verified
+    sources:
+      - title: 2019 Camry Owner's Manual (OM06142U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM06142U/pdf/OM06142U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 547"
+        accessed: 2026-12-03
+        notes: >-
+          DOT 3 in every 2018–2024 manual, gas and hybrid. The DOT 4 alternative is in the 2019–2024
+          specification tables but not in the 2018 manuals. The topping-up section (p. 439) names DOT 3.
   - key: fuel.octane
-    value: 87 AKI (regular unleaded)
-    status: unverified
+    value: 87 octane (AKI) or higher, unleaded
+    status: verified
+    sources:
+      - title: 2019 Camry Owner's Manual (OM06142U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM06142U/pdf/OM06142U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 542"
+        accessed: 2026-12-03
+        notes: Same in the 2018–2024 manuals, gas and hybrid.
   - key: ac.refrigerant
     value: R-1234yf
     status: unverified
+    notes: Not listed in the owner's manual. Check the label under the hood.
   - key: torque.lug-nut
     value: 76 ft-lb (103 N·m)
-    status: unverified
+    status: verified
     sources:
+      - title: 2019 Camry Owner's Manual (OM06142U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM06142U/pdf/OM06142U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "7-2. Steps to take in an emergency (flat tire), p. 521"
+        accessed: 2026-12-03
+        notes: Same in the 2018–2024 manuals, gas and hybrid.
       - title: Toyota Camry Front Brake Pads Replacement Guide - 2018 To 2022 Model Years
         url: https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html
         publisher: Paul's Travel Pictures

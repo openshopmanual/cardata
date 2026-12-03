@@ -1,5 +1,7 @@
-# Seed data. Every value below is marked `unverified` until someone attaches a
-# source (owner's manual page, service information, TSB) and flips its status.
+# Fluids, capacities, lug nut and drain plug torque: verified against Honda's
+# owner's manuals (sedan 2016–2021, coupe 2017 and 2019, hatchback 2017–2019),
+# published at techinfo.honda.com. Everything else is `unverified` until someone
+# attaches a primary source (service information, TSB) and flips its status.
 make: Honda
 model: Civic
 generation: 10th-gen
@@ -32,30 +34,135 @@ transmissions:
 specs:
   - key: oil.viscosity
     value: SAE 0W-20
-    status: unverified
+    status: verified
+    sources:
+      - title: 2019 Civic Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATBA1919OM/enu/ATBA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Recommended Engine Oil, p. 560; Specifications, pp. 655, 657"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2021 Civic manual checked.
   - key: oil.capacity
     value: 3.7 US qt (3.5 L)
     engine: 1.5l-turbo
-    status: unverified
+    status: verified
+    sources:
+      - title: 2019 Civic Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATBA1919OM/enu/ATBA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, p. 566"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2021 Civic manual checked.
+  - key: oil.capacity
+    value: 4.4 US qt (4.2 L)
+    engine: 2.0l-i4
+    status: verified
+    sources:
+      - title: 2019 Civic Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATBA1919OM/enu/ATBA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, p. 566"
+        accessed: 2026-12-03
+        notes: Same in the 2016–2021 sedan and the 2017 and 2019 coupe manuals.
   - key: coolant.type
-    value: Honda Long Life Antifreeze/Coolant Type 2 (blue)
-    status: unverified
+    value: Honda Long Life Antifreeze/Coolant Type 2 (premixed 50/50)
+    status: verified
+    sources:
+      - title: 2019 Civic Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATBA1919OM/enu/ATBA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Engine Coolant, p. 567"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2021 Civic manual checked.
   - key: atf.type
-    value: Honda HCF-2 (CVT)
-    status: unverified
+    value: Honda HCF-2
+    transmission: cvt
+    status: verified
+    notes: The manual says not to mix HCF-2 with other fluids, and leaves checking and changing it to a dealer.
+    sources:
+      - title: 2019 Civic Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATBA1919OM/enu/ATBA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Transmission Fluid, p. 569"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2021 Civic manual checked.
   - key: mtf.type
     value: Honda Manual Transmission Fluid (MTF)
-    status: unverified
+    transmission: 6mt
+    status: verified
+    notes: If MTF is unavailable, the manual allows SAE 0W-20 or 5W-20 motor oil as a temporary measure only.
+    sources:
+      - title: 2019 Civic Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATBA1919OM/enu/ATBA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Transmission Fluid, p. 569"
+        accessed: 2026-12-03
   - key: brake-fluid.type
-    value: DOT 3
-    status: unverified
+    value: Honda Heavy Duty Brake Fluid DOT 3
+    status: verified
+    notes: >-
+      Manual-transmission cars share the reservoir with the clutch. If the specified fluid is
+      unavailable, the manual allows DOT 3 or DOT 4 from a sealed container as a temporary
+      replacement, then a flush back to the specified fluid.
+    sources:
+      - title: 2019 Civic Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATBA1919OM/enu/ATBA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Brake/Clutch Fluid, p. 570"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2021 Civic manual checked.
   - key: fuel.octane
-    value: 87 AKI (regular unleaded); Si models recommend premium
-    status: unverified
+    value: "87 pump octane (AKI) or higher. Premium, 91 or higher: Si (models with SPORT mode) and hatchbacks with a PREMIUM RECOMMENDED label."
+    status: verified
+    sources:
+      - title: 2019 Civic Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATBA1919OM/enu/ATBA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Fuel Information, p. 541; Specifications, p. 656"
+        accessed: 2026-12-03
+      - title: 2019 Civic Hatchback Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATGG1919OM/enu/ATGG1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 672"
+        accessed: 2026-12-03
+  - key: ac.refrigerant
+    value: HFO-1234yf (R-1234yf)
+    status: verified
+    sources:
+      - title: 2019 Civic Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATBA1919OM/enu/ATBA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, pp. 654, 656"
+        accessed: 2026-12-03
+        notes: Same in the 2016, 2017, 2018 and 2021 sedan and 2017 hatchback manuals.
   - key: torque.lug-nut
     value: 80 ft-lb (108 N·m)
-    status: unverified
+    status: verified
+    notes: "The Civic Type R (2.0L turbo hatchback) is different: 94 lbf·ft (127 N·m), per the 2017–2019 hatchback manuals."
     sources:
+      - title: 2019 Civic Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATBA1919OM/enu/ATBA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing a Flat Tire, p. 613"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2021 Civic manual checked.
+      - title: 2019 Civic Hatchback Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATGG1919OM/enu/ATGG1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing a Flat Tire, p. 641"
+        accessed: 2026-12-03
       - title: Honda Civic Front Brake Pads Replacement Guide - 2016, 2017, 2018 & 2019
         url: https://www.paulstravelpictures.com/2016-2019-Honda-Civic-Front-Brake-Pads-Replacement-Guide
         publisher: Paul's Travel Pictures
@@ -105,8 +212,16 @@ specs:
         locator: "post #2"
         accessed: 2026-12-03
   - key: torque.oil-drain-plug
-    value: 29 ft-lb (39 N·m) with a new crush washer
-    status: unverified
+    value: 30 ft-lb (40 N·m) with a new washer
+    status: verified
+    sources:
+      - title: 2019 Civic Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATBA1919OM/enu/ATBA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 8, p. 566"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2021 Civic manual checked, both engines. The seed value (29 ft-lb) was wrong.
   - key: wheel.bolt-pattern
     value: 5 × 114.3 mm
     status: unverified
