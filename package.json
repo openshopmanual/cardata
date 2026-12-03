@@ -19,7 +19,8 @@
     "smoke": "npm run smoke -w mcp",
     "scaffold-vehicle": "tsx scripts/scaffold-vehicle.ts",
     "find-references": "tsx scripts/find-references.ts",
-    "import-photo": "tsx scripts/import-photo.ts"
+    "import-photo": "tsx scripts/import-photo.ts",
+    "check-links": "tsx scripts/check-links.ts"
   },
   "engines": {
     "node": ">=22.23.4"

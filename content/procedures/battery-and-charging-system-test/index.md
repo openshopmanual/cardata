@@ -40,6 +40,12 @@ steps:
 status: draft
 contributors: [cardata-maintainers]
 last_reviewed: 2026-12-03
+sources:
+  - title: How to Measure Battery Voltage with a Multimeter
+    url: https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-test-a-battery-with-a-multimeter
+    publisher: Fluke
+    type: article
+    accessed: 2026-12-03
 tags: [battery, alternator, charging, no start, multimeter, voltage]
 ---
 

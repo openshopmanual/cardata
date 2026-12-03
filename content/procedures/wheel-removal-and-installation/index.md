@@ -49,6 +49,18 @@ steps:
 status: draft
 contributors: [cardata-maintainers]
 last_reviewed: 2026-12-03
+sources:
+  - title: Lug nut
+    url: https://en.wikipedia.org/wiki/Lug_nut
+    publisher: Wikipedia
+    type: wiki
+    locator: Removal and installation
+    accessed: 2026-12-03
+  - title: "How to Properly Torque Wheel Lug Nuts: Torquing Sequences Explained"
+    url: https://www.1aauto.com/how-to-properly-torque-wheel-lugs-nuts-torquing-sequences-explained/video/16736
+    publisher: 1A Auto
+    type: video
+    accessed: 2026-12-03
 tags: [wheel, tire, lug nut, flat tire, rotation]
 ---
 

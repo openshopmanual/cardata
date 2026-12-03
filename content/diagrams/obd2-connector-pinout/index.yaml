@@ -19,4 +19,17 @@ legend:
 status: draft
 credit: CarData contributors
 license: CC-BY-SA-4.0
+sources:
+  - title: On-board diagnostics
+    url: https://en.wikipedia.org/wiki/On-board_diagnostics
+    publisher: Wikipedia
+    type: wiki
+    locator: OBD-II diagnostic connector
+    accessed: 2026-12-03
+  - title: OBD-II type A female connector pinout (SVG)
+    url: https://commons.wikimedia.org/wiki/File:OBD-II_type_A_female_connector_pinout.svg
+    publisher: Wikimedia Commons
+    type: other
+    accessed: 2026-12-03
+    notes: An independent CC0 drawing by Xoneca, useful for cross-checking pin numbers.
 tags: [DLC, OBD2, J1962, scan tool, CAN bus, pinout]

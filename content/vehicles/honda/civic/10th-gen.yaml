@@ -55,6 +55,55 @@ specs:
   - key: torque.lug-nut
     value: 80 ft-lb (108 N·m)
     status: unverified
+    sources:
+      - title: Honda Civic Front Brake Pads Replacement Guide - 2016, 2017, 2018 & 2019
+        url: https://www.paulstravelpictures.com/2016-2019-Honda-Civic-Front-Brake-Pads-Replacement-Guide
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: refitting the wheel
+        accessed: 2026-12-03
+        notes: Quotes the owner's manual.
+      - title: Lug nut Torque
+        url: https://www.civicx.com/forum/threads/lug-nut-torque.3196/
+        publisher: CivicX forum
+        type: forum
+        accessed: 2026-12-03
+        notes: 80 lb-ft on non-Type R cars.
+  - key: torque.caliper-bracket-front
+    value: 80 ft-lb (108 N·m)
+    status: unverified
+    sources:
+      - title: Honda Civic Front Brake Pads Replacement Guide - 2016, 2017, 2018 & 2019
+        url: https://www.paulstravelpictures.com/2016-2019-Honda-Civic-Front-Brake-Pads-Replacement-Guide
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: rotor replacement note
+        accessed: 2026-12-03
+        notes: Quotes the factory service manual.
+      - title: Sliding pins on the brakes and torque level - help
+        url: https://www.civicx.com/forum/threads/sliding-pins-on-the-brakes-and-torque-level-help.48572/
+        publisher: CivicX forum
+        type: forum
+        locator: "post #2 (2019 Sport Touring); post #14 gives 108 N·m for an EU-market car"
+        accessed: 2026-12-03
+  - key: torque.caliper-guide-pin-front
+    value: 25 ft-lb (34 N·m)
+    status: unverified
+    notes: "US-market value. One owner of a 2020 EU-market Civic with ATE calipers reports 25 N·m (18 ft-lb) for those calipers (CivicX thread, post #14). Check which caliper you have."
+    sources:
+      - title: Honda Civic Front Brake Pads Replacement Guide - 2016, 2017, 2018 & 2019
+        url: https://www.paulstravelpictures.com/2016-2019-Honda-Civic-Front-Brake-Pads-Replacement-Guide
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: text after photo 042
+        accessed: 2026-12-03
+        notes: Quotes the factory service manual.
+      - title: Sliding pins on the brakes and torque level - help
+        url: https://www.civicx.com/forum/threads/sliding-pins-on-the-brakes-and-torque-level-help.48572/
+        publisher: CivicX forum
+        type: forum
+        locator: "post #2"
+        accessed: 2026-12-03
   - key: torque.oil-drain-plug
     value: 29 ft-lb (39 N·m) with a new crush washer
     status: unverified
@@ -81,3 +130,87 @@ known_issues:
       Honda dealer whether a warranty extension covers your VIN before paying for
       the repair.
     status: unverified
+
+# Owner write-ups and videos elsewhere, shown on the matching procedure for this vehicle.
+# Linked, not copied: text and photos stay with their authors. See CONTRIBUTING.md.
+references:
+  - title: Honda Civic Engine Oil Change & Filter Replacement - 2.0L I4 K20C2 - 2016-2019
+    url: https://www.paulstravelpictures.com/2016-2019-Honda-Civic-Engine-Oil-Change-Guide
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+    notes: "Numbered photos on the 2.0L: splash shield, drain bolt, filter."
+  - title: How to Change Oil on 2016+ Civic 1.5L Turbo
+    url: https://www.civicx.com/forum/threads/how-to-change-oil-on-2016-civic-1-5l-turbo.6919/
+    publisher: CivicX forum
+    type: forum
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+    notes: "Member write-up with photos for the 1.5T: under-panel, 17 mm drain plug, filter."
+  - title: How to CHANGE OIL AND FILTER on a 10th Gen 2016-2021 Honda Civic!
+    url: https://www.youtube.com/watch?v=MTiFILDq1Nc
+    publisher: Kelvin's Garage
+    type: video
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+  - title: Honda Civic Front Brake Pads Replacement Guide - 2016, 2017, 2018 & 2019
+    url: https://www.paulstravelpictures.com/2016-2019-Honda-Civic-Front-Brake-Pads-Replacement-Guide
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
+    notes: "About 48 numbered photos: caliper bolts, slide pins, piston, clips, wear indicator."
+  - title: 2016-2021 Honda Civic Front Brake Pad And Rotor Replacement (10th Generation)
+    url: https://www.youtube.com/watch?v=S1NphL478mA
+    publisher: Bill Of All Trades
+    type: video
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
+  - title: Honda Civic Engine Air Filter Replacement Guide - 2.0L I4 - 2016-2019
+    url: https://www.paulstravelpictures.com/2016-2019-Honda-Civic-Engine-Air-Filter-Replacement-Guide/index.html
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: engine-air-filter-replacement
+    accessed: 2026-12-03
+    notes: About 21 photos on the 2.0L.
+  - title: 2018 Honda Civic LX Engine Air Filter Replacement
+    url: https://www.ifixit.com/Guide/2018+Honda+Civic+LX+Engine+Air+Filter+Replacement/167874
+    publisher: iFixit
+    type: article
+    procedure: engine-air-filter-replacement
+    accessed: 2026-12-03
+  - title: OBD2 port location in Honda Civic 10 (2016 - ...)
+    url: https://www.klavkarr.com/location-plug-connector-obd/Honda-civic-10
+    publisher: klavkarr
+    type: article
+    procedure: reading-obd2-trouble-codes
+    accessed: 2026-12-03
+    notes: "Photos: the port is above and left of the pedals."
+  - title: OBDII CONNECTION
+    url: https://www.civicx.com/forum/threads/obdii-connection.12949/
+    publisher: CivicX forum
+    type: forum
+    procedure: reading-obd2-trouble-codes
+    accessed: 2026-12-03
+    notes: A reply with a photo of the port at the corner of the fuse panel.
+  - title: Honda Civic 12V Automotive Battery Replacement Guide - 2016-2019
+    url: https://www.paulstravelpictures.com/2016-2019-Honda-Civic-12V-Automotive-Battery-Replacement-Guide
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: battery-and-charging-system-test
+    accessed: 2026-12-03
+    notes: "About 21 photos: battery location, 10 mm terminal and hold-down nuts, group size."
+  - title: 2016-2020 Honda Civic Battery Replacement
+    url: https://www.ifixit.com/Guide/2016+2017+2018+2019+2020+Honda+Civic+Battery+Replacement/186696
+    publisher: iFixit
+    type: article
+    procedure: battery-and-charging-system-test
+    accessed: 2026-12-03
+  - title: How To Jack Up a 2016 Honda Civic LX 2.0L 4 Cyl. Sedan
+    url: https://www.carcarekiosk.com/video/2016_Honda_Civic_LX_2.0L_4_Cyl._Sedan/jack_up_car/use_your_jack_to_raise_your_car
+    publisher: CarCareKiosk
+    type: video
+    procedure: wheel-removal-and-installation
+    accessed: 2026-12-03
+    notes: Where the jack and spare are stored, and the jacking points.

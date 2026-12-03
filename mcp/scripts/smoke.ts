@@ -52,11 +52,21 @@ assert.equal(vehicles[0]?.id, "honda/civic/10th-gen");
 const specs = await call("cardata_get_specs", { vehicle_id: "honda/civic/10th-gen", keys: ["oil"], engine: "1.5l-turbo" });
 assert.match(text(specs), /3\.7 US qt/);
 
-await call("cardata_get_vehicle", { vehicle_id: "ford/f-150/13th-gen", sections: ["specs", "known_issues"] });
+const f150 = await call("cardata_get_vehicle", { vehicle_id: "ford/f-150/13th-gen", sections: ["specs", "references"] });
+assert.match(text(f150), /184 ft-lb/, "cited caliper bracket torque should be present");
+assert.match(text(f150), /## References/, "vehicle references should be listed");
 await call("cardata_list_procedures", { system: "brakes" });
 
 const proc = await call("cardata_get_procedure", { procedure_id: "wheel-removal-and-installation", vehicle_id: "ford/f-150/13th-gen" });
 assert.match(text(proc), /150 ft-lb/, "lug nut torque should be resolved for the F-150");
+
+const brakes = await call("cardata_get_procedure", { procedure_id: "front-brake-pad-replacement", vehicle_id: "honda/civic/10th-gen" });
+assert.match(text(brakes), /Photos & video elsewhere/, "vehicle-specific links should be offered");
+assert.match(text(brakes), /paulstravelpictures\.com/);
+assert.doesNotMatch(text(brakes), /1aauto\.com\/how-to-replace-front-brakes-2015-2020-ford/, "other vehicles' links must not leak in");
+
+const obd = await call("cardata_get_procedure", { procedure_id: "reading-obd2-trouble-codes" });
+assert.match(text(obd), /Photo: .*Wikimedia Commons/, "imported photos should carry their credit");
 
 const code = await call("cardata_lookup_code", { code: "p0299", vehicle_id: "ford/f-150/13th-gen" });
 assert.match(text(code), /EcoBoost/);

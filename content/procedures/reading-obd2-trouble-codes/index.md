@@ -46,6 +46,13 @@ steps:
 status: draft
 contributors: [cardata-maintainers]
 last_reviewed: 2026-12-03
+sources:
+  - title: On-board diagnostics
+    url: https://en.wikipedia.org/wiki/On-board_diagnostics
+    publisher: Wikipedia
+    type: wiki
+    locator: OBD-II diagnostic connector
+    accessed: 2026-12-03
 tags: [check engine light, CEL, MIL, scanner, diagnostics, OBD2, DTC]
 ---
 

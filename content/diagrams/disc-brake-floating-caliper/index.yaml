@@ -23,4 +23,17 @@ legend:
 status: draft
 credit: CarData contributors
 license: CC-BY-SA-4.0
+sources:
+  - title: Disc brake
+    url: https://en.wikipedia.org/wiki/Disc_brake
+    publisher: Wikipedia
+    type: wiki
+    locator: Calipers
+    accessed: 2026-12-03
+  - title: Twin-pot disc brake caliper (photo)
+    url: https://commons.wikimedia.org/wiki/File:Callipers_Twin_Pot.jpg
+    publisher: Wikimedia Commons
+    type: other
+    accessed: 2026-12-03
+    notes: Public-domain photo of a twin-piston floating caliper off its bracket (1996 Subaru Legacy).
 tags: [brakes, caliper, guide pins, pads, rotor]

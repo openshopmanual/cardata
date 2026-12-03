@@ -42,6 +42,7 @@ Useful scripts:
 | `npm run scaffold-vehicle -- --make Honda --model Civic --years 2016-2021 --generation 10th-gen` | Start a vehicle file from EPA and NHTSA data |
 | `npm run find-references` | Worksheet of gaps: openly licensed photo candidates and research links |
 | `npm run import-photo -- --procedure <id> --step <n> --from <Commons/Openverse URL>` | Bring in a licensed photo with its credit |
+| `npm run check-links` | Check every cited source and reference (also runs monthly in CI) |
 
 ## Contributing
 

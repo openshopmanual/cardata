@@ -139,6 +139,9 @@ The command reads the license from the provider and refuses NC, ND and all-right
 images. It then saves the file and fills in the credit fields. If a step's title makes a poor
 search, set `photo_query:` on the step, e.g. `photo_query: oil drain plug`.
 
+Before opening a pull request with new references, `npm run check-links` confirms they resolve.
+For YouTube it also prints each video's real title and channel.
+
 Wikimedia throttles anonymous scripts. Set `CARDATA_CONTACT` to a URL or address of your choice
 (your fork, say) so its API can identify the client.
 

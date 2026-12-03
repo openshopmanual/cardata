@@ -1,0 +1,25 @@
+# Outside links rot. Once a month, check every cited source and reference in content/.
+# A failure lists the broken links and the files that cite them.
+name: Check links
+
+on:
+  schedule:
+    - cron: "17 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check-links
+        env:
+          CARDATA_CONTACT: https://github.com/${{ github.repository }}

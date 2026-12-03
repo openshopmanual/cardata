@@ -94,6 +94,47 @@ specs:
   - key: torque.lug-nut
     value: 150 ft-lb (204 N·m)
     status: unverified
+    sources:
+      - title: How to Replace Front Brakes 2015-2020 Ford F-150
+        url: https://www.1aauto.com/how-to-replace-front-brakes-2015-2020-ford-f-150/video/70692
+        publisher: 1A Auto
+        type: video
+        locator: "transcript, refitting the wheels: 150 ft-lb in a cross pattern"
+        accessed: 2026-12-03
+  - key: torque.caliper-bracket-front
+    value: 184 ft-lb (250 N·m)
+    status: unverified
+    notes: Two 21 mm bolts. The video applies blue thread locker.
+    sources:
+      - title: How to Replace Front Brakes 2015-2020 Ford F-150
+        url: https://www.1aauto.com/how-to-replace-front-brakes-2015-2020-ford-f-150/video/70692
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refitting the bracket
+        accessed: 2026-12-03
+      - title: How to Replace Front Brakes 2015-2020 Ford F-150
+        url: https://www.1aauto.com/how-to-replace-front-brakes-2015-2020-ford-f-150/video/67860
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refitting the bracket
+        accessed: 2026-12-03
+  - key: torque.caliper-guide-pin-front
+    value: 27 ft-lb (37 N·m)
+    status: unverified
+    notes: 13 mm caliper-to-bracket (slide pin) bolts.
+    sources:
+      - title: How to Replace Front Brakes 2015-2020 Ford F-150
+        url: https://www.1aauto.com/how-to-replace-front-brakes-2015-2020-ford-f-150/video/70692
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refitting the caliper
+        accessed: 2026-12-03
+      - title: How to Replace Front Brakes 2015-2020 Ford F-150
+        url: https://www.1aauto.com/how-to-replace-front-brakes-2015-2020-ford-f-150/video/67860
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refitting the caliper
+        accessed: 2026-12-03
   - key: wheel.bolt-pattern
     value: 6 × 135 mm
     status: unverified
@@ -117,3 +158,88 @@ known_issues:
       released transmission control software updates and adaptive-learning
       relearn procedures; a dealer can check for applicable bulletins.
     status: unverified
+
+# Owner write-ups and videos elsewhere, shown on the matching procedure for this vehicle.
+# Linked, not copied: text and photos stay with their authors. See CONTRIBUTING.md.
+references:
+  - title: 2.7 L oil change
+    url: https://www.f150forum.com/f118/2-7-l-oil-change-299089/
+    publisher: F150Forum.com
+    type: forum
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+    notes: "Photo walkthrough on a 2015 2.7L EcoBoost: skid plate, drain plug, cartridge filter housing."
+  - title: Ford F150 EcoBoost Oil Change DIY
+    url: https://www.youcanic.com/ford-f150-oil-change/
+    publisher: YOUCANIC
+    type: article
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+    notes: Captioned photos of the filter and drain plug on a 3.5L EcoBoost.
+  - title: Ford F150 Oil and Filter Change DIY (2015 - 2020) 5.0L V8
+    url: https://www.youtube.com/watch?v=faaYsYCqRTw
+    publisher: Smackey's Garage
+    type: video
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+    notes: 5.0L V8.
+  - title: How to Replace Front Brakes 2015-2020 Ford F-150
+    url: https://www.1aauto.com/how-to-replace-front-brakes-2015-2020-ford-f-150/video/70692
+    publisher: 1A Auto
+    type: video
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
+    notes: Pads and rotors, with bracket, caliper and lug nut torque values in the transcript.
+  - title: Ford F-150 Front Brake Pad and Rotor Replacement 2015 - 2019 - DIY HOW-TO | Hand tools only
+    url: https://www.youtube.com/watch?v=TdqR0oZH8aw
+    publisher: Weekend Home Projects
+    type: video
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
+  - title: How to Change Engine Air Filter 2015-19 Ford F-150
+    url: https://www.1aauto.com/how-to-change-engine-air-filter-2015-19-ford-f-150/video/52273
+    publisher: 1A Auto
+    type: video
+    procedure: engine-air-filter-replacement
+    accessed: 2026-12-03
+    notes: Air box clips, lid, cleaning the box.
+  - title: "How to Change Engine Air Filter: 2016 Ford F-150 XLT 5.0L V8"
+    url: https://www.carcarekiosk.com/video/2016_Ford_F-150_XLT_5.0L_V8_FlexFuel_Crew_Cab_Pickup/air_filter_engine/replace
+    publisher: CarCareKiosk
+    type: video
+    procedure: engine-air-filter-replacement
+    accessed: 2026-12-03
+  - title: Ford F150 XIII (2015-2020) OBD2 plug location
+    url: https://www.klavkarr.com/location-plug-connector-obd/Ford-f150-13
+    publisher: klavkarr
+    type: article
+    procedure: reading-obd2-trouble-codes
+    accessed: 2026-12-03
+    notes: "Three photos: the port is under the steering column, above the brake pedal."
+  - title: 2015–2020 Ford F-150 OBD2 Port Location + How to Use a Scan Tool
+    url: https://www.youtube.com/watch?v=Suq-xGRMLeE
+    publisher: Chassis Media
+    type: video
+    procedure: reading-obd2-trouble-codes
+    accessed: 2026-12-03
+  - title: How to Replace Battery 2015-2020 Ford F-150
+    url: https://www.1aauto.com/how-to-replace-battery-2015-2020-ford-f-150/video/67584
+    publisher: 1A Auto
+    type: video
+    procedure: battery-and-charging-system-test
+    accessed: 2026-12-03
+    notes: Battery on the passenger side of the engine bay.
+  - title: F150 Battery Replacement & BMS Reset (Battery Management System) 2015-2022
+    url: https://www.youtube.com/watch?v=jjyhAqsD9F4
+    publisher: Smackey's Garage
+    type: video
+    procedure: battery-and-charging-system-test
+    accessed: 2026-12-03
+    notes: Resetting the battery management system after fitting a new battery.
+  - title: "Replace Flat Tire with Spare Tire: 2016 Ford F-150 XLT 5.0L V8"
+    url: https://www.carcarekiosk.com/video/2016_Ford_F-150_XLT_5.0L_V8_FlexFuel_Crew_Cab_Pickup/tires_and_wheels/change_a_flat_tire
+    publisher: CarCareKiosk
+    type: video
+    procedure: wheel-removal-and-installation
+    accessed: 2026-12-03
+    notes: Where the spare, jack and lug wrench are stored.

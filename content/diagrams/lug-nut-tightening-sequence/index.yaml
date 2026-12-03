@@ -14,4 +14,11 @@ legend:
 status: draft
 credit: CarData contributors
 license: CC-BY-SA-4.0
+sources:
+  - title: Lug nut
+    url: https://en.wikipedia.org/wiki/Lug_nut
+    publisher: Wikipedia
+    type: wiki
+    locator: Removal and installation
+    accessed: 2026-12-03
 tags: [lug nuts, wheel, torque, star pattern]

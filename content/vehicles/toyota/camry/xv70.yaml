@@ -72,6 +72,40 @@ specs:
   - key: torque.lug-nut
     value: 76 ft-lb (103 N·m)
     status: unverified
+    sources:
+      - title: Toyota Camry Front Brake Pads Replacement Guide - 2018 To 2022 Model Years
+        url: https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: refitting the wheel
+        accessed: 2026-12-03
+        notes: "Quotes the owner's manual: 76 lb-ft (103 N·m)."
+  - key: torque.caliper-bracket-front
+    value: 79 ft-lb (107 N·m)
+    years: { from: 2018, to: 2022 }
+    status: unverified
+    notes: Two 17 mm bolts. The source covers 2018–2022 with the standard front caliper; other front caliper versions may differ.
+    sources:
+      - title: Toyota Camry Front Brake Pads Replacement Guide - 2018 To 2022 Model Years
+        url: https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: step 029, bracket bolt
+        accessed: 2026-12-03
+        notes: Quotes the factory service manual.
+  - key: torque.caliper-guide-pin-front
+    value: 25 ft-lb (34 N·m)
+    years: { from: 2018, to: 2022 }
+    status: unverified
+    notes: 14 mm caliper (slide pin) bolts. Same caveats as the bracket bolts.
+    sources:
+      - title: Toyota Camry Front Brake Pads Replacement Guide - 2018 To 2022 Model Years
+        url: https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: update note near step 034
+        accessed: 2026-12-03
+        notes: Quotes the factory service manual.
   - key: torque.oil-drain-plug
     value: 30 ft-lb (40 N·m) with a new gasket
     engine: 2.5l-i4
@@ -86,3 +120,86 @@ specs:
     value: See the tire placard on the driver's door jamb (varies by trim and tire size)
     status: unverified
 known_issues: []
+
+# Owner write-ups and videos elsewhere, shown on the matching procedure for this vehicle.
+# Linked, not copied: text and photos stay with their authors. See CONTRIBUTING.md.
+references:
+  - title: 2018-2022 Toyota Camry A25A-FKS 2.5L I4 Engine Oil Change Guide
+    url: https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Oil-Change-Guide/index.html
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+    notes: "About 39 numbered photos on the 2.5L: drain bolt, spin-on filter, refill."
+  - title: Oil & Filter Change 2018 Toyota Camry SE 2.5L 4 Cyl.
+    url: https://www.carcarekiosk.com/video/2018_Toyota_Camry_SE_2.5L_4_Cyl./oil/change_oil_and_oil_filter
+    publisher: CarCareKiosk
+    type: video
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+  - title: 2018 - 2024 Toyota Camry Oil & Filter Change 2.5L
+    url: https://www.youtube.com/watch?v=pfL5MHDJ_k4
+    publisher: Swan Can Fix It
+    type: video
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+  - title: Toyota Camry Front Brake Pads Replacement Guide - 2018 To 2022 Model Years
+    url: https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Front-Brake-Pads-Replacement-Guide/index.html
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
+    notes: "42 numbered photos: caliper and bracket bolts, slide pins, clips, wear indicators."
+  - title: How to Replace Front Brakes 2018-2024 Toyota Camry
+    url: https://www.youtube.com/watch?v=3kbOlVDdyGQ
+    publisher: TRQ
+    type: video
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
+  - title: 2018-2022 Toyota Camry 2.5L I4 Engine Air Filter Replacement Guide
+    url: https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-Engine-Air-Filter-Replacement-Guide/index.html
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: engine-air-filter-replacement
+    accessed: 2026-12-03
+    notes: "About 24 photos: latches, cover, filter, cleaning the box."
+  - title: 2018-2024 Toyota Camry Air Filter Replacement
+    url: https://www.ifixit.com/Guide/2018+2019+2020+2021+2022+2023+2024+Toyota+Camry+Air+Filter+Replacement/200799
+    publisher: iFixit
+    type: article
+    procedure: engine-air-filter-replacement
+    accessed: 2026-12-03
+  - title: "Check Engine Light is On: 2018 Toyota Camry SE 2.5L 4 Cyl."
+    url: https://www.carcarekiosk.com/video/2018_Toyota_Camry_SE_2.5L_4_Cyl./check_engine_light/diagnose
+    publisher: CarCareKiosk
+    type: video
+    procedure: reading-obd2-trouble-codes
+    accessed: 2026-12-03
+    notes: Finding the port and connecting a code reader.
+  - title: Toyota Camry OBD2 Port Location (2018–2024) Find It Fast!
+    url: https://www.youtube.com/watch?v=tsgGSUSBWB8
+    publisher: Clay Auto
+    type: video
+    procedure: reading-obd2-trouble-codes
+    accessed: 2026-12-03
+  - title: 2018-2022 Toyota Camry 12V Automotive Battery Replacement Guide
+    url: https://www.paulstravelpictures.com/2018-2022-Toyota-Camry-12V-Automotive-Battery-Replacement-Guide/index.html
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: battery-and-charging-system-test
+    accessed: 2026-12-03
+    notes: "About 27 photos on a gas 2.5L: battery behind the air box, terminals, hold-down."
+  - title: "Battery Replacement: 2022 Toyota Camry Hybrid XLE 2.5L 4 Cyl. FHEV"
+    url: https://www.carcarekiosk.com/video/2022_Toyota_Camry_Hybrid_XLE_2.5L_4_Cyl._FHEV/battery/replace_battery
+    publisher: CarCareKiosk
+    type: video
+    procedure: battery-and-charging-system-test
+    accessed: 2026-12-03
+    notes: "Hybrid: where the 12 V auxiliary battery is."
+  - title: "Replace Flat Tire with Spare Tire: 2018 Toyota Camry SE 2.5L 4 Cyl."
+    url: https://www.carcarekiosk.com/video/2018_Toyota_Camry_SE_2.5L_4_Cyl./tires_and_wheels/change_a_flat_tire
+    publisher: CarCareKiosk
+    type: video
+    procedure: wheel-removal-and-installation
+    accessed: 2026-12-03
+    notes: Where the spare and jack kit are.

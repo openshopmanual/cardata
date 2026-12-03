@@ -80,6 +80,13 @@ steps:
 status: draft
 contributors: [cardata-maintainers]
 last_reviewed: 2026-12-03
+sources:
+  - title: Disc brake
+    url: https://en.wikipedia.org/wiki/Disc_brake
+    publisher: Wikipedia
+    type: wiki
+    locator: Calipers
+    accessed: 2026-12-03
 tags: [brakes, pads, caliper, rotor, squeal, grinding]
 ---
 

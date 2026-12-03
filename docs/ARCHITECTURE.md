@@ -82,4 +82,4 @@ codes ──> related_procedures, vehicle_notes ──> vehicles
 | `site/src/pages/api/v1/[name].json.ts` | The JSON API |
 | `site/ntfs-ads-guard.mjs` | Local build workaround, see [DEVELOPMENT.md](DEVELOPMENT.md) |
 | `mcp/src/` | MCP server: `data.ts` (loading and search), `tools.ts` (11 tools), `format.ts`, `nhtsa.ts` |
-| `scripts/` | `scaffold-vehicle`, `find-references`, `import-photo` |
+| `scripts/` | `scaffold-vehicle`, `find-references`, `import-photo`, `check-links` |
