@@ -1,0 +1,1077 @@
+# Verified against Ford technical service bulletins, customer satisfaction programs and dealer recall
+# bulletins filed with NHTSA (static.nhtsa.gov), not against the owner's manuals:
+#   - transmission fluid (MERCON ULV): TSB 19-2386 (8F35, 2020), program 22B38 (8F35, 2022),
+#     TSB 25-2381 (8F35, 2023-2024), TSB 21-2421 (8F24, 2020 FWD 1.5L), TSB 24-2193 (HF45, 2023-2024);
+#   - coolant (Motorcraft Yellow): program 22B38 (2022), TSB 23-2274 (1.5L), program 23B61 (2023
+#     2.0L), recall 25S61 (2023-2025 1.5L), TSB 24-2193 (2023-2024 hybrid);
+#   - oil grade, 1.5L: TSB 21-2421 (2020, 5W-20) and TSB 23-2274 (2023, 0W-20);
+#   - brake fluid, 2020: program 20B51; A/C refrigerant, 2023-2024 hybrid: TSB 24-2193.
+# Ford documents for 2021 were not found for any fluid; 2020-2021 coolant is unconfirmed.
+# Everything else is `unverified`, mostly from AMSOIL's product guide (a secondary source) and EPA
+# fueleconomy.gov. AMSOIL pages were read for: 1.5L 2020 and 2022-2025; 2.0L 2020, 2022, 2024 and
+# 2025; 2.5L hybrid 2020, 2021, 2024 and 2025. Years without a page read are left out of the
+# unverified entries. AMSOIL's 2.5L pages do not separate the hybrid from the plug-in hybrid except
+# for coolant capacity, so their oil figures are entered for both.
+# Ford's owner's manual site refuses scripted downloads, so the 2020-2025 Escape Owner's Manuals
+# still need checking by hand, above all for lug nut torque and the front caliper bolts: no usable
+# source was found for those core keys, so they are left empty. Wheel bolt pattern and lug thread:
+# cararac.com (unverified), which lists 2020-2021 only.
+# Engine line-up and years: EPA fueleconomy.gov (2020 lists the 2.0L with AWD only; no 2024
+# plug-in hybrid is listed). Which 8-speed goes with the 1.5L varies: TSB 21-2421 pairs the 2020
+# FWD 1.5L with the 8F24, program 22B38 lists 2022 1.5L FWD and AWD Escapes with the 8F35, and
+# AMSOIL gives the 8F24 for 2024-2025.
+make: Ford
+model: Escape
+generation: 4th-gen
+generation_name: 4th generation
+years: { from: 2020, to: 2025 }
+body_styles: [SUV]
+nhtsa: { make: FORD, model: Escape }
+engines:
+  - id: 1.5l-ecoboost
+    name: 1.5L I3 EcoBoost
+    displacement_l: 1.5
+    cylinders: 3
+    aspiration: turbocharged
+    fuel: gasoline
+    years: { from: 2020, to: 2025 }
+  - id: 2.0l-ecoboost
+    name: 2.0L I4 EcoBoost
+    displacement_l: 2.0
+    cylinders: 4
+    aspiration: turbocharged
+    fuel: gasoline
+    years: { from: 2020, to: 2025 }
+  - id: 2.5l-hybrid
+    name: 2.5L I4 Hybrid
+    displacement_l: 2.5
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: hybrid
+    years: { from: 2020, to: 2025 }
+  - id: 2.5l-plug-in-hybrid
+    name: 2.5L I4 Plug-in Hybrid
+    displacement_l: 2.5
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: plug-in-hybrid
+    years: { from: 2020, to: 2025 }
+transmissions:
+  - id: 8f35
+    name: 8-speed automatic (8F35)
+    type: automatic
+  - id: 8f24
+    name: 8-speed automatic (8F24)
+    type: automatic
+  - id: hf45
+    name: Hybrid transaxle (HF45)
+    type: ecvt
+specs:
+  # --- Engine oil grade ---
+  - key: oil.viscosity
+    value: SAE 5W-20
+    engine: 1.5l-ecoboost
+    years: { from: 2020, to: 2020 }
+    status: verified
+    sources:
+      - title: "TSB 21-2421: FWD 1.5L 8F24 transmission, no reverse engagement with DTCs (2020 Escape)"
+        url: https://static.nhtsa.gov/odi/tsbs/2021/MC-10203716-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 2 (XO-5W20-Q1SP, Motorcraft SAE 5W-20 Synthetic Blend)"
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2020 Ford Escape 1.5L (engine code 6)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2020/ford/escape/1-5l-3-cyl-engine-code-6-996-6-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-20
+    engine: 1.5l-ecoboost
+    years: { from: 2022, to: 2022 }
+    status: unverified
+    notes: >-
+      AMSOIL gives 5W-20 above -29 °C (-20 °F) and 0W-20 for -30 °C (-22 °F) and below. Ford's TSB
+      23-2274 lists SAE 0W-20 for 2022 Escape 1.5L engines built from 1 September 2022.
+    sources:
+      - title: "AMSOIL Product Guide: 2022 Ford Escape 1.5L (engine code 6)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2022/ford/escape/1-5l-3-cyl-engine-code-6-996-6-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 1.5l-ecoboost
+    years: { from: 2023, to: 2023 }
+    status: verified
+    notes: >-
+      The bulletin covers Escapes built 1 September 2022 to 6 April 2023 and shares its parts list
+      with the Corsair 2.5L hybrid. AMSOIL also gives 0W-20 for the 2023 1.5L (engine code N).
+    sources:
+      - title: "TSB 23-2274: 2022-2023 Escape 1.5L, oil in coolant and/or coolant in oil"
+        url: https://static.nhtsa.gov/odi/tsbs/2023/MC-10241545-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Model; parts, p. 1 (XO-0W20-QFS, Motorcraft SAE 0W-20)"
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2023 Ford Escape 1.5L (engine code N)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2023/ford/escape/1-5l-3-cyl-engine-code-6-996-6-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+        notes: The page address says engine code 6, but the page is for engine code N.
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 1.5l-ecoboost
+    years: { from: 2024, to: 2025 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2024 Ford Escape 1.5L (engine code N)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2024/ford/escape/1-5l-3-cyl-engine-code-n-99n-e-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2025 Ford Escape 1.5L (engine code N)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2025/ford/escape/1-5l-3-cyl-engine-code-n-99n-0-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 2.0l-ecoboost
+    years: { from: 2020, to: 2020 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2020 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2020/ford/escape/2-0l-4-cyl-engine-code-9-999-0-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 2.0l-ecoboost
+    years: { from: 2022, to: 2022 }
+    status: unverified
+    notes: AMSOIL gives 5W-30 above -29 °C (-20 °F) and 0W-30 for -30 °C (-22 °F) and below.
+    sources:
+      - title: "AMSOIL Product Guide: 2022 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2022/ford/escape/2-0l-4-cyl-engine-code-9-999-9-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 2.0l-ecoboost
+    years: { from: 2024, to: 2025 }
+    status: unverified
+    notes: AMSOIL gives 5W-30 above -29 °C (-20 °F) and 0W-30 for -30 °C (-22 °F) and below.
+    sources:
+      - title: "AMSOIL Product Guide: 2024 Ford Escape 2.0L (engine code A)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2024/ford/escape/2-0l-4-cyl-engine-code-a-99a-7-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2025 Ford Escape 2.0L (engine code A)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2025/ford/escape/2-0l-4-cyl-engine-code-a-99a-a-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 2.5l-hybrid
+    years: { from: 2020, to: 2021 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2020 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2020/ford/escape/2-5l-4-cyl-engine-code-z-99z-z/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2021 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2021/ford/escape/2-5l-4-cyl-engine-code-z-99z-r/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 2.5l-hybrid
+    years: { from: 2024, to: 2025 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2024 Ford Escape 2.5L (engine code 1)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2024/ford/escape/2-5l-4-cyl-engine-code-1-991-2/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2025 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2025/ford/escape/2-5l-4-cyl-engine-code-z-99z-z/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 2.5l-plug-in-hybrid
+    years: { from: 2020, to: 2021 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2020 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2020/ford/escape/2-5l-4-cyl-engine-code-z-99z-a/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+        notes: The page lists plug-in hybrid coolant capacities, so it covers the plug-in hybrid.
+      - title: "AMSOIL Product Guide: 2021 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2021/ford/escape/2-5l-4-cyl-engine-code-z-99z-r/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 2.5l-plug-in-hybrid
+    years: { from: 2024, to: 2025 }
+    status: unverified
+    notes: EPA lists no 2024 plug-in hybrid.
+    sources:
+      - title: "AMSOIL Product Guide: 2024 Ford Escape 2.5L (engine code 1)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2024/ford/escape/2-5l-4-cyl-engine-code-1-991-2/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2025 Ford Escape 2.5L (engine code 1)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2025/ford/escape/2-5l-4-cyl-engine-code-1-991-2/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+
+  # --- Engine oil capacity ---
+  - key: oil.capacity
+    value: 5.4 US qt (5.1 L) with filter
+    engine: 1.5l-ecoboost
+    years: { from: 2020, to: 2020 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2020 Ford Escape 1.5L (engine code 6)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2020/ford/escape/1-5l-3-cyl-engine-code-6-996-6-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 5.4 US qt (5.1 L) with filter (steel oil pan); 6.7 US qt (6.3 L) with filter (plastic oil pan)
+    engine: 1.5l-ecoboost
+    years: { from: 2022, to: 2022 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2022 Ford Escape 1.5L (engine code 6)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2022/ford/escape/1-5l-3-cyl-engine-code-6-996-6-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity (steel and plastic oil pans)
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 5.0 US qt (4.7 L) with filter
+    engine: 1.5l-ecoboost
+    years: { from: 2023, to: 2025 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2023 Ford Escape 1.5L (engine code N)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2023/ford/escape/1-5l-3-cyl-engine-code-6-996-6-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+        notes: The page address says engine code 6, but the page is for engine code N.
+      - title: "AMSOIL Product Guide: 2024 Ford Escape 1.5L (engine code N)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2024/ford/escape/1-5l-3-cyl-engine-code-n-99n-e-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2025 Ford Escape 1.5L (engine code N)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2025/ford/escape/1-5l-3-cyl-engine-code-n-99n-0-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 5.5 US qt (5.2 L) with filter
+    engine: 2.0l-ecoboost
+    years: { from: 2020, to: 2020 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2020 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2020/ford/escape/2-0l-4-cyl-engine-code-9-999-0-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 5.5 US qt (5.2 L) with filter
+    engine: 2.0l-ecoboost
+    years: { from: 2022, to: 2022 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2022 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2022/ford/escape/2-0l-4-cyl-engine-code-9-999-9-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 6.1 US qt (5.8 L) with filter
+    engine: 2.0l-ecoboost
+    years: { from: 2024, to: 2025 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2024 Ford Escape 2.0L (engine code A)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2024/ford/escape/2-0l-4-cyl-engine-code-a-99a-7-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2025 Ford Escape 2.0L (engine code A)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2025/ford/escape/2-0l-4-cyl-engine-code-a-99a-a-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 5.7 US qt (5.4 L) with filter
+    engine: 2.5l-hybrid
+    years: { from: 2020, to: 2021 }
+    status: unverified
+    notes: AMSOIL's other 2020 2.5L page (engine code Z, 99Z A) gives 6 US qt (5.7 L).
+    sources:
+      - title: "AMSOIL Product Guide: 2020 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2020/ford/escape/2-5l-4-cyl-engine-code-z-99z-z/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2021 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2021/ford/escape/2-5l-4-cyl-engine-code-z-99z-r/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 5.7 US qt (5.4 L) with filter
+    engine: 2.5l-hybrid
+    years: { from: 2024, to: 2025 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2024 Ford Escape 2.5L (engine code 1)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2024/ford/escape/2-5l-4-cyl-engine-code-1-991-2/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2025 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2025/ford/escape/2-5l-4-cyl-engine-code-z-99z-z/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 5.7 US qt (5.4 L) with filter
+    engine: 2.5l-plug-in-hybrid
+    years: { from: 2020, to: 2021 }
+    status: unverified
+    notes: AMSOIL's other 2020 2.5L page (engine code Z, 99Z A) gives 6 US qt (5.7 L).
+    sources:
+      - title: "AMSOIL Product Guide: 2020 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2020/ford/escape/2-5l-4-cyl-engine-code-z-99z-z/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2021 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2021/ford/escape/2-5l-4-cyl-engine-code-z-99z-r/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 5.7 US qt (5.4 L) with filter
+    engine: 2.5l-plug-in-hybrid
+    years: { from: 2024, to: 2025 }
+    status: unverified
+    notes: EPA lists no 2024 plug-in hybrid.
+    sources:
+      - title: "AMSOIL Product Guide: 2024 Ford Escape 2.5L (engine code 1)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2024/ford/escape/2-5l-4-cyl-engine-code-1-991-2/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2025 Ford Escape 2.5L (engine code 1)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2025/ford/escape/2-5l-4-cyl-engine-code-1-991-2/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+
+  # --- Coolant ---
+  - key: coolant.type
+    value: Motorcraft Yellow Antifreeze/Coolant (VC-13-G concentrate or VC-13DL-G prediluted)
+    engine: 1.5l-ecoboost
+    years: { from: 2022, to: 2025 }
+    status: verified
+    sources:
+      - title: "Customer Satisfaction Program 22B38: certain 2022 vehicles with 8F35 transmissions, transmission replacement"
+        url: https://static.nhtsa.gov/odi/tsbs/2023/MC-10231021-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Attachment II, parts requirements, all vehicles, page 3 of 25 (PDF p. 8): VC-13DL-G"
+        accessed: 2026-12-03
+        notes: Covers 2022 Escape 1.5L (FWD and AWD) and 2.0L built 29 August to 22 September 2022.
+      - title: "TSB 23-2274: 2022-2023 Escape 1.5L, oil in coolant and/or coolant in oil"
+        url: https://static.nhtsa.gov/odi/tsbs/2023/MC-10241545-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts, p. 1 (VC-13-G)"
+        accessed: 2026-12-03
+      - title: "Safety Recall 25S61, Supplement #1 dealer bulletin: 2023-2025 Escape with 1.5L engine, cylinder head replacement"
+        url: https://static.nhtsa.gov/odi/rcl/2025/RCMN-25V372-5968.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts requirements, page 3 of 4 (PDF p. 9): VC-13DL-G"
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: Motorcraft Yellow Antifreeze/Coolant (VC-13-G concentrate or VC-13DL-G prediluted)
+    engine: 2.0l-ecoboost
+    years: { from: 2022, to: 2023 }
+    status: verified
+    notes: >-
+      TSB 25-2381 (2023-2024 Escape with the 8F35) also lists Motorcraft Yellow (VC-13-G) but does
+      not name the engine.
+    sources:
+      - title: "Customer Satisfaction Program 22B38: certain 2022 vehicles with 8F35 transmissions, transmission replacement"
+        url: https://static.nhtsa.gov/odi/tsbs/2023/MC-10231021-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Attachment II, parts requirements, all vehicles, page 3 of 25 (PDF p. 8): VC-13DL-G"
+        accessed: 2026-12-03
+      - title: "Customer Satisfaction Program 23B61: certain 2023 Escape with 2.0L engine, turbocharger coolant return tube seal replacement"
+        url: https://static.nhtsa.gov/odi/tsbs/2023/MC-10246068-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts requirements (PDF p. 6): VC-13-G or VC-13DL-G"
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: Motorcraft Yellow Antifreeze/Coolant (VC-13-G concentrate)
+    engine: 2.5l-hybrid
+    years: { from: 2023, to: 2024 }
+    status: verified
+    notes: The bulletin names the HF45 hybrid transmission; it does not say whether plug-in hybrids are included.
+    sources:
+      - title: "TSB 24-2193: transmission stuck in park, P on the instrument cluster not illuminated (2023-2024 Escape, HF45)"
+        url: https://static.nhtsa.gov/odi/tsbs/2024/MC-11007980-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 2 (VC-13-G)"
+        accessed: 2026-12-03
+
+  # --- Automatic transmission fluid ---
+  - key: atf.type
+    value: Motorcraft MERCON ULV
+    transmission: 8f35
+    years: { from: 2020, to: 2020 }
+    status: verified
+    sources:
+      - title: "TSB 19-2386: 8F35, illuminated MIL with DTC P0766 and/or intermittent no reverse engagement (2020 Escape)"
+        url: https://static.nhtsa.gov/odi/tsbs/2019/MC-10169847-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 1 (XT-12-QULV, Motorcraft MERCON ULV)"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Motorcraft MERCON ULV
+    transmission: 8f35
+    years: { from: 2022, to: 2024 }
+    status: verified
+    sources:
+      - title: "Customer Satisfaction Program 22B38: certain 2022 vehicles with 8F35 transmissions, transmission replacement"
+        url: https://static.nhtsa.gov/odi/tsbs/2023/MC-10231021-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Attachment II, parts requirements, all vehicles, page 3 of 25 (PDF p. 8): XT-12-QULV"
+        accessed: 2026-12-03
+      - title: "TSB 25-2381: illuminated MIL with intermittent no reverse or harsh reverse and various DTCs (2023-2024 Escape, 8F35)"
+        url: https://static.nhtsa.gov/odi/tsbs/2025/MC-11025825-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 3 (XT-12-QULV)"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: MERCON ULV (Ford WSS-M2C949-A)
+    transmission: 8f35
+    years: { from: 2025, to: 2025 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2025 Ford Escape 2.0L (engine code A)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2025/ford/escape/2-0l-4-cyl-engine-code-a-99a-a-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: "Automatic Transmission Fluid: 8F35, ULV"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Motorcraft MERCON ULV
+    transmission: 8f24
+    years: { from: 2020, to: 2020 }
+    status: verified
+    sources:
+      - title: "TSB 21-2421: FWD 1.5L 8F24 transmission, no reverse engagement with DTCs (2020 Escape)"
+        url: https://static.nhtsa.gov/odi/tsbs/2021/MC-10203716-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 2 (XT-12-QULV, Motorcraft MERCON ULV)"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: MERCON ULV (Ford WSS-M2C949-A)
+    transmission: 8f24
+    years: { from: 2022, to: 2022 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2022 Ford Escape 1.5L (engine code 6)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2022/ford/escape/1-5l-3-cyl-engine-code-6-996-6-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: "Automatic Transmission Fluid: 8F24, ULV"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: MERCON ULV (Ford WSS-M2C949-A)
+    transmission: 8f24
+    years: { from: 2024, to: 2025 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2024 Ford Escape 1.5L (engine code N)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2024/ford/escape/1-5l-3-cyl-engine-code-n-99n-e-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: "Automatic Transmission Fluid: 8F24, ULV"
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2025 Ford Escape 1.5L (engine code N)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2025/ford/escape/1-5l-3-cyl-engine-code-n-99n-0-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: "Automatic Transmission Fluid: 8F24, ULV"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Motorcraft MERCON ULV
+    transmission: hf45
+    years: { from: 2023, to: 2024 }
+    status: verified
+    sources:
+      - title: "TSB 24-2193: transmission stuck in park, P on the instrument cluster not illuminated (2023-2024 Escape, HF45)"
+        url: https://static.nhtsa.gov/odi/tsbs/2024/MC-11007980-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 2 (XT-12-QULV)"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: MERCON ULV (Ford WSS-M2C949-A)
+    transmission: hf45
+    years: { from: 2020, to: 2021 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2020 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2020/ford/escape/2-5l-4-cyl-engine-code-z-99z-z/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: "Automatic Transmission Fluid: HF45, ULV"
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2021 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2021/ford/escape/2-5l-4-cyl-engine-code-z-99z-r/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: "Automatic Transmission Fluid: HF45, ULV"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: MERCON ULV (Ford WSS-M2C949-A)
+    transmission: hf45
+    years: { from: 2025, to: 2025 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2025 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2025/ford/escape/2-5l-4-cyl-engine-code-z-99z-z/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: "Automatic Transmission Fluid: HF45, ULV"
+        accessed: 2026-12-03
+
+  # --- Brake fluid ---
+  - key: brake-fluid.type
+    value: Motorcraft DOT 4 LV Brake Fluid (PM-20)
+    years: { from: 2020, to: 2020 }
+    status: verified
+    sources:
+      - title: "Customer Satisfaction Program 20B51: certain 2020 Escape, electric brake booster replacement"
+        url: https://static.nhtsa.gov/odi/tsbs/2021/MC-10187723-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Attachment I, provision for brake fluid, p. 4; parts list, p. 5 (PM-20)"
+        accessed: 2026-12-03
+  - key: brake-fluid.type
+    value: Motorcraft DOT 4 LV High Performance Brake Fluid (PM-20), WSS-M6C65-A2 or ISO 4925 Class 6
+    years: { from: 2022, to: 2025 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2022 Ford Escape 1.5L (engine code 6)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2022/ford/escape/1-5l-3-cyl-engine-code-6-996-6-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Brake Fluid, Notes
+        accessed: 2026-12-03
+        notes: Every 2022-2025 page read (all engines) gives the same fluid.
+      - title: "AMSOIL Product Guide: 2025 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2025/ford/escape/2-5l-4-cyl-engine-code-z-99z-z/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Brake Fluid, Notes
+        accessed: 2026-12-03
+
+  # --- Fuel ---
+  - key: fuel.octane
+    value: Regular unleaded gasoline
+    status: unverified
+    notes: EPA lists every 2020-2025 Escape, hybrids and plug-in hybrids included, on regular gasoline.
+    sources:
+      - title: Gas Mileage of 2020 Ford Escape
+        url: https://www.fueleconomy.gov/feg/bymodel/2020_Ford_Escape.shtml
+        publisher: US EPA / DOE (fueleconomy.gov)
+        type: other
+        locator: fuel type column
+        accessed: 2026-12-03
+        notes: The 2024 and 2025 pages, and the fueleconomy.gov web service records for 2020-2025, also give regular gasoline.
+
+  # --- Oil drain plug torque ---
+  - key: torque.oil-drain-plug
+    value: 29 ft-lb (39 N·m)
+    engine: 1.5l-ecoboost
+    years: { from: 2020, to: 2020 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2020 Ford Escape 1.5L (engine code 6)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2020/ford/escape/1-5l-3-cyl-engine-code-6-996-6-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 29 ft-lb (39 N·m)
+    engine: 1.5l-ecoboost
+    years: { from: 2022, to: 2022 }
+    status: unverified
+    notes: AMSOIL's 2023-2025 1.5L (engine code N) pages give no drain plug torque.
+    sources:
+      - title: "AMSOIL Product Guide: 2022 Ford Escape 1.5L (engine code 6)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2022/ford/escape/1-5l-3-cyl-engine-code-6-996-6-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 20 ft-lb (27 N·m)
+    engine: 2.0l-ecoboost
+    years: { from: 2020, to: 2020 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2020 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2020/ford/escape/2-0l-4-cyl-engine-code-9-999-0-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 20 ft-lb (27 N·m)
+    engine: 2.0l-ecoboost
+    years: { from: 2022, to: 2022 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2022 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2022/ford/escape/2-0l-4-cyl-engine-code-9-999-9-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 20 ft-lb (27 N·m)
+    engine: 2.0l-ecoboost
+    years: { from: 2024, to: 2025 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2024 Ford Escape 2.0L (engine code A)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2024/ford/escape/2-0l-4-cyl-engine-code-a-99a-7-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2025 Ford Escape 2.0L (engine code A)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2025/ford/escape/2-0l-4-cyl-engine-code-a-99a-a-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 21 ft-lb (28 N·m)
+    engine: 2.5l-hybrid
+    years: { from: 2020, to: 2021 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2020 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2020/ford/escape/2-5l-4-cyl-engine-code-z-99z-z/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2021 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2021/ford/escape/2-5l-4-cyl-engine-code-z-99z-r/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 21 ft-lb (28 N·m)
+    engine: 2.5l-hybrid
+    years: { from: 2024, to: 2025 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2024 Ford Escape 2.5L (engine code 1)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2024/ford/escape/2-5l-4-cyl-engine-code-1-991-2/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2025 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2025/ford/escape/2-5l-4-cyl-engine-code-z-99z-z/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 21 ft-lb (28 N·m)
+    engine: 2.5l-plug-in-hybrid
+    years: { from: 2020, to: 2021 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2020 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2020/ford/escape/2-5l-4-cyl-engine-code-z-99z-a/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2021 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2021/ford/escape/2-5l-4-cyl-engine-code-z-99z-r/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 21 ft-lb (28 N·m)
+    engine: 2.5l-plug-in-hybrid
+    years: { from: 2024, to: 2025 }
+    status: unverified
+    notes: EPA lists no 2024 plug-in hybrid.
+    sources:
+      - title: "AMSOIL Product Guide: 2024 Ford Escape 2.5L (engine code 1)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2024/ford/escape/2-5l-4-cyl-engine-code-1-991-2/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2025 Ford Escape 2.5L (engine code 1)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2025/ford/escape/2-5l-4-cyl-engine-code-1-991-2/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+
+  - key: wheel.bolt-pattern
+    value: 5 × 108 mm
+    years: { from: 2020, to: 2021 }
+    status: unverified
+    sources:
+      - title: Ford Escape Wheel Bolt Pattern
+        url: https://cararac.com/bolts_sizes/ford/escape.html
+        publisher: Cararac
+        type: other
+        locator: "Escape IV (2020-2021)"
+        accessed: 2026-12-03
+  - key: wheel.lug-thread
+    value: M12 × 1.5
+    years: { from: 2020, to: 2021 }
+    status: unverified
+    notes: Five lug nuts per wheel.
+    sources:
+      - title: Ford Escape Wheel Bolt Pattern
+        url: https://cararac.com/bolts_sizes/ford/escape.html
+        publisher: Cararac
+        type: other
+        locator: "Escape IV (2020-2021)"
+        accessed: 2026-12-03
+
+  # --- Cooling system capacity ---
+  - key: coolant.capacity
+    value: 7.7 US qt (7.3 L)
+    engine: 1.5l-ecoboost
+    years: { from: 2020, to: 2020 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2020 Ford Escape 1.5L (engine code 6)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2020/ford/escape/1-5l-3-cyl-engine-code-6-996-6-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 7.6 US qt (7.2 L)
+    engine: 1.5l-ecoboost
+    years: { from: 2022, to: 2023 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2022 Ford Escape 1.5L (engine code 6)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2022/ford/escape/1-5l-3-cyl-engine-code-6-996-6-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2023 Ford Escape 1.5L (engine code N)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2023/ford/escape/1-5l-3-cyl-engine-code-6-996-6-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 7.9 US qt (7.5 L)
+    engine: 1.5l-ecoboost
+    years: { from: 2024, to: 2025 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2024 Ford Escape 1.5L (engine code N)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2024/ford/escape/1-5l-3-cyl-engine-code-n-99n-e-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2025 Ford Escape 1.5L (engine code N)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2025/ford/escape/1-5l-3-cyl-engine-code-n-99n-0-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 8.7 US qt (8.2 L)
+    engine: 2.0l-ecoboost
+    years: { from: 2020, to: 2020 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2020 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2020/ford/escape/2-0l-4-cyl-engine-code-9-999-0-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 8.7 US qt (8.2 L)
+    engine: 2.0l-ecoboost
+    years: { from: 2022, to: 2022 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2022 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2022/ford/escape/2-0l-4-cyl-engine-code-9-999-9-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 9.0 US qt (8.5 L)
+    engine: 2.0l-ecoboost
+    years: { from: 2024, to: 2025 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2024 Ford Escape 2.0L (engine code A)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2024/ford/escape/2-0l-4-cyl-engine-code-a-99a-7-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2025 Ford Escape 2.0L (engine code A)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2025/ford/escape/2-0l-4-cyl-engine-code-a-99a-a-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 9.6 US qt (9.1 L) engine circuit; 5.0 US qt (4.7 L) low-temperature circuit
+    engine: 2.5l-hybrid
+    years: { from: 2020, to: 2021 }
+    status: unverified
+    notes: >-
+      AMSOIL lists a high-temperature (engine) and a low-temperature coolant circuit. Its 2024 and
+      2025 2.5L pages give other combinations for the hybrid, so those years are left out.
+    sources:
+      - title: "AMSOIL Product Guide: 2020 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2020/ford/escape/2-5l-4-cyl-engine-code-z-99z-z/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: "Coolant, Capacity: HYB Vehicle HTCC and LTCC"
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2021 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2021/ford/escape/2-5l-4-cyl-engine-code-z-99z-r/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: "Coolant, Capacity: HYB Vehicle HTCC and LTCC"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 10.1 US qt (9.6 L) engine circuit; 6.6 US qt (6.2 L) low-temperature circuit
+    engine: 2.5l-plug-in-hybrid
+    years: { from: 2020, to: 2021 }
+    status: unverified
+    notes: AMSOIL lists a high-temperature (engine) and a low-temperature coolant circuit.
+    sources:
+      - title: "AMSOIL Product Guide: 2020 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2020/ford/escape/2-5l-4-cyl-engine-code-z-99z-a/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: "Coolant, Capacity: Plug-in HYB Vehicle HTCC and LTCC"
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2021 Ford Escape 2.5L (engine code Z)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2021/ford/escape/2-5l-4-cyl-engine-code-z-99z-r/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: "Coolant, Capacity: Plug-in HYB Vehicle HTCC and LTCC"
+        accessed: 2026-12-03
+
+  # --- A/C refrigerant ---
+  - key: ac.refrigerant
+    value: R-1234yf
+    engine: 2.5l-hybrid
+    years: { from: 2023, to: 2024 }
+    status: verified
+    notes: Listed among the parts for the bulletin's HF45 repair; the other engines were not checked.
+    sources:
+      - title: "TSB 24-2193: transmission stuck in park, P on the instrument cluster not illuminated (2023-2024 Escape, HF45)"
+        url: https://static.nhtsa.gov/odi/tsbs/2024/MC-11007980-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 2 (YN-33-A, R-1234yf refrigerant)"
+        accessed: 2026-12-03
+
+known_issues:
+  - title: Engine failure can lead to an engine compartment fire (2.5L hybrid and plug-in hybrid)
+    engines: [2.5l-hybrid, 2.5l-plug-in-hybrid]
+    years: { from: 2020, to: 2023 }
+    summary: >-
+      Isolated manufacturing faults can make the 2.5L hybrid engine fail, in some cases breaching the
+      block or oil pan. Oil and fuel vapor can then collect near hot exhaust parts and ignite. Ford
+      first changed the under-engine shield and active grille shutter (22S47, 2020-2022), then
+      replaced that remedy with recall 23S27 (2020-2023): a long block for 2023 Escapes, powertrain
+      software for the others, and a long block wherever a connecting rod bearing failure is found.
+      Recall 25S54 repeats the software on vehicles where it was not installed correctly. Ford tells
+      owners to park and shut off the engine as soon as possible if they hear unexpected engine
+      noise, lose power or see smoke.
+    status: verified
+    sources:
+      - title: "Safety Recall 22S47 dealer bulletin: 2020-2022 Escape with 2.5L HEV/PHEV engine"
+        url: https://static.nhtsa.gov/odi/rcl/2022/RCMN-22V484-1315.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Reason for this safety recall
+        accessed: 2026-12-03
+      - title: "Safety Recall 23S27, Advance Notice dealer bulletin: 2020-2023 Escape with 2.5L HEV/PHEV engine"
+        url: https://static.nhtsa.gov/odi/rcl/2023/RCMN-23V380-2733.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Reason for this safety recall
+        accessed: 2026-12-03
+      - title: "Safety Recall 25S54 dealer bulletin: 2020-2022 Escape with 2.5L HEV/PHEV engine, 23S27 remedy not installed correctly"
+        url: https://static.nhtsa.gov/odi/rcl/2025/RCMN-25V345-3493.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Reason for this safety recall
+        accessed: 2026-12-03
+      - title: NHTSA recalls 22V484000, 23V380000 and 25V345000 (2020-2023 Escape)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=escape&modelYear=2021
+        publisher: NHTSA
+        type: recall
+        locator: campaigns 22V484000, 23V380000, 25V345000
+        accessed: 2026-12-03
+  - title: Cracked fuel injector can leak fuel (1.5L EcoBoost)
+    engines: [1.5l-ecoboost]
+    years: { from: 2020, to: 2023 }
+    summary: >-
+      A fuel injector can crack and leak fuel into the engine compartment, where it can catch fire.
+      Ford first added injector leak detection software and a drain tube (22S73 for 2020-2023, 24S16
+      for more 2022 vehicles, 25S21 to correct earlier software). Recall 25S76 (2020-2022) replaces
+      those: an engine software update now, then a new high-pressure fuel rail and injectors when
+      parts are available. Check open recalls for your VIN.
+    status: verified
+    sources:
+      - title: NHTSA recalls 22V859000, 24V187000, 25V165000 and 25V467000 (2020-2023 Escape)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=escape&modelYear=2022
+        publisher: NHTSA
+        type: recall
+        locator: campaigns 22V859000, 24V187000, 25V165000, 25V467000
+        accessed: 2026-12-03
+  - title: Cracked oil separator can leak oil (1.5L EcoBoost)
+    engines: [1.5l-ecoboost]
+    years: { from: 2020, to: 2022 }
+    summary: >-
+      The right-hand engine oil separator may have been damaged before engine assembly and can crack
+      and leak oil. Owners may smell or see oil smoke from under the hood or find oil leaks; enough
+      oil reaching an ignition source can start a fire. Dealers inspect the separator and replace it
+      and its seals as needed (recall 22S21).
+    status: verified
+    sources:
+      - title: "Safety Recall 22S21 dealer bulletin: 2020-2022 Escape with 1.5L GTDI engine"
+        url: https://static.nhtsa.gov/odi/rcl/2022/RCMN-22V191-6536.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Reason for this safety recall
+        accessed: 2026-12-03
+      - title: NHTSA recall 22V191000 (2020-2022 Escape)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=escape&modelYear=2020
+        publisher: NHTSA
+        type: recall
+        locator: campaign 22V191000
+        accessed: 2026-12-03
+  - title: Loose cylinder head ball plugs can cause a sudden oil leak (1.5L EcoBoost)
+    engines: [1.5l-ecoboost]
+    years: { from: 2023, to: 2025 }
+    summary: >-
+      On Escapes built from 14 April 2023 to 5 May 2025, the cylinder head may have a loose ball
+      plug. If one comes out, oil can leak quickly: on hot engine or exhaust parts it can start a
+      fire, and the loss of oil can seize the engine. Dealers replace the cylinder head as needed
+      (recall 25S61).
+    status: verified
+    sources:
+      - title: "Safety Recall 25S61 dealer bulletin: 2023-2025 Escape with 1.5L engine, cylinder head replacement"
+        url: https://static.nhtsa.gov/odi/rcl/2025/RCMN-25V372-8543.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Affected vehicles; reason for this safety recall
+        accessed: 2026-12-03
+      - title: NHTSA recall 25V372000 (2023-2025 Escape)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=escape&modelYear=2023
+        publisher: NHTSA
+        type: recall
+        locator: campaign 25V372000
+        accessed: 2026-12-03

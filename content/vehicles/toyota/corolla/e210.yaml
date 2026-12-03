@@ -1,0 +1,850 @@
+# Fluids, capacities, fuel, spark plug gap, tire pressures and lug nut torque: verified against
+# Toyota's owner's manuals for every model year 2020–2025, sedan (OM12K77U 2020, OM02559U 2021,
+# OM02617U 2022, OM02695U 2023, OM02684U 2024, OM02688U 2025) and Corolla Hybrid (OM12K81U 2020,
+# OM12N83U 2021, OM12R27U 2022, OM12T23U 2023, OM12S09U 2024, OM12S84U 2025). Toyota Canada's
+# manual finder (toyota.ca/en/owners/manuals) gives the model year of each manual. PDFs are
+# served from assets.sipb.toyota.com, except OM12K77U and OM02559U, which are only on toyota.ca;
+# those two PDFs carry two unnumbered front pages, so cited pages are the printed page numbers.
+# The 2023–2025 sedan manuals list only the 2.0L and the CVT; the 1.8L gas engine and the
+# manual transmission appear in the 2020–2022 manuals only.
+# A/C refrigerant for 2020–2021 gas cars is from Toyota Tech Tip T-TT-0552-19. Oil drain plug
+# torque and wheel fitment are `unverified` (secondary sources). Brake caliper torques are left
+# out: no source found that quotes Toyota's service information.
+# Covers the sedan and Corolla Hybrid sedan. The Corolla Hatchback (2019–2025) shares NHTSA's
+# "Corolla" model but has its own manuals and is not included; the GR Corolla and Corolla Cross
+# are separate NHTSA models.
+make: Toyota
+model: Corolla
+generation: E210
+generation_name: 12th generation (E210)
+years: { from: 2020, to: 2025 }
+body_styles: [Sedan]
+markets: [United States, Canada]
+nhtsa: { make: TOYOTA, model: Corolla }
+engines:
+  - id: 1.8l-i4
+    name: 1.8L I4
+    code: 2ZR-FAE
+    displacement_l: 1.8
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+    years: { from: 2020, to: 2022 }
+  - id: 2.0l-i4
+    name: 2.0L I4 Dynamic Force
+    code: M20A-FKS
+    displacement_l: 2.0
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+    years: { from: 2020, to: 2025 }
+  - id: 1.8l-hybrid
+    name: 1.8L I4 Hybrid
+    code: 2ZR-FXE
+    displacement_l: 1.8
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: hybrid
+    years: { from: 2020, to: 2025 }
+transmissions:
+  - id: cvt
+    name: Continuously variable transmission (CVT)
+    type: cvt
+  - id: mt
+    name: Manual with iMT (2020–2022)
+    type: manual
+  - id: ecvt
+    name: Hybrid transmission (eCVT)
+    type: ecvt
+specs:
+  # --- Engine oil ---
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 1.8l-i4
+    status: verified
+    notes: >-
+      5W-20 is allowed if 0W-20 is unavailable; switch back to 0W-20 at the next change. Oil
+      grade ILSAC GF-5 in the 2020–2021 manuals, ILSAC GF-6A in 2022.
+    sources:
+      - title: 2020 Corolla Owner's Manual (OM12K77U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM12K77U/OM12K77U.pdf
+        publisher: Toyota Canada
+        type: owners-manual
+        locator: "9-1. Specifications, p. 526"
+        accessed: 2026-12-03
+        notes: Same in the 2021 manual (OM02559U, p. 558).
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, pp. 552–553"
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 0W-16
+    engine: 2.0l-i4
+    years: { from: 2020, to: 2022 }
+    status: verified
+    notes: >-
+      0W-20 is allowed if 0W-16 is unavailable; switch back to 0W-16 at the next change. Oil
+      grade API SN "Resource Conserving" (SN/RC) in the 2020–2021 manuals, ILSAC GF-6B in 2022.
+    sources:
+      - title: 2020 Corolla Owner's Manual (OM12K77U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM12K77U/OM12K77U.pdf
+        publisher: Toyota Canada
+        type: owners-manual
+        locator: "9-1. Specifications, p. 527"
+        accessed: 2026-12-03
+        notes: Same in the 2021 manual (OM02559U, pp. 559–560).
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, pp. 553–554"
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 0W-8
+    engine: 2.0l-i4
+    years: { from: 2023, to: 2025 }
+    status: verified
+    notes: >-
+      Oil grade JASO GLV-1. 0W-16 is allowed if 0W-8 is unavailable; switch back to 0W-8 at the
+      next change.
+    sources:
+      - title: 2025 Corolla Owner's Manual (OM02688U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02688U/pdf/OM02688U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 388"
+        accessed: 2026-12-03
+        notes: Same in the 2023 (OM02695U) and 2024 (OM02684U) manuals, p. 388.
+  - key: oil.viscosity
+    value: SAE 0W-16
+    engine: 1.8l-hybrid
+    status: verified
+    notes: >-
+      0W-20 is allowed if 0W-16 is unavailable; switch back to 0W-16 at the next change. Oil
+      grade API SN/RC in the 2020–2021 manuals, ILSAC GF-6B from 2022.
+    sources:
+      - title: 2020 Corolla Hybrid Owner's Manual (OM12K81U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12K81U/pdf/OM12K81U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 498"
+        accessed: 2026-12-03
+      - title: 2025 Corolla Hybrid Owner's Manual (OM12S84U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12S84U/pdf/OM12S84U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, pp. 418–419"
+        accessed: 2026-12-03
+        notes: 0W-16 in every 2020–2025 Corolla Hybrid manual.
+  - key: oil.capacity
+    value: 4.4 US qt (4.2 L)
+    engine: 1.8l-i4
+    status: verified
+    notes: With filter; 4.1 US qt (3.9 L) without. A reference quantity, so finish by checking the dipstick.
+    sources:
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 552"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (OM12K77U, p. 526) and 2021 (OM02559U, p. 558) manuals.
+  - key: oil.capacity
+    value: 4.9 US qt (4.6 L)
+    engine: 2.0l-i4
+    years: { from: 2020, to: 2023 }
+    status: verified
+    notes: With filter; 4.5 US qt (4.3 L) without. A reference quantity, so finish by checking the dipstick.
+    sources:
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 553"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (OM12K77U, p. 527) and 2021 (OM02559U, p. 559) manuals.
+      - title: 2023 Corolla Owner's Manual (OM02695U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02695U/pdf/OM02695U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 388"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 4.4 US qt (4.2 L)
+    engine: 2.0l-i4
+    years: { from: 2024, to: 2025 }
+    status: verified
+    notes: >-
+      With filter; 4.1 US qt (3.9 L) without. A reference quantity, so finish by checking the
+      dipstick. Less than the 4.9 qt listed for 2020–2023.
+    sources:
+      - title: 2025 Corolla Owner's Manual (OM02688U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02688U/pdf/OM02688U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 388"
+        accessed: 2026-12-03
+        notes: Same in the 2024 manual (OM02684U, p. 388).
+  - key: oil.capacity
+    value: 4.4 US qt (4.2 L)
+    engine: 1.8l-hybrid
+    status: verified
+    notes: With filter; 4.1 US qt (3.9 L) without. A reference quantity, so finish by checking the dipstick.
+    sources:
+      - title: 2020 Corolla Hybrid Owner's Manual (OM12K81U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12K81U/pdf/OM12K81U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 498"
+        accessed: 2026-12-03
+      - title: 2025 Corolla Hybrid Owner's Manual (OM12S84U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12S84U/pdf/OM12S84U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 418"
+        accessed: 2026-12-03
+        notes: Same in every 2020–2025 Corolla Hybrid manual.
+  - key: torque.oil-drain-plug
+    value: 27 ft-lb (37 N·m)
+    engine: 1.8l-i4
+    status: unverified
+    notes: "The guide shows a 14 mm drain bolt and lists washer 90430-12031."
+    sources:
+      - title: 2020 Toyota Corolla 2ZR-FAE Engine Oil Change Guide
+        url: https://paulstravelpictures.com/2020-Toyota-Corolla-2ZR-FAE-Engine-Oil-Change-Guide
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: Drain bolt step, photo 021
+        accessed: 2026-12-03
+        notes: Attributes the figure to the service manual; the manual itself was not seen.
+  # --- Coolant ---
+  - key: coolant.type
+    value: Toyota Super Long Life Coolant (pre-mixed 50/50 in the U.S., 55/45 in Canada)
+    status: verified
+    notes: >-
+      Or a similar ethylene glycol-based coolant that is non-silicate, non-amine, non-nitrite and
+      non-borate with long-life hybrid organic acid technology. Never plain water alone.
+    sources:
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 555; mixing ratio in 7-3. Do-it-yourself maintenance, p. 465"
+        accessed: 2026-12-03
+      - title: 2025 Corolla Owner's Manual (OM02688U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02688U/pdf/OM02688U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 389; mixing ratio in 6-3. Do-it-yourself maintenance, p. 294"
+        accessed: 2026-12-03
+        notes: Same coolant in the 2020–2025 sedan and Corolla Hybrid manuals (2025 Hybrid OM12S84U, p. 420).
+  - key: coolant.capacity
+    value: 6.1 US qt (5.8 L)
+    engine: 1.8l-i4
+    transmission: cvt
+    status: verified
+    sources:
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 555"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (OM12K77U, p. 528) and 2021 (OM02559U, p. 561) manuals.
+  - key: coolant.capacity
+    value: 5.9 US qt (5.6 L)
+    engine: 1.8l-i4
+    transmission: mt
+    status: verified
+    sources:
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 555"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (OM12K77U, p. 528) and 2021 (OM02559U, p. 561) manuals.
+  - key: coolant.capacity
+    value: "6.6 US qt (6.2 L); 6.8 US qt (6.4 L) on 2021–2022 cars with the type B coolant reservoir"
+    engine: 2.0l-i4
+    transmission: cvt
+    years: { from: 2020, to: 2022 }
+    status: verified
+    notes: >-
+      The 2020 manual gives 6.6 qt only. The 2021 and 2022 manuals split by reservoir (type A or
+      B) and show how to tell them apart under "Checking the engine coolant".
+    sources:
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 555; reservoir types on p. 465"
+        accessed: 2026-12-03
+        notes: Same in the 2021 manual (OM02559U, p. 561).
+      - title: 2020 Corolla Owner's Manual (OM12K77U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM12K77U/OM12K77U.pdf
+        publisher: Toyota Canada
+        type: owners-manual
+        locator: "9-1. Specifications, p. 528"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: "6.2 US qt (5.9 L); 6.4 US qt (6.1 L) on 2021–2022 cars with the type B coolant reservoir"
+    engine: 2.0l-i4
+    transmission: mt
+    years: { from: 2020, to: 2022 }
+    status: verified
+    notes: The 2020 manual gives 6.2 qt only.
+    sources:
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 555; reservoir types on p. 465"
+        accessed: 2026-12-03
+        notes: Same in the 2021 manual (OM02559U, p. 561).
+      - title: 2020 Corolla Owner's Manual (OM12K77U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM12K77U/OM12K77U.pdf
+        publisher: Toyota Canada
+        type: owners-manual
+        locator: "9-1. Specifications, p. 528"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 6.8 US qt (6.4 L)
+    engine: 2.0l-i4
+    years: { from: 2023, to: 2025 }
+    status: verified
+    sources:
+      - title: 2025 Corolla Owner's Manual (OM02688U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02688U/pdf/OM02688U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 389"
+        accessed: 2026-12-03
+        notes: Same in the 2023 (OM02695U) and 2024 (OM02684U) manuals, p. 389.
+  - key: coolant.capacity
+    value: "Engine 5.7 US qt (5.4 L); power control unit (inverter) circuit 1.5 US qt (1.4 L)"
+    engine: 1.8l-hybrid
+    years: { from: 2020, to: 2020 }
+    status: verified
+    sources:
+      - title: 2020 Corolla Hybrid Owner's Manual (OM12K81U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12K81U/pdf/OM12K81U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 499"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: "Engine 5.9 US qt (5.6 L); power control unit (inverter) circuit 1.5 US qt (1.4 L)"
+    engine: 1.8l-hybrid
+    years: { from: 2021, to: 2022 }
+    status: verified
+    sources:
+      - title: 2022 Corolla Hybrid Owner's Manual (OM12R27U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12R27U/pdf/OM12R27U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 511"
+        accessed: 2026-12-03
+        notes: Same in the 2021 manual (OM12N83U, p. 527).
+  - key: coolant.capacity
+    value: "Engine 5.9 US qt (5.6 L); power control unit (inverter) circuit 1.6 US qt (1.5 L)"
+    engine: 1.8l-hybrid
+    years: { from: 2023, to: 2025 }
+    status: verified
+    sources:
+      - title: 2025 Corolla Hybrid Owner's Manual (OM12S84U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12S84U/pdf/OM12S84U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 420"
+        accessed: 2026-12-03
+        notes: Same in the 2023 (OM12T23U, p. 417) and 2024 (OM12S09U, p. 420) manuals.
+  # --- Transmission ---
+  - key: atf.type
+    value: Toyota Genuine CVT Fluid FE
+    transmission: cvt
+    status: verified
+    notes: >-
+      Reference capacity 7.9 US qt (7.5 L) with the 1.8L, 9.0 US qt (8.5 L) with the 2.0L. The
+      manual warns that other fluids can damage the transmission and leaves replacement to a
+      dealer.
+    sources:
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 556"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (OM12K77U, p. 529) and 2021 (OM02559U, p. 562) manuals.
+      - title: 2025 Corolla Owner's Manual (OM02688U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02688U/pdf/OM02688U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 390"
+        accessed: 2026-12-03
+        notes: 2.0L only, 9.0 US qt (8.5 L). Same in the 2023 and 2024 manuals.
+  - key: atf.type
+    value: Toyota Genuine ATF WS
+    transmission: ecvt
+    years: { from: 2020, to: 2022 }
+    status: verified
+    notes: Hybrid transmission, reference capacity 3.8 US qt (3.6 L). Replacement is left to a dealer.
+    sources:
+      - title: 2020 Corolla Hybrid Owner's Manual (OM12K81U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12K81U/pdf/OM12K81U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 500"
+        accessed: 2026-12-03
+      - title: 2022 Corolla Hybrid Owner's Manual (OM12R27U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12R27U/pdf/OM12R27U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 512"
+        accessed: 2026-12-03
+        notes: Same in the 2021 manual (OM12N83U, p. 528).
+  - key: atf.type
+    value: Toyota Genuine e-Transaxle fluid TE
+    transmission: ecvt
+    years: { from: 2023, to: 2025 }
+    status: verified
+    notes: >-
+      Hybrid transmission, reference capacity 3.1 US qt (3.0 L) in the 2023–2024 manuals and
+      3.2 US qt (3.0 L) in 2025. On AWD models the rear differential (rear electric motor) takes
+      the same fluid: 1.3 US qt (1.2 L) in 2023, 1.5 US qt (1.4 L) in 2024–2025.
+    sources:
+      - title: 2023 Corolla Hybrid Owner's Manual (OM12T23U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12T23U/pdf/OM12T23U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 418"
+        accessed: 2026-12-03
+      - title: 2025 Corolla Hybrid Owner's Manual (OM12S84U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12S84U/pdf/OM12S84U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, pp. 420–421"
+        accessed: 2026-12-03
+        notes: 2024 manual (OM12S09U, pp. 420–421) matches except 3.1 qt for the transmission.
+  - key: mtf.type
+    value: Toyota Genuine Manual Transmission Gear Oil LV GL-4 75W, or equivalent
+    transmission: mt
+    years: { from: 2020, to: 2022 }
+    status: verified
+    notes: >-
+      Reference capacity 2.5 US qt (2.4 L) with the 1.8L, 1.6 US qt (1.5 L) with the 2.0L. The
+      clutch uses the same fluid as the brakes.
+    sources:
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 556"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (OM12K77U, p. 529) and 2021 (OM02559U, p. 562) manuals.
+  # --- Brakes, fuel, wheels ---
+  - key: brake-fluid.type
+    value: DOT 3 (FMVSS No. 116 / SAE J1703) or DOT 4 (FMVSS No. 116 / SAE J1704)
+    status: verified
+    sources:
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications (Brakes), p. 557"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (OM12K77U, pp. 530–531) and 2021 (OM02559U, pp. 563–564) manuals.
+      - title: 2025 Corolla Owner's Manual (OM02688U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02688U/pdf/OM02688U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications (Brakes), p. 390"
+        accessed: 2026-12-03
+      - title: 2025 Corolla Hybrid Owner's Manual (OM12S84U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12S84U/pdf/OM12S84U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications (Brakes), p. 421"
+        accessed: 2026-12-03
+        notes: Same in the 2020 Corolla Hybrid manual (OM12K81U, p. 500).
+  - key: fuel.octane
+    value: 87 octane (AKI; RON 91) or higher, unleaded
+    status: verified
+    sources:
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 552"
+        accessed: 2026-12-03
+      - title: 2025 Corolla Owner's Manual (OM02688U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02688U/pdf/OM02688U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 388"
+        accessed: 2026-12-03
+      - title: 2025 Corolla Hybrid Owner's Manual (OM12S84U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12S84U/pdf/OM12S84U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 417"
+        accessed: 2026-12-03
+        notes: 87 octane in every 2020–2025 sedan and Corolla Hybrid manual.
+  - key: fuel.tank
+    value: 13.2 US gal (50.0 L)
+    engine: 1.8l-i4
+    status: verified
+    sources:
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 552"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (OM12K77U, p. 526) and 2021 (OM02559U, p. 558) manuals.
+  - key: fuel.tank
+    value: 13.2 US gal (50.0 L)
+    engine: 2.0l-i4
+    years: { from: 2020, to: 2022 }
+    status: verified
+    sources:
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 552"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (OM12K77U, p. 526) and 2021 (OM02559U, p. 558) manuals.
+  - key: fuel.tank
+    value: "12.4 US gal (47.0 L); 13.2 US gal (50.0 L) on cars with 18-inch tires"
+    engine: 2.0l-i4
+    years: { from: 2023, to: 2025 }
+    status: verified
+    sources:
+      - title: 2025 Corolla Owner's Manual (OM02688U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02688U/pdf/OM02688U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 388"
+        accessed: 2026-12-03
+        notes: Same in the 2023 (OM02695U) and 2024 (OM02684U) manuals, p. 388.
+  - key: fuel.tank
+    value: 11.4 US gal (43.0 L)
+    engine: 1.8l-hybrid
+    years: { from: 2020, to: 2022 }
+    status: verified
+    sources:
+      - title: 2020 Corolla Hybrid Owner's Manual (OM12K81U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12K81U/pdf/OM12K81U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 497"
+        accessed: 2026-12-03
+        notes: Same in the 2021 (OM12N83U, p. 525) and 2022 (OM12R27U, p. 509) manuals.
+  - key: fuel.tank
+    value: "11.4 US gal (43.0 L) 2WD; 10.6 US gal (40.0 L) AWD"
+    engine: 1.8l-hybrid
+    years: { from: 2023, to: 2025 }
+    status: verified
+    sources:
+      - title: 2025 Corolla Hybrid Owner's Manual (OM12S84U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12S84U/pdf/OM12S84U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 417"
+        accessed: 2026-12-03
+        notes: Same in the 2023 (OM12T23U, p. 415) and 2024 (OM12S09U, p. 417) manuals.
+  - key: ac.refrigerant
+    value: HFO-1234yf (R-1234yf)
+    engine: 1.8l-i4
+    years: { from: 2020, to: 2021 }
+    status: verified
+    notes: >-
+      The Tech Tip covers repairs to the "1234YF HVAC system on a gas powered (non-hybrid)"
+      vehicle and lists the 2020–2021 Corolla. It gives no charge amount; the under-hood label
+      has it.
+    sources:
+      - title: "Tech Tip T-TT-0552-19: 1234YF Compressor Oils Available on Toyota Approved Dealer Equipment Website"
+        url: https://static.nhtsa.gov/odi/tsbs/2020/MC-10177779-9999.pdf
+        publisher: Toyota Motor Sales, U.S.A. (via NHTSA)
+        type: tsb
+        locator: "Applicability and Condition, p. 1"
+        accessed: 2026-12-03
+  - key: ac.refrigerant
+    value: HFO-1234yf (R-1234yf)
+    engine: 2.0l-i4
+    years: { from: 2020, to: 2021 }
+    status: verified
+    notes: >-
+      The Tech Tip covers repairs to the "1234YF HVAC system on a gas powered (non-hybrid)"
+      vehicle and lists the 2020–2021 Corolla. It gives no charge amount; the under-hood label
+      has it.
+    sources:
+      - title: "Tech Tip T-TT-0552-19: 1234YF Compressor Oils Available on Toyota Approved Dealer Equipment Website"
+        url: https://static.nhtsa.gov/odi/tsbs/2020/MC-10177779-9999.pdf
+        publisher: Toyota Motor Sales, U.S.A. (via NHTSA)
+        type: tsb
+        locator: "Applicability and Condition, p. 1"
+        accessed: 2026-12-03
+  - key: torque.lug-nut
+    value: 76 ft-lb (103 N·m)
+    status: verified
+    sources:
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications (Tires and wheels), pp. 558–560"
+        accessed: 2026-12-03
+      - title: 2025 Corolla Owner's Manual (OM02688U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02688U/pdf/OM02688U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications (Tires and wheels), p. 391"
+        accessed: 2026-12-03
+      - title: 2025 Corolla Hybrid Owner's Manual (OM12S84U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12S84U/pdf/OM12S84U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications (Tires and wheels), pp. 422–424"
+        accessed: 2026-12-03
+        notes: 76 ft-lb for every wheel in every 2020–2025 sedan and Corolla Hybrid manual.
+  - key: spark-plug.gap
+    value: 0.032 in (0.8 mm)
+    engine: 1.8l-i4
+    status: verified
+    notes: DENSO FC16HR-Q8 iridium plugs; do not adjust the gap.
+    sources:
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications (Ignition system), p. 555"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (OM12K77U, p. 528) and 2021 (OM02559U, p. 561) manuals.
+  - key: spark-plug.gap
+    value: 0.032 in (0.8 mm)
+    engine: 2.0l-i4
+    status: verified
+    notes: DENSO FC20HR-Q8 iridium plugs; do not adjust the gap.
+    sources:
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications (Ignition system), p. 555"
+        accessed: 2026-12-03
+      - title: 2025 Corolla Owner's Manual (OM02688U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02688U/pdf/OM02688U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications (Ignition system), p. 389"
+        accessed: 2026-12-03
+        notes: Same in every 2020–2025 sedan manual.
+  - key: spark-plug.gap
+    value: 0.035 in (0.9 mm)
+    engine: 1.8l-hybrid
+    status: verified
+    notes: DENSO FC16HR-CY9 iridium plugs; do not adjust the gap.
+    sources:
+      - title: 2023 Corolla Hybrid Owner's Manual (OM12T23U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12T23U/pdf/OM12T23U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications (Ignition system), p. 418"
+        accessed: 2026-12-03
+        notes: Same in every 2020–2025 Corolla Hybrid manual (2020 OM12K81U, p. 499).
+  - key: tire.pressure
+    value: "Cold, front/rear: 195/65R15 91S 38/36 psi (260/250 kPa); 205/55R16 91H 35/33 psi (240/230 kPa); 225/40R18 33/30 psi (230/210 kPa). Compact spare, where fitted, 60 psi (420 kPa)."
+    years: { from: 2020, to: 2022 }
+    status: verified
+    notes: >-
+      Applies to the sedan and Corolla Hybrid. The 2020 manuals also list 205/55R16 91V (sedan)
+      and 195/65R15 91H (Hybrid) tires at 32 psi (220 kPa) front and rear. The 2020–2022 Hybrid
+      manuals list 15-inch tires only. Cars without a spare carry a tire repair kit. The placard
+      on the driver's door jamb is the reference for your car.
+    sources:
+      - title: 2022 Corolla Owner's Manual (OM02617U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications (Tires and wheels), pp. 558–560"
+        accessed: 2026-12-03
+        notes: Same in the 2021 manual (OM02559U, pp. 564–566).
+      - title: 2020 Corolla Owner's Manual (OM12K77U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM12K77U/OM12K77U.pdf
+        publisher: Toyota Canada
+        type: owners-manual
+        locator: "9-1. Specifications (Tires and wheels), pp. 531–533"
+        accessed: 2026-12-03
+      - title: 2020 Corolla Hybrid Owner's Manual (OM12K81U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12K81U/pdf/OM12K81U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications (Tires and wheels), pp. 501–502"
+        accessed: 2026-12-03
+        notes: 195/65R15 91S at 38/36 psi also in the 2021 (OM12N83U, p. 529) and 2022 (OM12R27U, p. 513) manuals.
+  - key: tire.pressure
+    value: "Cold, front/rear: 195/65R15 91S 33/30 psi (230/210 kPa); 205/55R16 91H 35/33 psi (240/230 kPa); 225/40R18 33/30 psi (230/210 kPa). Compact spare, where fitted, 60 psi (420 kPa)."
+    engine: 2.0l-i4
+    years: { from: 2023, to: 2025 }
+    status: verified
+    notes: >-
+      The 15-inch pressures dropped from 38/36 psi in the 2020–2022 manuals. The placard on the
+      driver's door jamb is the reference for your car.
+    sources:
+      - title: 2025 Corolla Owner's Manual (OM02688U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02688U/pdf/OM02688U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications (Tires and wheels), p. 391"
+        accessed: 2026-12-03
+        notes: Same in the 2023 (OM02695U) and 2024 (OM02684U) manuals, pp. 391–392.
+  - key: tire.pressure
+    value: "Cold, front/rear: 195/65R15 91S 38/36 psi (260/250 kPa); 205/55R16 91H 35/33 psi (240/230 kPa); 225/40R18 88V 33/30 psi (230/210 kPa). Compact spare, where fitted, 60 psi (420 kPa)."
+    engine: 1.8l-hybrid
+    years: { from: 2023, to: 2025 }
+    status: verified
+    notes: The placard on the driver's door jamb is the reference for your car.
+    sources:
+      - title: 2025 Corolla Hybrid Owner's Manual (OM12S84U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12S84U/pdf/OM12S84U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications (Tires and wheels), pp. 422–424"
+        accessed: 2026-12-03
+        notes: Same in the 2023 (OM12T23U, p. 420) and 2024 (OM12S09U, pp. 422–424) manuals.
+  - key: wheel.bolt-pattern
+    value: 5 × 100 mm
+    status: unverified
+    sources:
+      - title: Toyota Corolla Wheel Bolt Pattern
+        url: https://cararac.com/bolts_sizes/toyota/corolla.html
+        publisher: cararac.com
+        type: other
+        locator: Corolla XII (E210) rows
+        accessed: 2026-12-03
+        notes: Fitment table; the same page lists 5 × 114.3 for the Corolla Altis sold elsewhere. Not in the owner's manual.
+  - key: wheel.lug-thread
+    value: M12 × 1.5
+    status: unverified
+    sources:
+      - title: Toyota Corolla Wheel Bolt Pattern
+        url: https://cararac.com/bolts_sizes/toyota/corolla.html
+        publisher: cararac.com
+        type: other
+        locator: Corolla XII (E210) rows
+        accessed: 2026-12-03
+known_issues:
+  - title: Rear seat belt locking mechanism may not lock, 2020 (recall)
+    years: { from: 2020, to: 2020 }
+    summary: >-
+      On some 2020 Corolla and Corolla Hybrid cars, the webbing-sensor locking mechanism of the
+      rear seat belts may not lock as intended, so the belt may not restrain an occupant in a
+      crash with multiple impacts. Dealers check the belt production dates and replace
+      assemblies as needed, free of charge (NHTSA campaign 19V877000; Toyota 19TB22/19TA22).
+    status: verified
+    sources:
+      - title: NHTSA recall 19V877000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=corolla&modelYear=2020
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 19V877000, received 2019-12-11"
+        accessed: 2026-12-03
+  - title: Brake booster pump may fail, 2020 Corolla Hybrid (recall)
+    years: { from: 2020, to: 2020 }
+    engines: [1.8l-hybrid]
+    summary: >-
+      The brake booster pump may fail, switching off vehicle stability control and causing a
+      loss of brake assist. Dealers inspect the pump and replace it if necessary, free of charge
+      (NHTSA campaign 19V544000; Toyota K1L/K0L).
+    status: verified
+    sources:
+      - title: NHTSA recall 19V544000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=corolla%20hybrid&modelYear=2020
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 19V544000, received 2019-07-24"
+        accessed: 2026-12-03
+  - title: Low-pressure fuel pump may fail and stall the engine, 2020 (recall)
+    years: { from: 2020, to: 2020 }
+    summary: >-
+      The low-pressure fuel pump inside the tank may fail, and the engine can stall while
+      driving. Dealers replace the fuel pump assembly with an improved one, free of charge (NHTSA
+      campaign 20V682000; Toyota 20TA02). NHTSA lists the 2020 Corolla, not the Corolla Hybrid.
+    status: verified
+    sources:
+      - title: NHTSA recall 20V682000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=corolla&modelYear=2020
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 20V682000, received 2020-11-04"
+        accessed: 2026-12-03
+  - title: Occupant classification sensor may short and stop the passenger air bag, 2020–2021 (recall)
+    years: { from: 2020, to: 2021 }
+    summary: >-
+      A short circuit may develop in the front passenger seat's occupant classification sensor,
+      which can stop the front passenger air bag from deploying. Dealers inspect the sensor and
+      replace it as needed, free of charge (NHTSA campaign 23V865000; Toyota 23TB15/23TA15).
+      NHTSA lists the 2020–2021 Corolla, not the Corolla Hybrid.
+    status: verified
+    sources:
+      - title: NHTSA recall 23V865000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=corolla&modelYear=2021
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 23V865000, received 2023-12-20"
+        accessed: 2026-12-03
+  - title: Steering column spiral cable may disconnect the driver's air bag, 2023 (recall)
+    years: { from: 2023, to: 2023 }
+    summary: >-
+      A weld inside the steering column's spiral cable may separate and deactivate the driver's
+      air bag. Dealers inspect the spiral cable and replace it as needed, free of charge (NHTSA
+      campaign 23V480000; Toyota 23TA08). Cars that may have been repaired incorrectly under that
+      recall were recalled again (25V040000; Toyota 25TA02).
+    status: verified
+    sources:
+      - title: NHTSA recall 23V480000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=corolla&modelYear=2023
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 23V480000, received 2023-07-12"
+        accessed: 2026-12-03
+      - title: NHTSA recall 25V040000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=corolla&modelYear=2023
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 25V040000, received 2025-01-29"
+        accessed: 2026-12-03
+  - title: Steering intermediate shaft may crack and detach, 2023–2024 (recall)
+    years: { from: 2023, to: 2024 }
+    summary: >-
+      Cracks formed in manufacture may let the steering intermediate shaft fracture and detach
+      from the steering column, causing a loss of steering control. Dealers replace the
+      intermediate shaft free of charge (NHTSA campaign 24V878000; Toyota 24TB13/24TA13). Covers
+      the Corolla and Corolla Hybrid.
+    status: verified
+    sources:
+      - title: NHTSA recall 24V878000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=corolla&modelYear=2024
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 24V878000, received 2024-11-21"
+        accessed: 2026-12-03
+  - title: Brake assist may drop out when turning, 2023–2025 Corolla Hybrid (recall)
+    years: { from: 2023, to: 2025 }
+    engines: [1.8l-hybrid]
+    summary: >-
+      A software error in the skid control computer may cause a loss of power brake assist when
+      turning a corner, lengthening stopping distances. Dealers update the skid control ECU
+      software free of charge (NHTSA campaign 24V708000; Toyota 24TA11).
+    status: verified
+    sources:
+      - title: NHTSA recall 24V708000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=corolla%20hybrid&modelYear=2024
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 24V708000, received 2024-09-20"
+        accessed: 2026-12-03

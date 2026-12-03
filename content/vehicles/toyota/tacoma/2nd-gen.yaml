@@ -1,0 +1,512 @@
+# Fluids, capacities, fuel, spark plug gap, tire pressures and lug nut torque: verified
+# against Toyota's Tacoma owner's manuals for 2005, 2006, 2008, 2010, 2011, 2012, 2014 and
+# 2015 (2007, 2009 and 2013 not checked). The 2005–2008 manuals were read at
+# assets.sipb.toyota.com, where each page header prints the model year. The 2010–2015
+# manuals were read at toyota.ca, where the year is on the cover or in the page footer
+# (e.g. "TACOMA_U_12MY"); the copies at assets.sipb.toyota.com lack both.
+# A/C refrigerant: verified against Toyota's technical instructions for the frame programs
+# (filed with NHTSA). Drain plug and caliper torques are `unverified` (secondary sources).
+make: Toyota
+model: Tacoma
+generation: 2nd-gen
+generation_name: 2nd generation
+years: { from: 2005, to: 2015 }
+body_styles: [Regular Cab, Access Cab, Double Cab short bed, Double Cab long bed]
+nhtsa: { make: TOYOTA, model: Tacoma }
+engines:
+  - id: 2.7l-i4
+    name: 2.7L I4
+    code: 2TR-FE
+    displacement_l: 2.7
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+  - id: 4.0l-v6
+    name: 4.0L V6
+    code: 1GR-FE
+    displacement_l: 4.0
+    cylinders: 6
+    aspiration: naturally-aspirated
+    fuel: gasoline
+transmissions:
+  - id: 5mt
+    name: 5-speed manual
+    type: manual
+  - id: 6mt
+    name: 6-speed manual
+    type: manual
+  - id: 4at
+    name: 4-speed automatic
+    type: automatic
+  - id: 5at
+    name: 5-speed automatic
+    type: automatic
+specs:
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 2.7l-i4
+    years: { from: 2005, to: 2006 }
+    notes: >-
+      10W-30 is allowed if 5W-30 is unavailable; switch back to 5W-30 at the next change.
+      The 2007 manual was not checked; from 2008 the 2.7L calls for 5W-20 or 0W-20.
+    status: verified
+    sources:
+      - title: 2005 Tacoma Owner's Manual (OM35862U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM35862U/pdf/OM35862U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Service specifications (engine lubrication), p. 383"
+        accessed: 2026-12-03
+        notes: Edition for trucks built from March 2005, as printed in the page headers.
+      - title: 2006 Tacoma Owner's Manual (OM35871U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM35858U/pdf/OM35858U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Service specifications (engine lubrication), p. 396"
+        accessed: 2026-12-03
+        notes: Served under OM35858U; the pages read "2006 TACOMA from Jan. '06 Prod. (OM35871U)".
+  - key: oil.viscosity
+    value: SAE 5W-20 or 0W-20 (0W-20 preferred)
+    engine: 2.7l-i4
+    years: { from: 2008, to: 2010 }
+    notes: Same wording in the 2008 and 2010 manuals; the 2009 manual was not checked.
+    status: verified
+    sources:
+      - title: 2008 Tacoma Owner's Manual (OM35898U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM35898U/pdf/OM35898U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Service specifications (engine lubrication), p. 406"
+        accessed: 2026-12-03
+        notes: Edition for trucks built from April 2008, as printed in the page headers.
+      - title: 2010 Tacoma Owner's Manual (OM35A51U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A51U/OM35A51U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 476"
+        accessed: 2026-12-03
+        notes: Model year from the cover.
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 2.7l-i4
+    years: { from: 2011, to: 2015 }
+    notes: >-
+      5W-20 is allowed if 0W-20 is unavailable; switch back to 0W-20 at the next change.
+      Checked in the 2011, 2012, 2014 and 2015 manuals; 2013 not checked.
+    status: verified
+    sources:
+      - title: 2012 Tacoma Owner's Manual (OM35A48U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A48U/OM35A48U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 557"
+        accessed: 2026-12-03
+        notes: Same in the 2011 manual (OM35A34U, p. 492) and the 2014 manual (OM35A38U, p. 535).
+      - title: 2015 Tacoma Owner's Manual (OM04009U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04009U/OM04009U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 525"
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 4.0l-v6
+    notes: 10W-30 is allowed if 5W-30 is unavailable; switch back to 5W-30 at the next change.
+    status: verified
+    sources:
+      - title: 2012 Tacoma Owner's Manual (OM35A48U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A48U/OM35A48U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 558"
+        accessed: 2026-12-03
+        notes: Same in the 2005, 2006, 2008, 2010, 2011, 2014 and 2015 manuals.
+      - title: 2005 Tacoma Owner's Manual (OM35862U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM35862U/pdf/OM35862U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Service specifications (engine lubrication), p. 383"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 6.1 US qt (5.8 L)
+    engine: 2.7l-i4
+    notes: >-
+      With filter. 5.4 US qt (5.1 L) without filter. Toyota calls it a reference quantity;
+      finish by checking the dipstick.
+    status: verified
+    sources:
+      - title: 2012 Tacoma Owner's Manual (OM35A48U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A48U/OM35A48U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 556"
+        accessed: 2026-12-03
+        notes: Same in the 2005, 2006, 2008, 2010, 2011, 2014 and 2015 manuals.
+      - title: 2005 Tacoma Owner's Manual (OM35862U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM35862U/pdf/OM35862U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Service specifications (engine lubrication), p. 383"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 5.5 US qt (5.2 L) on 4WD and PreRunner; 4.8 US qt (4.5 L) on other 2WD trucks
+    engine: 4.0l-v6
+    notes: >-
+      With filter. Without filter: 5.2 US qt (4.9 L) on 4WD and PreRunner, 4.4 US qt (4.2 L)
+      on other 2WD trucks. Reference quantities; finish by checking the dipstick.
+    status: verified
+    sources:
+      - title: 2012 Tacoma Owner's Manual (OM35A48U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A48U/OM35A48U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 556"
+        accessed: 2026-12-03
+        notes: Same in the 2005, 2006, 2008, 2010, 2011, 2014 and 2015 manuals.
+      - title: 2005 Tacoma Owner's Manual (OM35862U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM35862U/pdf/OM35862U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Service specifications (engine lubrication), p. 383"
+        accessed: 2026-12-03
+  - key: oil.spec
+    value: ILSAC multigrade engine oil (ILSAC GF-5 in the 2014 and 2015 manuals)
+    notes: The 2005 manual also allows API SL "Energy-Conserving" oil.
+    status: verified
+    sources:
+      - title: 2014 Tacoma Owner's Manual (OM35A38U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A38U/OM35A38U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 535"
+        accessed: 2026-12-03
+        notes: Model year from the page footer (TACOMA_U_14MY). The 2015 manual (p. 525) also says GF-5.
+      - title: 2005 Tacoma Owner's Manual (OM35862U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM35862U/pdf/OM35862U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Service specifications (engine lubrication), p. 383"
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: >-
+      Toyota Super Long Life Coolant (pre-mixed 50/50 in the U.S., 55/45 in Canada), or a similar
+      ethylene-glycol, non-silicate, non-amine, non-nitrite, non-borate coolant with long-life
+      hybrid organic acid technology
+    notes: Do not use plain water alone.
+    status: verified
+    sources:
+      - title: 2012 Tacoma Owner's Manual (OM35A48U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A48U/OM35A48U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 559; coolant mixture, p. 443"
+        accessed: 2026-12-03
+        notes: The coolant type is the same in every 2005–2015 manual checked.
+  - key: coolant.capacity
+    value: 9.1 US qt (8.6 L) with an automatic; 9.2 US qt (8.7 L) with a manual
+    engine: 2.7l-i4
+    notes: The 2005–2008 manuals give the same litres but print the manual-transmission figure as 9.1 qt.
+    status: verified
+    sources:
+      - title: 2012 Tacoma Owner's Manual (OM35A48U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A48U/OM35A48U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 559"
+        accessed: 2026-12-03
+        notes: Same in the 2010, 2011, 2014 and 2015 manuals.
+      - title: 2005 Tacoma Owner's Manual (OM35862U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM35862U/pdf/OM35862U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Service specifications (cooling system), p. 384"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 10.1 US qt (9.6 L) with an automatic; 10.3 US qt (9.7 L) with a manual
+    engine: 4.0l-v6
+    status: verified
+    sources:
+      - title: 2012 Tacoma Owner's Manual (OM35A48U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A48U/OM35A48U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 559"
+        accessed: 2026-12-03
+        notes: Same in the 2005, 2006, 2008, 2010, 2011, 2014 and 2015 manuals.
+  - key: atf.type
+    value: Toyota Genuine ATF Type T-IV
+    transmission: 4at
+    notes: The 2005–2008 manuals add that ATF JWS3309 or NWS6500 meets the spec.
+    status: verified
+    sources:
+      - title: 2012 Tacoma Owner's Manual (OM35A48U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A48U/OM35A48U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 561"
+        accessed: 2026-12-03
+        notes: Same in every 2005–2015 manual checked.
+      - title: 2005 Tacoma Owner's Manual (OM35862U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM35862U/pdf/OM35862U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Service specifications (automatic transmission, 4-speed), p. 384"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Toyota Genuine ATF WS
+    transmission: 5at
+    notes: The 2005–2008 manuals add that ATF JWS3324 or NWS9638 meets the spec.
+    status: verified
+    sources:
+      - title: 2012 Tacoma Owner's Manual (OM35A48U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A48U/OM35A48U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 561"
+        accessed: 2026-12-03
+        notes: Same in every 2005–2015 manual checked.
+      - title: 2005 Tacoma Owner's Manual (OM35862U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM35862U/pdf/OM35862U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Service specifications (automatic transmission, 5-speed), p. 385"
+        accessed: 2026-12-03
+  - key: mtf.type
+    value: Gear oil API GL-4 or GL-5, SAE 75W-90
+    years: { from: 2005, to: 2012 }
+    notes: Same in the 2005, 2006, 2008, 2010, 2011 and 2012 manuals; 2007 and 2009 not checked.
+    status: verified
+    sources:
+      - title: 2012 Tacoma Owner's Manual (OM35A48U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A48U/OM35A48U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 562"
+        accessed: 2026-12-03
+      - title: 2005 Tacoma Owner's Manual (OM35862U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM35862U/pdf/OM35862U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Service specifications (manual transmission), p. 384"
+        accessed: 2026-12-03
+  - key: mtf.type
+    value: Gear oil API GL-4, SAE 75W-90
+    years: { from: 2014, to: 2014 }
+    notes: The 2013 manual was not checked.
+    status: verified
+    sources:
+      - title: 2014 Tacoma Owner's Manual (OM35A38U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A38U/OM35A38U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 540"
+        accessed: 2026-12-03
+  - key: mtf.type
+    value: Gear oil API GL-3 (GL-4), SAE 75W-90
+    years: { from: 2015, to: 2015 }
+    status: verified
+    sources:
+      - title: 2015 Tacoma Owner's Manual (OM04009U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04009U/OM04009U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 530"
+        accessed: 2026-12-03
+        notes: Same in the other 2015 edition, OM04001U.
+  - key: brake-fluid.type
+    value: DOT 3 (FMVSS No. 116 / SAE J1703)
+    notes: Manual-transmission trucks use the same fluid in the clutch system.
+    status: verified
+    sources:
+      - title: 2012 Tacoma Owner's Manual (OM35A48U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A48U/OM35A48U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, brakes p. 563, clutch p. 562"
+        accessed: 2026-12-03
+        notes: Same in every 2005–2015 manual checked.
+      - title: 2005 Tacoma Owner's Manual (OM35862U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM35862U/pdf/OM35862U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Service specifications (brakes), p. 386"
+        accessed: 2026-12-03
+  - key: fuel.octane
+    value: 87 octane (AKI) or higher, unleaded
+    notes: >-
+      The 2005 and 2006 manuals add, for the 4.0L V6, that premium (91 AKI or higher) gives
+      better performance. The 2008 and later manuals checked give 87 for both engines.
+    status: verified
+    sources:
+      - title: 2012 Tacoma Owner's Manual (OM35A48U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A48U/OM35A48U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 555"
+        accessed: 2026-12-03
+        notes: Same in the 2008, 2010, 2011, 2014 and 2015 manuals.
+      - title: 2005 Tacoma Owner's Manual (OM35862U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM35862U/pdf/OM35862U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Fuel, p. 382"
+        accessed: 2026-12-03
+  - key: fuel.tank
+    value: 21.1 US gal (80 L)
+    status: verified
+    sources:
+      - title: 2012 Tacoma Owner's Manual (OM35A48U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A48U/OM35A48U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 555"
+        accessed: 2026-12-03
+        notes: Same in every 2005–2015 manual checked.
+  - key: ac.refrigerant
+    value: R-134a
+    notes: The owner's manuals don't name it; Toyota's frame-replacement instructions list R134a for these trucks.
+    status: verified
+    sources:
+      - title: "Technical Instructions for Warranty Enhancement Program ZH6: Certain 2005 through 2010 Model Year Tacoma, Frame Replacement (updated 3-1-2018)"
+        url: https://static.nhtsa.gov/odi/tsbs/2018/MC-10133630-9999.pdf
+        publisher: Toyota Motor Sales, U.S.A. (filed with NHTSA)
+        type: tsb
+        locator: "II. Preparation, A. Tools & equipment (PDF page 3)"
+        accessed: 2026-12-03
+      - title: "Technical Instructions for Customer Support Program ZKA: Certain 2011 through 2015 Model Year Tacoma, Coverage for Vehicle Frame Corrosion Perforation"
+        url: https://static.nhtsa.gov/odi/tsbs/2019/MC-10169430-9999.pdf
+        publisher: Toyota Motor Sales, U.S.A. (filed with NHTSA)
+        type: tsb
+        locator: "Preparation, A. Tools & equipment, p. 3"
+        accessed: 2026-12-03
+  - key: torque.lug-nut
+    value: 83 ft-lb (113 N·m)
+    notes: The 2005–2010 manuals give the same 113 N·m but print it as 85 ft·lbf; 83 ft·lbf from the 2011 manual on.
+    status: verified
+    sources:
+      - title: 2012 Tacoma Owner's Manual (OM35A48U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A48U/OM35A48U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, tires and wheels, pp. 564–567"
+        accessed: 2026-12-03
+        notes: Same in the 2011, 2014 and 2015 manuals.
+      - title: 2005 Tacoma Owner's Manual (OM35862U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM35862U/pdf/OM35862U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Tires, p. 387"
+        accessed: 2026-12-03
+  - key: torque.caliper-bracket-front
+    value: 91 ft-lb (about 123 N·m)
+    notes: >-
+      Front caliper mounting bolts for a fixed caliper, as quoted from the Haynes manual. The
+      same Haynes list gives 80 ft-lb for the mounting bracket bolts and 27 ft-lb for the caliper
+      bolts of a floating caliper; the posts don't say which trucks have which caliper.
+    status: unverified
+    sources:
+      - title: caliper bolt torque
+        url: https://tacomaworld.com/threads/caliper-bolt-torque.483956
+        publisher: TacomaWorld forum
+        type: forum
+        locator: "post #7 (2008 PreRunner I4, quoting the Haynes manual)"
+        accessed: 2026-12-03
+      - title: Torque on this brake caliper bolt?
+        url: https://www.tacomaworld.com/posts/10660415
+        publisher: TacomaWorld forum
+        type: forum
+        locator: "post #4 (2011 Access Cab, quoting the Haynes manual)"
+        accessed: 2026-12-03
+  - key: tire.pressure
+    value: 29–35 psi cold, depending on tire size (see notes and the tire and loading information label)
+    notes: >-
+      2010–2015 manuals, front/rear: P215/70R15 30/33 psi; P245/75R16 30/30; P265/70R16 29/32;
+      P265/65R17 29/29; P255/45R18 35/35; P265/60R18 29/29 (2012–2015). The 2005 and 2008
+      manuals list P215/70R15 at 29/32 psi and P245/75R16 at 29/29; the other sizes match.
+    status: verified
+    sources:
+      - title: 2012 Tacoma Owner's Manual (OM35A48U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A48U/OM35A48U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, tires and wheels, pp. 564–567"
+        accessed: 2026-12-03
+        notes: Same in the 2010, 2011, 2014 and 2015 manuals.
+      - title: 2005 Tacoma Owner's Manual (OM35862U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM35862U/pdf/OM35862U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Tires, p. 387"
+        accessed: 2026-12-03
+  - key: spark-plug.gap
+    value: 0.043 in (1.1 mm)
+    notes: >-
+      Both engines. 2.7L: DENSO SK20HR11 (SK20HR-A11 in the 2014 and 2015 manuals) or NGK
+      ILFR6C11, iridium-tipped; don't adjust the gap. 4.0L: DENSO K20HR-U11 or NGK LFR6C11.
+    status: verified
+    sources:
+      - title: 2012 Tacoma Owner's Manual (OM35A48U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM35A48U/OM35A48U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 559"
+        accessed: 2026-12-03
+        notes: Same gap in every 2005–2015 manual checked.
+      - title: 2005 Tacoma Owner's Manual (OM35862U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM35862U/pdf/OM35862U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Service specifications (engine), p. 383"
+        accessed: 2026-12-03
+known_issues:
+  - title: Frame corrosion perforation (frame inspection and replacement programs)
+    years: { from: 2005, to: 2015 }
+    summary: >-
+      Toyota ran frame programs for these trucks: Warranty Enhancement Program ZH6 (with LSC
+      H0F) for 2005–2010 and Customer Support Program ZKA for 2011–2015. The ZKA instructions
+      cite reports of more-than-normal frame corrosion on Tacomas driven in cold-climate states
+      with heavy road-salt use. Dealers inspect the frame; perforation of 10 mm or more in the
+      marked areas can lead to frame replacement. Ask a Toyota dealer whether your VIN is or was
+      covered.
+    status: verified
+    sources:
+      - title: "Technical Instructions for Warranty Enhancement Program ZH6: Certain 2005 through 2010 Model Year Tacoma, Frame Replacement (updated 3-1-2018)"
+        url: https://static.nhtsa.gov/odi/tsbs/2018/MC-10133630-9999.pdf
+        publisher: Toyota Motor Sales, U.S.A. (filed with NHTSA)
+        type: tsb
+        locator: "I. Operation flowchart, p. 1"
+        accessed: 2026-12-03
+      - title: "Technical Instructions for Customer Support Program ZKA: Certain 2011 through 2015 Model Year Tacoma, Coverage for Vehicle Frame Corrosion Perforation"
+        url: https://static.nhtsa.gov/odi/tsbs/2019/MC-10169430-9999.pdf
+        publisher: Toyota Motor Sales, U.S.A. (filed with NHTSA)
+        type: tsb
+        locator: "Operation flowchart and Background, pp. 1–2"
+        accessed: 2026-12-03
+  - title: Rear leaf spring may break and puncture the fuel tank (recall)
+    years: { from: 2005, to: 2011 }
+    summary: >-
+      NHTSA campaign 14V604000 covers certain PreRunner and 4x4 trucks: a rear leaf may fracture
+      from stress or corrosion, move out of place and puncture the fuel tank. Dealers install
+      new rear leaf spring assemblies. Check your VIN for open recalls.
+    status: verified
+    sources:
+      - title: NHTSA recalls for the 2010 Toyota Tacoma (campaign 14V604000)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=tacoma&modelYear=2010
+        publisher: NHTSA
+        type: recall
+        locator: Campaign 14V604000
+        accessed: 2026-12-03
+  - title: Driver airbag clockspring may be damaged (recall)
+    years: { from: 2005, to: 2009 }
+    summary: >-
+      NHTSA campaign 12V092000: steering-wheel vibration can damage the spiral cable
+      (clockspring) that feeds the driver's airbag, lighting the airbag warning lamp and possibly
+      disabling the airbag. Dealers replace the spiral cable. Check your VIN for open recalls.
+    status: verified
+    sources:
+      - title: NHTSA recalls for the 2005 Toyota Tacoma (campaign 12V092000)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=tacoma&modelYear=2005
+        publisher: NHTSA
+        type: recall
+        locator: Campaign 12V092000
+        accessed: 2026-12-03

@@ -1,0 +1,436 @@
+# Fluids, capacities, fuel, tire pressures, spark plug gap and lug nut torque: verified
+# against every North American XA40 owner's manual found, PDFs from assets.sipb.toyota.com
+# (OM0R001U and OM0R005U from toyota.ca). Gas: 2013 OM42809U, 2014 OM42869U and OM42A04U,
+# 2015 OM42A17U and OM42A78U, 2016 OM0R001U, 2017 OM0R005U, 2018 OM0R012U. Hybrid: 2016
+# OM42A56U, 2017 OM42B03U, 2018 OM42B81U. The sipb PDFs don't print a model year: years
+# were read from the covers of Toyota Canada's copies of the same publications (toyota.ca);
+# OM0R001U has no cover and is 2016 by elimination (its pages are dated August 2015).
+# Drain plug, caliper torques and wheel fitment are `unverified` (secondary sources) until
+# someone attaches service information.
+make: Toyota
+model: RAV4
+generation: XA40
+generation_name: 4th generation (XA40)
+years: { from: 2013, to: 2018 }
+body_styles: [SUV]
+markets: [US, Canada]
+nhtsa: { make: TOYOTA, model: RAV4 }
+engines:
+  - id: 2.5l-i4
+    name: 2.5L I4
+    code: 2AR-FE
+    displacement_l: 2.5
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+  - id: 2.5l-hybrid
+    name: 2.5L I4 Hybrid
+    code: 2AR-FXE
+    displacement_l: 2.5
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: hybrid
+    years: { from: 2016, to: 2018 }
+transmissions:
+  - id: 6at
+    name: 6-speed automatic
+    type: automatic
+  - id: ecvt
+    name: Hybrid eCVT
+    type: ecvt
+specs:
+  - key: oil.viscosity
+    value: SAE 0W-20
+    notes: >-
+      Gas and hybrid. 5W-20 is allowed if 0W-20 is unavailable; switch back to 0W-20 at the
+      next oil change.
+    status: verified
+    sources:
+      - title: 2013 RAV4 Owner's Manual (OM42809U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42809U/pdf/OM42809U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Lubrication system, pp. 555–556"
+        accessed: 2026-12-03
+        notes: Same in all eight gas manuals 2013–2018.
+      - title: 2017 RAV4 Hybrid Owner's Manual (OM42B03U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42B03U/pdf/OM42B03U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 609"
+        accessed: 2026-12-03
+        notes: Same in the 2016 (OM42A56U, p. 597) and 2018 (OM42B81U, p. 613) manuals.
+  - key: oil.spec
+    value: ILSAC GF-5 multigrade engine oil
+    notes: Gas and hybrid. Toyota names "Toyota Genuine Motor Oil" or an equivalent meeting this grade.
+    status: verified
+    sources:
+      - title: 2013 RAV4 Owner's Manual (OM42809U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42809U/pdf/OM42809U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Lubrication system, p. 555"
+        accessed: 2026-12-03
+        notes: Same in all eight gas manuals 2013–2018.
+      - title: 2017 RAV4 Hybrid Owner's Manual (OM42B03U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42B03U/pdf/OM42B03U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 609"
+        accessed: 2026-12-03
+        notes: Same in the 2016 (OM42A56U) and 2018 (OM42B81U) manuals.
+  - key: oil.capacity
+    value: 4.6 US qt (4.4 L)
+    engine: 2.5l-i4
+    notes: With filter. 4.2 US qt (4.0 L) without filter. Toyota calls it a reference quantity; finish by checking the dipstick.
+    status: verified
+    sources:
+      - title: 2013 RAV4 Owner's Manual (OM42809U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42809U/pdf/OM42809U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Lubrication system, p. 555"
+        accessed: 2026-12-03
+        notes: Same in all eight gas manuals 2013–2018.
+      - title: 2018 RAV4 Owner's Manual (OM0R012U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R012U/pdf/OM0R012U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 675"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 4.6 US qt (4.4 L)
+    engine: 2.5l-hybrid
+    notes: With filter. 4.2 US qt (4.0 L) without filter. Reference quantity; check the dipstick.
+    status: verified
+    sources:
+      - title: 2017 RAV4 Hybrid Owner's Manual (OM42B03U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42B03U/pdf/OM42B03U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 609"
+        accessed: 2026-12-03
+        notes: Same in the 2016 (OM42A56U, p. 597) and 2018 (OM42B81U, p. 613) manuals.
+  - key: coolant.type
+    value: Toyota Super Long Life Coolant (pre-mixed 50/50 in the U.S., 55/45 in Canada)
+    notes: >-
+      Or a similar ethylene glycol-based non-silicate, non-amine, non-nitrite, non-borate
+      coolant with long-life hybrid organic acid technology. Do not use plain water alone.
+    status: verified
+    sources:
+      - title: 2013 RAV4 Owner's Manual (OM42809U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42809U/pdf/OM42809U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Cooling system, p. 557; Coolant selection, p. 434"
+        accessed: 2026-12-03
+        notes: Same in all eight gas manuals 2013–2018.
+      - title: 2017 RAV4 Hybrid Owner's Manual (OM42B03U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42B03U/pdf/OM42B03U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Cooling system, p. 610"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 7.2 US qt (6.8 L)
+    engine: 2.5l-i4
+    years: { from: 2013, to: 2017 }
+    status: verified
+    sources:
+      - title: 2013 RAV4 Owner's Manual (OM42809U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42809U/pdf/OM42809U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Cooling system, p. 557"
+        accessed: 2026-12-03
+        notes: Same in the 2014 (OM42869U, OM42A04U) and 2015 (OM42A17U, OM42A78U) manuals.
+      - title: 2017 RAV4 Owner's Manual (OM0R005U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM0R005U/OM0R005U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "9-1. Specifications, Cooling system, p. 672"
+        accessed: 2026-12-03
+        notes: Same in the 2016 manual (OM0R001U), p. 674.
+  - key: coolant.capacity
+    value: 7.2 US qt (6.8 L) without towing package; 7.0 US qt (6.6 L) with towing package
+    engine: 2.5l-i4
+    years: { from: 2018, to: 2018 }
+    notes: Only the 2018 manual splits the capacity by towing package; 2013–2017 list 7.2 US qt for all.
+    status: verified
+    sources:
+      - title: 2018 RAV4 Owner's Manual (OM0R012U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R012U/pdf/OM0R012U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Cooling system, p. 676"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: "Engine: 7.9 US qt (7.5 L); power control unit: 1.6 US qt (1.5 L)"
+    engine: 2.5l-hybrid
+    status: verified
+    sources:
+      - title: 2017 RAV4 Hybrid Owner's Manual (OM42B03U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42B03U/pdf/OM42B03U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Cooling system, p. 610"
+        accessed: 2026-12-03
+        notes: Same in the 2016 (OM42A56U, p. 598) and 2018 (OM42B81U, p. 614) manuals.
+  - key: atf.type
+    value: Toyota Genuine ATF WS
+    transmission: 6at
+    notes: >-
+      Reference fluid capacity 6.9 US qt (6.5 L). The manual warns that other fluids can
+      damage the transmission and leaves replacement to a dealer.
+    status: verified
+    sources:
+      - title: 2013 RAV4 Owner's Manual (OM42809U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42809U/pdf/OM42809U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Automatic transmission, p. 559"
+        accessed: 2026-12-03
+        notes: Same in all eight gas manuals 2013–2018 (OM0R012U, p. 677).
+  - key: atf.type
+    value: Toyota Genuine ATF WS
+    transmission: ecvt
+    notes: "Hybrid transaxle, reference capacities: front 4.0 US qt (3.8 L), rear 1.9 US qt (1.8 L)."
+    status: verified
+    sources:
+      - title: 2017 RAV4 Hybrid Owner's Manual (OM42B03U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42B03U/pdf/OM42B03U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Hybrid transaxle, p. 611"
+        accessed: 2026-12-03
+        notes: Same in the 2016 (OM42A56U, p. 599) and 2018 (OM42B81U, p. 615) manuals.
+  - key: brake-fluid.type
+    value: DOT 3 (FMVSS No. 116 / SAE J1703)
+    status: verified
+    sources:
+      - title: 2013 RAV4 Owner's Manual (OM42809U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42809U/pdf/OM42809U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Brakes, p. 560; Brake fluid, p. 436"
+        accessed: 2026-12-03
+        notes: Same in all eight gas manuals 2013–2018 (OM0R012U, p. 678).
+      - title: 2017 RAV4 Hybrid Owner's Manual (OM42B03U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42B03U/pdf/OM42B03U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Brakes, p. 612"
+        accessed: 2026-12-03
+  - key: fuel.octane
+    value: 87 octane (AKI; Research Octane Number 91) or higher, unleaded
+    notes: Gas and hybrid.
+    status: verified
+    sources:
+      - title: 2013 RAV4 Owner's Manual (OM42809U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42809U/pdf/OM42809U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Fuel, p. 554"
+        accessed: 2026-12-03
+        notes: Same in all eight gas manuals 2013–2018 (OM0R012U, p. 674).
+      - title: 2017 RAV4 Hybrid Owner's Manual (OM42B03U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42B03U/pdf/OM42B03U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Fuel, p. 608"
+        accessed: 2026-12-03
+  - key: fuel.tank
+    value: 15.9 US gal (60 L)
+    engine: 2.5l-i4
+    status: verified
+    sources:
+      - title: 2013 RAV4 Owner's Manual (OM42809U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42809U/pdf/OM42809U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Fuel, p. 554"
+        accessed: 2026-12-03
+        notes: Same in all eight gas manuals 2013–2018 (OM0R012U, p. 674).
+  - key: fuel.tank
+    value: 14.8 US gal (56 L)
+    engine: 2.5l-hybrid
+    status: verified
+    sources:
+      - title: 2017 RAV4 Hybrid Owner's Manual (OM42B03U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42B03U/pdf/OM42B03U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Fuel, p. 608"
+        accessed: 2026-12-03
+        notes: Same in the 2016 (OM42A56U, p. 596) and 2018 (OM42B81U, p. 612) manuals.
+  - key: torque.lug-nut
+    value: 76 ft-lb (103 N·m)
+    status: verified
+    sources:
+      - title: 2013 RAV4 Owner's Manual (OM42809U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42809U/pdf/OM42809U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Tires and wheels, p. 561"
+        accessed: 2026-12-03
+        notes: Same in all eight gas manuals 2013–2018 (OM0R012U, p. 679).
+      - title: 2017 RAV4 Hybrid Owner's Manual (OM42B03U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42B03U/pdf/OM42B03U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Tires and wheels, p. 613"
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: About 25–30 ft-lb (34–41 N·m)
+    engine: 2.5l-i4
+    notes: 14 mm drain bolt. An approximate figure; the guide does not cite service information.
+    status: unverified
+    sources:
+      - title: Toyota RAV4 2AR-FE I4 Engine Oil Change Guide (2013–2016)
+        url: https://www.paulstravelpictures.com/2013-2016-Toyota-RAV4-2AR-FE-I4-Engine-Oil-Change-Guide
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: text between photos 012 and 013
+        accessed: 2026-12-03
+  - key: torque.caliper-guide-pin-front
+    value: 25 ft-lb (34 N·m)
+    notes: 14 mm caliper bolts; hold the slide pin with a 17 mm wrench while tightening.
+    status: unverified
+    sources:
+      - title: How to Replace Front Caliper Hardware Kit 06-18 Toyota RAV4
+        url: https://www.1aauto.com/how-to-replace-front-caliper-hardware-kit-06-18-toyota-rav4/video/43554
+        publisher: 1A Auto
+        type: video
+        locator: reinstalling the caliper
+        accessed: 2026-12-03
+        notes: Page covers 2006–2018; the car shown is a 2010 (previous generation).
+      - title: Toyota RAV4 Front Brake Pads Replacement Guide (2013–2016)
+        url: https://www.paulstravelpictures.com/2013-2016-Toyota-RAV4-Front-Brake-Pads-Replacement-Guide
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: step 036
+        accessed: 2026-12-03
+        notes: Gives "about 25 ft-lbs" without citing service information.
+  - key: torque.caliper-bracket-front
+    value: 79 ft-lb (107 N·m)
+    notes: Two 17 mm bracket bolts.
+    status: unverified
+    sources:
+      - title: How to Replace Front Caliper Hardware Kit 06-18 Toyota RAV4
+        url: https://www.1aauto.com/how-to-replace-front-caliper-hardware-kit-06-18-toyota-rav4/video/43554
+        publisher: 1A Auto
+        type: video
+        locator: reinstalling the bracket
+        accessed: 2026-12-03
+        notes: Page covers 2006–2018; the car shown is a 2010 (previous generation).
+  - key: wheel.bolt-pattern
+    value: 5 × 114.3 mm
+    status: unverified
+    sources:
+      - title: 2016 Toyota RAV4 tire and wheel sizes, bolt pattern and tire pressure
+        url: https://tirewheelguide.com/sizes/toyota/rav4/2016/
+        publisher: tirewheelguide.com
+        type: other
+        accessed: 2026-12-03
+        notes: Same for every 2016 trim, including the hybrid. Center bore 60.1 mm.
+  - key: wheel.lug-thread
+    value: M12 × 1.5
+    status: unverified
+    sources:
+      - title: 2016 Toyota RAV4 tire and wheel sizes, bolt pattern and tire pressure
+        url: https://tirewheelguide.com/sizes/toyota/rav4/2016/
+        publisher: tirewheelguide.com
+        type: other
+        accessed: 2026-12-03
+  - key: tire.pressure
+    value: "33 psi (230 kPa) front and rear with 225/65R17 tires; 32 psi (220 kPa) with 235/55R18; compact spare 60 psi (420 kPa)"
+    notes: Cold pressures. Check the tire placard on the driver's door jamb for your vehicle.
+    status: verified
+    sources:
+      - title: 2013 RAV4 Owner's Manual (OM42809U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42809U/pdf/OM42809U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Tires and wheels, p. 561"
+        accessed: 2026-12-03
+      - title: 2018 RAV4 Owner's Manual (OM0R012U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R012U/pdf/OM0R012U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Tires and wheels, p. 679"
+        accessed: 2026-12-03
+      - title: 2017 RAV4 Hybrid Owner's Manual (OM42B03U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42B03U/pdf/OM42B03U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Tires and wheels, p. 613"
+        accessed: 2026-12-03
+  - key: spark-plug.gap
+    value: 1.1 mm (0.043 in)
+    engine: 2.5l-i4
+    notes: DENSO SK16HR11, iridium-tipped. Toyota says not to adjust the gap.
+    status: verified
+    sources:
+      - title: 2013 RAV4 Owner's Manual (OM42809U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42809U/pdf/OM42809U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "Specifications, Ignition system, p. 557"
+        accessed: 2026-12-03
+        notes: Same in all eight gas manuals 2013–2018 (OM0R012U, p. 676).
+  - key: spark-plug.gap
+    value: 0.8 mm (0.03 in)
+    engine: 2.5l-hybrid
+    notes: DENSO FK16HR-A8, iridium-tipped. Toyota says not to adjust the gap.
+    status: verified
+    sources:
+      - title: 2017 RAV4 Hybrid Owner's Manual (OM42B03U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM42B03U/pdf/OM42B03U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Ignition system, p. 611"
+        accessed: 2026-12-03
+        notes: Same in the 2016 (OM42A56U, p. 599) and 2018 (OM42B81U, p. 615) manuals.
+known_issues:
+  - title: Replacement 12 V batteries can short against the hold-down (recall)
+    years: { from: 2013, to: 2018 }
+    summary: >-
+      Some replacement 12-volt batteries do not fit the battery tray properly, so the battery
+      can move and touch the hold-down bracket, causing a short circuit and a fire risk.
+      Dealers replace the battery clamp, tray and positive terminal cover free of charge
+      (NHTSA campaign 23V734000; Toyota 23TB13/23TA13). Check that a replacement battery sits
+      firmly in the tray, and ask a dealer whether the recall is open for your VIN.
+    status: verified
+    sources:
+      - title: NHTSA recall 23V734000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=rav4&modelYear=2015
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 23V734000, received 2023-11-01"
+        accessed: 2026-12-03
+        notes: Listed for every model year 2013–2018. Followed NHTSA investigation PE21005.
+
+# Owner write-ups and videos elsewhere, shown on the matching procedure for this vehicle.
+# Linked, not copied: text and photos stay with their authors. See CONTRIBUTING.md.
+references:
+  - title: Toyota RAV4 2AR-FE I4 Engine Oil Change Guide (2013–2016)
+    url: https://www.paulstravelpictures.com/2013-2016-Toyota-RAV4-2AR-FE-I4-Engine-Oil-Change-Guide
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+    notes: "Numbered photos: 14 mm drain bolt, cartridge filter cap, refill with 0W-20."
+  - title: Toyota RAV4 Front Brake Pads Replacement Guide (2013–2016)
+    url: https://www.paulstravelpictures.com/2013-2016-Toyota-RAV4-Front-Brake-Pads-Replacement-Guide
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
+    notes: "Numbered photos: 14 mm caliper bolts, holding the slide pins with a 17 mm wrench, lug nut torque."
+  - title: How to Replace Front Caliper Hardware Kit 06-18 Toyota RAV4
+    url: https://www.1aauto.com/how-to-replace-front-caliper-hardware-kit-06-18-toyota-rav4/video/43554
+    publisher: 1A Auto
+    type: video
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
+    notes: Filmed on a 2010 (previous generation); the page lists 2006–2018.

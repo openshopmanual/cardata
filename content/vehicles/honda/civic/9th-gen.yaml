@@ -1,0 +1,488 @@
+# Fluids, capacities, fuel, refrigerant, tire pressures, lug nut and drain bolt torque: verified
+# against Honda's owner's manuals for the 2014 Civic Sedan and Coupe (techinfo.honda.com) and the
+# 2013 Civic 4-door (the US/Canada edition, served by Honda Canada at honda.ca). The 2012 and 2015
+# manuals and the Hybrid and Natural Gas manuals were not available, so values without an engine
+# were checked on the 1.8L and Si 2.4L only. Engine and chassis codes are from Wikipedia
+# (secondary). Wheel and brake caliper specs are `unverified`. Known issues are NHTSA safety recalls.
+make: Honda
+model: Civic
+generation: 9th-gen
+generation_name: 9th generation (FB/FG)
+years: { from: 2012, to: 2015 }
+body_styles: [Sedan, Coupe]
+markets: [United States, Canada]
+nhtsa: { make: HONDA, model: Civic }
+engines:
+  - id: 1.8l-i4
+    name: 1.8L I4
+    code: R18Z1
+    displacement_l: 1.8
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+  - id: 2.4l-i4
+    name: 2.4L I4 (Si)
+    code: K24Z7
+    displacement_l: 2.4
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+  - id: 1.5l-i4-hybrid
+    name: 1.5L I4 Hybrid
+    displacement_l: 1.5
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: hybrid
+  # Civic Natural Gas (compressed natural gas). The schema's fuel list has no CNG value, so `fuel` is left out.
+  - id: 1.8l-cng
+    name: 1.8L I4 Natural Gas (CNG)
+    displacement_l: 1.8
+    cylinders: 4
+    aspiration: naturally-aspirated
+transmissions:
+  # EPA: 1.8L gasoline cars have the 5-speed automatic for 2012–2013 and the CVT for 2014–2015;
+  # the Natural Gas sedan keeps the 5-speed automatic; the Hybrid has its own CVT.
+  - id: 5at
+    name: 5-speed automatic
+    type: automatic
+  - id: cvt
+    name: CVT
+    type: cvt
+  - id: 5mt
+    name: 5-speed manual
+    type: manual
+  - id: 6mt
+    name: 6-speed manual (Si)
+    type: manual
+  - id: hybrid-cvt
+    name: CVT (hybrid)
+    type: cvt
+specs:
+  - key: oil.viscosity
+    value: SAE 0W-20
+    status: verified
+    notes: Checked for the 1.8L and the Si 2.4L. The Hybrid and Natural Gas manuals were not checked.
+    sources:
+      - title: 2014 Civic Sedan Owner's Manual (Unlinked)
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Recommended Engine Oil, p. 364; Specifications, p. 445"
+        accessed: 2026-12-03
+        notes: Same in the 2014 Coupe manual (p. 348).
+      - title: 2013 Civic 4D Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2012/11/23/4f082693d9d2b310VgnVCM1000009ba782cf____EN.pdf
+        publisher: American Honda Motor Co. (hosted by Honda Canada)
+        type: owners-manual
+        locator: "Recommended Engine Oil, p. 268; Specifications, pp. 347, 349"
+        accessed: 2026-12-03
+  - key: oil.spec
+    value: Premium-grade detergent oil with the API Certification Seal on the container
+    status: verified
+    notes: Honda recommends Genuine Honda Motor Oil.
+    sources:
+      - title: 2014 Civic Sedan Owner's Manual (Unlinked)
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Recommended Engine Oil, p. 364"
+        accessed: 2026-12-03
+        notes: Same wording in the 2013 4-door (p. 268) and 2014 Coupe (p. 348) manuals.
+  - key: oil.capacity
+    value: 3.9 US qt (3.7 L)
+    engine: 1.8l-i4
+    status: verified
+    notes: Change capacity including the filter.
+    sources:
+      - title: 2014 Civic Sedan Owner's Manual (Unlinked)
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 9, p. 370; Specifications, p. 445"
+        accessed: 2026-12-03
+        notes: Same in the 2013 4-door (pp. 274, 347) and 2014 Coupe (pp. 354, 419) manuals.
+  - key: oil.capacity
+    value: 4.4 US qt (4.2 L)
+    engine: 2.4l-i4
+    status: verified
+    notes: Change capacity including the filter.
+    sources:
+      - title: 2014 Civic Sedan Owner's Manual (Unlinked)
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 9, p. 370"
+        accessed: 2026-12-03
+        notes: Same in the 2014 Coupe manual (p. 354).
+      - title: 2013 Civic 4D Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2012/11/23/4f082693d9d2b310VgnVCM1000009ba782cf____EN.pdf
+        publisher: American Honda Motor Co. (hosted by Honda Canada)
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 9, p. 274; Specifications, p. 349"
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: Honda Long-Life Antifreeze/Coolant Type 2 (50/50 with distilled water)
+    status: verified
+    notes: Checked for the 1.8L and the Si 2.4L.
+    sources:
+      - title: 2014 Civic Sedan Owner's Manual (Unlinked)
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Engine Coolant, p. 371; Specifications, p. 445"
+        accessed: 2026-12-03
+        notes: Same in the 2014 Coupe manual (p. 419).
+      - title: 2013 Civic 4D Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2012/11/23/4f082693d9d2b310VgnVCM1000009ba782cf____EN.pdf
+        publisher: American Honda Motor Co. (hosted by Honda Canada)
+        type: owners-manual
+        locator: "Specifications, pp. 347, 349"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 1.48 US gal (5.59 L), including 0.125 US gal (0.475 L) in the reserve tank
+    engine: 1.8l-i4
+    status: verified
+    sources:
+      - title: 2014 Civic Sedan Owner's Manual (Unlinked)
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 445"
+        accessed: 2026-12-03
+        notes: Same in the 2013 4-door (p. 347) and 2014 Coupe (p. 419) manuals.
+  - key: coolant.capacity
+    value: 1.45 US gal (5.5 L), including 0.125 US gal (0.475 L) in the reserve tank
+    engine: 2.4l-i4
+    status: verified
+    notes: Only the 2013 manual has a 2.4L specification table; the 2014 Sedan and Coupe manuals list the 1.8L only.
+    sources:
+      - title: 2013 Civic 4D Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2012/11/23/4f082693d9d2b310VgnVCM1000009ba782cf____EN.pdf
+        publisher: American Honda Motor Co. (hosted by Honda Canada)
+        type: owners-manual
+        locator: "Specifications, p. 349"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Honda ATF DW-1
+    transmission: 5at
+    status: verified
+    notes: >-
+      Do not mix with other transmission fluids. Change capacity 2.5 US qt (2.4 L). Checked on the
+      2013 1.8L; the Natural Gas sedan's manual was not checked.
+    sources:
+      - title: 2013 Civic 4D Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2012/11/23/4f082693d9d2b310VgnVCM1000009ba782cf____EN.pdf
+        publisher: American Honda Motor Co. (hosted by Honda Canada)
+        type: owners-manual
+        locator: "Transmission Fluid, p. 277; Specifications, p. 347"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Honda HCF-2
+    transmission: cvt
+    status: verified
+    notes: >-
+      Do not mix with other transmission fluids. Change capacity 3.6 US qt (3.4 L). The manual
+      leaves checking and changing it to a dealer.
+    sources:
+      - title: 2014 Civic Sedan Owner's Manual (Unlinked)
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Transmission Fluid, p. 373; Specifications, p. 445"
+        accessed: 2026-12-03
+        notes: Same in the 2014 Coupe manual (pp. 357, 419).
+  - key: mtf.type
+    value: Honda Manual Transmission Fluid (MTF)
+    transmission: 5mt
+    status: verified
+    notes: >-
+      Change capacity 1.5 US qt (1.4 L). If MTF is unavailable, the manual allows API-certified
+      SAE 0W-20 or 5W-20 motor oil as a temporary measure only. The 2013 manual gives the filler
+      bolt torque as 33 ft-lb (44 N·m) with a new washer (p. 279).
+    sources:
+      - title: 2014 Civic Sedan Owner's Manual (Unlinked)
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Transmission Fluid, p. 373; Specifications, p. 445"
+        accessed: 2026-12-03
+        notes: Same in the 2013 4-door (pp. 278–279, 347) and 2014 Coupe (p. 419) manuals.
+  - key: mtf.type
+    value: Honda Manual Transmission Fluid (MTF)
+    transmission: 6mt
+    status: verified
+    notes: >-
+      Change capacity 2.0 US qt (1.9 L). If MTF is unavailable, the manual allows API-certified
+      SAE 0W-20 or 5W-20 motor oil as a temporary measure only. Filler bolt torque 33 ft-lb
+      (44 N·m) with a new washer (p. 279).
+    sources:
+      - title: 2013 Civic 4D Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2012/11/23/4f082693d9d2b310VgnVCM1000009ba782cf____EN.pdf
+        publisher: American Honda Motor Co. (hosted by Honda Canada)
+        type: owners-manual
+        locator: "Transmission Fluid, pp. 278–279; Specifications, p. 349"
+        accessed: 2026-12-03
+  - key: brake-fluid.type
+    value: Honda Heavy Duty Brake Fluid DOT 3
+    status: verified
+    notes: >-
+      Manual-transmission cars share the reservoir with the clutch. If the specified fluid is
+      unavailable, the manual allows DOT 3 or DOT 4 from a sealed container as a temporary
+      replacement.
+    sources:
+      - title: 2014 Civic Sedan Owner's Manual (Unlinked)
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Brake/Clutch Fluid, p. 374; Specifications, p. 445"
+        accessed: 2026-12-03
+        notes: Same in the 2013 4-door (pp. 280, 347, 349) and 2014 Coupe (pp. 358, 419) manuals.
+  - key: fuel.octane
+    value: Unleaded, 87 pump octane (AKI) or higher
+    engine: 1.8l-i4
+    status: verified
+    sources:
+      - title: 2014 Civic Sedan Owner's Manual (Unlinked)
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Fuel Information, p. 343; Specifications, p. 444"
+        accessed: 2026-12-03
+        notes: Same in the 2013 4-door (pp. 247, 346) and 2014 Coupe (pp. 332, 418) manuals.
+  - key: fuel.octane
+    value: Premium unleaded, 91 pump octane (AKI) or higher recommended
+    engine: 2.4l-i4
+    status: verified
+    notes: >-
+      Lower octane can cause occasional knocking and reduced performance; the manual says fuel below
+      87 octane can damage the engine.
+    sources:
+      - title: 2014 Civic Sedan Owner's Manual (Unlinked)
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Fuel Information, p. 343"
+        accessed: 2026-12-03
+      - title: 2013 Civic 4D Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2012/11/23/4f082693d9d2b310VgnVCM1000009ba782cf____EN.pdf
+        publisher: American Honda Motor Co. (hosted by Honda Canada)
+        type: owners-manual
+        locator: "Fuel Information, p. 247; Specifications, p. 348"
+        accessed: 2026-12-03
+  - key: fuel.tank
+    value: 13.2 US gal (50 L)
+    engine: 1.8l-i4
+    status: verified
+    sources:
+      - title: 2014 Civic Sedan Owner's Manual (Unlinked)
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 444"
+        accessed: 2026-12-03
+        notes: Same in the 2013 4-door (p. 346) and 2014 Coupe (p. 418) manuals.
+  - key: fuel.tank
+    value: 13.2 US gal (50 L)
+    engine: 2.4l-i4
+    status: verified
+    sources:
+      - title: 2013 Civic 4D Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2012/11/23/4f082693d9d2b310VgnVCM1000009ba782cf____EN.pdf
+        publisher: American Honda Motor Co. (hosted by Honda Canada)
+        type: owners-manual
+        locator: "Specifications, p. 348"
+        accessed: 2026-12-03
+  - key: ac.refrigerant
+    value: HFC-134a (R-134a)
+    status: verified
+    notes: Checked for the 1.8L and the Si 2.4L.
+    sources:
+      - title: 2014 Civic Sedan Owner's Manual (Unlinked)
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 444"
+        accessed: 2026-12-03
+        notes: Same in the 2014 Coupe manual (p. 418).
+      - title: 2013 Civic 4D Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2012/11/23/4f082693d9d2b310VgnVCM1000009ba782cf____EN.pdf
+        publisher: American Honda Motor Co. (hosted by Honda Canada)
+        type: owners-manual
+        locator: "Specifications, pp. 346, 348"
+        accessed: 2026-12-03
+  - key: torque.lug-nut
+    value: 80 ft-lb (108 N·m)
+    status: verified
+    sources:
+      - title: 2014 Civic Sedan Owner's Manual (Unlinked)
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing a Flat Tire, p. 416"
+        accessed: 2026-12-03
+        notes: Same in the 2013 4-door (p. 320) and 2014 Coupe (p. 398) manuals.
+      - title: Honda Civic Front Brake Pads Replacement Guide - 2012 To 2015 Model Years
+        url: https://www.paulstravelpictures.com/2012-2015-Honda-Civic-Front-Brake-Pads-Replacement-Guide/
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: photo 042
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 29 ft-lb (39 N·m) with a new washer
+    engine: 1.8l-i4
+    status: verified
+    sources:
+      - title: 2014 Civic Sedan Owner's Manual (Unlinked)
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 8, p. 370"
+        accessed: 2026-12-03
+        notes: Same in the 2013 4-door (p. 274) and 2014 Coupe (p. 354) manuals.
+  - key: torque.oil-drain-plug
+    value: 30 ft-lb (40 N·m) with a new washer
+    engine: 2.4l-i4
+    status: verified
+    sources:
+      - title: 2014 Civic Sedan Owner's Manual (Unlinked)
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 8, p. 370"
+        accessed: 2026-12-03
+        notes: Same in the 2013 4-door (p. 274) and 2014 Coupe (p. 354) manuals.
+  - key: tire.pressure
+    value: "32 psi (220 kPa) front and rear; 30 psi (210 kPa) on LX sedans with P195/65R15 89H tires"
+    status: verified
+    notes: >-
+      The 30 psi figure covers the LX sedan and the Canadian DX. HF, EX, EX-L, coupe and Si tires
+      take 32 psi. Compact spare, where fitted, 60 psi (420 kPa). Go by the label on the driver's
+      doorjamb.
+    sources:
+      - title: 2014 Civic Sedan Owner's Manual (Unlinked)
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 445"
+        accessed: 2026-12-03
+        notes: The 2014 Coupe manual gives 32 psi (p. 419).
+      - title: 2013 Civic 4D Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2012/11/23/4f082693d9d2b310VgnVCM1000009ba782cf____EN.pdf
+        publisher: American Honda Motor Co. (hosted by Honda Canada)
+        type: owners-manual
+        locator: "Specifications, pp. 347, 349"
+        accessed: 2026-12-03
+  - key: torque.caliper-guide-pin-front
+    value: 25 ft-lb (34 N·m)
+    status: unverified
+    notes: >-
+      The guide gives this as "just past hand tight or about 25 ft-lbs" for the two 12 mm caliper
+      bolts on a 2013 Civic LX sedan, without citing the service manual. Treat it as a lead to check.
+    sources:
+      - title: Honda Civic Front Brake Pads Replacement Guide - 2012 To 2015 Model Years
+        url: https://www.paulstravelpictures.com/2012-2015-Honda-Civic-Front-Brake-Pads-Replacement-Guide/
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: photos 034–036
+        accessed: 2026-12-03
+  - key: wheel.bolt-pattern
+    value: 5 × 114.3 mm
+    status: unverified
+    sources:
+      - title: 2013 Honda Civic Bolt Pattern
+        url: https://wheel-sizes.com/bolt-pattern/honda/civic/2013/
+        publisher: wheel-sizes.com
+        type: article
+        accessed: 2026-12-03
+      - title: Honda Civic lug nut sizes
+        url: https://wheel-sizes.com/lugnuts/honda/civic/
+        publisher: wheel-sizes.com
+        type: article
+        locator: 2011–2015 row
+        accessed: 2026-12-03
+  - key: wheel.lug-thread
+    value: M12 × 1.5
+    status: unverified
+    sources:
+      - title: Honda Civic lug nut sizes
+        url: https://wheel-sizes.com/lugnuts/honda/civic/
+        publisher: wheel-sizes.com
+        type: article
+        locator: 2011–2015 row
+        accessed: 2026-12-03
+known_issues:
+  - title: "Recall: CVT software can damage the drive pulley shaft (2014–2015)"
+    engines: [1.8l-i4]
+    years: { from: 2014, to: 2015 }
+    summary: >-
+      On CVT cars built from January 16 to November 6, 2014, the transmission control software
+      settings can damage the drive pulley shaft. If it breaks, the car can lose acceleration or the
+      front wheels can lock up while driving. Dealers update the transmission software. Honda
+      recall JU2.
+    status: verified
+    sources:
+      - title: NHTSA recall 15V574000
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=15V574000
+        publisher: NHTSA
+        type: recall
+        locator: Campaign 15V574000
+        accessed: 2026-12-03
+  - title: "Recall: driver's side drive shaft not fully seated (2012)"
+    years: { from: 2012, to: 2012 }
+    summary: >-
+      On some 2012 cars the driver's side drive shaft was not fully seated and its retaining clip
+      not set at assembly, so the shaft can separate: loss of drive power, or a rollaway if the
+      parking brake is not set. Dealers inspect the shaft and replace it if needed. Honda recall S40.
+    status: verified
+    sources:
+      - title: NHTSA recall 12V256000
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=12V256000
+        publisher: NHTSA
+        type: recall
+        locator: Campaign 12V256000
+        accessed: 2026-12-03
+  - title: "Recall: drive shaft coating can let road salt corrode it (2012 Hybrid)"
+    engines: [1.5l-i4-hybrid]
+    years: { from: 2012, to: 2012 }
+    summary: >-
+      Covers certain 2012 Civic Hybrids, along with other Honda and Acura models, tied to 22
+      road-salt states and DC listed in the recall. The drive shafts' protective coating may not
+      have been applied properly, so road salt can corrode a shaft until it breaks: loss of drive
+      power, or a rollaway if the parking brake is not set. Dealers inspect the drive shafts and
+      replace the left or right one if needed. NHTSA files this recall under "Civic Hybrid", so it
+      may not appear in a lookup for "Civic".
+    status: verified
+    sources:
+      - title: NHTSA recall 20V770000
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=20V770000
+        publisher: NHTSA
+        type: recall
+        locator: Campaign 20V770000
+        accessed: 2026-12-03
+  - title: "Recall: Takata front air bag inflators can rupture (2012–2013)"
+    years: { from: 2012, to: 2013 }
+    summary: >-
+      Certain 2012–2013 Civics have Takata front air bag inflators that can rupture after long
+      exposure to high humidity and temperature swings, throwing metal fragments. Filed November
+      2026: interim owner letters are expected to be mailed December 18, 2026, and dealers will
+      replace the driver or passenger inflator once the final remedy is available. Check the VIN
+      with Honda or NHTSA.
+    status: verified
+    sources:
+      - title: NHTSA recall 26V765000
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=26V765000
+        publisher: NHTSA
+        type: recall
+        locator: Campaign 26V765000
+        accessed: 2026-12-03
+
+# Owner write-ups and videos elsewhere, shown on the matching procedure for this vehicle.
+# Linked, not copied: text and photos stay with their authors. See CONTRIBUTING.md.
+references:
+  - title: Honda Civic Front Brake Pads Replacement Guide - 2012 To 2015 Model Years
+    url: https://www.paulstravelpictures.com/2012-2015-Honda-Civic-Front-Brake-Pads-Replacement-Guide/
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
+    notes: "Photos on a 2013 Civic LX sedan: 12 mm caliper bolts, 17 mm bracket bolts, lug nut torque."

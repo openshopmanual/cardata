@@ -1,0 +1,575 @@
+# Fluids, capacities, fuel, lug nut torque and spark plug gaps: verified against
+# Chevrolet's Silverado owner's manuals for every model year 2014–2018, published by
+# GM at contentdelivery.ext.gm.com (linked from chevrolet.com "Manuals & Guides").
+# Those manuals' tables also cover the 2500/3500; only 1500 values are recorded here.
+# Front caliper guide pin torque is verified for 2017 against GM bulletin 16095
+# (published by NHTSA). Caliper bracket torque, bolt pattern and lug thread are
+# `unverified` (secondary sources). The owner's manuals give no oil drain plug or
+# caliper bracket torque, and send you to the under-hood label for the A/C refrigerant.
+# Engine codes are from each manual's Engine Specifications table. Several of those
+# tables also list a 4.3L V6 "LV1" (VIN code P); the 5.3L eAssist (L8B), which has its
+# own supplement, is not covered. The 2019 Silverado LD (a carry-over of this truck)
+# is not covered.
+# Known issues are from NHTSA recall records.
+make: Chevrolet
+model: Silverado 1500
+generation: 3rd-gen
+generation_name: 3rd generation (K2XX)
+years: { from: 2014, to: 2018 }
+body_styles: [Regular Cab, Double Cab, Crew Cab]
+nhtsa: { make: CHEVROLET, model: Silverado 1500 }
+engines:
+  - id: 4.3l-v6
+    name: 4.3L V6
+    code: LV3
+    displacement_l: 4.3
+    cylinders: 6
+    fuel: gasoline
+  - id: 5.3l-v8
+    name: 5.3L V8
+    code: L83
+    displacement_l: 5.3
+    cylinders: 8
+    fuel: gasoline
+  - id: 6.2l-v8
+    name: 6.2L V8
+    code: L86
+    displacement_l: 6.2
+    cylinders: 8
+    fuel: gasoline
+transmissions:
+  - id: 6-speed-auto
+    name: 6-speed automatic
+    type: automatic
+  - id: 8-speed-auto
+    name: 8-speed automatic
+    type: automatic
+specs:
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 4.3l-v6
+    status: verified
+    notes: Below −29 °C (−20 °F) the manuals allow SAE 0W-30.
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil, Viscosity Grade, p. 371"
+        accessed: 2026-12-03
+        notes: Same in the 2014 (p. 10-12), 2015 (p. 10-13), 2017 (p. 362) and 2018 (p. 345) manuals.
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 5.3l-v8
+    status: verified
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil, Viscosity Grade, p. 371"
+        accessed: 2026-12-03
+        notes: Same in the 2014 (p. 10-12), 2015 (p. 10-13), 2017 (p. 362) and 2018 (p. 345) manuals.
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 6.2l-v8
+    status: verified
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil, Viscosity Grade, p. 371"
+        accessed: 2026-12-03
+        notes: Same in the 2014 (p. 10-12), 2015 (p. 10-13), 2017 (p. 362) and 2018 (p. 345) manuals.
+  - key: oil.spec
+    value: GM dexos1 (look for the dexos1 approved logo)
+    years: { from: 2014, to: 2017 }
+    status: verified
+    notes: The 2014, 2016 and 2017 manuals recommend ACDelco dexos1 Synthetic Blend.
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil, Specification, p. 371; Recommended Fluids and Lubricants, p. 472"
+        accessed: 2026-12-03
+        notes: Same in the 2014 (pp. 10-12, 11-12), 2015 and 2017 manuals.
+  - key: oil.spec
+    value: Full synthetic oil meeting GM dexos1
+    years: { from: 2018, to: 2018 }
+    status: verified
+    notes: The 2018 manual recommends ACDelco dexos1.
+    sources:
+      - title: 2018 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2018/18_CHEV_Silverado_OM_en_US_U_84016520C_2018MAR05_3P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil, Specification, p. 345; Recommended Fluids and Lubricants, p. 451"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 6.0 US qt (5.7 L)
+    engine: 4.3l-v6
+    status: verified
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 478"
+        accessed: 2026-12-03
+        notes: Same in every 2014–2018 Silverado manual.
+  - key: oil.capacity
+    value: 8.5 US qt (8.0 L)
+    engine: 5.3l-v8
+    years: { from: 2014, to: 2014 }
+    status: verified
+    sources:
+      - title: 2014 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2014/2k14silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 12-2"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 8.0 US qt (7.6 L)
+    engine: 5.3l-v8
+    years: { from: 2015, to: 2018 }
+    status: verified
+    notes: "The 2015 GMC Sierra manual (3rd print) still gives 8.5 US qt (8.0 L) for the same engines; the 2015 Silverado manual (4th print) gives 8.0 US qt."
+    sources:
+      - title: 2015 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2015/2k15i_silverado4thPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 12-2"
+        accessed: 2026-12-03
+      - title: 2018 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2018/18_CHEV_Silverado_OM_en_US_U_84016520C_2018MAR05_3P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 457"
+        accessed: 2026-12-03
+        notes: Same in the 2016 (p. 478) and 2017 (p. 469) manuals.
+  - key: oil.capacity
+    value: 8.5 US qt (8.0 L)
+    engine: 6.2l-v8
+    years: { from: 2014, to: 2014 }
+    status: verified
+    sources:
+      - title: 2014 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2014/2k14silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 12-2"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 8.0 US qt (7.6 L)
+    engine: 6.2l-v8
+    years: { from: 2015, to: 2018 }
+    status: verified
+    notes: "The 2015 GMC Sierra manual (3rd print) still gives 8.5 US qt (8.0 L) for the same engines; the 2015 Silverado manual (4th print) gives 8.0 US qt."
+    sources:
+      - title: 2015 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2015/2k15i_silverado4thPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 12-2"
+        accessed: 2026-12-03
+      - title: 2018 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2018/18_CHEV_Silverado_OM_en_US_U_84016520C_2018MAR05_3P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 457"
+        accessed: 2026-12-03
+        notes: Same in the 2016 (p. 478) and 2017 (p. 469) manuals.
+  - key: coolant.type
+    value: DEX-COOL, mixed 50/50 with clean, drinkable water
+    status: verified
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fluids and Lubricants, p. 472"
+        accessed: 2026-12-03
+        notes: Same in the 2014 (p. 11-12), 2015 (p. 11-12), 2017 (p. 463) and 2018 (p. 451) manuals.
+  - key: coolant.capacity
+    value: 15.9 US qt (15.1 L)
+    engine: 4.3l-v6
+    status: verified
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Cooling System, p. 478"
+        accessed: 2026-12-03
+        notes: Same in every 2014–2018 Silverado manual.
+  - key: coolant.capacity
+    value: 16.6 US qt (15.7 L)
+    engine: 5.3l-v8
+    status: verified
+    notes: The 2017 and 2018 GMC Sierra manuals give 16.9 US qt (16.0 L) for the 5.3L (L83); every Silverado manual gives 16.6 US qt.
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Cooling System, p. 478"
+        accessed: 2026-12-03
+        notes: Same in every 2014–2018 Silverado manual (2018, p. 457).
+  - key: coolant.capacity
+    value: 16.6 US qt (15.7 L)
+    engine: 6.2l-v8
+    status: verified
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Cooling System, p. 478"
+        accessed: 2026-12-03
+        notes: Same in every 2014–2018 Silverado manual.
+  - key: atf.type
+    value: DEXRON-VI
+    transmission: 6-speed-auto
+    status: verified
+    notes: The manuals also specify DEXRON-VI for the transfer case on four-wheel-drive trucks.
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fluids and Lubricants, pp. 472–473"
+        accessed: 2026-12-03
+        notes: Same in the 2014 (p. 11-12), 2015 (p. 11-13), 2017 (p. 463) and 2018 (p. 451) manuals.
+  - key: atf.type
+    value: DEXRON-HP
+    transmission: 8-speed-auto
+    years: { from: 2015, to: 2018 }
+    status: verified
+    notes: >-
+      The 2014 manual lists only DEXRON-VI (no 8-speed). The 2015 and 2016 manuals list the
+      8-speed with the 6.2L V8 only; the 2017 and 2018 manuals list it without an engine.
+      GM part number 19300536 in 2015–2016, 19331925 in 2017–2018.
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fluids and Lubricants, p. 473"
+        accessed: 2026-12-03
+        notes: Same fluid in the 2015 (p. 11-13), 2017 (p. 463) and 2018 (p. 451) manuals.
+  - key: brake-fluid.type
+    value: DOT 3
+    status: verified
+    notes: GM part number 19299818 in the 2014–2017 manuals, 19353126 in 2018.
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fluids and Lubricants, p. 472"
+        accessed: 2026-12-03
+        notes: Same in the 2014 (p. 11-12), 2015 (p. 11-12), 2017 (p. 464) and 2018 (p. 452) manuals.
+  - key: fuel.octane
+    value: 87 AKI (regular unleaded) or higher
+    engine: 4.3l-v6
+    status: verified
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fuel, p. 323"
+        accessed: 2026-12-03
+        notes: Same in the 2014 (p. 9-70), 2015 (p. 9-68), 2017 (p. 312) and 2018 (p. 292) manuals.
+  - key: fuel.octane
+    value: 87 AKI (regular unleaded) or higher
+    engine: 5.3l-v8
+    status: verified
+    notes: E85 (FlexFuel) may be used only if the truck has a yellow fuel cap or a yellow sticker on the fuel door.
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fuel, p. 323"
+        accessed: 2026-12-03
+        notes: Same in the 2014 (p. 9-70), 2015 (p. 9-68), 2017 (p. 312) and 2018 (p. 292) manuals.
+  - key: fuel.octane
+    value: Premium, 91 AKI or higher. 87 can be used, with reduced acceleration and fuel economy.
+    engine: 6.2l-v8
+    years: { from: 2014, to: 2016 }
+    status: verified
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fuel, p. 323"
+        accessed: 2026-12-03
+        notes: Same in the 2014 (p. 9-71) and 2015 (p. 9-68) manuals.
+  - key: fuel.octane
+    value: Premium, 93 AKI highly recommended. 87 can be used, with reduced acceleration and fuel economy.
+    engine: 6.2l-v8
+    years: { from: 2017, to: 2018 }
+    status: verified
+    sources:
+      - title: 2018 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2018/18_CHEV_Silverado_OM_en_US_U_84016520C_2018MAR05_3P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fuel, p. 292"
+        accessed: 2026-12-03
+        notes: Same in the 2017 manual (p. 312).
+  - key: fuel.tank
+    value: 26.0 US gal (98.4 L) standard and short box; 34.0 US gal (128.7 L) long box
+    status: verified
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Fuel Tank, p. 479"
+        accessed: 2026-12-03
+        notes: Same in every 2014–2018 Silverado manual.
+  - key: torque.lug-nut
+    value: 140 ft-lb (190 N·m)
+    status: verified
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Wheel Nut Torque, p. 479"
+        accessed: 2026-12-03
+        notes: Same in every 2014–2018 Silverado manual.
+      - title: How to Replace Front Brakes 2007-18 Chevy Silverado
+        url: https://www.1aauto.com/how-to-replace-front-brakes-07-18-chevy-silverado/video/43825
+        publisher: 1A Auto
+        type: video
+        locator: step 5
+        accessed: 2026-12-03
+  - key: torque.caliper-guide-pin-front
+    value: 74 ft-lb (100 N·m)
+    years: { from: 2017, to: 2017 }
+    status: verified
+    notes: >-
+      19 mm caliper bolts that thread into the bracket. Hold the guide pin with a backup wrench, and keep
+      the open-end wrench off the caliper: GM warns that contact can cause a brake pulsation.
+    sources:
+      - title: "Customer Satisfaction Program 16095: Brake Caliper Guide Pin Bolt Torque Low"
+        url: https://static.nhtsa.gov/odi/tsbs/2016/MC-10126318-9999.pdf
+        publisher: General Motors (published by NHTSA)
+        type: tsb
+        locator: "Caliper Pin Bolt Tightening, step 2, p. 2"
+        accessed: 2026-12-03
+        notes: Covers 2017 Silverado LD and Sierra LD (the 1500) with certain caliper date codes; gives 100 N·m as the specification.
+      - title: How to Replace Front Brakes 2007-18 Chevy Silverado
+        url: https://www.1aauto.com/how-to-replace-front-brakes-07-18-chevy-silverado/video/43825
+        publisher: 1A Auto
+        type: video
+        locator: step 4
+        accessed: 2026-12-03
+  - key: torque.caliper-guide-pin-front
+    value: 74 ft-lb (100 N·m)
+    years: { from: 2014, to: 2016 }
+    status: unverified
+    notes: 19 mm caliper bolts. GM's bulletin 16095 gives the same value for 2017 trucks.
+    sources:
+      - title: How to Replace Front Brakes 2007-18 Chevy Silverado
+        url: https://www.1aauto.com/how-to-replace-front-brakes-07-18-chevy-silverado/video/43825
+        publisher: 1A Auto
+        type: video
+        locator: step 4
+        accessed: 2026-12-03
+      - title: How to Replace Front Brakes 2014-2018 GMC Sierra 1500
+        url: https://www.1aauto.com/how-to-replace-front-brakes-2014-2018-gmc-sierra-1500/video/57662
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refitting the caliper
+        accessed: 2026-12-03
+  - key: torque.caliper-guide-pin-front
+    value: 74 ft-lb (100 N·m)
+    years: { from: 2018, to: 2018 }
+    status: unverified
+    notes: 19 mm caliper bolts. GM's bulletin 16095 gives the same value for 2017 trucks.
+    sources:
+      - title: How to Replace Front Brakes 2007-18 Chevy Silverado
+        url: https://www.1aauto.com/how-to-replace-front-brakes-07-18-chevy-silverado/video/43825
+        publisher: 1A Auto
+        type: video
+        locator: step 4
+        accessed: 2026-12-03
+      - title: How to Replace Front Brakes 2014-2018 GMC Sierra 1500
+        url: https://www.1aauto.com/how-to-replace-front-brakes-2014-2018-gmc-sierra-1500/video/57662
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refitting the caliper
+        accessed: 2026-12-03
+  - key: torque.caliper-bracket-front
+    value: 170 ft-lb (230 N·m)
+    status: unverified
+    notes: 18 mm bracket bolts. The video applies thread locker before torquing.
+    sources:
+      - title: How to Replace Front Brakes 2007-18 Chevy Silverado
+        url: https://www.1aauto.com/how-to-replace-front-brakes-07-18-chevy-silverado/video/43825
+        publisher: 1A Auto
+        type: video
+        locator: step 4
+        accessed: 2026-12-03
+      - title: How to Replace Front Brakes 2014-2018 GMC Sierra 1500
+        url: https://www.1aauto.com/how-to-replace-front-brakes-2014-2018-gmc-sierra-1500/video/57662
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refitting the caliper bracket
+        accessed: 2026-12-03
+  - key: spark-plug.gap
+    value: 0.95–1.10 mm (0.037–0.043 in)
+    status: verified
+    notes: Same gap for the 4.3L V6, 5.3L V8 and 6.2L V8.
+    sources:
+      - title: 2016 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2016/2k16silverado3rdPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Specifications, pp. 479–480"
+        accessed: 2026-12-03
+        notes: Same in the 2014 (p. 12-4), 2015 (p. 12-4), 2017 (p. 471) and 2018 (p. 459) manuals.
+  - key: wheel.bolt-pattern
+    value: 6 × 139.7 mm (6 × 5.5 in)
+    status: unverified
+    sources:
+      - title: Chevrolet Silverado 1500 Lug Nut Size Chart & Thread Pitch
+        url: https://wheel-sizes.com/lugnuts/chevrolet/silverado-1500/
+        publisher: wheel-sizes.com
+        type: article
+        locator: 2014–2015 and 2016–2021 rows
+        accessed: 2026-12-03
+  - key: wheel.lug-thread
+    value: M14 × 1.5
+    status: unverified
+    sources:
+      - title: Chevrolet Silverado 1500 Lug Nut Size Chart & Thread Pitch
+        url: https://wheel-sizes.com/lugnuts/chevrolet/silverado-1500/
+        publisher: wheel-sizes.com
+        type: article
+        locator: 2014–2015 and 2016–2021 rows
+        accessed: 2026-12-03
+      - title: Silverado 1500 Chrome OE Style Lug Nuts; M14x1.5; Set of 24
+        url: https://www.americantrucks.com/silverado1500-chrome-oe-style-lug-nuts-m14x15-set-of-24-w561314ls.html
+        publisher: AmericanTrucks
+        type: parts-catalog
+        locator: specifications
+        accessed: 2026-12-03
+        notes: Listed for factory wheels on 1999–2026 Silverado 1500; 7/8 in (22 mm) hex.
+known_issues:
+  - title: Brake assist can fade as the vacuum pump output drops
+    years: { from: 2014, to: 2018 }
+    summary: >-
+      GM recalled 2014–2018 Silverado 1500 trucks because the output of the engine-driven
+      brake vacuum pump can decrease over time, reducing power brake assist and increasing
+      pedal effort and stopping distance. Dealers reprogram the electronic brake control module
+      so the system compensates. A second recall covers 2018 trucks with the 5.3L or 6.2L V8.
+    status: verified
+    sources:
+      - title: NHTSA recall 19V645000 (GM N192268490)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=19V645000
+        publisher: NHTSA
+        type: recall
+        locator: summary, consequence and remedy
+        accessed: 2026-12-03
+      - title: NHTSA recall 20V603000 (GM N202300860)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=20V603000
+        publisher: NHTSA
+        type: recall
+        locator: summary, consequence and remedy
+        accessed: 2026-12-03
+  - title: Momentary loss of electric power steering assist
+    years: { from: 2014, to: 2015 }
+    summary: >-
+      Electric power steering assist can drop out and then return suddenly, mostly during
+      low-speed turns. GM recalled 2014 and 2015 trucks for an EPS module software update.
+    status: verified
+    sources:
+      - title: NHTSA recall 17V414000 (GM 17276)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=17V414000
+        publisher: NHTSA
+        type: recall
+        locator: summary, consequence and remedy
+        accessed: 2026-12-03
+      - title: NHTSA recall 18V586000 (GM 18289)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=18V586000
+        publisher: NHTSA
+        type: recall
+        locator: summary, consequence and remedy
+        accessed: 2026-12-03
+  - title: Unintended braking on one wheel after a wheel-speed sensor fails (5.3L, 4WD, 3.08 axle)
+    engines: [5.3l-v8]
+    years: { from: 2014, to: 2018 }
+    summary: >-
+      On four-wheel-drive trucks with the 5.3L and a 3.08 rear axle, a failed wheel-speed sensor
+      at 41–60 mph in 4WD or Auto mode can make the brake control module apply the driveline
+      protection, braking the opposite wheel so the truck pulls to one side. GM recalled them
+      to reprogram the electronic brake control module.
+    status: verified
+    sources:
+      - title: NHTSA recall 19V761000 (GM N192261050)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=19V761000
+        publisher: NHTSA
+        type: recall
+        locator: summary, consequence and remedy
+        accessed: 2026-12-03
+  - title: Roof-rail (curtain) air bag inflator recalls
+    years: { from: 2015, to: 2018 }
+    summary: >-
+      Several recalls cover the roof-rail air bag inflators: the inflator end cap can detach or
+      the inflator sidewall can rupture, propelling parts into the cab. The remedy is new
+      left and right roof-rail air bag modules. Check NHTSA or a dealer for your VIN, as later
+      recalls added more trucks.
+    status: verified
+    sources:
+      - title: NHTSA recall 20V736000
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=20V736000
+        publisher: NHTSA
+        type: recall
+        locator: 2015–2016 Silverado 1500
+        accessed: 2026-12-03
+      - title: NHTSA recall 21V504000
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=21V504000
+        publisher: NHTSA
+        type: recall
+        locator: 2015–2016 Silverado 1500
+        accessed: 2026-12-03
+      - title: NHTSA recall 26V611000 (GM N262569920)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=26V611000
+        publisher: NHTSA
+        type: recall
+        locator: 2016–2017 Silverado 1500
+        accessed: 2026-12-03
+      - title: NHTSA recall 24V756000 (GM N242474500)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=24V756000
+        publisher: NHTSA
+        type: recall
+        locator: 2018 Silverado 1500
+        accessed: 2026-12-03
+
+# Owner write-ups and videos elsewhere, shown on the matching procedure for this vehicle.
+# Linked, not copied: text and photos stay with their authors. See CONTRIBUTING.md.
+references:
+  - title: How to Replace Front Brakes 2007-18 Chevy Silverado
+    url: https://www.1aauto.com/how-to-replace-front-brakes-07-18-chevy-silverado/video/43825
+    publisher: 1A Auto
+    type: video
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
+    notes: "Pads and rotors; 18 mm bracket bolts, 19 mm caliper bolts, torque values in the step list."
+  - title: How to Perform Oil Change 2014-19 Chevy Silverado
+    url: https://www.1aauto.com/how-to-perform-oil-change-2014-19-chevy-silverado/video/48818
+    publisher: 1A Auto
+    type: video
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+    notes: Shown on a 2015 5.3L; 15 mm drain plug.

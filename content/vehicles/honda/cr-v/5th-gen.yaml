@@ -1,0 +1,539 @@
+# Fluids, capacities, fuel, refrigerant, tire pressures, lug nut and drain plug torque:
+# verified against Honda's CR-V Owner's Manuals for every model year 2017–2022 (gas) and the
+# 2022 CR-V Hybrid Owner's Manual, all published at techinfo.honda.com. The 2020 and 2021
+# Hybrid manuals are not at techinfo.honda.com; a third-party copy of the 2021 Hybrid manual
+# matches the 2022 one, and the 2020 Hybrid manual was not checked. Engine codes are from
+# NHTSA vPIC VIN decodes (L15BE); the 2.4L and the hybrid are left without a code because the
+# sources disagree. Chassis codes are from Wikipedia. Brake caliper and wheel specs are
+# `unverified` until someone attaches Honda service information.
+make: Honda
+model: CR-V
+generation: 5th-gen
+generation_name: 5th generation (RW, hybrid RT)
+years: { from: 2017, to: 2022 }
+body_styles: [SUV]
+markets: [United States, Canada]
+nhtsa: { make: HONDA, model: CR-V }
+engines:
+  - id: 2.4l-i4
+    name: 2.4L I4
+    displacement_l: 2.4
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+    years: { from: 2017, to: 2019 }
+  - id: 1.5l-turbo
+    name: 1.5L I4 Turbo
+    code: L15BE
+    displacement_l: 1.5
+    cylinders: 4
+    aspiration: turbocharged
+    fuel: gasoline
+  - id: 2.0l-hybrid
+    name: 2.0L I4 Hybrid
+    displacement_l: 2.0
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: hybrid
+    years: { from: 2020, to: 2022 }
+transmissions:
+  - id: cvt
+    name: CVT
+    type: cvt
+  - id: ecvt
+    name: Hybrid e-CVT
+    type: ecvt
+specs:
+  - key: oil.viscosity
+    value: SAE 0W-20
+    status: verified
+    notes: Honda Genuine Motor Oil, or a premium-grade 0W-20 detergent oil with the API Certification Seal.
+    sources:
+      - title: 2019 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA1919OM/enu/ATLA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Recommended Engine Oil, p. 570; Specifications, p. 649"
+        accessed: 2026-12-03
+        notes: Same in every 2017–2022 CR-V manual checked, both gas engines.
+      - title: 2022 CR-V Hybrid Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATPG2222OM/enu/ATPG2222OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Recommended Engine Oil, p. 588; Specifications, p. 669"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 3.7 US qt (3.5 L)
+    engine: 1.5l-turbo
+    status: verified
+    notes: Without the filter, 3.4 US qt (3.2 L).
+    sources:
+      - title: 2019 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA1919OM/enu/ATLA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 9, p. 576; Specifications, p. 649"
+        accessed: 2026-12-03
+        notes: Same in every 2017–2022 CR-V manual.
+      - title: 2022 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA2222OM/enu/ATLA2222OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, p. 579; Specifications, p. 649"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 4.7 US qt (4.4 L)
+    engine: 2.4l-i4
+    status: verified
+    notes: >-
+      Without the filter, 4.4 US qt (4.2 L). The 2017 manual's oil change procedure prints
+      4.6 US qt (4.4 L), while its specifications table and the 2018 and 2019 manuals say 4.7 US qt
+      (4.4 L).
+    sources:
+      - title: 2019 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA1919OM/enu/ATLA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 9, p. 576; Specifications, p. 649"
+        accessed: 2026-12-03
+        notes: Same in the 2018 manual (pp. 578, 653).
+      - title: 2017 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA1717OM/enu/ATLA1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 637 (4.7 US qt); Changing the Engine Oil and Oil Filter, p. 562 (4.6 US qt)"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 4.0 US qt (3.8 L)
+    engine: 2.0l-hybrid
+    status: verified
+    notes: Without the filter, 3.7 US qt (3.5 L).
+    sources:
+      - title: 2022 CR-V Hybrid Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATPG2222OM/enu/ATPG2222OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 9, p. 592; Specifications, p. 669"
+        accessed: 2026-12-03
+      - title: 2021 CR-V Hybrid Owner's Manual (third-party copy)
+        url: https://www.lee.org/blog/wp-content/uploads/2021/11/Honda-CRV-Hybrid-2021-User-Manual.pdf
+        publisher: lee.org
+        type: owners-manual
+        locator: "Specifications, p. 667"
+        accessed: 2026-12-03
+        notes: Copy of Honda's 2021 manual hosted by an owner; same value. The 2020 Hybrid manual was not checked.
+  - key: coolant.type
+    value: Honda Long Life Antifreeze/Coolant Type 2 (premixed 50/50)
+    status: verified
+    notes: >-
+      Do not add straight antifreeze or water. If Honda coolant is unavailable, the manuals allow
+      another major brand of non-silicate coolant for aluminum engines as a temporary replacement,
+      then a flush and refill with Honda coolant.
+    sources:
+      - title: 2019 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA1919OM/enu/ATLA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Engine Coolant, pp. 577 (1.5L) and 579 (2.4L); Specifications, p. 649"
+        accessed: 2026-12-03
+        notes: Same in every 2017–2022 CR-V manual.
+      - title: 2022 CR-V Hybrid Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATPG2222OM/enu/ATPG2222OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Cooling System, p. 593; Specifications, p. 669"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Honda HCF-2
+    transmission: cvt
+    status: verified
+    notes: >-
+      Change capacity 3.9 US qt (3.7 L) on 2WD, 4.5 US qt (4.3 L) on AWD. The manual says not to
+      mix HCF-2 with other fluids and leaves checking and changing it to a dealer.
+    sources:
+      - title: 2019 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA1919OM/enu/ATLA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Transmission Fluid, p. 581; Specifications, p. 649"
+        accessed: 2026-12-03
+        notes: Same fluid and capacities in every 2017–2022 CR-V manual.
+  - key: atf.type
+    value: Honda ATF DW-1
+    transmission: ecvt
+    status: verified
+    notes: >-
+      Change capacity 2.5 US qt (2.4 L). The manual says not to mix DW-1 with other fluids and
+      leaves checking and changing it to a dealer.
+    sources:
+      - title: 2022 CR-V Hybrid Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATPG2222OM/enu/ATPG2222OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Transmission Fluid, p. 595; Specifications, p. 669"
+        accessed: 2026-12-03
+      - title: 2021 CR-V Hybrid Owner's Manual (third-party copy)
+        url: https://www.lee.org/blog/wp-content/uploads/2021/11/Honda-CRV-Hybrid-2021-User-Manual.pdf
+        publisher: lee.org
+        type: owners-manual
+        locator: "Transmission Fluid, p. 593; Specifications, p. 667"
+        accessed: 2026-12-03
+        notes: Copy of Honda's 2021 manual hosted by an owner; same fluid and capacity.
+  - key: brake-fluid.type
+    value: Honda Heavy Duty Brake Fluid DOT 3
+    status: verified
+    notes: >-
+      If the specified fluid is unavailable, the manuals allow DOT 3 or DOT 4 from a sealed
+      container as a temporary replacement, then a flush back to the specified fluid. Never DOT 5.
+    sources:
+      - title: 2019 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA1919OM/enu/ATLA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Brake Fluid, p. 582; Specifications, p. 649"
+        accessed: 2026-12-03
+        notes: Same in every 2017–2022 CR-V manual.
+      - title: 2022 CR-V Hybrid Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATPG2222OM/enu/ATPG2222OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Brake Fluid, p. 596; Specifications, p. 669"
+        accessed: 2026-12-03
+  - key: fuel.octane
+    value: Unleaded, 87 pump octane (AKI) or higher
+    status: verified
+    notes: Designed for gasoline with up to 15% ethanol; not for gasoline containing methanol.
+    sources:
+      - title: 2019 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA1919OM/enu/ATLA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Fuel Information, p. 548; Specifications, p. 648"
+        accessed: 2026-12-03
+        notes: Same in every 2017–2022 CR-V manual.
+      - title: 2022 CR-V Hybrid Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATPG2222OM/enu/ATPG2222OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Fuel Information, p. 572; Specifications, p. 668"
+        accessed: 2026-12-03
+  - key: torque.lug-nut
+    value: 80 ft-lb (108 N·m)
+    transmission: cvt
+    status: verified
+    notes: >-
+      Gas models. The 2021 and 2022 CR-V Hybrid manuals come with a tire repair kit instead of a
+      spare and give no wheel nut torque.
+    sources:
+      - title: 2019 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA1919OM/enu/ATLA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing a Flat Tire, p. 621"
+        accessed: 2026-12-03
+        notes: Same in every 2017–2022 CR-V manual.
+      - title: How to Replace Front Brakes 2017-2022 Honda CR-V
+        url: https://1aauto.com/how-to-replace-front-brakes-2017-2022-honda-cr-v/video/63913
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refitting the wheel
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 30 ft-lb (40 N·m) with a new washer
+    status: verified
+    sources:
+      - title: 2019 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA1919OM/enu/ATLA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 8, p. 576"
+        accessed: 2026-12-03
+        notes: Same in every 2017–2022 CR-V manual, both gas engines.
+      - title: 2022 CR-V Hybrid Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATPG2222OM/enu/ATPG2222OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 8, p. 592"
+        accessed: 2026-12-03
+  - key: torque.caliper-guide-pin-front
+    value: 37 ft-lb (50 N·m)
+    transmission: cvt
+    status: unverified
+    notes: >-
+      Only source found is 1A Auto (two videos, both quoting 37 ft-lb for the 14 mm slider pin bolts).
+      Not checked against Honda service information, and not checked for the Hybrid. Confirm
+      before relying on it.
+    sources:
+      - title: How to Replace Front Brakes 2017-2022 Honda CR-V
+        url: https://1aauto.com/how-to-replace-front-brakes-2017-2022-honda-cr-v/video/63913
+        publisher: 1A Auto
+        type: video
+        locator: transcript, reinstalling the caliper
+        accessed: 2026-12-03
+      - title: How to Replace Front Brakes 2017-2022 Honda CR-V (pads and rotors)
+        url: https://www.1aauto.com/how-to-replace-front-brakes-2017-2022-honda-cr-v/video/67432
+        publisher: 1A Auto
+        type: video
+        locator: transcript, reinstalling the caliper
+        accessed: 2026-12-03
+  - key: wheel.bolt-pattern
+    value: 5 × 114.3 mm
+    status: unverified
+    sources:
+      - title: Honda CR-V lug nut size, torque and thread size
+        url: https://wheel-sizes.com/lugnuts/honda/cr-v/
+        publisher: wheel-sizes.com
+        type: other
+        locator: 2017–2020 and 2021–2022 rows
+        accessed: 2026-12-03
+      - title: Honda CR-V Hybrid lug nut size, torque and thread size
+        url: https://wheel-sizes.com/lugnuts/honda/cr-v-hybrid/
+        publisher: wheel-sizes.com
+        type: other
+        locator: 2020–2022 row
+        accessed: 2026-12-03
+      - title: Honda CR-V bolt pattern
+        url: https://wheeloffset.net/bolt-pattern/honda/cr-v
+        publisher: wheeloffset.net
+        type: other
+        locator: 1999–2022 listing
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 1.64 US gal (6.2 L)
+    engine: 1.5l-turbo
+    years: { from: 2017, to: 2021 }
+    status: verified
+    notes: >-
+      Change capacity, including 0.2 US gal (0.75 L) in the reserve tank. Listed as 6.20 L in the
+      2017 and 2018 manuals and 6.19 L in 2019–2021.
+    sources:
+      - title: 2019 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA1919OM/enu/ATLA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 649"
+        accessed: 2026-12-03
+        notes: Same in the 2017, 2018, 2020 and 2021 manuals.
+  - key: coolant.capacity
+    value: 1.62 US gal (6.12 L)
+    engine: 1.5l-turbo
+    years: { from: 2022, to: 2022 }
+    status: verified
+    notes: Change capacity, including 0.2 US gal (0.75 L) in the reserve tank. Slightly less than 2017–2021.
+    sources:
+      - title: 2022 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA2222OM/enu/ATLA2222OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 649"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 1.65 US gal (6.24 L)
+    engine: 2.4l-i4
+    status: verified
+    notes: Change capacity, including 0.17 US gal (0.65 L) in the reserve tank.
+    sources:
+      - title: 2019 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA1919OM/enu/ATLA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 649"
+        accessed: 2026-12-03
+        notes: Same in the 2017 and 2018 manuals.
+  - key: coolant.capacity
+    value: 1.46 US gal (5.52 L)
+    engine: 2.0l-hybrid
+    status: verified
+    notes: Change capacity, including 0.17 US gal (0.65 L) in the reserve tank.
+    sources:
+      - title: 2022 CR-V Hybrid Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATPG2222OM/enu/ATPG2222OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 669"
+        accessed: 2026-12-03
+      - title: 2021 CR-V Hybrid Owner's Manual (third-party copy)
+        url: https://www.lee.org/blog/wp-content/uploads/2021/11/Honda-CRV-Hybrid-2021-User-Manual.pdf
+        publisher: lee.org
+        type: owners-manual
+        locator: "Specifications, p. 667"
+        accessed: 2026-12-03
+        notes: Copy of Honda's 2021 manual hosted by an owner; same value.
+  - key: fuel.tank
+    value: 14 US gal (53 L)
+    status: verified
+    sources:
+      - title: 2019 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA1919OM/enu/ATLA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Fuel Information, p. 548; Specifications, p. 648"
+        accessed: 2026-12-03
+        notes: Same in every 2017–2022 CR-V manual.
+      - title: 2022 CR-V Hybrid Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATPG2222OM/enu/ATPG2222OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 668"
+        accessed: 2026-12-03
+  - key: ac.refrigerant
+    value: HFO-1234yf (R-1234yf)
+    status: verified
+    notes: >-
+      Charge 15.3–17.1 oz (435–485 g) on the 1.5L turbo, 14.6–16.4 oz (415–465 g) on the 2.4L and
+      the Hybrid. Compressor oil differs by model: RL85HM or RB100EV-01 on gas models (see the
+      manual for your year and engine), ND-OIL 11 on the Hybrid.
+    sources:
+      - title: 2019 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA1919OM/enu/ATLA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 648"
+        accessed: 2026-12-03
+        notes: Same refrigerant in every 2017–2022 CR-V manual.
+      - title: 2022 CR-V Hybrid Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATPG2222OM/enu/ATPG2222OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 668"
+        accessed: 2026-12-03
+  - key: wheel.lug-thread
+    value: M12 × 1.5
+    status: unverified
+    sources:
+      - title: Honda CR-V lug nut size, torque and thread size
+        url: https://wheel-sizes.com/lugnuts/honda/cr-v/
+        publisher: wheel-sizes.com
+        type: other
+        locator: 2017–2020 and 2021–2022 rows
+        accessed: 2026-12-03
+      - title: Honda CR-V Hybrid lug nut size, torque and thread size
+        url: https://wheel-sizes.com/lugnuts/honda/cr-v-hybrid/
+        publisher: wheel-sizes.com
+        type: other
+        locator: 2020–2022 row
+        accessed: 2026-12-03
+      - title: Honda CR-V bolt pattern
+        url: https://wheeloffset.net/bolt-pattern/honda/cr-v
+        publisher: wheeloffset.net
+        type: other
+        locator: 1999–2022 listing
+        accessed: 2026-12-03
+  - key: tire.pressure
+    value: "17-inch wheels: 32 psi (220 kPa) front, 30 psi (210 kPa) rear; 18-inch: 33 psi (230 kPa) front, 30 psi (210 kPa) rear"
+    transmission: cvt
+    years: { from: 2017, to: 2019 }
+    status: verified
+    notes: Compact spare 60 psi (420 kPa). The tire label on the driver's doorjamb is the reference for your vehicle.
+    sources:
+      - title: 2019 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA1919OM/enu/ATLA1919OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 649"
+        accessed: 2026-12-03
+        notes: Same in the 2017 and 2018 manuals.
+  - key: tire.pressure
+    value: "17-inch wheels: 32 psi (220 kPa) front, 30 psi (210 kPa) rear; 18-inch: 33 psi (230 kPa) front, 30 psi (210 kPa) rear; 19-inch: 33 psi (230 kPa) front and rear"
+    transmission: cvt
+    years: { from: 2020, to: 2022 }
+    status: verified
+    notes: Compact spare 60 psi (420 kPa). The tire label on the driver's doorjamb is the reference for your vehicle.
+    sources:
+      - title: 2022 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATLA2222OM/enu/ATLA2222OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 649"
+        accessed: 2026-12-03
+        notes: Same in the 2020 and 2021 manuals.
+  - key: tire.pressure
+    value: "17-inch wheels: 32 psi (220 kPa) front, 30 psi (210 kPa) rear; 18-inch: 35 psi (240 kPa) front, 32 psi (220 kPa) rear; 19-inch: 33 psi (230 kPa) front and rear"
+    engine: 2.0l-hybrid
+    status: verified
+    notes: The Hybrid has a tire repair kit, no spare. The tire label on the driver's doorjamb is the reference for your vehicle.
+    sources:
+      - title: 2022 CR-V Hybrid Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATPG2222OM/enu/ATPG2222OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 669"
+        accessed: 2026-12-03
+      - title: 2021 CR-V Hybrid Owner's Manual (third-party copy)
+        url: https://www.lee.org/blog/wp-content/uploads/2021/11/Honda-CRV-Hybrid-2021-User-Manual.pdf
+        publisher: lee.org
+        type: owners-manual
+        locator: "Specifications, p. 667"
+        accessed: 2026-12-03
+        notes: Copy of Honda's 2021 manual hosted by an owner; same values.
+known_issues:
+  - title: Fuel dilution of engine oil (1.5L turbo, cold climates)
+    engines: [1.5l-turbo]
+    years: { from: 2017, to: 2018 }
+    related_codes: [P0300, P0301, P0302, P0303, P0304, P0172]
+    summary: >-
+      On very short trips in cold weather, fuel can collect in the engine oil, raising the oil
+      level. Some vehicles lose power and set misfire codes (P0300–P0304) or P0172 (system too
+      rich). Honda ran a product update for 2017–2018 CR-Vs sold in cold-weather states (control
+      unit software updates, an A/C control unit on some vehicles, and an oil change), and in April
+      2019 extended the warranty on the camshafts and rocker arm assemblies to 6 years/unlimited
+      miles from the original date of sale. Ask a Honda dealer whether the update and extension
+      apply to your VIN.
+    status: verified
+    sources:
+      - title: 2017-18 CR-V Engine Oil Dilution Product Update (American Honda dealer communication, Oct. 22, 2018)
+        url: https://static.nhtsa.gov/odi/tsbs/2018/MC-10147181-9999.pdf
+        publisher: American Honda Motor Co. (filed with NHTSA)
+        type: tsb
+        locator: PROBLEM and REPAIR sections
+        accessed: 2026-12-03
+      - title: 2016-18 Civic and 2017-18 CR-V Engine Oil Dilution Drivability Concerns Warranty Extension (Apr. 5, 2019)
+        url: https://static.nhtsa.gov/odi/tsbs/2019/MC-10158743-0001.pdf
+        publisher: American Honda Motor Co. (filed with NHTSA)
+        type: tsb
+        locator: opening paragraph and BACKGROUND
+        accessed: 2026-12-03
+      - title: Understanding Oil Dilution (American Honda dealer communication, Dec. 14, 2018)
+        url: https://static.nhtsa.gov/odi/tsbs/2018/MC-10152402-0001.pdf
+        publisher: American Honda Motor Co. (filed with NHTSA)
+        type: tsb
+        locator: PROBLEM and REPAIR sections
+        accessed: 2026-12-03
+  - title: Low-pressure fuel pump failure (recalls 21V-215 and 23V-858)
+    years: { from: 2017, to: 2022 }
+    summary: >-
+      The fuel pump inside the tank may fail, which can stall the engine while driving. Recall
+      21V-215 covers certain 2018–2019 CR-Vs; its expansion, 23V-858, covers certain 2013–2023
+      CR-Vs and 2020 CR-V Hybrids among many other Honda and Acura models. Dealers replace the fuel
+      pump free of charge. Check your VIN for open recalls.
+    status: verified
+    sources:
+      - title: NHTSA recall 21V215000
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=21V215000
+        publisher: NHTSA
+        type: recall
+        locator: Summary, Consequence, Remedy
+        accessed: 2026-12-03
+      - title: NHTSA recall 23V858000
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=23V858000
+        publisher: NHTSA
+        type: recall
+        locator: Summary, Consequence, Remedy
+        accessed: 2026-12-03
+
+# Owner write-ups and videos elsewhere, shown on the matching procedure for this vehicle.
+# Linked, not copied: text and photos stay with their authors. See CONTRIBUTING.md.
+references:
+  - title: How to Replace Front Brakes 2017-2022 Honda CR-V
+    url: https://1aauto.com/how-to-replace-front-brakes-2017-2022-honda-cr-v/video/63913
+    publisher: 1A Auto
+    type: video
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
+    notes: "Front pads and rotors: 14 mm slider pin bolts, 19 mm bracket bolts."
+  - title: How to Replace Front Brakes 2017-2022 Honda CR-V (pads and rotors)
+    url: https://www.1aauto.com/how-to-replace-front-brakes-2017-2022-honda-cr-v/video/67432
+    publisher: 1A Auto
+    type: video
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
