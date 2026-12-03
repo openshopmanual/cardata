@@ -6,13 +6,16 @@
   group: Fluids & capacities
   label: Engine oil grade
   core: true
+  requires: combustion
 - id: oil.capacity
   group: Fluids & capacities
   label: Engine oil capacity (with filter)
   core: true
+  requires: combustion
 - id: oil.spec
   group: Fluids & capacities
   label: Engine oil specification / approval
+  requires: combustion
 - id: coolant.type
   group: Fluids & capacities
   label: Coolant type
@@ -24,6 +27,7 @@
   group: Fluids & capacities
   label: Automatic / CVT transmission fluid
   core: true
+  requires: automatic
 - id: mtf.type
   group: Fluids & capacities
   label: Manual transmission fluid
@@ -35,6 +39,7 @@
   group: Fluids & capacities
   label: Recommended fuel
   core: true
+  requires: combustion
 - id: fuel.tank
   group: Fluids & capacities
   label: Fuel tank capacity
@@ -49,9 +54,11 @@
   group: Torque specifications
   label: Oil drain plug
   core: true
+  requires: combustion
 - id: torque.spark-plug
   group: Torque specifications
   label: Spark plugs
+  requires: combustion
 - id: torque.caliper-guide-pin-front
   group: Torque specifications
   label: Front caliper guide pin bolts

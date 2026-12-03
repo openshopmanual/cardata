@@ -1,6 +1,6 @@
 ---
 /** All specifications for one vehicle, grouped like the spec pages at the back of a manual. Gaps are shown, not hidden. */
-import { citeName, getData, issueUrl, specValues, vehicleLabel, type Vehicle } from "../lib/data";
+import { citeName, getData, issueUrl, keyApplies, specValues, vehicleLabel, type Vehicle } from "../lib/data";
 import ReportLink from "./ReportLink.astro";
 import StatusBadge from "./StatusBadge.astro";
 interface Props { vehicle: Vehicle }
@@ -9,7 +9,7 @@ const d = await getData();
 const groups = new Map<string, typeof d.specKeys>();
 for (const k of d.specKeys) {
   const has = v.data.specs.some((s) => s.key === k.id);
-  if (!has && !k.data.core) continue;
+  if (!has && !(k.data.core && keyApplies(k, v))) continue;
   if (!groups.has(k.data.group)) groups.set(k.data.group, []);
   groups.get(k.data.group)!.push(k);
 }

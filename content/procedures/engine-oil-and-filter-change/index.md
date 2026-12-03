@@ -4,6 +4,7 @@ system: maintenance
 summary: Drain the engine oil, replace the filter and refill to the correct level.
 applies_to:
   generic: true
+  requires: combustion
 difficulty: 1
 time_minutes: 45
 specs: [oil.viscosity, oil.capacity, torque.oil-drain-plug]

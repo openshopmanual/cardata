@@ -64,10 +64,22 @@ const reusableLicense = z
   .string()
   .regex(REUSABLE_LICENSE, "use an SPDX-style id of a reusable license: CC-BY-SA-4.0, CC-BY-4.0, CC0-1.0, PD or PD-US-GOV (NC/ND and all-rights-reserved images can only be linked, not copied)");
 
+/**
+ * What a vehicle needs to have for a spec key or a generic procedure to apply to it (see vehicleHas
+ * in lib/data.ts; the MCP server applies the same rule):
+ * - `combustion`: an engine that burns fuel, hybrids included (oil, fuel, engine air filter).
+ * - `conventional`: a fuel-burning engine without a hybrid system, so a 12 V starter and an
+ *   alternator.
+ * - `automatic`: an automatic, CVT or dual-clutch transmission.
+ */
+const requires = z.enum(["combustion", "conventional", "automatic"]);
+
 const appliesTo = z
   .object({
     /** True for procedures that apply to (nearly) any vehicle, e.g. reading OBD-II codes. */
     generic: z.boolean().default(false),
+    /** Narrows a generic procedure to the vehicles that have this, e.g. an oil change to `combustion`. */
+    requires: requires.optional(),
     vehicles: z
       .array(
         z.object({
@@ -101,6 +113,8 @@ const specKeys = defineCollection({
     label: z.string(),
     /** Core keys are expected for every vehicle; missing ones are listed as gaps. */
     core: z.boolean().default(false),
+    /** Only vehicles that have this can have the key, so it's a gap only for them: no oil on an electric car. */
+    requires: requires.optional(),
     description: z.string().optional(),
   }),
 });

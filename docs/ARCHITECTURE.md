@@ -136,6 +136,10 @@ learn ──> related_procedures, related_codes, related_articles
 - **Generic procedures** (`applies_to.generic: true`) apply to every vehicle. Vehicle-specific
   values reach them through spec keys: a step with `torque: torque.lug-nut` shows each vehicle's
   value, and the "My vehicle" selector filters to one.
+- **Drivetrains matter.** `requires` on a spec key or a generic procedure limits it to vehicles
+  with a fuel-burning engine (`combustion`), one without a hybrid system (`conventional`), or an
+  automatic transmission (`automatic`), judged from the vehicle's engines and transmissions. So an
+  electric car isn't asked for its oil capacity, and a hybrid doesn't list the alternator test.
 - **Gaps are visible by design.** Missing core specs, steps without photos and codes without
   entries render as "add it" links into pre-filled issue forms.
 - **Trust is explicit.** Every value carries `status`, and the MCP server passes it through so an

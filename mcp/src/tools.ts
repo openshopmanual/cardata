@@ -1,6 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
-import { appliesTo, findVehicles, getManual, specsFor, yearsLabel, type DocType, type Manual, type Vehicle } from "./data.js";
+import { appliesTo, findVehicles, getManual, keyApplies, specsFor, yearsLabel, type DocType, type Manual, type Vehicle } from "./data.js";
 import {
   describeCodeStructure,
   fitToLimit,
@@ -81,8 +81,8 @@ Pass vehicle_id to keep only results that apply to that vehicle (general procedu
         .filter((h) => {
           if (!v) return true;
           const t = h.type as DocType;
-          if (t === "procedure") return appliesTo(m.procedure.get(h.ref)!.applies_to, v.id);
-          if (t === "diagram") return appliesTo(m.diagram.get(h.ref)!.applies_to, v.id);
+          if (t === "procedure") return appliesTo(m.procedure.get(h.ref)!.applies_to, v);
+          if (t === "diagram") return appliesTo(m.diagram.get(h.ref)!.applies_to, v);
           if (t === "vehicle") return h.ref === v.id;
           return true;
         });
@@ -220,7 +220,10 @@ Each value has a status; report unverified values with a reminder to confirm the
       }
       const ids = wanted.map((k) => k.id);
       const specs = specsFor(v, { keys: ids, engine });
-      const missing = ids.filter((id) => !specs.some((s) => s.key === id) && (keys || m.specKey.get(id)!.core));
+      const missing = ids.filter((id) => {
+        const k = m.specKey.get(id)!;
+        return !specs.some((s) => s.key === id) && keyApplies(k, v) && (keys || k.core);
+      });
       const lines = [`# Specifications — ${v.label}${engine ? ` (${v.engines.find((e) => e.id === engine)!.name})` : ""}`, "", ...specs.map((s) => specLine(v, s))];
       if (missing.length) lines.push("", `Not documented: ${missing.map((k) => m.specKey.get(k)!.label).join(", ")}. Recommend the owner's manual or service information.`);
       if (specs.some((s) => s.status === "unverified")) lines.push("", "_Values marked [unverified] have no cited source yet; confirm before relying on them._");
@@ -246,7 +249,7 @@ Use cardata_search instead when you have keywords.`,
       const m = await getManual(ctx.mcpReq.signal);
       const v = vehicle_id ? requireVehicle(m, vehicle_id) : undefined;
       if (system && !m.system.has(system)) throw new Error(`Unknown system "${system}". Chapters: ${m.systems.map((s) => s.id).join(", ")}.`);
-      const list = m.procedures.filter((p) => (!system || p.system === system) && (!v || appliesTo(p.applies_to, v.id)));
+      const list = m.procedures.filter((p) => (!system || p.system === system) && (!v || appliesTo(p.applies_to, v)));
       const lines = [`# Procedures${v ? ` for ${v.label}` : ""}${system ? ` — ${m.system.get(system)!.title}` : ""}`, ""];
       for (const s of m.systems) {
         const inSys = list.filter((p) => p.system === s.id);
@@ -285,7 +288,7 @@ Pass vehicle_id (and optionally engine) to fill in the torque values and capacit
       }
       const v = vehicle_id ? requireVehicle(m, vehicle_id) : undefined;
       if (v) checkEngine(v, engine);
-      const note = v && !appliesTo(p.applies_to, v.id) ? `\n\n> Note: this procedure is not listed for ${v.label}; steps may differ.` : "";
+      const note = v && !appliesTo(p.applies_to, v) ? `\n\n> Note: this procedure is not listed for ${v.label}; steps may differ.` : "";
       const keys = [...new Set([...p.specs, ...p.steps.flatMap((s) => (s.torque ? [s.torque] : []))])];
       return reply(response_format, renderProcedure(m, p, v, engine) + note, {
         procedure: p,

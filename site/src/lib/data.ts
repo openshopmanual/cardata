@@ -198,13 +198,49 @@ export function vehicleCoversYear(v: Vehicle, year: number): boolean {
 
 // ---------- Joins ----------
 
-export function appliesToVehicle(applies: Procedure["data"]["applies_to"], vehicleId: string): boolean {
-  return applies.generic || applies.vehicles.some((a) => a.vehicle === vehicleId);
+const AUTOMATIC = new Set(["automatic", "cvt", "ecvt", "dct"]);
+const NOT_CONVENTIONAL = new Set(["electric", "hybrid", "plug-in-hybrid"]);
+
+/**
+ * Whether a vehicle has what a spec key or a generic procedure needs (see `requires` in
+ * content.config.ts). A vehicle whose engines or transmissions aren't listed yet counts.
+ */
+export function vehicleHas(v: Vehicle, requires: "combustion" | "conventional" | "automatic" | undefined): boolean {
+  const { engines, transmissions } = v.data;
+  switch (requires) {
+    case "combustion":
+      return !engines.length || engines.some((e) => e.fuel !== "electric");
+    case "conventional":
+      return !engines.length || engines.some((e) => !NOT_CONVENTIONAL.has(e.fuel ?? ""));
+    case "automatic":
+      return !transmissions.length || transmissions.some((t) => AUTOMATIC.has(t.type));
+    default:
+      return true;
+  }
 }
 
-/** Vehicles a procedure lists explicitly, or every vehicle for a generic one. */
+/** "Applies to" for a generic procedure or diagram. */
+export function genericLabel(applies: Procedure["data"]["applies_to"]): string {
+  switch (applies.requires) {
+    case "combustion":
+      return "Vehicles with a fuel-burning engine, hybrids included (general)";
+    case "conventional":
+      return "Vehicles with a 12 V starter and alternator: not hybrids or electric (general)";
+    case "automatic":
+      return "Vehicles with an automatic, CVT or dual-clutch transmission (general)";
+    default:
+      return "Most vehicles (general)";
+  }
+}
+
+export function appliesToVehicle(applies: Procedure["data"]["applies_to"], vehicleId: string, v?: Vehicle): boolean {
+  if (applies.vehicles.some((a) => a.vehicle === vehicleId)) return true;
+  return applies.generic && (!v || vehicleHas(v, applies.requires));
+}
+
+/** Vehicles a procedure lists explicitly, or every vehicle that has what a generic one needs. */
 export function vehiclesFor(d: Data, applies: Procedure["data"]["applies_to"]): Vehicle[] {
-  if (applies.generic) return d.vehicles;
+  if (applies.generic) return d.vehicles.filter((v) => vehicleHas(v, applies.requires));
   return applies.vehicles.map((a) => d.vehicle.get(a.vehicle)!).filter(Boolean);
 }
 
@@ -227,18 +263,25 @@ export function specValues(v: Vehicle, key: string): SpecValue[] {
     });
 }
 
+/** Whether a vehicle can have a value for a key: no oil on an electric car. */
+export function keyApplies(k: SpecKey, v: Vehicle): boolean {
+  return vehicleHas(v, k.data.requires);
+}
+
 /** Core spec keys a vehicle has no value for — the "wanted" list. */
 export function missingCoreSpecs(d: Data, v: Vehicle): SpecKey[] {
   const have = new Set(v.data.specs.map((s) => s.key));
-  return d.specKeys.filter((k) => k.data.core && !have.has(k.id));
+  return d.specKeys.filter((k) => k.data.core && !have.has(k.id) && keyApplies(k, v));
 }
 
 export function proceduresForVehicle(d: Data, vehicleId: string): Procedure[] {
-  return d.procedures.filter((p) => appliesToVehicle(p.data.applies_to, vehicleId));
+  const v = d.vehicle.get(vehicleId);
+  return d.procedures.filter((p) => appliesToVehicle(p.data.applies_to, vehicleId, v));
 }
 
 export function diagramsForVehicle(d: Data, vehicleId: string): Diagram[] {
-  return d.diagrams.filter((g) => appliesToVehicle(g.data.applies_to, vehicleId));
+  const v = d.vehicle.get(vehicleId);
+  return d.diagrams.filter((g) => appliesToVehicle(g.data.applies_to, vehicleId, v));
 }
 
 export function codesForProcedure(d: Data, procedureId: string): Code[] {
