@@ -24,16 +24,17 @@ const drafts = d.procedures.filter((p) => p.data.status === "draft");
       </p>
     </header>
 
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(300px, 100%), 1fr))">
       <div class="panel">
         <h3 class="panel-title">1 · Fill in a form</h3>
         <p>No Git needed. Pick a form, fill in what you know and attach photos. Within the hour it is checked and turned into a pull request, or you get a comment saying what to fix. A maintainer reviews it, and you are credited.</p>
         <ul>
           <li><a href={issueUrl("procedure")} rel="nofollow">Write a procedure</a></li>
-          <li><a href={issueUrl("photo")} rel="nofollow">Add photos to a procedure</a></li>
+          <li><a href={issueUrl("photo")} rel="nofollow">Add photos to a procedure</a> <span class="small muted">(on a phone you can take them right in the form)</span></li>
           <li><a href={issueUrl("spec")} rel="nofollow">Add or confirm a spec</a></li>
           <li><a href={issueUrl("trouble-code")} rel="nofollow">Add a trouble code</a></li>
           <li><a href={issueUrl("new-vehicle")} rel="nofollow">Add a vehicle</a></li>
+          <li><a href={issueUrl("idea", { title: "[Idea] " })} rel="nofollow">Suggest an article or idea</a></li>
           <li><a href={issueUrl("correction")} rel="nofollow">Report a mistake</a></li>
           <li><a href={issueUrl("dead-link")} rel="nofollow">Report a dead link or photo</a></li>
         </ul>

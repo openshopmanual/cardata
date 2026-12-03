@@ -1,0 +1,16 @@
+---
+/**
+ * The frame every interactive animation sits in: the stage (an SVG), a row of controls, and a
+ * caption. See site/src/components/interactive/README.md for how to build one.
+ */
+interface Props {
+  /** Accessible name for the whole figure, e.g. "Animated rotary engine". */
+  label: string;
+}
+const { label } = Astro.props;
+---
+<figure class="interactive" aria-label={label}>
+  <div class="interactive-stage"><slot /></div>
+  {Astro.slots.has("controls") && <div class="interactive-controls"><slot name="controls" /></div>}
+  {Astro.slots.has("caption") && <figcaption class="interactive-caption"><slot name="caption" /></figcaption>}
+</figure>

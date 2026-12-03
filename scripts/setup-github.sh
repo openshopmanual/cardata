@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # One-time GitHub setup for the manual's repository. Safe to run again.
 #
+# openshopmanual/cardata itself is managed as code (Pulumi, in openshopmanual/.github, infra/),
+# so change its settings there. This script is for forks and copies set up by hand.
+#
 #   scripts/setup-github.sh openshopmanual/cardata
 #
 # Needs the GitHub CLI logged in as an owner of the organization. GitHub doesn't let scripts
