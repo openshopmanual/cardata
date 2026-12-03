@@ -1,0 +1,656 @@
+# Verified against Ford technical service bulletins and dealer recall bulletins filed with NHTSA
+# (static.nhtsa.gov), not against the owner's manuals:
+#   - automatic transmission fluid, 4R75E and 6R80: TSBs 16-0032, 14-0069 and 14-0076, program 19N01-S3;
+#   - oil grade and coolant, 3.5L EcoBoost: TSBs 14-0014 and 18-2305; coolant, 2014 3.7L: TSB 14-0103;
+#   - brake fluid, 2013-2014: safety recall 16S24 and 20S31 dealer bulletins.
+# Everything else is `unverified`, from forums, videos and parts sites. Ford's owner's manual PDFs
+# refuse scripted downloads, so the 2009-2014 F-150 Owner's Guides (and the SVT Raptor supplement)
+# still need checking by hand, above all for oil capacities, the 2009-2010 engines and lug nut torque.
+# Engine line-up: EPA fueleconomy.gov and Wikipedia (Ford F-Series, twelfth generation).
+make: Ford
+model: F-150
+generation: 12th-gen
+generation_name: 12th generation (P415)
+years: { from: 2009, to: 2014 }
+body_styles: [Regular Cab, SuperCab, SuperCrew]
+nhtsa: { make: FORD, model: F-150 }
+engines:
+  - id: 4.6l-v8-2v
+    name: 4.6L V8 2-valve
+    displacement_l: 4.6
+    cylinders: 8
+    aspiration: naturally-aspirated
+    fuel: gasoline
+    years: { from: 2009, to: 2010 }
+  - id: 4.6l-v8-3v
+    name: 4.6L V8 3-valve
+    displacement_l: 4.6
+    cylinders: 8
+    aspiration: naturally-aspirated
+    fuel: gasoline
+    years: { from: 2009, to: 2010 }
+  - id: 5.4l-v8
+    name: 5.4L V8 3-valve
+    displacement_l: 5.4
+    cylinders: 8
+    aspiration: naturally-aspirated
+    fuel: flex-fuel
+    years: { from: 2009, to: 2010 }
+  - id: 3.7l-v6
+    name: 3.7L V6 Ti-VCT
+    displacement_l: 3.7
+    cylinders: 6
+    aspiration: naturally-aspirated
+    fuel: flex-fuel
+    years: { from: 2011, to: 2014 }
+  - id: 5.0l-v8
+    name: 5.0L V8
+    code: Coyote
+    displacement_l: 5.0
+    cylinders: 8
+    aspiration: naturally-aspirated
+    fuel: flex-fuel
+    years: { from: 2011, to: 2014 }
+  - id: 3.5l-v6-ecoboost
+    name: 3.5L V6 EcoBoost
+    displacement_l: 3.5
+    cylinders: 6
+    aspiration: twin-turbocharged
+    fuel: gasoline
+    years: { from: 2011, to: 2014 }
+  - id: 6.2l-v8
+    name: 6.2L V8
+    code: Boss
+    displacement_l: 6.2
+    cylinders: 8
+    aspiration: naturally-aspirated
+    fuel: gasoline
+    years: { from: 2010, to: 2014 }
+transmissions:
+  - id: 4r75e
+    name: 4-speed automatic (4R75E, 4.6L 2-valve)
+    type: automatic
+  - id: 6r80
+    name: 6-speed automatic (6R80)
+    type: automatic
+specs:
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 3.5l-v6-ecoboost
+    status: verified
+    notes: Both bulletins list Motorcraft SAE 5W-30 Premium Synthetic Blend Motor Oil for the refill.
+    sources:
+      - title: "TSB 14-0014: 3.5L GTDI, fuel odor from engine oil and/or engine oil level overfull (2011-2014 F-150)"
+        url: https://static.nhtsa.gov/odi/tsbs/2014/SB-10054928-8717.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 4 (XO-5W30-QSP)"
+        accessed: 2026-12-03
+      - title: "TSB 18-2305: 3.5L EcoBoost, cold start ticking/tapping or rattle (2011-2015 F-150)"
+        url: https://static.nhtsa.gov/odi/tsbs/2018/MC-10148706-9999.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts table, p. 1 (XO-5W30-Q1SP)"
+        accessed: 2026-12-03
+      - title: How to Replace Your Engine Oil 2009-14 Ford F-150
+        url: https://www.1aauto.com/how-to-replace-your-engine-oil-2009-14-ford-f-150/video/51263
+        publisher: 1A Auto
+        type: video
+        locator: "transcript, refilling: \"a 3.5-liter. It takes six quarts of 5-30 oil\""
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-20
+    engine: 3.7l-v6
+    status: unverified
+    notes: The forum list gives "0W-20 / 5W-20".
+    sources:
+      - title: F-150 OEM Fluid And Filter Specs
+        url: https://www.f150forum.com/f70/f-150-oem-fluid-filter-specs-176434/
+        publisher: F150Forum.com
+        type: forum
+        locator: "post #1 (Oct 14, 2012); post #4 says the list is for 2011 and later"
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-20
+    engine: 5.0l-v8
+    status: unverified
+    notes: The forum list gives "0W-20 / 5w-20".
+    sources:
+      - title: F-150 OEM Fluid And Filter Specs
+        url: https://www.f150forum.com/f70/f-150-oem-fluid-filter-specs-176434/
+        publisher: F150Forum.com
+        type: forum
+        locator: "post #1 (Oct 14, 2012); post #4 says the list is for 2011 and later"
+        accessed: 2026-12-03
+      - title: Ford F-150 Coyote 5.0L V8 Engine Oil Change & Filter Replacement Guide - 2011 To 2014 Model Years
+        url: https://www.paulstravelpictures.com/Ford-F150-Coyote-V8-Engine-Oil-Change-Guide
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: shopping list and oil capacity paragraph
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-20
+    engine: 6.2l-v8
+    years: { from: 2011, to: 2014 }
+    status: unverified
+    notes: The forum list gives "0W-20 / 5W-20".
+    sources:
+      - title: F-150 OEM Fluid And Filter Specs
+        url: https://www.f150forum.com/f70/f-150-oem-fluid-filter-specs-176434/
+        publisher: F150Forum.com
+        type: forum
+        locator: "post #1 (Oct 14, 2012); post #4 says the list is for 2011 and later"
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-20
+    engine: 4.6l-v8-2v
+    status: unverified
+    notes: The source covers the 1997-2010 4.6L and 5.4L F-150 engines together and does not tell the 2-valve and 3-valve engines apart.
+    sources:
+      - title: Ford 4.6L and 5.4L V-8 Maintenance Schedule and Service Guide (F-150)
+        url: https://www.f150hub.com/maintenance/4.6-5.4-f-150-maintenance.html
+        publisher: F150 Hub
+        type: article
+        locator: fluid specification and capacity table
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-20
+    engine: 4.6l-v8-3v
+    status: unverified
+    notes: The source covers the 1997-2010 4.6L and 5.4L F-150 engines together and does not tell the 2-valve and 3-valve engines apart.
+    sources:
+      - title: Ford 4.6L and 5.4L V-8 Maintenance Schedule and Service Guide (F-150)
+        url: https://www.f150hub.com/maintenance/4.6-5.4-f-150-maintenance.html
+        publisher: F150 Hub
+        type: article
+        locator: fluid specification and capacity table
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-20
+    engine: 5.4l-v8
+    status: unverified
+    sources:
+      - title: Ford 4.6L and 5.4L V-8 Maintenance Schedule and Service Guide (F-150)
+        url: https://www.f150hub.com/maintenance/4.6-5.4-f-150-maintenance.html
+        publisher: F150 Hub
+        type: article
+        locator: fluid specification and capacity table
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 6.0 US qt (5.7 L)
+    engine: 3.5l-v6-ecoboost
+    status: unverified
+    notes: TSB 18-2305 orders six quarts of 5W-30 for the refill after its repair, which agrees, but it does not state the capacity.
+    sources:
+      - title: How to Replace Your Engine Oil 2009-14 Ford F-150
+        url: https://www.1aauto.com/how-to-replace-your-engine-oil-2009-14-ford-f-150/video/51263
+        publisher: 1A Auto
+        type: video
+        locator: "transcript, refilling: \"It takes six quarts\""
+        accessed: 2026-12-03
+      - title: F-150 OEM Fluid And Filter Specs
+        url: https://www.f150forum.com/f70/f-150-oem-fluid-filter-specs-176434/
+        publisher: F150Forum.com
+        type: forum
+        locator: "post #1 (Oct 14, 2012); post #4 says the list is for 2011 and later"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 6.0 US qt (5.7 L)
+    engine: 3.7l-v6
+    status: unverified
+    sources:
+      - title: F-150 OEM Fluid And Filter Specs
+        url: https://www.f150forum.com/f70/f-150-oem-fluid-filter-specs-176434/
+        publisher: F150Forum.com
+        type: forum
+        locator: "post #1 (Oct 14, 2012); post #4 says the list is for 2011 and later"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 7.7 US qt (7.3 L)
+    engine: 5.0l-v8
+    status: unverified
+    sources:
+      - title: Ford F-150 Coyote 5.0L V8 Engine Oil Change & Filter Replacement Guide - 2011 To 2014 Model Years
+        url: https://www.paulstravelpictures.com/Ford-F150-Coyote-V8-Engine-Oil-Change-Guide
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: shopping list and oil capacity paragraph
+        accessed: 2026-12-03
+      - title: F-150 OEM Fluid And Filter Specs
+        url: https://www.f150forum.com/f70/f-150-oem-fluid-filter-specs-176434/
+        publisher: F150Forum.com
+        type: forum
+        locator: "post #1 (Oct 14, 2012); post #4 says the list is for 2011 and later"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 7.0 US qt (6.6 L)
+    engine: 6.2l-v8
+    years: { from: 2011, to: 2014 }
+    status: unverified
+    sources:
+      - title: F-150 OEM Fluid And Filter Specs
+        url: https://www.f150forum.com/f70/f-150-oem-fluid-filter-specs-176434/
+        publisher: F150Forum.com
+        type: forum
+        locator: "post #1 (Oct 14, 2012); post #4 says the list is for 2011 and later"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 6.0 US qt (5.7 L) with filter
+    engine: 4.6l-v8-2v
+    status: unverified
+    sources:
+      - title: Ford 4.6L and 5.4L V-8 Maintenance Schedule and Service Guide (F-150)
+        url: https://www.f150hub.com/maintenance/4.6-5.4-f-150-maintenance.html
+        publisher: F150 Hub
+        type: article
+        locator: fluid specification and capacity table
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 6.0 US qt (5.7 L) with filter
+    engine: 4.6l-v8-3v
+    status: unverified
+    sources:
+      - title: Ford 4.6L and 5.4L V-8 Maintenance Schedule and Service Guide (F-150)
+        url: https://www.f150hub.com/maintenance/4.6-5.4-f-150-maintenance.html
+        publisher: F150 Hub
+        type: article
+        locator: fluid specification and capacity table
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 7.0 US qt (6.6 L) with filter
+    engine: 5.4l-v8
+    status: unverified
+    notes: The source gives 7 quarts for 2004 and later 5.4L engines.
+    sources:
+      - title: Ford 4.6L and 5.4L V-8 Maintenance Schedule and Service Guide (F-150)
+        url: https://www.f150hub.com/maintenance/4.6-5.4-f-150-maintenance.html
+        publisher: F150 Hub
+        type: article
+        locator: fluid specification and capacity table
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: Motorcraft Orange Antifreeze/Coolant (VC-3-B concentrate)
+    engine: 3.5l-v6-ecoboost
+    status: verified
+    sources:
+      - title: "TSB 14-0014: 3.5L GTDI, fuel odor from engine oil and/or engine oil level overfull (2011-2014 F-150)"
+        url: https://static.nhtsa.gov/odi/tsbs/2014/SB-10054928-8717.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 4 (VC-3-B)"
+        accessed: 2026-12-03
+      - title: "TSB 18-2305: 3.5L EcoBoost, cold start ticking/tapping or rattle (2011-2015 F-150)"
+        url: https://static.nhtsa.gov/odi/tsbs/2018/MC-10148706-9999.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts table, p. 1 (VC-3-B)"
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: Motorcraft Orange Antifreeze/Coolant (VC-3-B concentrate)
+    engine: 3.7l-v6
+    years: { from: 2014, to: 2014 }
+    status: verified
+    sources:
+      - title: "TSB 14-0103: 3.7L engine, coolant leak at heater hose near intake manifold (2014 F-150)"
+        url: https://static.nhtsa.gov/odi/tsbs/2014/SB-10056137-4073.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 2 (VC-3-B)"
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: Motorcraft Specialty Orange coolant
+    engine: 3.7l-v6
+    years: { from: 2011, to: 2013 }
+    status: unverified
+    sources:
+      - title: F-150 OEM Fluid And Filter Specs
+        url: https://www.f150forum.com/f70/f-150-oem-fluid-filter-specs-176434/
+        publisher: F150Forum.com
+        type: forum
+        locator: "post #1 (Oct 14, 2012); post #4 says the list is for 2011 and later"
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: Motorcraft Specialty Orange coolant
+    engine: 5.0l-v8
+    status: unverified
+    sources:
+      - title: F-150 OEM Fluid And Filter Specs
+        url: https://www.f150forum.com/f70/f-150-oem-fluid-filter-specs-176434/
+        publisher: F150Forum.com
+        type: forum
+        locator: "post #1 (Oct 14, 2012); post #4 says the list is for 2011 and later"
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: Motorcraft Specialty Orange coolant
+    engine: 6.2l-v8
+    years: { from: 2011, to: 2014 }
+    status: unverified
+    sources:
+      - title: F-150 OEM Fluid And Filter Specs
+        url: https://www.f150forum.com/f70/f-150-oem-fluid-filter-specs-176434/
+        publisher: F150Forum.com
+        type: forum
+        locator: "post #1 (Oct 14, 2012); post #4 says the list is for 2011 and later"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Motorcraft MERCON LV (XT-10-QLVC)
+    transmission: 6r80
+    status: verified
+    sources:
+      - title: "TSB 14-0069: 6R80 transmission, bulkhead connector sleeve leaking fluid (2009-2010 F-150)"
+        url: https://static.nhtsa.gov/odi/tsbs/2014/SB-10055783-5852.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 1"
+        accessed: 2026-12-03
+      - title: "TSB 14-0076: delayed engagement park to forward or reverse (2011-2014 F-150, all engines)"
+        url: https://static.nhtsa.gov/odi/tsbs/2014/SB-10055875-2491.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 2 (XT-10-QLV)"
+        accessed: 2026-12-03
+      - title: "Customer Satisfaction Program 19N01, Supplement #3: 2011-2013 F-150 with 6R80, molded leadframe"
+        url: https://static.nhtsa.gov/odi/tsbs/2020/MC-10183669-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Attachment II, parts requirements / ordering information"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Motorcraft MERCON LV (XT-10-QLVC)
+    transmission: 4r75e
+    status: verified
+    notes: >-
+      The bulletin lists MERCON LV for 2009-2012 model years and MERCON V only for 2008 trucks. Older
+      guides that give MERCON V for every 4R75E (F150 Hub, for one) predate the change.
+    sources:
+      - title: "TSB 16-0032: 4R75E transmission, grinding/whine/vibration/gear slippage, service kit (2008-2010 F-150)"
+        url: https://static.nhtsa.gov/odi/tsbs/2016/SB-10075262-5448.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 2"
+        accessed: 2026-12-03
+      - title: "TSB 14-0153: 4R75E transmission service kit (2009-2010 F-150 4.6L SOHC)"
+        url: https://static.nhtsa.gov/odi/tsbs/2014/SB-10056701-9548.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 2; labor operations, p. 3"
+        accessed: 2026-12-03
+  - key: brake-fluid.type
+    value: Motorcraft DOT 4 brake fluid (PM-20), Ford specification WSS-M6C65-A2
+    years: { from: 2013, to: 2014 }
+    status: verified
+    notes: Both bulletins cover trucks with the 3.5L EcoBoost; the other engines were not checked.
+    sources:
+      - title: "Safety Recall 16S24 dealer bulletin: 2013-2014 F-150 with 3.5L EcoBoost, brake master cylinder replacement"
+        url: https://static.nhtsa.gov/odi/rcl/2016/RCMN-16V345-1450.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Attachment II, Parts requirements (PM-20 DOT 4 brake fluid)"
+        accessed: 2026-12-03
+      - title: "Safety Recall 20S31, Supplement #2 dealer bulletin: 2014-2017 F-150 with 3.5L EcoBoost, brake master cylinder"
+        url: https://static.nhtsa.gov/odi/rcl/2020/RCMN-20V332-8230.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "p. 1, parts note (WSS-M6C65-A2, ISO 4925 Class 6); Attachment II, parts table"
+        accessed: 2026-12-03
+  - key: brake-fluid.type
+    value: DOT 3 (DOT 4 also acceptable)
+    years: { from: 2011, to: 2012 }
+    status: unverified
+    notes: The forum list is headed "2011 and up". Ford's own 2013-2014 recall bulletins use DOT 4 (PM-20), so check the owner's manual for your year.
+    sources:
+      - title: F-150 OEM Fluid And Filter Specs
+        url: https://www.f150forum.com/f70/f-150-oem-fluid-filter-specs-176434/
+        publisher: F150Forum.com
+        type: forum
+        locator: "post #1 (Oct 14, 2012); post #4 says the list is for 2011 and later"
+        accessed: 2026-12-03
+  - key: fuel.octane
+    value: Regular unleaded gasoline
+    status: unverified
+    notes: >-
+      EPA lists every 2009-2014 F-150 on regular gasoline, including the 3.5L EcoBoost and 6.2L.
+      The 3.7L, 5.0L and 5.4L are listed as flex-fuel (E85) vehicles.
+    sources:
+      - title: Gas Mileage of 2013 Ford F150
+        url: https://www.fueleconomy.gov/feg/bymodel/2013_Ford_F150.shtml
+        publisher: US EPA / DOE (fueleconomy.gov)
+        type: other
+        locator: fuel type column
+        accessed: 2026-12-03
+        notes: The 2009, 2010, 2011, 2012 and 2014 pages also list regular gasoline only.
+  - key: torque.lug-nut
+    value: 150 ft-lb (203 N·m)
+    status: unverified
+    notes: Tightened in a cross pattern. The newton-metre figure is converted, not quoted.
+    sources:
+      - title: How to Replace Front Brakes 2009-2014 F-150
+        url: https://www.1aauto.com/how-to-replace-front-brakes-2009-2014-f-150/video/61158
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refitting the wheel
+        accessed: 2026-12-03
+      - title: How to Replace Front Caliper 2009-2014 Ford F-150
+        url: https://www.1aauto.com/how-to-replace-front-caliper-2009-2014-ford-f-150/video/62125
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refitting the wheel
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 17 ft-lb (23 N·m)
+    engine: 5.4l-v8
+    status: unverified
+    notes: 16 mm drain plug. The 3.5L EcoBoost plug is 15 mm (1A Auto oil change video); no torque value found for the other engines.
+    sources:
+      - title: How to Replace Engine Oil Pan 2009-2014 Ford F-150 5.4L
+        url: https://www.1aauto.com/how-to-replace-engine-oil-pan-2009-2014-ford-f-150-54l/video/61405
+        publisher: 1A Auto
+        type: video
+        locator: "transcript, refitting the drain plug: \"The torque for the drain plug is 17 foot-pounds\""
+        accessed: 2026-12-03
+  - key: torque.caliper-guide-pin-front
+    value: 55 ft-lb (75 N·m)
+    status: unverified
+    notes: Two 13 mm caliper-to-bracket bolts.
+    sources:
+      - title: How to Replace Front Brakes 2009-2014 F-150
+        url: https://www.1aauto.com/how-to-replace-front-brakes-2009-2014-f-150/video/61158
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refitting the caliper
+        accessed: 2026-12-03
+      - title: How to Replace Front Caliper 2009-2014 Ford F-150
+        url: https://www.1aauto.com/how-to-replace-front-caliper-2009-2014-ford-f-150/video/62125
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refitting the caliper
+        accessed: 2026-12-03
+  - key: torque.caliper-bracket-front
+    value: 136 ft-lb (184 N·m)
+    status: unverified
+    notes: Two 18 mm bracket-to-knuckle bolts. In the transcript of 1A Auto's front brake video (61158) the number is garbled ("Foreign six foot-pounds").
+    sources:
+      - title: How to Replace Front Caliper 2009-2014 Ford F-150
+        url: https://www.1aauto.com/how-to-replace-front-caliper-2009-2014-ford-f-150/video/62125
+        publisher: 1A Auto
+        type: video
+        locator: "transcript, refitting the bracket: \"136 foot-pounds is the torque for both of these\""
+        accessed: 2026-12-03
+  - key: wheel.bolt-pattern
+    value: 6 × 135 mm
+    status: unverified
+    sources:
+      - title: Ford F-150 Wheel Bolt Pattern
+        url: https://cararac.com/bolts_sizes/ford/f-150.html
+        publisher: Cararac
+        type: other
+        locator: XII generation (2009-2014)
+        accessed: 2026-12-03
+  - key: wheel.lug-thread
+    value: M14 × 2.0
+    status: unverified
+    notes: Not the M14 × 1.5 of the 2015 and later trucks; their lug nuts do not fit.
+    sources:
+      - title: Ford F-150 Wheel Bolt Pattern
+        url: https://cararac.com/bolts_sizes/ford/f-150.html
+        publisher: Cararac
+        type: other
+        locator: XII generation (2009-2014)
+        accessed: 2026-12-03
+      - title: Black 6-Spline Lug Nut Kit, 14mm x 2.0 (04-14 F-150)
+        url: https://www.americantrucks.com/black-6-spline-lug-nut-kit-14mmx2-0414all.html
+        publisher: AmericanTrucks
+        type: parts-catalog
+        locator: product details
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 16.5 US qt (15.6 L)
+    engine: 3.5l-v6-ecoboost
+    status: unverified
+    sources:
+      - title: F-150 OEM Fluid And Filter Specs
+        url: https://www.f150forum.com/f70/f-150-oem-fluid-filter-specs-176434/
+        publisher: F150Forum.com
+        type: forum
+        locator: "post #1 (Oct 14, 2012); post #4 says the list is for 2011 and later"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 16 US qt (15.1 L)
+    engine: 3.7l-v6
+    status: unverified
+    sources:
+      - title: F-150 OEM Fluid And Filter Specs
+        url: https://www.f150forum.com/f70/f-150-oem-fluid-filter-specs-176434/
+        publisher: F150Forum.com
+        type: forum
+        locator: "post #1 (Oct 14, 2012); post #4 says the list is for 2011 and later"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 17 US qt (16.1 L)
+    engine: 5.0l-v8
+    status: unverified
+    sources:
+      - title: F-150 OEM Fluid And Filter Specs
+        url: https://www.f150forum.com/f70/f-150-oem-fluid-filter-specs-176434/
+        publisher: F150Forum.com
+        type: forum
+        locator: "post #1 (Oct 14, 2012); post #4 says the list is for 2011 and later"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 19.5 US qt (18.5 L)
+    engine: 6.2l-v8
+    years: { from: 2011, to: 2014 }
+    status: unverified
+    sources:
+      - title: F-150 OEM Fluid And Filter Specs
+        url: https://www.f150forum.com/f70/f-150-oem-fluid-filter-specs-176434/
+        publisher: F150Forum.com
+        type: forum
+        locator: "post #1 (Oct 14, 2012); post #4 says the list is for 2011 and later"
+        accessed: 2026-12-03
+known_issues:
+  - title: Brake fluid leaking into the brake booster (3.5L EcoBoost)
+    engines: [3.5l-v6-ecoboost]
+    years: { from: 2013, to: 2014 }
+    summary: >-
+      A seal at the rear of the brake master cylinder can let fluid leak from the reservoir into the
+      brake booster. The low-fluid warning comes on, and if the reservoir keeps emptying, front braking
+      is reduced and stopping distances grow. Ford recalled the trucks to replace the master cylinder,
+      and the booster if fluid has reached it (recalls 16S24 for 2013-2014 trucks built from August 2013,
+      20S31 for 2014-2017). Check open recalls for your VIN.
+    status: verified
+    sources:
+      - title: "Safety Recall 16S24 dealer bulletin: 2013-2014 F-150 with 3.5L EcoBoost, brake master cylinder replacement"
+        url: https://static.nhtsa.gov/odi/rcl/2016/RCMN-16V345-1450.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Reason for this safety recall
+        accessed: 2026-12-03
+      - title: NHTSA recalls 16V345 and 20V332 (2014 F-150)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=f-150&modelYear=2014
+        publisher: NHTSA
+        type: recall
+        accessed: 2026-12-03
+  - title: Sudden downshift into first gear (6R80)
+    years: { from: 2011, to: 2014 }
+    summary: >-
+      An intermittent loss of the output shaft speed signal can make the transmission downshift into
+      first gear regardless of road speed, which can lock or slide the rear wheels. Ford recalled the
+      trucks for powertrain control module software (16S19, 19S07, 19S19, 24S37 and 26S45, depending on
+      year and engine) and extended coverage of the transmission's molded leadframe (programs 16N02
+      and 19N01). Check open recalls for your VIN.
+    related_codes: [P0720, P0722, P0731, P1500]
+    status: verified
+    sources:
+      - title: "Safety Recall 24S37 dealer bulletin: 2014 F-150 with 6R80, sudden transmission downshift"
+        url: https://static.nhtsa.gov/odi/rcl/2024/RCMN-24V444-8849.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Reason for this safety recall; service action (DTCs)
+        accessed: 2026-12-03
+      - title: "Customer Satisfaction Program 19N01, Supplement #3: 2011-2013 F-150 with 6R80, molded leadframe"
+        url: https://static.nhtsa.gov/odi/tsbs/2020/MC-10183669-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: p. 1, references to recalls 19S07 and 19S19
+        accessed: 2026-12-03
+      - title: NHTSA recalls 16V248, 19V075, 19V433 (2011-2013 F-150)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=f-150&modelYear=2013
+        publisher: NHTSA
+        type: recall
+        accessed: 2026-12-03
+  - title: Cold-start rattle from the timing chain and cam phasers (3.5L EcoBoost)
+    engines: [3.5l-v6-ecoboost]
+    years: { from: 2011, to: 2014 }
+    summary: >-
+      A ticking, tapping or rattling noise from the top front of the engine for 2-5 seconds after the
+      truck has sat for six hours or more. Ford's bulletin replaces all four variable cam timing units
+      and the primary timing chain on engines built on or before 29 May 2015.
+    status: verified
+    sources:
+      - title: "TSB 18-2305: 3.5L EcoBoost, cold start ticking/tapping or rattle (2011-2015 F-150)"
+        url: https://static.nhtsa.gov/odi/tsbs/2018/MC-10148706-9999.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Issue; service procedure
+        accessed: 2026-12-03
+  - title: Fuel smell in the oil or an overfull oil level in cold weather (3.5L EcoBoost)
+    engines: [3.5l-v6-ecoboost]
+    years: { from: 2011, to: 2014 }
+    summary: >-
+      Trucks used for short trips in very cold weather can show a raw fuel smell in the engine oil and a
+      rising oil level. Ford's fix fits an engine block heater and a new PCV valve and updates the PCM
+      and ABS software; owners are told to plug in the block heater at -15 °C (0 °F) or below.
+    status: verified
+    sources:
+      - title: "TSB 14-0014: 3.5L GTDI, fuel odor from engine oil and/or engine oil level overfull (2011-2014 F-150)"
+        url: https://static.nhtsa.gov/odi/tsbs/2014/SB-10054928-8717.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Issue; service procedure; customer information sheet, p. 5
+        accessed: 2026-12-03
+
+# Owner write-ups and videos elsewhere, shown on the matching procedure for this vehicle.
+# Linked, not copied: text and photos stay with their authors. See CONTRIBUTING.md.
+references:
+  - title: How to Replace Your Engine Oil 2009-14 Ford F-150
+    url: https://www.1aauto.com/how-to-replace-your-engine-oil-2009-14-ford-f-150/video/51263
+    publisher: 1A Auto
+    type: video
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+    notes: 3.5L EcoBoost; 15 mm drain plug.
+  - title: Ford F-150 Coyote 5.0L V8 Engine Oil Change & Filter Replacement Guide - 2011 To 2014 Model Years
+    url: https://www.paulstravelpictures.com/Ford-F150-Coyote-V8-Engine-Oil-Change-Guide
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+    notes: Numbered photos on the 5.0L; 15 mm drain plug, FL500S filter.
+  - title: How to Replace Front Brakes 2009-2014 F-150
+    url: https://www.1aauto.com/how-to-replace-front-brakes-2009-2014-f-150/video/61158
+    publisher: 1A Auto
+    type: video
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
+    notes: Pads and rotors, with caliper and lug nut torque values in the transcript.

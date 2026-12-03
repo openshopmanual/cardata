@@ -125,6 +125,9 @@ function validate(d: Data) {
       for (const eng of k.engines ?? []) {
         if (!engines.has(eng)) errors.push(`${where(v)}: known issue "${k.title}" names unknown engine "${eng}"`);
       }
+      // A recall is the maker's own defect report, so it's a primary source for the issue itself.
+      if (k.status === "verified" && !k.sources.some((x) => PRIMARY_SOURCE.has(x.type) || x.type === "recall"))
+        errors.push(`${where(v)}: known issue "${k.title}" is marked verified: cite a TSB, recall, owner's manual or service manual, or mark it unverified`);
     }
     for (const r of v.data.references) {
       if (r.procedure && !d.procedure.has(r.procedure)) errors.push(`${where(v)}: reference "${r.title}" names unknown procedure "${r.procedure}"`);

@@ -1,0 +1,623 @@
+# Fluids, capacities, fuel, tire placard, spark plug gaps and wheel nut torque: verified against
+# GM's U.S. owner's manuals for every model year 2018–2024, the PDFs that chevrolet.com's
+# "Manuals & Guides" page serves from contentdelivery.ext.gm.com. Values that change carry
+# `years`: brake fluid (DOT 3 to 2021, DOT 4 from 2022) and 1.5L coolant capacity (2024).
+# Oil capacity also differs between FWD and AWD; the schema has no drivetrain field, so both are
+# in the value. GM's TechLink engine oil capacity charts (2018–2024) give the same figures.
+#
+# Engine and transmission codes: GM service bulletin 17-NA-020 (2018 Equinox New Model Features):
+# 1.5L LYX with the Hydra-Matic 6T40, 2.0L LTG with the 9T50, 1.6L diesel LH7 with the 6T45.
+# The 2023 and 2024 manuals and TechLink charts list the 1.5L as LSD. Years per engine follow EPA
+# fueleconomy.gov (diesel 2018–2019, 2.0L 2018–2020, 1.5L 2018–2024, every 1.5L a 6-speed); the
+# 2020 manual still lists the diesel. Transmission model names after 2018 are from the 2018
+# bulletin only.
+#
+# Front caliper torques, the 1.5L drain plug torque and wheel fitment are `unverified`
+# (secondary sources). The owner's manuals do not name the A/C refrigerant (they point to the
+# under-hood label), so ac.refrigerant is left empty.
+make: Chevrolet
+model: Equinox
+generation: 3rd-gen
+generation_name: 3rd generation
+years: { from: 2018, to: 2024 }
+body_styles: [SUV]
+markets: [United States, Canada]
+nhtsa: { make: CHEVROLET, model: Equinox }
+engines:
+  - id: 1.5l-turbo
+    name: 1.5L I4 Turbo
+    code: LYX (2018–2022), LSD (2023–2024)
+    displacement_l: 1.5
+    cylinders: 4
+    aspiration: turbocharged
+    fuel: gasoline
+    years: { from: 2018, to: 2024 }
+  - id: 2.0l-turbo
+    name: 2.0L I4 Turbo
+    code: LTG
+    displacement_l: 2.0
+    cylinders: 4
+    aspiration: turbocharged
+    fuel: gasoline
+    years: { from: 2018, to: 2020 }
+  - id: 1.6l-diesel
+    name: 1.6L I4 Turbo Diesel
+    code: LH7
+    displacement_l: 1.6
+    cylinders: 4
+    aspiration: turbocharged
+    fuel: diesel
+    years: { from: 2018, to: 2019 }
+transmissions:
+  - id: 6t40
+    name: 6-speed automatic (Hydra-Matic 6T40)
+    type: automatic
+  - id: 9t50
+    name: 9-speed automatic (Hydra-Matic 9T50)
+    type: automatic
+  - id: 6t45
+    name: 6-speed automatic (Hydra-Matic 6T45)
+    type: automatic
+specs:
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 1.5l-turbo
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil (Gasoline Engines), Viscosity Grade, p. 287"
+        accessed: 2026-12-03
+        notes: Same in every 2018–2024 manual checked.
+      - title: 2024 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2024/24_CHEV_Equinox_OM_en_US_U_85150510B_2023JUL27_2P_INS1.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil, Viscosity Grade, p. 253"
+        accessed: 2026-12-03
+      - title: "GM Bulletin 17-NA-020: 2018 Chevrolet Equinox New Model Features"
+        url: https://static.nhtsa.gov/odi/tsbs/2017/MC-10116567-9999.pdf
+        publisher: General Motors (via NHTSA)
+        type: tsb
+        locator: "Engine Oil — dexos1 — Gasoline Engines, p. 10"
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 2.0l-turbo
+    notes: Below −29 °C (−20 °F) an SAE 0W-30 may be used.
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil (Gasoline Engines), Viscosity Grade, p. 287"
+        accessed: 2026-12-03
+        notes: Same in the 2018 (p. 290) and 2020 (p. 277) manuals.
+      - title: "GM Bulletin 17-NA-020: 2018 Chevrolet Equinox New Model Features"
+        url: https://static.nhtsa.gov/odi/tsbs/2017/MC-10116567-9999.pdf
+        publisher: General Motors (via NHTSA)
+        type: tsb
+        locator: "Engine Oil — dexos1 — Gasoline Engines, p. 10"
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 1.6l-diesel
+    notes: Below −29 °C (−20 °F) an SAE 0W-40 may be used.
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil (Diesel Engines), pp. 287–288"
+        accessed: 2026-12-03
+        notes: Same in the 2018 manual (pp. 290–291).
+      - title: "GM Bulletin 17-NA-020: 2018 Chevrolet Equinox New Model Features"
+        url: https://static.nhtsa.gov/odi/tsbs/2017/MC-10116567-9999.pdf
+        publisher: General Motors (via NHTSA)
+        type: tsb
+        locator: "Engine Oil — dexos2 — Diesel Engines, p. 12"
+        accessed: 2026-12-03
+  - key: oil.spec
+    value: GM dexos1, full synthetic
+    engine: 1.5l-turbo
+    notes: >-
+      The 2019–2024 manuals say to use full synthetic oils meeting dexos1. The 2018 manual names
+      dexos1-approved full synthetic 0W-20 oils, or any 0W-20 meeting "dexos1 second generation".
+      ACDelco dexos1 full synthetic is GM's recommended oil.
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil, Specification, p. 287; Recommended Fluids and Lubricants, p. 379"
+        accessed: 2026-12-03
+        notes: Same wording in the 2020–2024 manuals.
+      - title: 2018 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2018/18_CHEV_Equinox_OM_U_en_US_23143657D_2017AUG18_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil (Gasoline Engines), p. 290"
+        accessed: 2026-12-03
+  - key: oil.spec
+    value: GM dexos1, full synthetic
+    engine: 2.0l-turbo
+    notes: The 2018 manual says dexos1 without "full synthetic"; the 2019 and 2020 manuals add it.
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil, Specification, p. 287; Recommended Fluids and Lubricants, p. 379"
+        accessed: 2026-12-03
+  - key: oil.spec
+    value: GM dexos2
+    engine: 1.6l-diesel
+    notes: If dexos2 oil is unavailable, the manuals allow a substitute meeting ACEA C3 of the right viscosity.
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil (Diesel Engines), p. 287; Recommended Fluids and Lubricants, p. 379"
+        accessed: 2026-12-03
+        notes: Same in the 2018 manual (pp. 290, 381).
+  - key: oil.capacity
+    value: "FWD: 4.2 US qt (4.0 L). AWD: 5.3 US qt (5.0 L)."
+    engine: 1.5l-turbo
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 384"
+        accessed: 2026-12-03
+        notes: Same in every 2018–2024 manual checked. GM lists all capacities as approximate; recheck the dipstick.
+      - title: 2024 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2024/24_CHEV_Equinox_OM_en_US_U_85150510B_2023JUL27_2P_INS1.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 324"
+        accessed: 2026-12-03
+      - title: GM TechLink 2024 Engine Oil Capacities (with filter)
+        url: https://gm-techlink.com/wp-content/uploads/2024/11/TechLink-engine-oil-capacities-2024_B.pdf
+        publisher: General Motors (GM TechLink)
+        type: other
+        locator: Chevrolet, Equinox 1.5L L4 LSD
+        accessed: 2026-12-03
+        notes: The 2019–2020, 2021, 2022 and 2023 charts agree; the 2018 chart rounds FWD to 4.25 qt.
+  - key: oil.capacity
+    value: "FWD: 5.0 US qt (4.7 L). AWD: 6.0 US qt (5.7 L)."
+    engine: 2.0l-turbo
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 384"
+        accessed: 2026-12-03
+        notes: Same in the 2018 (p. 386) and 2020 (p. 374) manuals.
+  - key: oil.capacity
+    value: 5.3 US qt (5.0 L)
+    engine: 1.6l-diesel
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 384"
+        accessed: 2026-12-03
+        notes: Same in the 2018 manual (p. 386).
+  - key: coolant.type
+    value: GM DEX-COOL, 50/50 with clean, drinkable water
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fluids and Lubricants, p. 379"
+        accessed: 2026-12-03
+        notes: Same in every 2018–2024 manual checked.
+      - title: 2024 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2024/24_CHEV_Equinox_OM_en_US_U_85150510B_2023JUL27_2P_INS1.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fluids and Lubricants, p. 320"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 7.0 US qt (6.6 L)
+    engine: 1.5l-turbo
+    years: { from: 2018, to: 2023 }
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Cooling System, p. 384"
+        accessed: 2026-12-03
+        notes: Same in the 2018 and 2020–2023 manuals. From 2020 GM notes the figure is for the entire cooling system.
+  - key: coolant.capacity
+    value: 6.4 US qt (6.1 L)
+    engine: 1.5l-turbo
+    years: { from: 2024, to: 2024 }
+    notes: Lower than the 7.0 US qt in the 2018–2023 manuals.
+    status: verified
+    sources:
+      - title: 2024 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2024/24_CHEV_Equinox_OM_en_US_U_85150510B_2023JUL27_2P_INS1.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Cooling System, p. 324"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 8.2 US qt (7.8 L)
+    engine: 2.0l-turbo
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Cooling System, p. 384"
+        accessed: 2026-12-03
+        notes: Same in the 2018 and 2020 manuals.
+  - key: coolant.capacity
+    value: 7.9 US qt (7.5 L)
+    engine: 1.6l-diesel
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Cooling System, p. 384"
+        accessed: 2026-12-03
+        notes: Same in the 2018 manual.
+  - key: atf.type
+    value: DEXRON-VI
+    notes: The manuals list one automatic transmission fluid for every engine and transmission.
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fluids and Lubricants, p. 379"
+        accessed: 2026-12-03
+        notes: DEXRON-VI in every 2018–2024 manual checked.
+      - title: 2024 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2024/24_CHEV_Equinox_OM_en_US_U_85150510B_2023JUL27_2P_INS1.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fluids and Lubricants, p. 320"
+        accessed: 2026-12-03
+  - key: brake-fluid.type
+    value: DOT 3
+    years: { from: 2018, to: 2021 }
+    notes: GM-approved DOT 3 from a clean, sealed container. The 2022–2024 manuals specify DOT 4.
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Brake Fluid, p. 299; Recommended Fluids and Lubricants, p. 379"
+        accessed: 2026-12-03
+        notes: DOT 3 in the 2018–2021 manuals.
+      - title: 2021 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2021/21_CHEV_Equinox_OM_en_US_U_84443532C_2021FEB23_3P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Brake Fluid, p. 265; Recommended Fluids and Lubricants, p. 331"
+        accessed: 2026-12-03
+  - key: brake-fluid.type
+    value: DOT 4
+    years: { from: 2022, to: 2024 }
+    notes: GM-approved DOT 4 from a clean, sealed container.
+    status: verified
+    sources:
+      - title: 2022 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Equinox_OM_en_US_U_84654602B_2021AUG16_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Brake Fluid, p. 272; Recommended Fluids and Lubricants, p. 335"
+        accessed: 2026-12-03
+        notes: DOT 4 in the 2022–2024 manuals.
+      - title: 2024 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2024/24_CHEV_Equinox_OM_en_US_U_85150510B_2023JUL27_2P_INS1.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Brake Fluid, p. 262; Recommended Fluids and Lubricants, p. 320"
+        accessed: 2026-12-03
+  - key: fuel.octane
+    value: Regular unleaded, 87 octane (AKI) or higher
+    engine: 1.5l-turbo
+    notes: Not E85 or FlexFuel, and no more than 15% ethanol.
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fuel (LYX - 1.5L L4 Turbo Engine), p. 251"
+        accessed: 2026-12-03
+        notes: 87 octane in every 2018–2024 manual checked.
+      - title: 2024 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2024/24_CHEV_Equinox_OM_en_US_U_85150510B_2023JUL27_2P_INS1.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fuel, p. 235"
+        accessed: 2026-12-03
+  - key: fuel.octane
+    value: Premium unleaded, 93 octane (AKI) highly recommended; 87 octane is the minimum
+    engine: 2.0l-turbo
+    notes: GM says fuel below 93 reduces acceleration and fuel economy; if knocking occurs, switch to 93 as soon as possible.
+    status: verified
+    sources:
+      - title: 2018 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2018/18_CHEV_Equinox_OM_U_en_US_23143657D_2017AUG18_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Fuel (Gasoline), Recommended Fuel, p. 257"
+        accessed: 2026-12-03
+      - title: 2020 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2020/20_CHEV_Equinox_OM_en_US_U_84314745B_2019AUG05_HI_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fuel (LTG - 2.0L L4 Turbo Engine), p. 242"
+        accessed: 2026-12-03
+        notes: Same in the 2019 manual (p. 251).
+  - key: fuel.octane
+    value: Ultra-low-sulfur diesel (15 ppm sulfur maximum); biodiesel blends up to B20
+    engine: 1.6l-diesel
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Fuel for Diesel Engines, p. 252"
+        accessed: 2026-12-03
+        notes: Same in the 2018 manual (p. 258).
+  - key: fuel.tank
+    value: "FWD: 14.8 US gal (56.0 L). AWD: 15.6 US gal (59.0 L)."
+    notes: Diesel models also have an 18.5 L (4.9 US gal) diesel exhaust fluid tank, per the 2019 and 2020 manuals.
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Fuel Tank, p. 385"
+        accessed: 2026-12-03
+        notes: Same in every 2018–2024 manual checked.
+      - title: 2024 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2024/24_CHEV_Equinox_OM_en_US_U_85150510B_2023JUL27_2P_INS1.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Fuel Tank, p. 324"
+        accessed: 2026-12-03
+  - key: torque.lug-nut
+    value: 100 ft-lb (140 N·m)
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Wheel Nut Torque, p. 385"
+        accessed: 2026-12-03
+        notes: Same in every 2018–2024 manual checked.
+      - title: 2024 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2024/24_CHEV_Equinox_OM_en_US_U_85150510B_2023JUL27_2P_INS1.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Wheel Nut Torque, p. 325"
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 18 ft-lb (24 N·m)
+    engine: 1.5l-turbo
+    notes: 15 mm drain bolt with a metal washer; inspect the washer and replace it if necessary.
+    status: unverified
+    sources:
+      - title: Chevrolet Equinox Engine Oil Change & Filter Replacement Guide - Ecotec 1.5L Turbocharged I4 - 2018 To 2022
+        url: https://www.paulstravelpictures.com/2018-2022-Chevrolet-Equinox-Ecotec-Engine-Oil-Change-Guide/index.html
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: refitting the drain bolt, after photo 011
+        accessed: 2026-12-03
+        notes: Quotes the service manual (18 lb-ft).
+  - key: torque.caliper-bracket-front
+    value: 111 ft-lb (150 N·m) + 45° + 15° (torque-to-yield bolts; replace them)
+    years: { from: 2018, to: 2022 }
+    notes: >-
+      Torque to 111 ft-lb plus 45 degrees, then a second pass of 15 degrees. The source took this
+      from Buick Regal, Buick LaCrosse and Chevrolet Malibu service manuals, which it says share the
+      Equinox's caliper and bracket part numbers; confirm for your vehicle.
+    status: unverified
+    sources:
+      - title: Chevrolet Equinox Front Brake Pads Replacement Guide - 2018 To 2022
+        url: https://www.paulstravelpictures.com/2018-2022-Chevrolet-Equinox-Front-Brake-Pads-Replacement-Guide/index.html
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: rotor replacement note
+        accessed: 2026-12-03
+  - key: torque.caliper-guide-pin-front
+    value: 20 ft-lb (27 N·m)
+    years: { from: 2018, to: 2022 }
+    notes: 14 mm caliper bolts. Same caveat as the bracket bolts (value from related GM service manuals).
+    status: unverified
+    sources:
+      - title: Chevrolet Equinox Front Brake Pads Replacement Guide - 2018 To 2022
+        url: https://www.paulstravelpictures.com/2018-2022-Chevrolet-Equinox-Front-Brake-Pads-Replacement-Guide/index.html
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: caliper reinstallation, photo 040
+        accessed: 2026-12-03
+        notes: Written on a 2018–2019; the author expects 2020–2022 to be the same.
+  - key: wheel.bolt-pattern
+    value: 5 × 115 mm
+    notes: Center bore 70.3 mm per both sources. The 2010–2017 Equinox is 5 × 120 mm.
+    status: unverified
+    sources:
+      - title: Chevrolet Equinox lug nut size, torque and thread size
+        url: https://wheel-sizes.com/lugnuts/chevrolet/equinox/
+        publisher: wheel-sizes.com
+        type: parts-catalog
+        locator: 2018-2020, 2021-2022 and 2023 rows
+        accessed: 2026-12-03
+      - title: 2024 Chevrolet Equinox tire and wheel sizes, bolt pattern and tire pressure
+        url: https://tirewheelguide.com/sizes/chevrolet/equinox/2024/
+        publisher: tirewheelguide.com
+        type: parts-catalog
+        accessed: 2026-12-03
+  - key: wheel.lug-thread
+    value: M12 × 1.5
+    status: unverified
+    sources:
+      - title: Chevrolet Equinox lug nut size, torque and thread size
+        url: https://wheel-sizes.com/lugnuts/chevrolet/equinox/
+        publisher: wheel-sizes.com
+        type: parts-catalog
+        locator: 2018-2020, 2021-2022 and 2023 rows
+        accessed: 2026-12-03
+      - title: 2024 Chevrolet Equinox tire and wheel sizes, bolt pattern and tire pressure
+        url: https://tirewheelguide.com/sizes/chevrolet/equinox/2024/
+        publisher: tirewheelguide.com
+        type: parts-catalog
+        accessed: 2026-12-03
+  - key: tire.pressure
+    value: See the Tire and Loading Information label on the center pillar (B-pillar). Compact spare, if equipped, 60 psi (420 kPa).
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Vehicle Load Limits, p. 190; Tire Pressure, When to Check, p. 324"
+        accessed: 2026-12-03
+      - title: 2024 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2024/24_CHEV_Equinox_OM_en_US_U_85150510B_2023JUL27_2P_INS1.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Vehicle Load Limits, p. 187; Tire Pressure, When to Check, p. 283"
+        accessed: 2026-12-03
+  - key: spark-plug.gap
+    value: 0.60–0.70 mm (0.024–0.028 in)
+    engine: 1.5l-turbo
+    notes: From 2020 GM adds that the gap is preset and the plugs should not be re-gapped.
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Specifications, p. 385"
+        accessed: 2026-12-03
+        notes: Same in every 2018–2024 manual checked.
+      - title: 2024 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2024/24_CHEV_Equinox_OM_en_US_U_85150510B_2023JUL27_2P_INS1.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Specifications, p. 325"
+        accessed: 2026-12-03
+  - key: spark-plug.gap
+    value: 0.75–0.90 mm (0.030–0.035 in)
+    engine: 2.0l-turbo
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Equinox_OM_en_US_84134729B_2018AUG03_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Specifications, p. 385"
+        accessed: 2026-12-03
+        notes: Same in the 2018 and 2020 manuals.
+known_issues:
+  - title: Right front intermediate driveshaft may fracture (recall)
+    years: { from: 2018, to: 2018 }
+    summary: >-
+      On certain 2018 vehicles the right front intermediate driveshaft can fracture and separate
+      while driving, causing a loss of propulsion, or let a vehicle parked on a grade roll away if
+      the parking brake is not set. Recall 17V516000 (GM 17329): dealers replace the shaft free of
+      charge. Check open recalls by VIN.
+    status: verified
+    sources:
+      - title: NHTSA recall 17V516000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=chevrolet&model=equinox&modelYear=2018
+        publisher: NHTSA
+        type: recall
+        locator: campaign 17V516000
+        accessed: 2026-12-03
+  - title: Missing bolts on the transmission's start/stop accumulator endcap (recall)
+    years: { from: 2018, to: 2020 }
+    summary: >-
+      The start/stop accumulator endcap may be missing bolts, which can cause a transmission fluid
+      leak, a loss of propulsion and a fire risk. Recall 20V668000 (GM N202313440): dealers inspect
+      the accumulator and replace it if bolts are missing. Check open recalls by VIN.
+    status: verified
+    sources:
+      - title: NHTSA recall 20V668000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=chevrolet&model=equinox&modelYear=2019
+        publisher: NHTSA
+        type: recall
+        locator: campaign 20V668000
+        accessed: 2026-12-03
+  - title: Fuel tank seam leak, AWD models (recall)
+    years: { from: 2019, to: 2020 }
+    summary: >-
+      Some 2019–2020 AWD fuel tanks were made with an improperly sealed seam that can leak fuel near
+      the fuel inlet. Recall 19V667000 (GM N192271870): dealers replace the tank free of charge.
+      Check open recalls by VIN.
+    status: verified
+    sources:
+      - title: NHTSA recall 19V667000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=chevrolet&model=equinox&modelYear=2019
+        publisher: NHTSA
+        type: recall
+        locator: campaign 19V667000
+        accessed: 2026-12-03
+  - title: Fuel pump module may cause an engine stall (recall)
+    engines: [1.5l-turbo]
+    years: { from: 2021, to: 2022 }
+    summary: >-
+      On certain 2021–2022 vehicles the fuel pump module may not consistently supply enough fuel,
+      and the engine can stall. Recall 23V013000 (GM N222372310): dealers replace the fuel pump
+      module free of charge. Check open recalls by VIN.
+    status: verified
+    sources:
+      - title: NHTSA recall 23V013000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=chevrolet&model=equinox&modelYear=2021
+        publisher: NHTSA
+        type: recall
+        locator: campaign 23V013000
+        accessed: 2026-12-03
+
+# Owner write-ups and videos elsewhere, shown on the matching procedure for this vehicle.
+# Linked, not copied: text and photos stay with their authors. See CONTRIBUTING.md.
+references:
+  - title: Chevrolet Equinox Front Brake Pads Replacement Guide - 2018 To 2022
+    url: https://www.paulstravelpictures.com/2018-2022-Chevrolet-Equinox-Front-Brake-Pads-Replacement-Guide/index.html
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
+    notes: "Numbered photos: 14 mm caliper bolts, slider pins, torque-to-yield bracket bolts, rotor set screw."
+  - title: Chevrolet Equinox Engine Oil Change & Filter Replacement Guide - Ecotec 1.5L Turbocharged I4 - 2018 To 2022
+    url: https://www.paulstravelpictures.com/2018-2022-Chevrolet-Equinox-Ecotec-Engine-Oil-Change-Guide/index.html
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+    notes: "On the 1.5L turbo: 15 mm drain bolt with washer, spin-on filter."

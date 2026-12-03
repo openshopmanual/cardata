@@ -1,0 +1,827 @@
+# Verified against Ford technical service bulletins, customer satisfaction programs and dealer recall
+# bulletins filed with NHTSA (static.nhtsa.gov), not against the owner's manuals:
+#   - 6F35 fluid: TSB 16-0043 (2013-2014); TSB 20-2100 and program 21N12 (2017-2019, 1.5L);
+#   - coolant: recall 13S12 (2013 1.6L), recall 17S09 and program 13B13 (2014), TSBs 19-2172 and
+#     19-2346 (2.0L, 2015-2019), TSB 20-2100 and program 21N12 (1.5L, 2017-2019);
+#   - oil grade: TSBs 19-2172, 19-2346 and 22-2229 (2.0L); TSB 20-2100 and program 21N12 (1.5L);
+#   - oil capacity, 2014 1.6L: program 13B14; brake fluid, 2018: recall 18S04.
+# Everything else is `unverified`, mostly from AMSOIL's product guide (a secondary source) and EPA
+# fueleconomy.gov. AMSOIL pages were read for: 1.6L 2013-2016; 2.0L 2013 and 2016-2019; 2.5L
+# 2013-2019; 1.5L 2017 and 2019. Years without a page read are left out of the unverified entries.
+# Ford's owner's manual site refuses scripted downloads, so the 2013-2019 Escape Owner's Manuals
+# still need checking by hand, above all for lug nut torque and the front caliper bolts: no usable
+# source was found for those core keys, so they are left empty. Wheel bolt pattern and lug thread:
+# cararac.com (unverified).
+# Engine line-up and years: EPA fueleconomy.gov (1.6L 2013-2016, 1.5L 2017-2019, 2.0L and 2.5L
+# 2013-2019, every engine with a 6-speed automatic). Transmission name: TSB 16-0043 and AMSOIL.
+make: Ford
+model: Escape
+generation: 3rd-gen
+generation_name: 3rd generation
+years: { from: 2013, to: 2019 }
+body_styles: [SUV]
+nhtsa: { make: FORD, model: Escape }
+engines:
+  - id: 2.5l-i4
+    name: 2.5L I4
+    displacement_l: 2.5
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+    years: { from: 2013, to: 2019 }
+  - id: 1.6l-ecoboost
+    name: 1.6L I4 EcoBoost
+    displacement_l: 1.6
+    cylinders: 4
+    aspiration: turbocharged
+    fuel: gasoline
+    years: { from: 2013, to: 2016 }
+  - id: 2.0l-ecoboost
+    name: 2.0L I4 EcoBoost
+    displacement_l: 2.0
+    cylinders: 4
+    aspiration: turbocharged
+    fuel: gasoline
+    years: { from: 2013, to: 2019 }
+  - id: 1.5l-ecoboost
+    name: 1.5L I4 EcoBoost
+    displacement_l: 1.5
+    cylinders: 4
+    aspiration: turbocharged
+    fuel: gasoline
+    years: { from: 2017, to: 2019 }
+transmissions:
+  - id: 6f35
+    name: 6-speed automatic (6F35)
+    type: automatic
+specs:
+  # --- Engine oil grade ---
+  - key: oil.viscosity
+    value: SAE 5W-20
+    engine: 2.5l-i4
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2013 Ford Escape 2.5L (engine code 7)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2013/ford/escape/2-5l-4-cyl-engine-code-7-7/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+        notes: The 2014, 2015, 2016, 2017, 2018 and 2019 2.5L pages give the same grade.
+      - title: "AMSOIL Product Guide: 2019 Ford Escape 2.5L (engine code 7)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2019/ford/escape/2-5l-4-cyl-engine-code-7-7/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-20
+    engine: 1.6l-ecoboost
+    status: unverified
+    notes: >-
+      Ford's TSB 19-2100 (2013-2015 Escape 1.6L) lists engine oil by part number only,
+      XO-5W20-Q1SP, which is Motorcraft's SAE 5W-20 part number.
+    sources:
+      - title: "AMSOIL Product Guide: 2013 Ford Escape 1.6L (engine code X)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2013/ford/escape/1-6l-4-cyl-engine-code-x-x-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+        notes: The 2014, 2015 and 2016 1.6L pages give the same grade.
+      - title: "TSB 19-2100: 1.6L EcoBoost, illuminated MIL and/or transmission malfunction (2013-2015 Escape)"
+        url: https://static.nhtsa.gov/odi/tsbs/2019/MC-10159457-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 2 (XO-5W20-Q1SP, engine oil)"
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 2.0l-ecoboost
+    years: { from: 2015, to: 2019 }
+    status: verified
+    sources:
+      - title: "TSB 19-2172: 2.0L EcoBoost, low coolant, white exhaust smoke and/or illuminated MIL (2015-2019 Escape)"
+        url: https://static.nhtsa.gov/odi/tsbs/2019/MC-10162062-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 4 (XO-5W30-Q1SP, Motorcraft SAE 5W-30)"
+        accessed: 2026-12-03
+        notes: Marked superseded by Ford; the parts list is shared with the Edge, Fusion, MKC and MKZ 2.0L.
+      - title: "TSB 19-2346: 2.0L EcoBoost, coolant in cylinders, white exhaust smoke and/or illuminated MIL (2017-2019 Escape)"
+        url: https://static.nhtsa.gov/odi/tsbs/2019/MC-10169807-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 4 (XO-5W30-Q1SP)"
+        accessed: 2026-12-03
+      - title: "TSB 22-2229: 2.0L EcoBoost, coolant in cylinders, white exhaust smoke and/or illuminated MIL (2017-2019 Escape)"
+        url: https://static.nhtsa.gov/odi/tsbs/2022/MC-10214126-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Escape - Required Parts, p. 4 (XO-5W30-Q1SP)"
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 2.0l-ecoboost
+    years: { from: 2013, to: 2013 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2013 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2013/ford/escape/2-0l-4-cyl-engine-code-9-p-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Viscosity
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-20
+    engine: 1.5l-ecoboost
+    status: verified
+    sources:
+      - title: "TSB 20-2100: 1.5L EcoBoost, low coolant, white exhaust smoke and/or illuminated MIL (2017-2019 Escape)"
+        url: https://static.nhtsa.gov/odi/tsbs/2020/MC-10174400-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 5 (XO-5W20-Q1SP, Motorcraft SAE 5W-20 Synthetic Blend)"
+        accessed: 2026-12-03
+      - title: "Customer Satisfaction Program 21N12: 2017-2019 Escape with 1.5L GTDI, short block replacement after coolant intrusion"
+        url: https://static.nhtsa.gov/odi/tsbs/2022/MC-10213732-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Attachment I, provision for locally obtained supply, p. 5"
+        accessed: 2026-12-03
+
+  # --- Engine oil capacity ---
+  - key: oil.capacity
+    value: 5.7 US qt (5.4 L) with filter
+    engine: 2.5l-i4
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2013 Ford Escape 2.5L (engine code 7)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2013/ford/escape/2-5l-4-cyl-engine-code-7-7/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+        notes: The 2014, 2015, 2016, 2017, 2018 and 2019 2.5L pages give the same capacity.
+  - key: oil.capacity
+    value: 4.3 US qt (4.1 L)
+    engine: 1.6l-ecoboost
+    years: { from: 2014, to: 2014 }
+    status: verified
+    notes: >-
+      Ford's program 13B14 added a label with the oil capacity to the engine cover because 1.6L
+      engines were being overfilled by technicians confusing it with the Escape's other engines.
+    sources:
+      - title: "Customer Satisfaction Program 13B14: certain 2014 Escape with 1.6L engine, engine oil level indication improvement"
+        url: https://static.nhtsa.gov/odi/tsbs/2014/SB-10056185-3481.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Attachment III, page 2 of 2 (PDF p. 8): \"oil capacity for the 1.6L EcoBoost engine is 4.3 qt (4.1L)\""
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 4.3 US qt (4.1 L) with filter
+    engine: 1.6l-ecoboost
+    years: { from: 2013, to: 2013 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2013 Ford Escape 1.6L (engine code X)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2013/ford/escape/1-6l-4-cyl-engine-code-x-x-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 4.3 US qt (4.1 L) with filter
+    engine: 1.6l-ecoboost
+    years: { from: 2015, to: 2016 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2015 Ford Escape 1.6L (engine code X)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2015/ford/escape/1-6l-4-cyl-engine-code-x-x-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2016 Ford Escape 1.6L (engine code X)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2016/ford/escape/1-6l-4-cyl-engine-code-x-i-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 5.7 US qt (5.4 L) with filter
+    engine: 2.0l-ecoboost
+    years: { from: 2013, to: 2013 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2013 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2013/ford/escape/2-0l-4-cyl-engine-code-9-p-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 5.7 US qt (5.4 L) with filter
+    engine: 2.0l-ecoboost
+    years: { from: 2016, to: 2019 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2016 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2016/ford/escape/2-0l-4-cyl-engine-code-9-9-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+        notes: The 2017 and 2018 2.0L pages give the same capacity.
+      - title: "AMSOIL Product Guide: 2019 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2019/ford/escape/2-0l-4-cyl-engine-code-9-b-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 4.3 US qt (4.1 L) with filter
+    engine: 1.5l-ecoboost
+    years: { from: 2017, to: 2017 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2017 Ford Escape 1.5L (engine code D)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2017/ford/escape/1-5l-4-cyl-engine-code-d-d-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 4.3 US qt (4.1 L) with filter
+    engine: 1.5l-ecoboost
+    years: { from: 2019, to: 2019 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2019 Ford Escape 1.5L (engine code D)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2019/ford/escape/1-5l-4-cyl-engine-code-d-d-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Capacity
+        accessed: 2026-12-03
+
+  # --- Coolant ---
+  - key: coolant.type
+    value: Motorcraft Orange Antifreeze/Coolant (VC-3DIL-B prediluted)
+    engine: 1.6l-ecoboost
+    years: { from: 2013, to: 2014 }
+    status: verified
+    sources:
+      - title: "Safety Recall 13S12, Supplement #2 dealer bulletin: all 2013 Escape with 1.6L engine, localized overheating of the cylinder head"
+        url: https://static.nhtsa.gov/odi/rcl/2013/RCMN-13V583-8666.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Attachment II, parts requirements, page 2 of 3 (PDF p. 8)"
+        accessed: 2026-12-03
+      - title: "Safety Recall 17S09, Supplement #3 dealer bulletin: 2014 Escape with 1.6L EcoBoost, coolant level sensor installation"
+        url: https://static.nhtsa.gov/odi/rcl/2017/RCMN-17V209-1124.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Attachment II, parts requirements for Escape (PDF p. 7)"
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: Motorcraft Orange Antifreeze/Coolant (VC-3DIL-B prediluted)
+    years: { from: 2014, to: 2014 }
+    status: verified
+    notes: >-
+      Program 13B13 covers 2014 Escapes built on 11-12 August 2013 at Louisville whose cooling
+      system was filled with contaminated water; it does not name an engine.
+    sources:
+      - title: "Customer Satisfaction Program 13B13: certain 2014 Escape, engine coolant contamination"
+        url: https://static.nhtsa.gov/odi/tsbs/2013/SB-10054362-7951.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Attachment II, parts requirements (PDF p. 5); Attachment III, steps 5 and 10 (PDF pp. 7-8)"
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: Motorcraft Orange Antifreeze/Coolant (VC-3-B concentrate)
+    engine: 2.0l-ecoboost
+    years: { from: 2015, to: 2019 }
+    status: verified
+    notes: >-
+      Ford's later TSB 22-2229 (2017-2019 Escape 2.0L, long block replacement) lists Motorcraft
+      Yellow (VC-13-G) instead; check the owner's manual or a dealer before mixing coolants.
+    sources:
+      - title: "TSB 19-2172: 2.0L EcoBoost, low coolant, white exhaust smoke and/or illuminated MIL (2015-2019 Escape)"
+        url: https://static.nhtsa.gov/odi/tsbs/2019/MC-10162062-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 4 (VC-3-B)"
+        accessed: 2026-12-03
+      - title: "TSB 19-2346: 2.0L EcoBoost, coolant in cylinders, white exhaust smoke and/or illuminated MIL (2017-2019 Escape)"
+        url: https://static.nhtsa.gov/odi/tsbs/2019/MC-10169807-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 4 (VC-3-B)"
+        accessed: 2026-12-03
+      - title: "TSB 22-2229: 2.0L EcoBoost, coolant in cylinders, white exhaust smoke and/or illuminated MIL (2017-2019 Escape)"
+        url: https://static.nhtsa.gov/odi/tsbs/2022/MC-10214126-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Escape - Required Parts, p. 4 (VC-13-G, Motorcraft Yellow)"
+        accessed: 2026-12-03
+        notes: Lists Motorcraft Yellow, not Orange.
+  - key: coolant.type
+    value: Motorcraft Orange Antifreeze/Coolant (VC-3-B concentrate)
+    engine: 1.5l-ecoboost
+    status: verified
+    sources:
+      - title: "TSB 20-2100: 1.5L EcoBoost, low coolant, white exhaust smoke and/or illuminated MIL (2017-2019 Escape)"
+        url: https://static.nhtsa.gov/odi/tsbs/2020/MC-10174400-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 6 (VC-3-B)"
+        accessed: 2026-12-03
+      - title: "Customer Satisfaction Program 21N12: 2017-2019 Escape with 1.5L GTDI, short block replacement after coolant intrusion"
+        url: https://static.nhtsa.gov/odi/tsbs/2022/MC-10213732-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Attachment I, provision for locally obtained supply, p. 5 (orange concentrated antifreeze/coolant)"
+        accessed: 2026-12-03
+
+  # --- Automatic transmission fluid ---
+  - key: atf.type
+    value: Motorcraft MERCON LV
+    transmission: 6f35
+    years: { from: 2013, to: 2014 }
+    status: verified
+    sources:
+      - title: "TSB 16-0043: 6F35 transmission, fluid leak at left side halfshaft seal (2009-2014 Escape)"
+        url: https://static.nhtsa.gov/odi/tsbs/2016/SB-10075273-5448.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Part list, p. 3 (XT-10-QLVC, Motorcraft MERCON LV)"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Motorcraft MERCON LV
+    transmission: 6f35
+    years: { from: 2015, to: 2016 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2015 Ford Escape 2.5L (engine code 7)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2015/ford/escape/2-5l-4-cyl-engine-code-7-7/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: "Automatic Transmission Fluid: 6F35, MLV"
+        accessed: 2026-12-03
+        notes: The 2015 1.6L and every 2016 page give the same fluid.
+  - key: atf.type
+    value: Motorcraft MERCON LV
+    transmission: 6f35
+    years: { from: 2017, to: 2019 }
+    status: verified
+    notes: >-
+      Both documents cover 1.5L engine repairs and do not name the transmission; every 2017-2019
+      Escape has the 6-speed automatic (EPA), and AMSOIL lists MERCON LV behind every engine.
+    sources:
+      - title: "TSB 20-2100: 1.5L EcoBoost, low coolant, white exhaust smoke and/or illuminated MIL (2017-2019 Escape)"
+        url: https://static.nhtsa.gov/odi/tsbs/2020/MC-10174400-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, pp. 5-6 (XT-10-QLVC, Motorcraft MERCON LV)"
+        accessed: 2026-12-03
+      - title: "Customer Satisfaction Program 21N12: 2017-2019 Escape with 1.5L GTDI, short block replacement after coolant intrusion"
+        url: https://static.nhtsa.gov/odi/tsbs/2022/MC-10213732-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Attachment I, provision for locally obtained supply, p. 5"
+        accessed: 2026-12-03
+
+  # --- Brake fluid ---
+  - key: brake-fluid.type
+    value: DOT 4 (Motorcraft PM-20)
+    years: { from: 2018, to: 2018 }
+    status: verified
+    sources:
+      - title: "Safety Recall 18S04 dealer bulletin: certain 2018 Escape and MKC, front brake flexible hose inspection"
+        url: https://static.nhtsa.gov/odi/rcl/2018/RCMN-18V104-1211.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Attachment II, parts requirements (PDF p. 5): PM-20 DOT 4 brake fluid"
+        accessed: 2026-12-03
+  - key: brake-fluid.type
+    value: Motorcraft DOT 4 LV High Performance Brake Fluid (PM-20), WSS-M6C65-A2 or ISO 4925 Class 6
+    years: { from: 2013, to: 2017 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2013 Ford Escape 2.5L (engine code 7)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2013/ford/escape/2-5l-4-cyl-engine-code-7-7/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Brake Fluid, Notes
+        accessed: 2026-12-03
+        notes: Every 2013-2017 page read (all engines) gives the same fluid.
+      - title: "AMSOIL Product Guide: 2017 Ford Escape 2.5L (engine code 7)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2017/ford/escape/2-5l-4-cyl-engine-code-7-1/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Brake Fluid, Notes
+        accessed: 2026-12-03
+  - key: brake-fluid.type
+    value: Motorcraft DOT 4 LV High Performance Brake Fluid (PM-20), WSS-M6C65-A2 or ISO 4925 Class 6
+    years: { from: 2019, to: 2019 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2019 Ford Escape 2.5L (engine code 7)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2019/ford/escape/2-5l-4-cyl-engine-code-7-7/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Brake Fluid, Notes
+        accessed: 2026-12-03
+        notes: The 2019 1.5L and 2.0L pages give the same fluid.
+
+  # --- Fuel ---
+  - key: fuel.octane
+    value: Regular unleaded gasoline
+    status: unverified
+    notes: >-
+      EPA lists every 2013-2019 Escape on regular gasoline, the 1.6L, 2.0L and 1.5L EcoBoost
+      included. Some 2017-2019 2.5L front-wheel-drive Escapes are listed as flex-fuel (E85) vehicles.
+    sources:
+      - title: Gas Mileage of 2013 Ford Escape
+        url: https://www.fueleconomy.gov/feg/bymodel/2013_Ford_Escape.shtml
+        publisher: US EPA / DOE (fueleconomy.gov)
+        type: other
+        locator: fuel type column
+        accessed: 2026-12-03
+        notes: The fueleconomy.gov web service records for 2013-2019 also give regular gasoline for every engine.
+      - title: Gas Mileage of 2019 Ford Escape
+        url: https://www.fueleconomy.gov/feg/bymodel/2019_Ford_Escape.shtml
+        publisher: US EPA / DOE (fueleconomy.gov)
+        type: other
+        locator: fuel type column (2.5L FWD FFV row lists E85)
+        accessed: 2026-12-03
+
+  # --- Oil drain plug torque ---
+  - key: torque.oil-drain-plug
+    value: 21 ft-lb (28 N·m)
+    engine: 2.5l-i4
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2013 Ford Escape 2.5L (engine code 7)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2013/ford/escape/2-5l-4-cyl-engine-code-7-7/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+        notes: The 2014, 2015, 2016, 2017, 2018 and 2019 2.5L pages give the same torque.
+  - key: torque.oil-drain-plug
+    value: 21 ft-lb (28 N·m)
+    engine: 1.6l-ecoboost
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2013 Ford Escape 1.6L (engine code X)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2013/ford/escape/1-6l-4-cyl-engine-code-x-x-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+        notes: The 2014, 2015 and 2016 1.6L pages give the same torque.
+  - key: torque.oil-drain-plug
+    value: 20 ft-lb (27 N·m)
+    engine: 2.0l-ecoboost
+    years: { from: 2013, to: 2013 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2013 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2013/ford/escape/2-0l-4-cyl-engine-code-9-p-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 20 ft-lb (27 N·m)
+    engine: 2.0l-ecoboost
+    years: { from: 2016, to: 2019 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2016 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2016/ford/escape/2-0l-4-cyl-engine-code-9-9-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+        notes: The 2017 and 2018 2.0L pages give the same torque.
+      - title: "AMSOIL Product Guide: 2019 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2019/ford/escape/2-0l-4-cyl-engine-code-9-b-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 21 ft-lb (28 N·m)
+    engine: 1.5l-ecoboost
+    years: { from: 2017, to: 2017 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2017 Ford Escape 1.5L (engine code D)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2017/ford/escape/1-5l-4-cyl-engine-code-d-d-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 21 ft-lb (28 N·m)
+    engine: 1.5l-ecoboost
+    years: { from: 2019, to: 2019 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2019 Ford Escape 1.5L (engine code D)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2019/ford/escape/1-5l-4-cyl-engine-code-d-d-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Engine Oil, Torque (oil drain plug)
+        accessed: 2026-12-03
+
+  - key: wheel.bolt-pattern
+    value: 5 × 108 mm
+    status: unverified
+    sources:
+      - title: Ford Escape Wheel Bolt Pattern
+        url: https://cararac.com/bolts_sizes/ford/escape.html
+        publisher: Cararac
+        type: other
+        locator: "Escape III (2013-2016) and Escape III Facelift (2017-2019)"
+        accessed: 2026-12-03
+  - key: wheel.lug-thread
+    value: M12 × 1.5
+    status: unverified
+    notes: Five lug nuts per wheel.
+    sources:
+      - title: Ford Escape Wheel Bolt Pattern
+        url: https://cararac.com/bolts_sizes/ford/escape.html
+        publisher: Cararac
+        type: other
+        locator: "Escape III (2013-2016) and Escape III Facelift (2017-2019)"
+        accessed: 2026-12-03
+
+  # --- Cooling system capacity (AMSOIL's figures change between years; check the owner's manual) ---
+  - key: coolant.capacity
+    value: 9.2 US qt (8.7 L)
+    engine: 2.5l-i4
+    years: { from: 2013, to: 2016 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2013 Ford Escape 2.5L (engine code 7)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2013/ford/escape/2-5l-4-cyl-engine-code-7-7/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+        notes: The 2014, 2015 and 2016 2.5L pages give the same capacity.
+  - key: coolant.capacity
+    value: 11.3 US qt (10.7 L)
+    engine: 2.5l-i4
+    years: { from: 2017, to: 2019 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2017 Ford Escape 2.5L (engine code 7)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2017/ford/escape/2-5l-4-cyl-engine-code-7-1/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+        notes: The 2018 and 2019 2.5L pages give the same capacity.
+  - key: coolant.capacity
+    value: 8.5 US qt (8.0 L)
+    engine: 1.6l-ecoboost
+    years: { from: 2013, to: 2015 }
+    status: unverified
+    notes: AMSOIL's 2016 1.6L page gives 11.1 US qt (10.5 L) instead.
+    sources:
+      - title: "AMSOIL Product Guide: 2013 Ford Escape 1.6L (engine code X)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2013/ford/escape/1-6l-4-cyl-engine-code-x-x-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+        notes: The 2014 and 2015 1.6L pages give the same capacity.
+  - key: coolant.capacity
+    value: 11.1 US qt (10.5 L)
+    engine: 1.6l-ecoboost
+    years: { from: 2016, to: 2016 }
+    status: unverified
+    notes: AMSOIL's 2013-2015 1.6L pages give 8.5 US qt (8.0 L) instead.
+    sources:
+      - title: "AMSOIL Product Guide: 2016 Ford Escape 1.6L (engine code X)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2016/ford/escape/1-6l-4-cyl-engine-code-x-i-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 9.7 US qt (9.2 L)
+    engine: 2.0l-ecoboost
+    years: { from: 2013, to: 2013 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2013 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2013/ford/escape/2-0l-4-cyl-engine-code-9-p-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 9.7 US qt (9.2 L)
+    engine: 2.0l-ecoboost
+    years: { from: 2016, to: 2016 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2016 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2016/ford/escape/2-0l-4-cyl-engine-code-9-9-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 10.4 US qt (9.8 L)
+    engine: 2.0l-ecoboost
+    years: { from: 2017, to: 2017 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2017 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2017/ford/escape/2-0l-4-cyl-engine-code-9-9-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 10.9 US qt (10.3 L)
+    engine: 2.0l-ecoboost
+    years: { from: 2018, to: 2019 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2018 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2018/ford/escape/2-0l-4-cyl-engine-code-9-9-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+      - title: "AMSOIL Product Guide: 2019 Ford Escape 2.0L (engine code 9)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2019/ford/escape/2-0l-4-cyl-engine-code-9-b-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 12.5 US qt (11.8 L)
+    engine: 1.5l-ecoboost
+    years: { from: 2017, to: 2017 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2017 Ford Escape 1.5L (engine code D)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2017/ford/escape/1-5l-4-cyl-engine-code-d-d-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 12.5 US qt (11.8 L)
+    engine: 1.5l-ecoboost
+    years: { from: 2019, to: 2019 }
+    status: unverified
+    sources:
+      - title: "AMSOIL Product Guide: 2019 Ford Escape 1.5L (engine code D)"
+        url: https://www.amsoil.com/lookup/auto-and-light-truck/2019/ford/escape/1-5l-4-cyl-engine-code-d-d-turbo/
+        publisher: AMSOIL
+        type: parts-maker
+        locator: Coolant, Capacity
+        accessed: 2026-12-03
+
+known_issues:
+  - title: Cylinder head overheating, oil leak and fire risk (1.6L EcoBoost)
+    engines: [1.6l-ecoboost]
+    years: { from: 2013, to: 2014 }
+    summary: >-
+      Localized overheating can crack the cylinder head and let oil leak onto hot parts, which may
+      start an engine compartment fire. Ford recalled every 2013 Escape with the 1.6L (13S12:
+      changes to the engine shielding, cooling and control systems) and 2014 Escapes built through
+      2 September 2014 (17S09: a coolant level sensor system, because driving with low coolant can
+      overheat the head). Check open recalls for your VIN.
+    status: verified
+    sources:
+      - title: "Safety Recall 13S12, Supplement #2 dealer bulletin: all 2013 Escape with 1.6L engine, localized overheating of the cylinder head"
+        url: https://static.nhtsa.gov/odi/rcl/2013/RCMN-13V583-8666.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Reason for this safety recall
+        accessed: 2026-12-03
+      - title: "Safety Recall 17S09, Supplement #3 dealer bulletin: 2014 Escape with 1.6L EcoBoost, coolant level sensor installation"
+        url: https://static.nhtsa.gov/odi/rcl/2017/RCMN-17V209-1124.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Affected vehicles; reason for this safety recall
+        accessed: 2026-12-03
+      - title: NHTSA recall 13V583000 (2013 Escape)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=escape&modelYear=2013
+        publisher: NHTSA
+        type: recall
+        locator: campaign 13V583000
+        accessed: 2026-12-03
+      - title: NHTSA recall 17V209000 (2014 Escape)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=escape&modelYear=2014
+        publisher: NHTSA
+        type: recall
+        locator: campaign 17V209000
+        accessed: 2026-12-03
+  - title: Engine oil overfilled at service (1.6L EcoBoost)
+    engines: [1.6l-ecoboost]
+    years: { from: 2014, to: 2014 }
+    summary: >-
+      The 1.6L's oil capacity, 4.3 US qt (4.1 L) per Ford, differs from the Escape's other
+      engines, and Ford reported 1.6L engines being overfilled at oil changes by technicians
+      confusing it with the other engines' capacity. An overfilled crankcase can cause engine vibration or push oil into the PCV
+      system and air intake. Program 13B14 added an engine cover label with the displacement and oil
+      capacity and a revised dipstick that shows overfill more clearly.
+    status: verified
+    sources:
+      - title: "Customer Satisfaction Program 13B14: certain 2014 Escape with 1.6L engine, engine oil level indication improvement"
+        url: https://static.nhtsa.gov/odi/tsbs/2014/SB-10056185-3481.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Reason for this program; service action (p. 1)
+        accessed: 2026-12-03
+  - title: Coolant leaking into the cylinders (1.5L and 2.0L EcoBoost)
+    engines: [1.5l-ecoboost, 2.0l-ecoboost]
+    years: { from: 2015, to: 2019 }
+    summary: >-
+      A falling coolant level, white exhaust smoke and rough running, sometimes with the check
+      engine light on and misfire or overheat codes, caused by coolant getting into the cylinders.
+      Ford's bulletins replace the long block (2.0L, Escapes built on or before 15-16 May 2019) or
+      the short block and head gasket (1.5L, built on or before 8 April 2019). Program 21N12 covers
+      the 1.5L short block repair for 7 years or 84,000 miles from the warranty start date.
+    related_codes: [P0300, P0301, P0302, P0303, P0304, P0316, P0217, P1285, P1299]
+    status: verified
+    sources:
+      - title: "TSB 19-2172: 2.0L EcoBoost, low coolant, white exhaust smoke and/or illuminated MIL (2015-2019 Escape)"
+        url: https://static.nhtsa.gov/odi/tsbs/2019/MC-10162062-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Issue (p. 1)
+        accessed: 2026-12-03
+      - title: "TSB 22-2229: 2.0L EcoBoost, coolant in cylinders, white exhaust smoke and/or illuminated MIL (2017-2019 Escape)"
+        url: https://static.nhtsa.gov/odi/tsbs/2022/MC-10214126-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Model; issue (p. 1)
+        accessed: 2026-12-03
+      - title: "TSB 20-2100: 1.5L EcoBoost, low coolant, white exhaust smoke and/or illuminated MIL (2017-2019 Escape)"
+        url: https://static.nhtsa.gov/odi/tsbs/2020/MC-10174400-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Issue (p. 1)
+        accessed: 2026-12-03
+      - title: "Customer Satisfaction Program 21N12: 2017-2019 Escape with 1.5L GTDI, short block replacement after coolant intrusion"
+        url: https://static.nhtsa.gov/odi/tsbs/2022/MC-10213732-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Program terms; vehicles covered (p. 1)
+        accessed: 2026-12-03
+  - title: Shift cable bushing can detach (rollaway risk)
+    years: { from: 2013, to: 2019 }
+    summary: >-
+      The bushing that attaches the shift cable to the transmission can degrade and come off. The
+      lever can then be moved to Park, and the key removed, while the transmission is not in Park,
+      with no warning. Ford recalled 2013-2014 Escapes to replace the bushing (18S20), then 2013-2019
+      Escapes to replace the under-hood shift bushing and add a protective cap (22S43). Use the
+      parking brake and check open recalls for your VIN.
+    status: verified
+    sources:
+      - title: NHTSA recall 18V471000 (2013-2014 Escape)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=escape&modelYear=2013
+        publisher: NHTSA
+        type: recall
+        locator: campaign 18V471000
+        accessed: 2026-12-03
+      - title: NHTSA recall 22V413000 (2013-2019 Escape)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=escape&modelYear=2019
+        publisher: NHTSA
+        type: recall
+        locator: campaign 22V413000
+        accessed: 2026-12-03
+  - title: Engine block heater can crack and short circuit (2.0L)
+    engines: [2.0l-ecoboost]
+    years: { from: 2013, to: 2019 }
+    summary: >-
+      The engine block heater can crack and leak coolant, and then short circuit when it is plugged
+      in, which can start a fire. Ford's advice is not to plug in the block heater until the recall
+      (26S01) is done. Dealers replace the heater element; owners can instead have it replaced by a
+      threaded plug, with the power cord removed.
+    status: verified
+    sources:
+      - title: "Safety Recall 26S01 dealer bulletin: certain 2013-2019 Escape with 2.0L engine and block heater, block heater element replacement"
+        url: https://static.nhtsa.gov/odi/rcl/2026/RCMN-26V011-0492.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Affected vehicles; technical instructions (threaded plug)
+        accessed: 2026-12-03
+      - title: NHTSA recall 26V011000 (2013-2019 Escape with 2.0L)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=escape&modelYear=2019
+        publisher: NHTSA
+        type: recall
+        locator: campaign 26V011000
+        accessed: 2026-12-03

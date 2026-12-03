@@ -1,0 +1,823 @@
+# Fluids, capacities, fuel, lug nut torque and spark plug gaps: verified against
+# Chevrolet's Silverado 1500 owner's manuals for every model year 2019–2024 (plus the
+# 2022 Silverado 1500 LTD), and GM's 3.0L Duramax diesel supplements for 2019–2024,
+# published by GM at contentdelivery.ext.gm.com (linked from chevrolet.com "Manuals &
+# Guides"). The 2020 manual also covers the 2500/3500; only 1500 values are recorded here.
+# The 2021–2024 manuals checked are GM's 2025 reprints, which carry the oil fill cap
+# instruction for the 6.2L added after recall 25V274.
+# Bolt pattern and lug thread are `unverified` (secondary source). The owner's manuals
+# give no oil drain plug or brake caliper torques, and send you to the under-hood label
+# for the A/C refrigerant; no source good enough for those torques was found.
+# Engine codes are from each manual's Engine Specifications table. The 5.3L L82 is listed
+# through 2021 and, for 2022, only in the Silverado 1500 LTD manual (the pre-refresh truck
+# sold alongside the refreshed 2022). The 2019 Silverado LD was a carry-over of the
+# previous generation and is not covered.
+# Known issues are from NHTSA recall records and GM's recall bulletin.
+make: Chevrolet
+model: Silverado 1500
+generation: 4th-gen
+generation_name: 4th generation (T1XX)
+years: { from: 2019, to: 2024 }
+body_styles: [Regular Cab, Double Cab, Crew Cab]
+nhtsa: { make: CHEVROLET, model: Silverado 1500 }
+engines:
+  - id: 2.7l-turbo
+    name: 2.7L I4 Turbo
+    code: L3B
+    displacement_l: 2.7
+    cylinders: 4
+    aspiration: turbocharged
+    fuel: gasoline
+    years: { from: 2019, to: 2024 }
+  - id: 4.3l-v6
+    name: 4.3L V6
+    code: LV3
+    displacement_l: 4.3
+    cylinders: 6
+    fuel: gasoline
+    years: { from: 2019, to: 2021 }
+  - id: 5.3l-v8
+    name: 5.3L V8 (L84)
+    code: L84
+    displacement_l: 5.3
+    cylinders: 8
+    fuel: gasoline
+    years: { from: 2019, to: 2024 }
+  - id: 5.3l-v8-l82
+    name: 5.3L V8 (L82)
+    code: L82
+    displacement_l: 5.3
+    cylinders: 8
+    fuel: gasoline
+    years: { from: 2019, to: 2022 }
+  - id: 6.2l-v8
+    name: 6.2L V8
+    code: L87
+    displacement_l: 6.2
+    cylinders: 8
+    fuel: gasoline
+    years: { from: 2019, to: 2024 }
+  - id: 3.0l-diesel
+    name: 3.0L Duramax I6 Turbo-Diesel (LM2)
+    code: LM2
+    displacement_l: 3.0
+    cylinders: 6
+    aspiration: turbocharged
+    fuel: diesel
+    years: { from: 2019, to: 2022 }
+  - id: 3.0l-diesel-lz0
+    name: 3.0L Duramax I6 Turbo-Diesel (LZ0)
+    code: LZ0
+    displacement_l: 3.0
+    cylinders: 6
+    aspiration: turbocharged
+    fuel: diesel
+    years: { from: 2023, to: 2024 }
+transmissions:
+  - id: 6-speed-auto
+    name: 6-speed automatic
+    type: automatic
+  - id: 8-speed-auto
+    name: 8-speed automatic
+    type: automatic
+  - id: 10-speed-auto
+    name: 10-speed automatic
+    type: automatic
+specs:
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 2.7l-turbo
+    status: verified
+    notes: Below −29 °C (−20 °F) the manuals allow SAE 0W-30.
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil, Viscosity Grade, p. 355"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 324), 2020 (p. 337), 2021 (p. 337), 2023 (p. 347) and 2024 (p. 351) manuals.
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 4.3l-v6
+    status: verified
+    notes: Below −29 °C (−20 °F) the manuals allow SAE 0W-30.
+    sources:
+      - title: 2021 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2021/21_CHEV_Silverado_1500_OM_en_US_U_84550389E_2025MAY09_5P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil, Viscosity Grade, p. 337"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 324) and 2020 (p. 337) manuals.
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 5.3l-v8
+    status: verified
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil, Viscosity Grade, p. 355"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 324), 2020 (p. 337), 2021 (p. 337), 2023 (p. 347) and 2024 (p. 351) manuals.
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 5.3l-v8-l82
+    status: verified
+    sources:
+      - title: 2021 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2021/21_CHEV_Silverado_1500_OM_en_US_U_84550389E_2025MAY09_5P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil, Viscosity Grade, p. 337"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 324), 2020 (p. 337) and 2022 Silverado 1500 LTD (p. 340) manuals.
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 6.2l-v8
+    years: { from: 2019, to: 2020 }
+    status: verified
+    sources:
+      - title: 2020 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2020/20_CHEV_Silverado_OM_en_US_U_84186886C_2020JAN30_3P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil, Viscosity Grade, p. 337"
+        accessed: 2026-12-03
+      - title: 2019 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Silverado_1500_OM_en_US_U_23400204D_2019MAR01_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil, Viscosity Grade, p. 324"
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: The grade marked on the engine oil fill cap
+    engine: 6.2l-v8
+    years: { from: 2021, to: 2024 }
+    status: verified
+    notes: >-
+      Under safety recall 25V274 (GM N252494000), engines that pass GM's inspection are changed
+      to SAE 0W-40 and get a new oil fill cap marked 0W-40 and an owner's manual insert;
+      replacement engines are filled with the grade on the cap. Check the cap and the recall
+      status for your VIN.
+    sources:
+      - title: 2024 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2024/24_CHEV_Silverado_1500_OM_en_US_U_85516379D_2025JUN26_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil, Viscosity Grade, p. 351"
+        accessed: 2026-12-03
+        notes: Same in the 2021 (p. 337), 2022 (p. 355) and 2023 (p. 347) manuals, all 2025 reprints.
+      - title: "Safety Recall N252494000: L87 Engine Loss of Propulsion (revision 05, June 2025)"
+        url: https://static.nhtsa.gov/odi/rcl/2025/RCSB-25V274-9857.pdf
+        publisher: General Motors (published by NHTSA)
+        type: recall
+        locator: "Correction, p. 1; Parts (0W-40 oil and oil fill cap), p. 2; Service Procedure, steps 30–31, p. 16"
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 3.0l-diesel
+    status: verified
+    sources:
+      - title: 2020 Chevrolet and GMC 3.0L Duramax Diesel Owner Manual Supplement
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2020/20_MUL_3.0L_Duramax_Diesel_Engine_SUP_en_US_U_84458629B_2019SEP09_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Oil, Viscosity Grade, p. 40"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 43), 2021 (p. 27) and 2022 (p. 26) supplements.
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 3.0l-diesel-lz0
+    status: verified
+    sources:
+      - title: 2023 Chevrolet and GMC Duramax Diesel 3.0L Owner Manual Supplement
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2023/23_MUL_Duramax_Diesel_3.0L_SUP_en_US_U_84883866B_2022OCT10_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Oil, Viscosity Grade, p. 26"
+        accessed: 2026-12-03
+        notes: Same in the 2024 supplement (p. 27).
+  - key: oil.spec
+    value: Full synthetic oil meeting GM dexos1 (gasoline engines)
+    status: verified
+    notes: The fluids table recommends ACDelco dexos1 full synthetic.
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Selecting the Right Engine Oil, Specification, p. 355; Recommended Fluids and Lubricants, p. 448"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (pp. 324, 427), 2020 (pp. 337, 448), 2021, 2023 and 2024 manuals.
+  - key: oil.spec
+    value: GM dexosD
+    engine: 3.0l-diesel
+    status: verified
+    notes: The fluids table recommends ACDelco dexosD.
+    sources:
+      - title: 2020 Chevrolet and GMC 3.0L Duramax Diesel Owner Manual Supplement
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2020/20_MUL_3.0L_Duramax_Diesel_Engine_SUP_en_US_U_84458629B_2019SEP09_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Oil, Specification, p. 39; Recommended Fluids and Lubricants, p. 61"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 42), 2021 (p. 27) and 2022 (p. 26) supplements.
+  - key: oil.spec
+    value: GM dexosD
+    engine: 3.0l-diesel-lz0
+    status: verified
+    sources:
+      - title: 2023 Chevrolet and GMC Duramax Diesel 3.0L Owner Manual Supplement
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2023/23_MUL_Duramax_Diesel_3.0L_SUP_en_US_U_84883866B_2022OCT10_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Oil, Specification, p. 26; Recommended Fluids and Lubricants, p. 41"
+        accessed: 2026-12-03
+        notes: Same in the 2024 supplement (p. 27).
+  - key: oil.capacity
+    value: 6.0 US qt (5.7 L)
+    engine: 2.7l-turbo
+    status: verified
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 454"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 432), 2020 (p. 454), 2021 (p. 436), 2023 (p. 438) and 2024 (p. 442) manuals.
+  - key: oil.capacity
+    value: 6.0 US qt (5.7 L)
+    engine: 4.3l-v6
+    status: verified
+    sources:
+      - title: 2021 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2021/21_CHEV_Silverado_1500_OM_en_US_U_84550389E_2025MAY09_5P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 436"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 432) and 2020 (p. 454) manuals.
+  - key: oil.capacity
+    value: 8.0 US qt (7.6 L)
+    engine: 5.3l-v8
+    status: verified
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 454"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 432), 2020 (p. 455), 2021 (p. 436), 2023 (p. 438) and 2024 (p. 442) manuals.
+  - key: oil.capacity
+    value: 8.0 US qt (7.6 L)
+    engine: 5.3l-v8-l82
+    status: verified
+    notes: The 2019, 2021 and 2022 LTD tables give one figure for every 5.3L; the 2020 table has a row for the L84 only.
+    sources:
+      - title: 2021 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2021/21_CHEV_Silverado_1500_OM_en_US_U_84550389E_2025MAY09_5P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 436"
+        accessed: 2026-12-03
+      - title: 2022 Chevrolet Silverado 1500 LTD Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_LTD_OM_en_US_U_85116169C_2025MAY16_3P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 440"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 8.0 US qt (7.6 L)
+    engine: 6.2l-v8
+    status: verified
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 454"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 432), 2020 (p. 455), 2021 (p. 436), 2023 (p. 438) and 2024 (p. 442) manuals.
+  - key: oil.capacity
+    value: 7.0 US qt (6.6 L)
+    engine: 3.0l-diesel
+    status: verified
+    sources:
+      - title: 2020 Chevrolet and GMC 3.0L Duramax Diesel Owner Manual Supplement
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2020/20_MUL_3.0L_Duramax_Diesel_Engine_SUP_en_US_U_84458629B_2019SEP09_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 65"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 66), 2021 (p. 50) and 2022 (p. 48) supplements.
+  - key: oil.capacity
+    value: 7.0 US qt (6.6 L)
+    engine: 3.0l-diesel-lz0
+    status: verified
+    sources:
+      - title: 2023 Chevrolet and GMC Duramax Diesel 3.0L Owner Manual Supplement
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2023/23_MUL_Duramax_Diesel_3.0L_SUP_en_US_U_84883866B_2022OCT10_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Oil with Filter, p. 45"
+        accessed: 2026-12-03
+        notes: Same in the 2024 supplement (p. 46).
+  - key: coolant.type
+    value: DEX-COOL, mixed 50/50 with clean, drinkable water
+    status: verified
+    notes: The same for the 3.0L diesel, per the diesel supplements.
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fluids and Lubricants, p. 448"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 427), 2020 (p. 448), 2021 (p. 430), 2023 (p. 432) and 2024 (p. 436) manuals.
+      - title: 2020 Chevrolet and GMC 3.0L Duramax Diesel Owner Manual Supplement
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2020/20_MUL_3.0L_Duramax_Diesel_Engine_SUP_en_US_U_84458629B_2019SEP09_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fluids and Lubricants, p. 61"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 12.5 US qt (11.8 L)
+    engine: 2.7l-turbo
+    years: { from: 2019, to: 2019 }
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Silverado_1500_OM_en_US_U_23400204D_2019MAR01_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Cooling System, p. 432"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 12.4 US qt (11.8 L)
+    engine: 2.7l-turbo
+    years: { from: 2020, to: 2024 }
+    status: verified
+    notes: From 2020 the manuals state the figure is for the entire cooling system.
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Cooling System, p. 454"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (p. 454), 2021 (p. 436), 2023 (p. 438) and 2024 (p. 442) manuals.
+  - key: coolant.capacity
+    value: 12.3 US qt (11.6 L)
+    engine: 4.3l-v6
+    years: { from: 2019, to: 2019 }
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Silverado_1500_OM_en_US_U_23400204D_2019MAR01_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Cooling System, p. 432"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 12.2 US qt (11.5 L)
+    engine: 4.3l-v6
+    years: { from: 2020, to: 2021 }
+    status: verified
+    notes: From 2020 the manuals state the figure is for the entire cooling system.
+    sources:
+      - title: 2021 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2021/21_CHEV_Silverado_1500_OM_en_US_U_84550389E_2025MAY09_5P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Cooling System, p. 436"
+        accessed: 2026-12-03
+        notes: Same in the 2020 manual (p. 454).
+  - key: coolant.capacity
+    value: 13.3 US qt (12.6 L)
+    engine: 5.3l-v8
+    years: { from: 2019, to: 2019 }
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Silverado_1500_OM_en_US_U_23400204D_2019MAR01_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Cooling System, 5.3L V8 (L84), p. 432"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 13.8 US qt (13.1 L)
+    engine: 5.3l-v8
+    years: { from: 2020, to: 2024 }
+    status: verified
+    notes: From 2020 the manuals state the figure is for the entire cooling system.
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Cooling System, 5.3L V8 (L84), p. 454"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (p. 454), 2021 (p. 436), 2023 (p. 438) and 2024 (p. 442) manuals.
+  - key: coolant.capacity
+    value: 13.1 US qt (12.4 L)
+    engine: 5.3l-v8-l82
+    years: { from: 2019, to: 2019 }
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Silverado_1500_OM_en_US_U_23400204D_2019MAR01_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Cooling System, 5.3L V8 (L82), p. 432"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 13.5 US qt (12.8 L)
+    engine: 5.3l-v8-l82
+    years: { from: 2020, to: 2022 }
+    status: verified
+    notes: From 2020 the manuals state the figure is for the entire cooling system.
+    sources:
+      - title: 2021 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2021/21_CHEV_Silverado_1500_OM_en_US_U_84550389E_2025MAY09_5P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Cooling System, 5.3L V8 (L82), p. 436"
+        accessed: 2026-12-03
+        notes: Same in the 2020 manual (p. 454).
+      - title: 2022 Chevrolet Silverado 1500 LTD Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_LTD_OM_en_US_U_85116169C_2025MAY16_3P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Cooling System, 5.3L V8 (L82), p. 440"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 13.8 US qt (13.1 L)
+    engine: 6.2l-v8
+    years: { from: 2019, to: 2019 }
+    status: verified
+    sources:
+      - title: 2019 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Silverado_1500_OM_en_US_U_23400204D_2019MAR01_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Cooling System, p. 432"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 13.3 US qt (12.6 L)
+    engine: 6.2l-v8
+    years: { from: 2020, to: 2024 }
+    status: verified
+    notes: From 2020 the manuals state the figure is for the entire cooling system.
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Cooling System, p. 454"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (p. 454), 2021 (p. 436), 2023 (p. 438) and 2024 (p. 442) manuals.
+  - key: coolant.capacity
+    value: 20.2 US qt (19.1 L)
+    engine: 3.0l-diesel
+    years: { from: 2019, to: 2020 }
+    status: verified
+    sources:
+      - title: 2020 Chevrolet and GMC 3.0L Duramax Diesel Owner Manual Supplement
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2020/20_MUL_3.0L_Duramax_Diesel_Engine_SUP_en_US_U_84458629B_2019SEP09_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Cooling System, p. 65"
+        accessed: 2026-12-03
+        notes: Same in the 2019 supplement (p. 66).
+  - key: coolant.capacity
+    value: 20.5 US qt (19.4 L)
+    engine: 3.0l-diesel
+    years: { from: 2021, to: 2022 }
+    status: verified
+    notes: Pickup figure; the supplement lists a larger capacity for the SUVs that share the engine.
+    sources:
+      - title: 2022 Chevrolet and GMC Duramax Diesel 3.0L Owner Manual Supplement
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_MUL_Duramax_Diesel_3.0L_SUP_en_US_U_84719640C_2022MAY11_3P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Cooling System (Pickup), p. 48"
+        accessed: 2026-12-03
+        notes: Same in the 2021 supplement (p. 50).
+  - key: coolant.capacity
+    value: 19.4 US qt (18.4 L)
+    engine: 3.0l-diesel-lz0
+    status: verified
+    notes: Pickup figure.
+    sources:
+      - title: 2023 Chevrolet and GMC Duramax Diesel 3.0L Owner Manual Supplement
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2023/23_MUL_Duramax_Diesel_3.0L_SUP_en_US_U_84883866B_2022OCT10_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Cooling System (Pickup), p. 45"
+        accessed: 2026-12-03
+        notes: Same in the 2024 supplement (p. 46).
+  - key: atf.type
+    value: DEXRON-VI
+    transmission: 6-speed-auto
+    status: verified
+    notes: >-
+      Listed in the 2019–2021 manuals and the 2022 Silverado 1500 LTD manual; the refreshed
+      2022–2024 manuals list only the 8- and 10-speed. DEXRON-VI is also the transfer case fluid.
+    sources:
+      - title: 2021 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2021/21_CHEV_Silverado_1500_OM_en_US_U_84550389E_2025MAY09_5P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fluids and Lubricants, p. 430"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 427), 2020 (p. 448) and 2022 LTD (p. 434) manuals.
+  - key: atf.type
+    value: DEXRON-HP
+    transmission: 8-speed-auto
+    status: verified
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fluids and Lubricants, p. 448"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 427), 2020 (p. 448), 2021 (p. 430), 2023 (p. 432) and 2024 (p. 436) manuals.
+  - key: atf.type
+    value: DEXRON ULV
+    transmission: 10-speed-auto
+    status: verified
+    notes: The 2019 diesel supplement gives 8.1 US qt (7.7 L) for a pan removal and filter replacement on the 10-speed.
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fluids and Lubricants, p. 448"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 427), 2020 (p. 448), 2021 (p. 430), 2023 (p. 432) and 2024 (p. 436) manuals.
+      - title: 2019 Chevrolet and GMC Duramax Diesel 3.0L Owner Manual Supplement
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_MUL_Duramax_Diesel_3_0L_SUP_en_US_U_84431875A_2019MAR05.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fluids and Lubricants, p. 62; Capacities and Specifications, p. 66"
+        accessed: 2026-12-03
+  - key: brake-fluid.type
+    value: DOT 4
+    status: verified
+    notes: The 2019 and 2020 manuals give GM part number 19299570. The 2020 manual, which also covers the 2500/3500, specifies DOT 4 for the 1500 and DOT 3 for the heavy-duty trucks.
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fluids and Lubricants, p. 449"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 428), 2021 (p. 430), 2023 (p. 433) and 2024 (p. 437) manuals.
+      - title: 2020 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2020/20_CHEV_Silverado_OM_en_US_U_84186886C_2020JAN30_3P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Brake Fluid, p. 353; Recommended Fluids and Lubricants, p. 449"
+        accessed: 2026-12-03
+  - key: fuel.octane
+    value: 87 AKI (regular unleaded) or higher for the 2.7L, 4.3L and 5.3L engines
+    status: verified
+    notes: E85 (FlexFuel) may be used only in a 5.3L truck with a yellow fuel cap or a yellow sticker on the fuel door.
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fuel (2.7L L4 and 5.3L V8 Engines), p. 310"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 272), 2020 (p. 276), 2021 (p. 290), 2023 (p. 301) and 2024 (p. 304) manuals.
+  - key: fuel.octane
+    value: Premium, 93 AKI highly recommended. 87 can be used, with reduced acceleration and fuel economy.
+    engine: 6.2l-v8
+    years: { from: 2019, to: 2021 }
+    status: verified
+    sources:
+      - title: 2021 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2021/21_CHEV_Silverado_1500_OM_en_US_U_84550389E_2025MAY09_5P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fuel (6.2L V8 Engine), p. 290"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 273) and 2020 (p. 277) manuals.
+  - key: fuel.octane
+    value: Premium, 91 AKI or higher recommended. 87 may be used, with reduced performance and driveability.
+    engine: 6.2l-v8
+    years: { from: 2022, to: 2024 }
+    status: verified
+    notes: The 2022 Silverado 1500 LTD manual says the same.
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fuel (6.2L V8 Engine), p. 310"
+        accessed: 2026-12-03
+        notes: Same in the 2023 (p. 302) and 2024 (p. 304) manuals.
+  - key: fuel.octane
+    value: Ultra-low sulfur diesel (15 ppm sulfur maximum); biodiesel blends up to B20
+    engine: 3.0l-diesel
+    status: verified
+    sources:
+      - title: 2020 Chevrolet and GMC 3.0L Duramax Diesel Owner Manual Supplement
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2020/20_MUL_3.0L_Duramax_Diesel_Engine_SUP_en_US_U_84458629B_2019SEP09_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Fuel for Diesel Engines, pp. 25–26"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (pp. 27–29), 2021 and 2022 supplements.
+  - key: fuel.octane
+    value: Ultra-low sulfur diesel (15 ppm sulfur maximum); biodiesel blends up to B20
+    engine: 3.0l-diesel-lz0
+    status: verified
+    sources:
+      - title: 2023 Chevrolet and GMC Duramax Diesel 3.0L Owner Manual Supplement
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2023/23_MUL_Duramax_Diesel_3.0L_SUP_en_US_U_84883866B_2022OCT10_2P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Fuel for Diesel Engines, pp. 15–16"
+        accessed: 2026-12-03
+        notes: Same in the 2024 supplement (pp. 15–17).
+  - key: fuel.tank
+    value: 24.0 US gal (90.8 L) standard and short box; 28.0 US gal (106.0 L) long box
+    years: { from: 2019, to: 2020 }
+    status: verified
+    notes: "Standard and short box with 2WD and the diesel: 22.0 US gal (83.3 L). The 2019 manual gives 90.9 L for the 24.0 gal tank; the 2020 manual labels it '4WD Gas and Diesel'."
+    sources:
+      - title: 2020 Chevrolet Silverado Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2020/20_CHEV_Silverado_OM_en_US_U_84186886C_2020JAN30_3P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Fuel Tank, p. 455"
+        accessed: 2026-12-03
+      - title: 2019 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2019/19_CHEV_Silverado_1500_OM_en_US_U_23400204D_2019MAR01_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Fuel Tank, p. 433"
+        accessed: 2026-12-03
+  - key: fuel.tank
+    value: 24.0 US gal (90.8 L) standard and short box; 28.3 US gal (107.1 L) long box
+    years: { from: 2021, to: 2024 }
+    status: verified
+    notes: "Standard and short box with 2WD and the diesel: 22.0 US gal (83.3 L)."
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Fuel Tank, pp. 454–455"
+        accessed: 2026-12-03
+        notes: Same in the 2021 (p. 437), 2023 (pp. 438–439) and 2024 (pp. 442–443) manuals.
+  - key: torque.lug-nut
+    value: 140 ft-lb (190 N·m)
+    status: verified
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Wheel Nut Torque, p. 455"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 433), 2020 (p. 456), 2021 (p. 437), 2023 (p. 439) and 2024 (p. 443) manuals.
+  - key: spark-plug.gap
+    value: 0.65–0.75 mm (0.026–0.030 in)
+    engine: 2.7l-turbo
+    status: verified
+    sources:
+      - title: 2022 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CHEV_Silverado_1500_OM_en_US_U_84719634D_2025MAY16_4P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Specifications, p. 455"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 433), 2020 (p. 456), 2021 (p. 437), 2023 (p. 439) and 2024 (p. 443) manuals. GM says not to re-gap the plugs.
+  - key: spark-plug.gap
+    value: 0.95–1.10 mm (0.037–0.043 in) for the 4.3L V6 and the 5.3L and 6.2L V8s
+    status: verified
+    notes: GM says the gaps are preset and not to re-gap the plugs.
+    sources:
+      - title: 2021 Chevrolet Silverado 1500 Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2021/21_CHEV_Silverado_1500_OM_en_US_U_84550389E_2025MAY09_5P.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Specifications, pp. 437–438"
+        accessed: 2026-12-03
+        notes: Same in the 2019 (p. 433), 2020 (p. 456), 2022 (p. 455), 2023 (p. 439) and 2024 (p. 443) manuals.
+  - key: wheel.bolt-pattern
+    value: 6 × 139.7 mm (6 × 5.5 in)
+    status: unverified
+    sources:
+      - title: Chevrolet Silverado 1500 Lug Nut Size Chart & Thread Pitch
+        url: https://wheel-sizes.com/lugnuts/chevrolet/silverado-1500/
+        publisher: wheel-sizes.com
+        type: article
+        locator: 2016–2021 and 2022–2023 rows
+        accessed: 2026-12-03
+        notes: No 2024 row.
+  - key: wheel.lug-thread
+    value: M14 × 1.5
+    status: unverified
+    sources:
+      - title: Chevrolet Silverado 1500 Lug Nut Size Chart & Thread Pitch
+        url: https://wheel-sizes.com/lugnuts/chevrolet/silverado-1500/
+        publisher: wheel-sizes.com
+        type: article
+        locator: 2016–2021 and 2022–2023 rows
+        accessed: 2026-12-03
+      - title: Silverado 1500 Chrome OE Style Lug Nuts; M14x1.5; Set of 24
+        url: https://www.americantrucks.com/silverado1500-chrome-oe-style-lug-nuts-m14x15-set-of-24-w561314ls.html
+        publisher: AmericanTrucks
+        type: parts-catalog
+        locator: specifications
+        accessed: 2026-12-03
+        notes: Listed for factory wheels on 1999–2026 Silverado 1500; 7/8 in (22 mm) hex.
+known_issues:
+  - title: 6.2L V8 (L87) connecting rod and crankshaft failures
+    engines: [6.2l-v8]
+    years: { from: 2021, to: 2024 }
+    summary: >-
+      GM recalled 2021–2024 trucks with the 6.2L V8 because the connecting rods and/or
+      crankshaft may have manufacturing defects that lead to engine damage and failure, with
+      loss of propulsion. Dealers inspect the engine and repair or replace it. Engines that pass
+      get SAE 0W-40 oil, a new oil filter, a new oil fill cap showing the new grade and an
+      owner's manual insert.
+    status: verified
+    sources:
+      - title: NHTSA recall 25V274000 (GM N252494000)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=25V274000
+        publisher: NHTSA
+        type: recall
+        locator: summary, consequence and remedy
+        accessed: 2026-12-03
+      - title: "Safety Recall N252494000: L87 Engine Loss of Propulsion (revision 05, June 2025)"
+        url: https://static.nhtsa.gov/odi/rcl/2025/RCSB-25V274-9857.pdf
+        publisher: General Motors (published by NHTSA)
+        type: recall
+        locator: "Condition and Correction, p. 1; Service Procedure, steps 30–31, p. 16"
+        accessed: 2026-12-03
+  - title: Rear wheel lock-up from a failed transmission control valve (3.0L diesel)
+    engines: [3.0l-diesel]
+    years: { from: 2020, to: 2022 }
+    summary: >-
+      On diesel trucks the transmission control valve can fail and lock the rear wheels. GM
+      recalled 2020–2022 trucks for new transmission control module software, with a special
+      coverage program for transmissions the software finds to have a defective valve. A
+      follow-up recall covers trucks that may have been repaired incorrectly under the first.
+    status: verified
+    sources:
+      - title: NHTSA recall 24V797000 (GM N242454440)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=24V797000
+        publisher: NHTSA
+        type: recall
+        locator: summary, consequence and remedy
+        accessed: 2026-12-03
+      - title: NHTSA recall 26V083000 (GM N252516560)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=26V083000
+        publisher: NHTSA
+        type: recall
+        locator: summary, consequence and remedy
+        accessed: 2026-12-03
+  - title: Brake control module software errors (2019)
+    years: { from: 2019, to: 2019 }
+    summary: >-
+      Two 2019 recalls reprogram the electronic brake control module. In the first, a software
+      error can disable stability control and ABS without lighting their warning lamps; in the
+      second, an updated software release could disable electronic brake assist.
+    status: verified
+    sources:
+      - title: NHTSA recall 19V889000
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=19V889000
+        publisher: NHTSA
+        type: recall
+        locator: summary, consequence and remedy
+        accessed: 2026-12-03
+      - title: NHTSA recall 20V055000 (GM N192268091)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=20V055000
+        publisher: NHTSA
+        type: recall
+        locator: summary, consequence and remedy
+        accessed: 2026-12-03
+  - title: Brake caliper bolts not heat treated (2020)
+    years: { from: 2020, to: 2020 }
+    summary: >-
+      Some 2020 trucks were built with front and/or rear caliper bolts that may not have been
+      heat treated and can break under load. GM recalled them to replace the bolts.
+    status: verified
+    sources:
+      - title: NHTSA recall 20V116000 (GM N202294420)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=20V116000
+        publisher: NHTSA
+        type: recall
+        locator: summary, consequence and remedy
+        accessed: 2026-12-03

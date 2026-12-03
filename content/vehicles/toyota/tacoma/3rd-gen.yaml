@@ -1,0 +1,496 @@
+# Fluids, capacities, fuel, spark plug gap, tire pressures and lug nut torque: verified
+# against Toyota's Tacoma owner's manuals for every model year 2016–2023 (OM04005U, OM04013U,
+# OM04017U, OM04021U, OM04025U, OM04029U, OM04037U, OM04047U), read at toyota.ca. The model
+# year is printed in the page footer (e.g. "TACOMA_U_16MY") or on the cover; the copies at
+# assets.sipb.toyota.com lack the year. A/C refrigerant: verified for 2016–2017 against
+# Toyota's frame-replacement instructions (filed with NHTSA). Drain plug, caliper and spark
+# plug torques are `unverified` (forum source).
+make: Toyota
+model: Tacoma
+generation: 3rd-gen
+generation_name: 3rd generation
+years: { from: 2016, to: 2023 }
+body_styles: [Access Cab, Double Cab short bed, Double Cab long bed]
+nhtsa: { make: TOYOTA, model: Tacoma }
+engines:
+  - id: 2.7l-i4
+    name: 2.7L I4
+    code: 2TR-FE
+    displacement_l: 2.7
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+  - id: 3.5l-v6
+    name: 3.5L V6
+    code: 2GR-FKS
+    displacement_l: 3.5
+    cylinders: 6
+    aspiration: naturally-aspirated
+    fuel: gasoline
+transmissions:
+  - id: 6at
+    name: 6-speed automatic
+    type: automatic
+  - id: 6mt
+    name: 6-speed manual
+    type: manual
+  - id: 5mt
+    name: 5-speed manual
+    type: manual
+specs:
+  - key: oil.viscosity
+    value: SAE 0W-20
+    notes: >-
+      Both engines. 5W-20 is allowed if 0W-20 is unavailable; switch back to 0W-20 at the next
+      change.
+    status: verified
+    sources:
+      - title: 2016 Tacoma Owner's Manual (OM04005U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04005U/OM04005U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 571"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2023 manual.
+      - title: 2023 Tacoma Owner's Manual (OM04047U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04047U/OM04047U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 545"
+        accessed: 2026-12-03
+  - key: oil.spec
+    value: ILSAC GF-5 multigrade engine oil
+    years: { from: 2016, to: 2021 }
+    status: verified
+    sources:
+      - title: 2016 Tacoma Owner's Manual (OM04005U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04005U/OM04005U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 571"
+        accessed: 2026-12-03
+        notes: Same in the 2017–2021 manuals.
+      - title: 2021 Tacoma Owner's Manual (OM04029U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04029U/OM04029U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 539"
+        accessed: 2026-12-03
+  - key: oil.spec
+    value: ILSAC GF-6A multigrade engine oil
+    years: { from: 2022, to: 2023 }
+    status: verified
+    sources:
+      - title: 2022 Tacoma Owner's Manual (OM04037U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04037U/OM04037U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 545"
+        accessed: 2026-12-03
+      - title: 2023 Tacoma Owner's Manual (OM04047U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04047U/OM04047U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 545"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 6.2 US qt (5.9 L)
+    engine: 2.7l-i4
+    notes: >-
+      With filter. 5.8 US qt (5.5 L) without filter. Toyota calls it a reference quantity;
+      finish by checking the dipstick.
+    status: verified
+    sources:
+      - title: 2016 Tacoma Owner's Manual (OM04005U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04005U/OM04005U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 571"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2023 manual.
+      - title: 2023 Tacoma Owner's Manual (OM04047U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04047U/OM04047U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 545"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 6.1 US qt (5.8 L) without towing package; 6.2 US qt (5.9 L) with towing package
+    engine: 3.5l-v6
+    years: { from: 2016, to: 2020 }
+    notes: With filter. 5.9 US qt (5.6 L) without filter. Reference quantities; finish by checking the dipstick.
+    status: verified
+    sources:
+      - title: 2016 Tacoma Owner's Manual (OM04005U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04005U/OM04005U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 571"
+        accessed: 2026-12-03
+        notes: Same in the 2017, 2018 and 2019 manuals.
+      - title: 2020 Tacoma Owner's Manual (OM04025U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04025U/OM04025U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 537"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 6.2 US qt (5.9 L)
+    engine: 3.5l-v6
+    years: { from: 2021, to: 2023 }
+    notes: >-
+      With filter, no longer split by towing package. 5.9 US qt (5.6 L) without filter.
+      Reference quantities; finish by checking the dipstick.
+    status: verified
+    sources:
+      - title: 2021 Tacoma Owner's Manual (OM04029U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04029U/OM04029U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 539"
+        accessed: 2026-12-03
+        notes: Same in the 2022 manual.
+      - title: 2023 Tacoma Owner's Manual (OM04047U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04047U/OM04047U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 545"
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: >-
+      Toyota Super Long Life Coolant (pre-mixed 50/50 in the U.S., 55/45 in Canada), or a similar
+      ethylene-glycol, non-silicate, non-amine, non-nitrite, non-borate coolant with long-life
+      hybrid organic acid technology
+    notes: Do not use plain water alone.
+    status: verified
+    sources:
+      - title: 2016 Tacoma Owner's Manual (OM04005U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04005U/OM04005U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 573; coolant mixture, p. 455"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2023 manual.
+      - title: 2023 Tacoma Owner's Manual (OM04047U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04047U/OM04047U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 547; coolant mixture, p. 424"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 9.1 US qt (8.6 L) with an automatic; 9.2 US qt (8.7 L) with a manual
+    engine: 2.7l-i4
+    status: verified
+    sources:
+      - title: 2016 Tacoma Owner's Manual (OM04005U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04005U/OM04005U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 573"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2023 manual.
+      - title: 2023 Tacoma Owner's Manual (OM04047U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04047U/OM04047U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 547"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: >-
+      Automatic: 10.5 US qt (9.9 L), or 11.1 US qt (10.5 L) with towing package. Manual: 10.1 US qt
+      (9.6 L), or 10.8 US qt (10.2 L) with towing package.
+    engine: 3.5l-v6
+    years: { from: 2016, to: 2020 }
+    status: verified
+    sources:
+      - title: 2016 Tacoma Owner's Manual (OM04005U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04005U/OM04005U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 573"
+        accessed: 2026-12-03
+        notes: Same in the 2017, 2018 and 2019 manuals.
+      - title: 2020 Tacoma Owner's Manual (OM04025U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04025U/OM04025U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 539"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 11.1 US qt (10.5 L) with an automatic; 10.8 US qt (10.2 L) with a manual
+    engine: 3.5l-v6
+    years: { from: 2021, to: 2023 }
+    notes: No longer split by towing package.
+    status: verified
+    sources:
+      - title: 2021 Tacoma Owner's Manual (OM04029U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04029U/OM04029U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 541"
+        accessed: 2026-12-03
+        notes: Same in the 2022 manual.
+      - title: 2023 Tacoma Owner's Manual (OM04047U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04047U/OM04047U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 547"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Toyota Genuine ATF WS
+    transmission: 6at
+    status: verified
+    sources:
+      - title: 2016 Tacoma Owner's Manual (OM04005U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04005U/OM04005U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 575"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2023 manual.
+      - title: 2023 Tacoma Owner's Manual (OM04047U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04047U/OM04047U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 549"
+        accessed: 2026-12-03
+  - key: mtf.type
+    value: Toyota Genuine Manual Transmission Gear Oil GL-3 (GL-4) or equivalent, SAE 75W-90
+    status: verified
+    sources:
+      - title: 2016 Tacoma Owner's Manual (OM04005U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04005U/OM04005U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 575"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2023 manual.
+      - title: 2023 Tacoma Owner's Manual (OM04047U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04047U/OM04047U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 549"
+        accessed: 2026-12-03
+  - key: brake-fluid.type
+    value: DOT 3 (FMVSS No. 116 / SAE J1703)
+    notes: Manual-transmission trucks use the same fluid in the clutch system.
+    status: verified
+    sources:
+      - title: 2016 Tacoma Owner's Manual (OM04005U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04005U/OM04005U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "9-1. Specifications, brakes p. 576, clutch p. 575"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2023 manual.
+      - title: 2023 Tacoma Owner's Manual (OM04047U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04047U/OM04047U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 550"
+        accessed: 2026-12-03
+  - key: fuel.octane
+    value: 87 octane (AKI) or higher, unleaded
+    status: verified
+    sources:
+      - title: 2016 Tacoma Owner's Manual (OM04005U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04005U/OM04005U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 570"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2023 manual.
+      - title: 2023 Tacoma Owner's Manual (OM04047U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04047U/OM04047U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 544"
+        accessed: 2026-12-03
+  - key: fuel.tank
+    value: 21.1 US gal (80.0 L)
+    status: verified
+    sources:
+      - title: 2016 Tacoma Owner's Manual (OM04005U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04005U/OM04005U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 570"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2023 manual.
+  - key: ac.refrigerant
+    value: R-1234yf
+    years: { from: 2016, to: 2017 }
+    notes: >-
+      The owner's manuals don't name it; Toyota's frame-replacement instructions for 2016–2017
+      trucks list R1234yf. Later years not checked.
+    status: verified
+    sources:
+      - title: "Technical Instructions for Warranty Enhancement Program ZKA: Certain 2016 through 2017 Model Year Tacoma, Frame Replacement"
+        url: https://static.nhtsa.gov/odi/tsbs/2022/MC-10210361-9999.pdf
+        publisher: Toyota Motor Sales, U.S.A. (filed with NHTSA)
+        type: tsb
+        locator: "Preparation, A. Tools & equipment, p. 3"
+        accessed: 2026-12-03
+  - key: torque.lug-nut
+    value: 83 ft-lb (113 N·m)
+    status: verified
+    sources:
+      - title: 2016 Tacoma Owner's Manual (OM04005U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04005U/OM04005U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "9-1. Specifications, tires and wheels, pp. 577–578"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2023 manual.
+      - title: 2023 Tacoma Owner's Manual (OM04047U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04047U/OM04047U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, tires and wheels, pp. 551–552"
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 30 ft-lb (about 41 N·m)
+    engine: 3.5l-v6
+    notes: 14 mm plug. The source list was written for V6 trucks and doesn't give a 2.7L value.
+    status: unverified
+    sources:
+      - title: 3rd Gen DIY maintenance quick reference
+        url: https://www.tacomaworld.com/threads/3rd-gen-diy-maintenance-quick-reference.406712/
+        publisher: TacomaWorld forum
+        type: forum
+        locator: "post #1; post #4 says the torque values come from the factory service manual"
+        accessed: 2026-12-03
+  - key: torque.caliper-bracket-front
+    value: 91 ft-lb (about 123 N·m)
+    notes: Listed as "brake caliper mounting bolts"; the source doesn't give the bolt size or a slide pin value.
+    status: unverified
+    sources:
+      - title: 3rd Gen DIY maintenance quick reference
+        url: https://www.tacomaworld.com/threads/3rd-gen-diy-maintenance-quick-reference.406712/
+        publisher: TacomaWorld forum
+        type: forum
+        locator: "post #1; post #4 says the torque values come from the factory service manual"
+        accessed: 2026-12-03
+  - key: tire.pressure
+    value: 29–32 psi cold, front and rear, depending on tire size (see notes and the tire and loading information label)
+    notes: >-
+      P245/75R16: 32 psi. 265/70R16: 30 psi. P265/65R17 and P265/60R18: 29 psi. The 2020–2023
+      manuals list a P245/75R16 spare at 32 psi with the 17- and 18-inch tires.
+    status: verified
+    sources:
+      - title: 2016 Tacoma Owner's Manual (OM04005U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04005U/OM04005U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "9-1. Specifications, tires and wheels, pp. 577–578"
+        accessed: 2026-12-03
+        notes: Same road-tire pressures in every 2016–2023 manual.
+      - title: 2021 Tacoma Owner's Manual (OM04029U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04029U/OM04029U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, tires and wheels, pp. 545–546"
+        accessed: 2026-12-03
+  - key: spark-plug.gap
+    value: 0.031 in (0.8 mm)
+    notes: >-
+      Both engines. 2.7L: DENSO FK20HR-A8. 3.5L: DENSO FK20HBR8. Iridium-tipped; don't adjust
+      the gap.
+    status: verified
+    sources:
+      - title: 2016 Tacoma Owner's Manual (OM04005U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04005U/OM04005U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 573"
+        accessed: 2026-12-03
+        notes: Same in every 2016–2023 manual.
+      - title: 2021 Tacoma Owner's Manual (OM04029U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM04029U/OM04029U.pdf
+        publisher: Toyota Canada Inc.
+        type: owners-manual
+        locator: "8-1. Specifications, p. 541"
+        accessed: 2026-12-03
+  - key: torque.spark-plug
+    value: 13 ft-lb (about 18 N·m)
+    engine: 3.5l-v6
+    status: unverified
+    sources:
+      - title: 3rd Gen DIY maintenance quick reference
+        url: https://www.tacomaworld.com/threads/3rd-gen-diy-maintenance-quick-reference.406712/
+        publisher: TacomaWorld forum
+        type: forum
+        locator: "post #1; post #4 says the torque values come from the factory service manual"
+        accessed: 2026-12-03
+known_issues:
+  - title: Frame corrosion perforation (frame inspection and replacement program)
+    years: { from: 2016, to: 2017 }
+    summary: >-
+      Toyota Warranty Enhancement Program ZKA covers frame inspection and replacement on certain
+      2016–2017 Tacomas. Toyota cites reports of more-than-normal frame corrosion on Tacomas
+      driven in cold-climate states with heavy road-salt use. Dealers check for a frame rail seal
+      and inspect the frame; perforation of 10 mm or more in the marked areas can lead to frame
+      replacement. Ask a Toyota dealer whether your VIN is covered.
+    status: verified
+    sources:
+      - title: "Technical Instructions for Warranty Enhancement Program ZKA: Certain 2016 through 2017 Model Year Tacoma, Frame Replacement"
+        url: https://static.nhtsa.gov/odi/tsbs/2022/MC-10210361-9999.pdf
+        publisher: Toyota Motor Sales, U.S.A. (filed with NHTSA)
+        type: tsb
+        locator: "Operation flowchart and Background, pp. 1–2"
+        accessed: 2026-12-03
+  - title: Rear differential oil leak (recall)
+    years: { from: 2016, to: 2017 }
+    summary: >-
+      NHTSA campaign 17V285000 (Toyota H0G): oil may leak where the rear differential carrier
+      meets the axle housing, and a differential run low on oil may seize. Dealers inspect and
+      tighten or replace the fastening nuts and gasket, or replace the carrier if damaged.
+    status: verified
+    sources:
+      - title: NHTSA recalls for the 2017 Toyota Tacoma (campaign 17V285000)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=tacoma&modelYear=2017
+        publisher: NHTSA
+        type: recall
+        locator: Campaign 17V285000
+        accessed: 2026-12-03
+  - title: Crankshaft position sensor may cause a stall (recall)
+    engines: [3.5l-v6]
+    years: { from: 2016, to: 2017 }
+    summary: >-
+      NHTSA campaign 17V356000 (Toyota H0H): the crank position sensor on V6 trucks may
+      malfunction and stall the engine. Dealers replace it with an improved sensor.
+    status: verified
+    sources:
+      - title: NHTSA recalls for the 2017 Toyota Tacoma (campaign 17V356000)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=tacoma&modelYear=2017
+        publisher: NHTSA
+        type: recall
+        locator: Campaign 17V356000
+        accessed: 2026-12-03
+  - title: Brake master cylinder seal damage (recall)
+    years: { from: 2018, to: 2019 }
+    summary: >-
+      NHTSA campaign 18V888000 (Toyota J16/J06): improper machining of the brake master cylinder
+      may damage an internal seal and reduce braking. Dealers replace the master cylinder.
+    status: verified
+    sources:
+      - title: NHTSA recalls for the 2018 Toyota Tacoma (campaign 18V888000)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=tacoma&modelYear=2018
+        publisher: NHTSA
+        type: recall
+        locator: Campaign 18V888000
+        accessed: 2026-12-03
+  - title: Rear axle shaft may separate (recall)
+    years: { from: 2022, to: 2023 }
+    summary: >-
+      NHTSA campaign 24V152000 (Toyota 24TA05/24TB05): debris can leave the axle retaining
+      fasteners improperly secured, so an axle shaft may separate from the housing. Dealers
+      inspect the rear axle, tighten the retaining nuts and repair damaged parts.
+    status: verified
+    sources:
+      - title: NHTSA recalls for the 2023 Toyota Tacoma (campaign 24V152000)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=tacoma&modelYear=2023
+        publisher: NHTSA
+        type: recall
+        locator: Campaign 24V152000
+        accessed: 2026-12-03

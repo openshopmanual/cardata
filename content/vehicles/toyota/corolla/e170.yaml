@@ -1,0 +1,332 @@
+# Fluids, capacities, fuel, spark plug gap, tire pressures and lug nut torque: verified against
+# Toyota's U.S. owner's manuals for every model year 2014–2019 (OM12F00U 2014, OM12G79U 2015,
+# OM12J84U 2016, OM02494U 2017, OM02509U 2018, OM02535U 2019), all from assets.sipb.toyota.com.
+# Toyota Canada's manual finder (toyota.ca/en/owners/manuals) gives the model year of each
+# manual. Engine codes are from the manuals; transmission names (four-speed automatic, six-speed
+# manual, CVTi-S) are from Toyota's 2014 Corolla press release. The four-speed automatic appears
+# in the 2014–2016 manuals only. Covers the U.S./Canada sedan; the Corolla iM hatchback is a
+# separate NHTSA model and is not included.
+# Oil drain plug torque and wheel fitment are `unverified` (secondary sources). Brake caliper
+# torques are left out: no source found that quotes Toyota's service information.
+make: Toyota
+model: Corolla
+generation: E170
+generation_name: 11th generation (E170)
+years: { from: 2014, to: 2019 }
+body_styles: [Sedan]
+markets: [United States, Canada]
+nhtsa: { make: TOYOTA, model: Corolla }
+engines:
+  - id: 1.8l-i4
+    name: 1.8L I4
+    code: 2ZR-FE
+    displacement_l: 1.8
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+  - id: 1.8l-i4-valvematic
+    name: 1.8L I4 Valvematic (LE Eco)
+    code: 2ZR-FAE
+    displacement_l: 1.8
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+transmissions:
+  - id: 6mt
+    name: 6-speed manual
+    type: manual
+  - id: 4at
+    name: 4-speed automatic
+    type: automatic
+  - id: cvt
+    name: CVTi-S continuously variable
+    type: cvt
+specs:
+  - key: oil.viscosity
+    value: SAE 0W-20
+    notes: >-
+      ILSAC GF-5 multigrade oil. 5W-20 is allowed if 0W-20 is unavailable; switch back to 0W-20
+      at the next change.
+    status: verified
+    sources:
+      - title: 2014 Corolla Owner's Manual (OM12F00U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12F00U/pdf/OM12F00U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 547"
+        accessed: 2026-12-03
+        notes: Same in every 2014–2019 manual, both engines.
+      - title: 2019 Corolla Owner's Manual (OM02535U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02535U/pdf/OM02535U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 541"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 4.4 US qt (4.2 L)
+    status: verified
+    notes: >-
+      With filter; 4.1 US qt (3.9 L) without. Toyota calls these reference quantities, so finish
+      by checking the dipstick. One figure for both engines. Toyota's Tech Tip T-TT-0262-13 lists
+      4.4 qt for the 2ZR-FE but "4.2 qt" for the 2014–2015 2ZR-FAE, which looks like the liter
+      figure.
+    sources:
+      - title: 2014 Corolla Owner's Manual (OM12F00U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12F00U/pdf/OM12F00U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 546"
+        accessed: 2026-12-03
+        notes: Same in every 2014–2019 manual.
+      - title: 2019 Corolla Owner's Manual (OM02535U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02535U/pdf/OM02535U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 540"
+        accessed: 2026-12-03
+      - title: "Tech Tip T-TT-0262-13: Oil Viscosity Applicability and Change Interval Guide"
+        url: https://static.nhtsa.gov/odi/tsbs/2014/SB-10066731-0699.pdf
+        publisher: Toyota Motor Sales, U.S.A. (via NHTSA)
+        type: tsb
+        locator: "Recommendations table, p. 3"
+        accessed: 2026-12-03
+        notes: 2011–2015 Corolla 2ZR-FE 4.4 qt; 2014–2015 Corolla 2ZR-FAE "4.2 qt".
+  - key: coolant.type
+    value: Toyota Super Long Life Coolant (pre-mixed 50/50 in the U.S., 55/45 in Canada)
+    status: verified
+    notes: >-
+      Or a similar ethylene glycol-based coolant that is non-silicate, non-amine, non-nitrite and
+      non-borate with long-life hybrid organic acid technology. Never plain water.
+    sources:
+      - title: 2014 Corolla Owner's Manual (OM12F00U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12F00U/pdf/OM12F00U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 548; mixing ratio in 7-3. Do-it-yourself maintenance, p. 428"
+        accessed: 2026-12-03
+        notes: Same in every 2014–2019 manual.
+  - key: coolant.capacity
+    value: 5.8 US qt (5.5 L)
+    status: verified
+    sources:
+      - title: 2014 Corolla Owner's Manual (OM12F00U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12F00U/pdf/OM12F00U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 548"
+        accessed: 2026-12-03
+        notes: Same in every 2014–2019 manual (2017 OM02494U p. 546; 2019 OM02535U p. 542).
+  - key: atf.type
+    value: Toyota Genuine CVTF FE
+    transmission: cvt
+    status: verified
+    notes: >-
+      Reference capacity 7.9 US qt (7.5 L). The manual warns that other fluids can damage the
+      transmission and leaves replacement to a dealer.
+    sources:
+      - title: 2014 Corolla Owner's Manual (OM12F00U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12F00U/pdf/OM12F00U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 550"
+        accessed: 2026-12-03
+        notes: Same fluid and capacity in every 2014–2019 manual.
+      - title: 2019 Corolla Owner's Manual (OM02535U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02535U/pdf/OM02535U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 544"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Toyota Genuine ATF WS
+    transmission: 4at
+    years: { from: 2014, to: 2016 }
+    status: verified
+    notes: Reference capacity 6.9 US qt (6.5 L). The 2017–2019 manuals no longer list this transmission.
+    sources:
+      - title: 2014 Corolla Owner's Manual (OM12F00U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12F00U/pdf/OM12F00U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 550"
+        accessed: 2026-12-03
+        notes: Same in the 2015 and 2016 manuals.
+  - key: mtf.type
+    value: Toyota Genuine Manual Transmission Gear Oil LV (API GL-4, SAE 75W)
+    transmission: 6mt
+    status: verified
+    notes: >-
+      Capacity 2.5 US qt (2.4 L). The 2014–2016 manuals allow other API GL-4 SAE 75W gear oil;
+      the 2017–2019 manuals name "TOYOTA Genuine Manual Transmission Gear Oil LV GL-4 75W" or
+      an equivalent of matching quality. The clutch uses DOT 3 brake fluid (SAE J1703 / FMVSS
+      No. 116).
+    sources:
+      - title: 2014 Corolla Owner's Manual (OM12F00U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12F00U/pdf/OM12F00U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications (Manual transaxle), p. 549; Clutch, p. 550"
+        accessed: 2026-12-03
+      - title: 2019 Corolla Owner's Manual (OM02535U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02535U/pdf/OM02535U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications (Manual transaxle), p. 543"
+        accessed: 2026-12-03
+        notes: Same wording in the 2017 (p. 547) and 2018 (p. 543) manuals.
+  - key: brake-fluid.type
+    value: DOT 3 (FMVSS No. 116 / SAE J1703)
+    status: verified
+    sources:
+      - title: 2014 Corolla Owner's Manual (OM12F00U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12F00U/pdf/OM12F00U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications (Brakes), p. 551"
+        accessed: 2026-12-03
+        notes: Same in every 2014–2019 manual (2019 OM02535U p. 545).
+  - key: fuel.octane
+    value: 87 octane (AKI; RON 91) or higher, unleaded
+    status: verified
+    sources:
+      - title: 2014 Corolla Owner's Manual (OM12F00U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12F00U/pdf/OM12F00U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, pp. 546, 554"
+        accessed: 2026-12-03
+        notes: Same in every 2014–2019 manual (2019 OM02535U pp. 540, 548).
+  - key: fuel.tank
+    value: 13.2 US gal (50 L)
+    status: verified
+    sources:
+      - title: 2014 Corolla Owner's Manual (OM12F00U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12F00U/pdf/OM12F00U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 546"
+        accessed: 2026-12-03
+        notes: Same in every 2014–2019 manual (2019 OM02535U p. 540).
+  - key: torque.lug-nut
+    value: 76 ft-lb (103 N·m)
+    status: verified
+    sources:
+      - title: 2014 Corolla Owner's Manual (OM12F00U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12F00U/pdf/OM12F00U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications (Tires and wheels), p. 552; 8-2. Steps to take in an emergency (flat tire), p. 520"
+        accessed: 2026-12-03
+        notes: Same in every 2014–2019 manual (2019 OM02535U pp. 546, 515).
+  - key: torque.oil-drain-plug
+    value: 27 ft-lb (37 N·m)
+    engine: 1.8l-i4
+    years: { from: 2014, to: 2018 }
+    status: unverified
+    sources:
+      - title: 2014-2018 Toyota Corolla 2ZR-FE Engine Oil Change Guide
+        url: https://paulstravelpictures.com/2014-2018-Toyota-Corolla-2ZR-FE-Engine-Oil-Change-Guide
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: Torque note after photo 015
+        accessed: 2026-12-03
+        notes: Attributes the figure to the service manual; the manual itself was not seen.
+  - key: spark-plug.gap
+    value: 0.043 in (1.1 mm)
+    status: verified
+    notes: >-
+      DENSO SC20HR11 iridium plugs in the 2014–2016 manuals; the 2017–2019 manuals list DENSO
+      SC20HR11 and SC16HR11 without saying which engine takes which. Do not adjust the gap.
+    sources:
+      - title: 2014 Corolla Owner's Manual (OM12F00U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12F00U/pdf/OM12F00U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications (Ignition system), p. 548"
+        accessed: 2026-12-03
+      - title: 2017 Corolla Owner's Manual (OM02494U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM02494U/pdf/OM02494U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications (Ignition system), p. 546"
+        accessed: 2026-12-03
+        notes: Same gap and plugs in the 2018 and 2019 manuals.
+  - key: tire.pressure
+    value: "Cold: 35 psi (240 kPa) front and rear on 195/65R15 tires; 32 psi (220 kPa) on P205/55R16 and P215/45R17. Compact spare 60 psi (420 kPa)."
+    status: verified
+    notes: The placard on the driver's door jamb is the reference for your car.
+    sources:
+      - title: 2014 Corolla Owner's Manual (OM12F00U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM12F00U/pdf/OM12F00U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications (Tires and wheels), p. 552"
+        accessed: 2026-12-03
+        notes: Same sizes and pressures in every 2014–2019 manual (2019 OM02535U p. 546).
+  - key: wheel.bolt-pattern
+    value: 5 × 100 mm
+    status: unverified
+    sources:
+      - title: Toyota Corolla Wheel Bolt Pattern
+        url: https://cararac.com/bolts_sizes/toyota/corolla.html
+        publisher: cararac.com
+        type: other
+        locator: Corolla XI (E170) rows
+        accessed: 2026-12-03
+        notes: Fitment table; the same page lists 5 × 114.3 for the Corolla Altis sold elsewhere. Not in the owner's manual.
+  - key: wheel.lug-thread
+    value: M12 × 1.5
+    status: unverified
+    sources:
+      - title: Toyota Corolla Wheel Bolt Pattern
+        url: https://cararac.com/bolts_sizes/toyota/corolla.html
+        publisher: cararac.com
+        type: other
+        locator: Corolla XI (E170) rows
+        accessed: 2026-12-03
+known_issues:
+  - title: Windshield wiper switch may short circuit (recall)
+    years: { from: 2014, to: 2014 }
+    summary: >-
+      On some 2014 Corolla sedans the wiper switch assembly may short circuit and leave the
+      wipers inoperative. Dealers replace the wiper switch assembly free of charge (NHTSA
+      campaign 13V505000).
+    status: verified
+    sources:
+      - title: NHTSA recall 13V505000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=corolla&modelYear=2014
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 13V505000, received 2013-10-17"
+        accessed: 2026-12-03
+  - title: Air bag control unit may not deploy the air bags in certain crashes (recall)
+    years: { from: 2014, to: 2019 }
+    summary: >-
+      During certain crashes the air bag electronic control unit may malfunction, so the air
+      bags and seat belt pretensioners may not deploy. Dealers inspect the unit and install a
+      noise filter between it and its wiring harness as needed, free of charge (NHTSA campaign
+      20V024000; Toyota 20TB03, 20TA03, 20TA05). The recall covers certain 2011–2019 Corolla.
+    status: verified
+    sources:
+      - title: NHTSA recall 20V024000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=corolla&modelYear=2016
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 20V024000, received 2020-01-17"
+        accessed: 2026-12-03
+        notes: NHTSA returns this campaign for every model year 2014–2019.
+  - title: Low-pressure fuel pump may fail and stall the engine (recall)
+    years: { from: 2018, to: 2019 }
+    summary: >-
+      The low-pressure fuel pump inside the tank may fail, and the engine can stall while
+      driving. Dealers replace the fuel pump assembly free of charge (NHTSA campaign 20V012000).
+      NHTSA lists certain 2018 and 2019 Corolla vehicles, and its "Corolla" model also covers
+      the 2019 Corolla Hatchback, so check your VIN.
+    status: verified
+    sources:
+      - title: NHTSA recall 20V012000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=corolla&modelYear=2018
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 20V012000, received 2020-01-13, expanded 2020-03-04"
+        accessed: 2026-12-03

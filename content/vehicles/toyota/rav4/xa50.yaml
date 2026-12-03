@@ -1,0 +1,573 @@
+# Fluids, capacities, fuel, tire pressures, spark plug gap, battery size and lug nut torque:
+# verified against Toyota's North American owner's manuals from assets.sipb.toyota.com.
+# Gas: 2019 OM0R009U, 2020 OM0R024U, 2021 OM0R028U, 2022 OM0R059U, 2023 OM0R100U, 2024
+# OM0R069U, 2025 OM0R063U. Hybrid: 2019 OM0R010U, 2020 OM0R025U, 2021 OM0R029U, 2022
+# OM0R058U, 2023 OM0R102U, 2024 OM0R071U. The 2025 hybrid manual was not found, so hybrid
+# values are checked through 2024 only. The sipb PDFs don't print a model year: years were
+# read from the covers of Toyota Canada's copies of the same publications (toyota.ca), except
+# OM0R025U, OM0R028U, OM0R029U and OM0R059U (by elimination and PDF dates). The RAV4 Prime
+# (plug-in) is not covered. Drain plug, caliper torques and wheel fitment are `unverified`
+# (secondary sources) until someone attaches service information.
+make: Toyota
+model: RAV4
+generation: XA50
+generation_name: 5th generation (XA50)
+years: { from: 2019, to: 2025 }
+body_styles: [SUV]
+markets: [US, Canada]
+nhtsa: { make: TOYOTA, model: RAV4 }
+engines:
+  - id: 2.5l-i4
+    name: 2.5L I4
+    code: A25A-FKS
+    displacement_l: 2.5
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+  - id: 2.5l-hybrid
+    name: 2.5L I4 Hybrid
+    code: A25A-FXS
+    displacement_l: 2.5
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: hybrid
+transmissions:
+  - id: 8at
+    name: 8-speed automatic
+    type: automatic
+  - id: ecvt
+    name: Hybrid eCVT
+    type: ecvt
+specs:
+  - key: oil.viscosity
+    value: SAE 0W-16
+    notes: >-
+      Gas and hybrid, every manual checked. 0W-20 is allowed if 0W-16 is unavailable;
+      switch back to 0W-16 at the next oil change.
+    status: verified
+    sources:
+      - title: 2019 RAV4 Owner's Manual (OM0R009U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R009U/pdf/OM0R009U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 661"
+        accessed: 2026-12-03
+        notes: Same in all seven gas manuals 2019–2025.
+      - title: 2025 RAV4 Owner's Manual (OM0R063U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R063U/pdf/OM0R063U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Lubrication system, p. 498"
+        accessed: 2026-12-03
+      - title: 2019 RAV4 Hybrid Owner's Manual (OM0R010U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R010U/pdf/OM0R010U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, pp. 672–673"
+        accessed: 2026-12-03
+        notes: Same in all six hybrid manuals found (2019–2024).
+  - key: oil.spec
+    value: API SN/RC multigrade engine oil
+    years: { from: 2019, to: 2021 }
+    notes: Gas and hybrid.
+    status: verified
+    sources:
+      - title: 2019 RAV4 Owner's Manual (OM0R009U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R009U/pdf/OM0R009U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 661"
+        accessed: 2026-12-03
+        notes: Same in OM0R024U (2020, p. 667) and OM0R028U (2021, p. 679).
+      - title: 2019 RAV4 Hybrid Owner's Manual (OM0R010U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R010U/pdf/OM0R010U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 672"
+        accessed: 2026-12-03
+        notes: Same in OM0R025U (2020) and OM0R029U (2021).
+  - key: oil.spec
+    value: ILSAC GF-6B multigrade engine oil
+    years: { from: 2022, to: 2025 }
+    notes: Gas and hybrid.
+    status: verified
+    sources:
+      - title: 2022 RAV4 Owner's Manual (OM0R059U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R059U/pdf/OM0R059U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 663"
+        accessed: 2026-12-03
+        notes: Same in the 2023 (OM0R100U), 2024 (OM0R069U) and 2025 (OM0R063U) manuals.
+      - title: 2022 RAV4 Hybrid Owner's Manual (OM0R058U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R058U/pdf/OM0R058U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 669"
+        accessed: 2026-12-03
+        notes: Same in the 2023 (OM0R102U) and 2024 (OM0R071U) hybrid manuals.
+  - key: oil.capacity
+    value: 4.8 US qt (4.5 L)
+    engine: 2.5l-i4
+    years: { from: 2019, to: 2023 }
+    notes: With filter. 4.4 US qt (4.2 L) without filter. Reference quantity; finish by checking the dipstick.
+    status: verified
+    sources:
+      - title: 2019 RAV4 Owner's Manual (OM0R009U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R009U/pdf/OM0R009U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 660"
+        accessed: 2026-12-03
+        notes: Same in OM0R024U (2020, p. 666), OM0R028U (2021, p. 678) and OM0R059U (2022, p. 662).
+      - title: 2023 RAV4 Owner's Manual (OM0R100U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R100U/pdf/OM0R100U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Lubrication system, p. 488"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 4.5 US qt (4.3 L)
+    engine: 2.5l-i4
+    years: { from: 2024, to: 2025 }
+    notes: >-
+      With filter; 4.2 US qt (4.0 L) without. Lower than the 4.8 US qt of 2019–2023. These
+      manuals add that the level must end up between the low mark and the "refill upper
+      limit" mark on the dipstick.
+    status: verified
+    sources:
+      - title: 2025 RAV4 Owner's Manual (OM0R063U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R063U/pdf/OM0R063U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Lubrication system, p. 498"
+        accessed: 2026-12-03
+      - title: 2024 RAV4 Owner's Manual (OM0R069U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R069U/pdf/OM0R069U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Lubrication system, p. 486"
+        accessed: 2026-12-03
+      - title: Toyota RAV4 Engine Oil Change Guide (2019–2025)
+        url: https://www.paulstravelpictures.com/2019-2023-Toyota-RAV4-Engine-Oil-Change-Guide
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: update note at photo 033
+        accessed: 2026-12-03
+        notes: Quotes 4.5 US qt from the 2024 RAV4 owner's manual.
+  - key: oil.capacity
+    value: 4.8 US qt (4.5 L)
+    engine: 2.5l-hybrid
+    years: { from: 2019, to: 2023 }
+    notes: With filter. 4.4 US qt (4.2 L) without filter. Reference quantity; check the dipstick.
+    status: verified
+    sources:
+      - title: 2019 RAV4 Hybrid Owner's Manual (OM0R010U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R010U/pdf/OM0R010U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 672"
+        accessed: 2026-12-03
+        notes: Same in OM0R025U (2020, p. 678), OM0R029U (2021, p. 686) and OM0R058U (2022, p. 668).
+      - title: 2023 RAV4 Hybrid Owner's Manual (OM0R102U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R102U/pdf/OM0R102U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Lubrication system, p. 498"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 4.5 US qt (4.3 L)
+    engine: 2.5l-hybrid
+    years: { from: 2024, to: 2024 }
+    notes: >-
+      With filter; 4.2 US qt (4.0 L) without, filled to between the low mark and the
+      "refill upper limit" mark. The 2025 hybrid manual was not found; the 2025 gas manual
+      also lists 4.5 US qt.
+    status: verified
+    sources:
+      - title: 2024 RAV4 Hybrid Owner's Manual (OM0R071U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R071U/pdf/OM0R071U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Lubrication system, p. 498"
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: Toyota Super Long Life Coolant (pre-mixed 50/50 in the U.S., 55/45 in Canada)
+    notes: >-
+      Or a similar ethylene glycol-based non-silicate, non-amine, non-nitrite, non-borate
+      coolant with long-life hybrid organic acid technology. Do not use plain water alone.
+      Gas and hybrid.
+    status: verified
+    sources:
+      - title: 2019 RAV4 Owner's Manual (OM0R009U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R009U/pdf/OM0R009U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Cooling system, p. 662; Coolant selection, p. 569"
+        accessed: 2026-12-03
+        notes: Same in every gas (2019–2025) and hybrid (2019–2024) manual checked.
+      - title: 2019 RAV4 Hybrid Owner's Manual (OM0R010U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R010U/pdf/OM0R010U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Cooling system, p. 673; Coolant selection, p. 573"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 7.3 US qt (6.9 L) without engine oil cooler; 7.4 US qt (7.0 L) with engine oil cooler
+    engine: 2.5l-i4
+    notes: Reference quantities.
+    status: verified
+    sources:
+      - title: 2019 RAV4 Owner's Manual (OM0R009U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R009U/pdf/OM0R009U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Cooling system, p. 662"
+        accessed: 2026-12-03
+        notes: Same in all seven gas manuals 2019–2025.
+      - title: 2024 RAV4 Owner's Manual (OM0R069U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R069U/pdf/OM0R069U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Cooling system, p. 487"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: "Engine: 7.1 US qt (6.7 L); power control unit: 2.1 US qt (2.0 L)"
+    engine: 2.5l-hybrid
+    years: { from: 2019, to: 2021 }
+    notes: Reference quantities.
+    status: verified
+    sources:
+      - title: 2019 RAV4 Hybrid Owner's Manual (OM0R010U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R010U/pdf/OM0R010U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Cooling system, p. 673"
+        accessed: 2026-12-03
+        notes: Same in OM0R025U (2020, p. 679) and OM0R029U (2021, p. 688).
+  - key: coolant.capacity
+    value: "Engine: 6.4 US qt (6.1 L); power control unit: 1.7 US qt (1.6 L)"
+    engine: 2.5l-hybrid
+    years: { from: 2022, to: 2024 }
+    notes: Reference quantities. Lower than the 2019–2021 figures. The 2025 hybrid manual was not found.
+    status: verified
+    sources:
+      - title: 2022 RAV4 Hybrid Owner's Manual (OM0R058U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R058U/pdf/OM0R058U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Cooling system, p. 670"
+        accessed: 2026-12-03
+      - title: 2024 RAV4 Hybrid Owner's Manual (OM0R071U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R071U/pdf/OM0R071U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Cooling system, p. 500"
+        accessed: 2026-12-03
+        notes: Same in the 2023 manual (OM0R102U, p. 500).
+  - key: atf.type
+    value: Toyota Genuine ATF WS
+    transmission: 8at
+    notes: >-
+      Reference fluid capacity 7.8 US qt (7.4 L). The manual warns that other fluids can
+      damage the transmission and leaves replacement to a dealer.
+    status: verified
+    sources:
+      - title: 2019 RAV4 Owner's Manual (OM0R009U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R009U/pdf/OM0R009U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Automatic transmission, p. 663"
+        accessed: 2026-12-03
+        notes: Same in all seven gas manuals 2019–2025.
+      - title: 2024 RAV4 Owner's Manual (OM0R069U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R069U/pdf/OM0R069U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Automatic transmission, p. 488"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Toyota Genuine ATF WS
+    transmission: ecvt
+    notes: "Hybrid transaxle, reference capacities: front 4.1 US qt (3.9 L), rear 1.8 US qt (1.7 L)."
+    status: verified
+    sources:
+      - title: 2019 RAV4 Hybrid Owner's Manual (OM0R010U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R010U/pdf/OM0R010U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Hybrid transaxle, p. 674"
+        accessed: 2026-12-03
+        notes: Same in all six hybrid manuals found (2019–2024).
+      - title: 2024 RAV4 Hybrid Owner's Manual (OM0R071U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R071U/pdf/OM0R071U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Hybrid transaxle, p. 501"
+        accessed: 2026-12-03
+  - key: brake-fluid.type
+    value: DOT 3 (FMVSS No. 116 / SAE J1703) or DOT 4 (FMVSS No. 116 / SAE J1704)
+    notes: Gas and hybrid.
+    status: verified
+    sources:
+      - title: 2019 RAV4 Owner's Manual (OM0R009U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R009U/pdf/OM0R009U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Brakes, p. 664; Brake fluid, p. 570"
+        accessed: 2026-12-03
+        notes: Same in every gas (2019–2025) and hybrid (2019–2024) manual checked.
+      - title: 2025 RAV4 Owner's Manual (OM0R063U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R063U/pdf/OM0R063U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Brakes, p. 502"
+        accessed: 2026-12-03
+      - title: 2019 RAV4 Hybrid Owner's Manual (OM0R010U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R010U/pdf/OM0R010U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Brakes, p. 675"
+        accessed: 2026-12-03
+  - key: fuel.octane
+    value: 87 octane (AKI; Research Octane Number 91) or higher, unleaded
+    notes: Gas and hybrid.
+    status: verified
+    sources:
+      - title: 2019 RAV4 Owner's Manual (OM0R009U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R009U/pdf/OM0R009U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Fuel, p. 660"
+        accessed: 2026-12-03
+        notes: Same in every gas (2019–2025) and hybrid (2019–2024) manual checked.
+      - title: 2019 RAV4 Hybrid Owner's Manual (OM0R010U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R010U/pdf/OM0R010U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Fuel, p. 671"
+        accessed: 2026-12-03
+  - key: fuel.tank
+    value: 14.5 US gal (55 L)
+    notes: Gas and hybrid.
+    status: verified
+    sources:
+      - title: 2019 RAV4 Owner's Manual (OM0R009U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R009U/pdf/OM0R009U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Fuel, p. 660"
+        accessed: 2026-12-03
+        notes: Same in every gas (2019–2025) and hybrid (2019–2024) manual checked.
+      - title: 2019 RAV4 Hybrid Owner's Manual (OM0R010U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R010U/pdf/OM0R010U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Fuel, p. 671"
+        accessed: 2026-12-03
+  - key: torque.lug-nut
+    value: 76 ft-lb (103 N·m)
+    notes: Gas and hybrid, every wheel type.
+    status: verified
+    sources:
+      - title: 2019 RAV4 Owner's Manual (OM0R009U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R009U/pdf/OM0R009U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Tires and wheels, pp. 664–667"
+        accessed: 2026-12-03
+        notes: Same in every gas (2019–2025) and hybrid (2019–2024) manual checked.
+      - title: 2025 RAV4 Owner's Manual (OM0R063U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R063U/pdf/OM0R063U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Tires and wheels, pp. 503–507"
+        accessed: 2026-12-03
+      - title: 2019 RAV4 Hybrid Owner's Manual (OM0R010U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R010U/pdf/OM0R010U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Tires and wheels, p. 675"
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 30 ft-lb (40 N·m)
+    engine: 2.5l-i4
+    notes: 14 mm drain bolt.
+    status: unverified
+    sources:
+      - title: Toyota RAV4 Engine Oil Change Guide (2019–2025)
+        url: https://www.paulstravelpictures.com/2019-2023-Toyota-RAV4-Engine-Oil-Change-Guide
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: photo 019, "Tighten Oil Drain Bolt"
+        accessed: 2026-12-03
+        notes: Quotes the service manual. Written on a gas A25A-FKS car; the hybrid is not covered.
+  - key: torque.caliper-guide-pin-front
+    value: 25 ft-lb (34 N·m)
+    years: { from: 2019, to: 2023 }
+    notes: 14 mm caliper bolts.
+    status: unverified
+    sources:
+      - title: Toyota RAV4 Front Brake Pads Replacement Guide (2019–2023)
+        url: https://www.paulstravelpictures.com/2019-2023-Toyota-RAV4-Front-Brake-Pads-Replacement-Guide
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: text after photo 033, "Tighten Upper Caliper Bolt"
+        accessed: 2026-12-03
+        notes: Quotes the shop manual. The guide does not say whether it applies to the hybrid.
+  - key: torque.caliper-bracket-front
+    value: 79 ft-lb (107 N·m)
+    years: { from: 2019, to: 2023 }
+    notes: >-
+      17 mm bracket bolts. Loose bracket and hub bearing bolts on some 2024 RAV4s are the
+      subject of recall 24V911000 (see known issues).
+    status: unverified
+    sources:
+      - title: Toyota RAV4 Front Brake Pads Replacement Guide (2019–2023)
+        url: https://www.paulstravelpictures.com/2019-2023-Toyota-RAV4-Front-Brake-Pads-Replacement-Guide
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: rotor replacement text between photos 024 and 025
+        accessed: 2026-12-03
+        notes: Quotes the service manual.
+  - key: wheel.bolt-pattern
+    value: 5 × 114.3 mm
+    status: unverified
+    sources:
+      - title: 2024 Toyota RAV4 tire and wheel sizes, bolt pattern and tire pressure
+        url: https://tirewheelguide.com/sizes/toyota/rav4/2024/
+        publisher: tirewheelguide.com
+        type: other
+        accessed: 2026-12-03
+        notes: Same for every 2024 trim, including the hybrids. Center bore 60.1 mm.
+  - key: wheel.lug-thread
+    value: M12 × 1.5
+    status: unverified
+    sources:
+      - title: 2024 Toyota RAV4 tire and wheel sizes, bolt pattern and tire pressure
+        url: https://tirewheelguide.com/sizes/toyota/rav4/2024/
+        publisher: tirewheelguide.com
+        type: other
+        accessed: 2026-12-03
+  - key: tire.pressure
+    value: 33–36 psi (230–250 kPa) cold, front and rear, depending on tire size and grade; compact spare 60 psi (420 kPa)
+    notes: >-
+      The same tire size has different pressures on different grades (225/65R17: 33, 35 or
+      36 psi; 225/60R18: 33 psi; 235/55R19: 33 or 35 psi). Use the tire placard on the
+      driver's door jamb.
+    status: verified
+    sources:
+      - title: 2019 RAV4 Owner's Manual (OM0R009U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R009U/pdf/OM0R009U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Tires and wheels, pp. 664–667"
+        accessed: 2026-12-03
+      - title: 2025 RAV4 Owner's Manual (OM0R063U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R063U/pdf/OM0R063U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Tires and wheels, pp. 503–507"
+        accessed: 2026-12-03
+      - title: 2022 RAV4 Hybrid Owner's Manual (OM0R058U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R058U/pdf/OM0R058U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Tires and wheels, pp. 672–674"
+        accessed: 2026-12-03
+  - key: spark-plug.gap
+    value: 0.8 mm (0.031 in)
+    notes: Gas and hybrid. DENSO FC16HR-Q8, iridium-tipped. Toyota says not to adjust the gap.
+    status: verified
+    sources:
+      - title: 2019 RAV4 Owner's Manual (OM0R009U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R009U/pdf/OM0R009U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Ignition system, p. 662"
+        accessed: 2026-12-03
+        notes: Same in every gas (2019–2025) and hybrid (2019–2024) manual checked.
+      - title: 2019 RAV4 Hybrid Owner's Manual (OM0R010U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R010U/pdf/OM0R010U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Ignition system, p. 674"
+        accessed: 2026-12-03
+  - key: battery.group
+    value: LN3 or LN2 case size (same as the original battery)
+    engine: 2.5l-i4
+    notes: >-
+      The manual lists three battery types: type A is LN3 (65 Ah or more), types B and C are
+      LN2 (60 Ah or more). Replace with the same case size; vehicles with Stop & Start need a
+      battery made for it.
+    status: verified
+    sources:
+      - title: 2019 RAV4 Owner's Manual (OM0R009U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R009U/pdf/OM0R009U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-2. Steps to take in an emergency, When replacing the battery, p. 651"
+        accessed: 2026-12-03
+        notes: Same case sizes in the 2022 (OM0R059U, p. 653), 2023 (OM0R100U, pp. 478–479) and 2025 (OM0R063U, pp. 489–490) manuals.
+  - key: battery.group
+    value: LN1 or LN2 case size (same as the original 12 V battery)
+    engine: 2.5l-hybrid
+    notes: "12-volt auxiliary battery. Types A and B are LN1 (45 Ah or more), type C is LN2 (55 Ah or more)."
+    status: verified
+    sources:
+      - title: 2019 RAV4 Hybrid Owner's Manual (OM0R010U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM0R010U/pdf/OM0R010U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "When replacing the 12-volt battery, p. 662"
+        accessed: 2026-12-03
+        notes: Same case sizes in the 2022 (OM0R058U, pp. 656–657) and 2024 (OM0R071U, pp. 487–488) hybrid manuals.
+known_issues:
+  - title: Cracked front lower control arms (recall)
+    years: { from: 2019, to: 2020 }
+    summary: >-
+      The front lower suspension arms on some 2019–2020 RAV4 and RAV4 Hybrid vehicles may have
+      cracks, and an arm could separate from the front wheel assembly, causing loss of control.
+      Dealers replace both front lower arms free of charge (NHTSA campaign 20V286000; Toyota
+      20TB08/20TA08).
+    status: verified
+    sources:
+      - title: NHTSA recall 20V286000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=rav4&modelYear=2019
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 20V286000, received 2020-05-20"
+        accessed: 2026-12-03
+  - title: Loose front brake caliper bracket and hub bearing bolts, 2024 (recall)
+    years: { from: 2024, to: 2024 }
+    summary: >-
+      On some 2024 RAV4s the bolts holding the front brake caliper and the wheel hub bearing
+      may be loose, which can damage the caliper brake hose or let a wheel detach. Dealers
+      inspect and tighten the caliper mounting bracket and hub bearing bolts and replace
+      damaged parts free of charge (NHTSA campaign 24V911000; Toyota 24TA14).
+    status: verified
+    sources:
+      - title: NHTSA recall 24V911000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=rav4&modelYear=2024
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 24V911000, received 2024-12-05"
+        accessed: 2026-12-03
+
+# Owner write-ups and videos elsewhere, shown on the matching procedure for this vehicle.
+# Linked, not copied: text and photos stay with their authors. See CONTRIBUTING.md.
+references:
+  - title: Toyota RAV4 Engine Oil Change Guide (2019–2025)
+    url: https://www.paulstravelpictures.com/2019-2023-Toyota-RAV4-Engine-Oil-Change-Guide
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+    notes: "Numbered photos on a gas A25A-FKS car: 14 mm drain bolt, spin-on filter, refill."
+  - title: Toyota RAV4 Front Brake Pads Replacement Guide (2019–2023)
+    url: https://www.paulstravelpictures.com/2019-2023-Toyota-RAV4-Front-Brake-Pads-Replacement-Guide
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
+    notes: "Numbered photos: 14 mm caliper bolts, 17 mm bracket bolts, 8 mm bleeder valve."

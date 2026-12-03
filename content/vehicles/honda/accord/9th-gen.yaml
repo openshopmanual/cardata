@@ -1,0 +1,534 @@
+# Fluids, capacities, fuel, refrigerant, tire pressures, lug nut and drain bolt torque: verified
+# against Honda's owner's manuals for the 2013 Accord Sedan, 2014 Accord Coupe, 2016 and 2017
+# Accord Sedan, 2017 Accord Coupe and 2017 Accord Hybrid, published at techinfo.honda.com.
+# Honda does not serve the 2015 manuals or the 2014–2015 Hybrid manual there, so those years were
+# not checked; Hybrid-only values are limited to 2017. Engine and chassis codes are from Wikipedia
+# (secondary). Wheel specs are `unverified`. Known issues are NHTSA safety recalls.
+make: Honda
+model: Accord
+generation: 9th-gen
+generation_name: 9th generation (CR/CT)
+years: { from: 2013, to: 2017 }
+body_styles: [Sedan, Coupe]
+markets: [United States, Canada]
+nhtsa: { make: HONDA, model: Accord }
+engines:
+  - id: 2.4l-i4
+    name: 2.4L I4
+    code: K24W1
+    displacement_l: 2.4
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+  - id: 3.5l-v6
+    name: 3.5L V6
+    code: J35Y1 (automatic), J35Y2 (manual)
+    displacement_l: 3.5
+    cylinders: 6
+    aspiration: naturally-aspirated
+    fuel: gasoline
+  - id: 2.0l-i4-hybrid
+    name: 2.0L I4 Hybrid
+    displacement_l: 2.0
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: hybrid
+    # Sold for 2014, 2015 and 2017; there was no 2016 Accord Hybrid (EPA lists none).
+    years: { from: 2014, to: 2017 }
+  - id: 2.0l-i4-plug-in-hybrid
+    name: 2.0L I4 Plug-in Hybrid
+    displacement_l: 2.0
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: plug-in-hybrid
+    years: { from: 2014, to: 2014 }
+transmissions:
+  - id: cvt
+    name: CVT
+    type: cvt
+  - id: 6at
+    name: 6-speed automatic
+    type: automatic
+  - id: 6mt
+    name: 6-speed manual
+    type: manual
+  - id: ecvt
+    name: eCVT (hybrid)
+    type: ecvt
+specs:
+  - key: oil.viscosity
+    value: SAE 0W-20
+    status: verified
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Recommended Engine Oil, p. 521; Specifications, pp. 591, 593"
+        accessed: 2026-12-03
+        notes: Same in the 2013 Sedan, 2014 Coupe, 2016 Sedan, 2017 Coupe and 2017 Hybrid manuals, all engines.
+  - key: oil.spec
+    value: Premium-grade detergent oil with the API Certification Seal on the container
+    status: verified
+    notes: Honda recommends Genuine Honda Motor Oil.
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Recommended Engine Oil, p. 521"
+        accessed: 2026-12-03
+        notes: Same wording in the 2013 Sedan (p. 501) and 2017 Hybrid (p. 497) manuals.
+  - key: oil.capacity
+    value: 4.4 US qt (4.2 L)
+    engine: 2.4l-i4
+    status: verified
+    notes: Change capacity including the filter.
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 8, p. 526; Specifications, p. 591"
+        accessed: 2026-12-03
+        notes: Same in the 2013 Sedan, 2014 Coupe, 2016 Sedan and 2017 Coupe manuals.
+  - key: oil.capacity
+    value: 4.5 US qt (4.3 L)
+    engine: 3.5l-v6
+    status: verified
+    notes: Change capacity including the filter.
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 8, p. 526; Specifications, p. 593"
+        accessed: 2026-12-03
+        notes: Same in the 2013 Sedan, 2014 Coupe, 2016 Sedan and 2017 Coupe manuals.
+  - key: oil.capacity
+    value: 4.0 US qt (3.8 L)
+    engine: 2.0l-i4-hybrid
+    years: { from: 2017, to: 2017 }
+    status: verified
+    notes: Change capacity including the filter. The 2014–2015 Hybrid manual was not available to check.
+    sources:
+      - title: 2017 Accord Hybrid Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT3W1717OM/enu/AT3W1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 9, p. 501; Specifications, p. 567"
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: Honda Long-Life Antifreeze/Coolant Type 2 (50/50 with distilled water)
+    status: verified
+    notes: The Hybrid also uses Type 2 in its separate inverter cooling circuit.
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, pp. 591, 593"
+        accessed: 2026-12-03
+        notes: Same in the 2013 Sedan, 2014 Coupe, 2016 Sedan and 2017 Coupe manuals.
+      - title: 2017 Accord Hybrid Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT3W1717OM/enu/AT3W1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 567 (Engine Coolant and Inverter Coolant)"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 1.65–1.66 US gal (6.2–6.3 L), including 0.17 US gal (0.64 L) in the reserve tank
+    engine: 2.4l-i4
+    status: verified
+    notes: >-
+      Exact figures by manual: 2013 Sedan 1.65 US gal (6.25 L); 2014 Coupe 6.23 L (CVT) or
+      6.25 L (manual); 2016–2017 Sedan and 2017 Coupe 1.66 US gal, 6.28 L (CVT) or 6.30 L (manual).
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 591"
+        accessed: 2026-12-03
+      - title: 2013 Accord Sedan Online Reference Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/A2A1313OM/enu/2A1313OM.PDF
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 571"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 1.72 US gal (6.5 L), including 0.17 US gal (0.64 L) in the reserve tank
+    engine: 3.5l-v6
+    transmission: 6at
+    status: verified
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 593"
+        accessed: 2026-12-03
+        notes: Same in the 2016 Sedan and 2017 Coupe manuals. The 2013 Sedan and 2014 Coupe manuals round it to 1.7 US gal (6.5 L).
+  - key: coolant.capacity
+    value: 1.66 US gal (6.3 L), including 0.17 US gal (0.64 L) in the reserve tank
+    engine: 3.5l-v6
+    transmission: 6mt
+    status: verified
+    notes: V6 manual-transmission cars are coupes.
+    sources:
+      - title: 2017 Accord Coupe Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT3L1717OM/enu/AT3L1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 585"
+        accessed: 2026-12-03
+        notes: The 2014 Coupe manual gives 1.7 US gal (6.3 L).
+  - key: coolant.capacity
+    value: 1.51 US gal (5.71 L), including 0.19 US gal (0.71 L) in the reserve tank
+    engine: 2.0l-i4-hybrid
+    years: { from: 2017, to: 2017 }
+    status: verified
+    notes: >-
+      Engine circuit only. The separate inverter coolant circuit holds 0.31 US gal (1.17 L),
+      including 0.08 US gal (0.3 L) in its filler tank.
+    sources:
+      - title: 2017 Accord Hybrid Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT3W1717OM/enu/AT3W1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 567"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Honda HCF-2
+    transmission: cvt
+    status: verified
+    notes: >-
+      Do not mix with other transmission fluids. Change capacity: 3.7 US qt (3.5 L) in the 2013
+      Sedan manual, 3.9 US qt (3.7 L) in the 2014 Coupe and 2016–2017 manuals. The manuals leave
+      checking and changing it to a dealer.
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Transmission Fluid, p. 529; Specifications, p. 591"
+        accessed: 2026-12-03
+        notes: Same fluid in the 2013 Sedan (p. 509), 2014 Coupe, 2016 Sedan and 2017 Coupe manuals.
+  - key: atf.type
+    value: Honda ATF DW-1
+    transmission: 6at
+    status: verified
+    notes: Do not mix with other transmission fluids. Change capacity 3.3 US qt (3.1 L).
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Transmission Fluid, p. 530; Specifications, p. 593"
+        accessed: 2026-12-03
+        notes: Same in the 2013 Sedan (p. 510), 2014 Coupe, 2016 Sedan and 2017 Coupe manuals.
+  - key: atf.type
+    value: Honda ATF DW-1
+    transmission: ecvt
+    years: { from: 2017, to: 2017 }
+    status: verified
+    notes: Change capacity 2.23 US qt (2.11 L). The 2014–2015 Hybrid manual was not available to check.
+    sources:
+      - title: 2017 Accord Hybrid Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT3W1717OM/enu/AT3W1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Transmission Fluid, p. 505; Specifications, p. 567"
+        accessed: 2026-12-03
+  - key: mtf.type
+    value: Honda Manual Transmission Fluid (MTF)
+    transmission: 6mt
+    status: verified
+    notes: >-
+      Change capacity 2.0 US qt (1.9 L) on the 2.4L, 2.2 US qt (2.1 L) on the V6 coupe. If MTF is
+      unavailable, the manual allows API-certified SAE 0W-20 or 5W-20 motor oil as a temporary
+      measure only.
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Transmission Fluid, p. 529; Specifications, p. 591"
+        accessed: 2026-12-03
+      - title: 2017 Accord Coupe Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT3L1717OM/enu/AT3L1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, pp. 583, 585"
+        accessed: 2026-12-03
+        notes: The 2014 Coupe manual gives the same fluid and capacities (pp. 529, 531).
+  - key: brake-fluid.type
+    value: Honda Heavy Duty Brake Fluid DOT 3
+    status: verified
+    notes: >-
+      Manual-transmission cars share the reservoir with the clutch. If the specified fluid is
+      unavailable, the manual allows DOT 3 or DOT 4 from a sealed container as a temporary
+      replacement.
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Brake/Clutch Fluid, p. 531; Specifications, pp. 591, 593"
+        accessed: 2026-12-03
+        notes: Same in the 2013 Sedan, 2014 Coupe, 2016 Sedan, 2017 Coupe and 2017 Hybrid manuals.
+  - key: fuel.octane
+    value: Unleaded, 87 pump octane (AKI) or higher
+    status: verified
+    notes: Applies to all engines, including the V6 and the Hybrid.
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Fuel Information, p. 501; Specifications, pp. 590, 592"
+        accessed: 2026-12-03
+        notes: Same in the 2013 Sedan, 2014 Coupe, 2016 Sedan and 2017 Coupe manuals.
+      - title: 2017 Accord Hybrid Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT3W1717OM/enu/AT3W1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Fuel Information, p. 484; Specifications, p. 566"
+        accessed: 2026-12-03
+  - key: fuel.tank
+    value: 17.2 US gal (65 L)
+    engine: 2.4l-i4
+    status: verified
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 590"
+        accessed: 2026-12-03
+        notes: Same in the 2013 Sedan, 2014 Coupe, 2016 Sedan and 2017 Coupe manuals.
+  - key: fuel.tank
+    value: 17.2 US gal (65 L)
+    engine: 3.5l-v6
+    status: verified
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 592"
+        accessed: 2026-12-03
+        notes: Same in the 2013 Sedan, 2014 Coupe, 2016 Sedan and 2017 Coupe manuals.
+  - key: fuel.tank
+    value: 14.8 US gal (56 L)
+    engine: 2.0l-i4-hybrid
+    years: { from: 2017, to: 2017 }
+    status: verified
+    sources:
+      - title: 2017 Accord Hybrid Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT3W1717OM/enu/AT3W1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 566"
+        accessed: 2026-12-03
+  - key: ac.refrigerant
+    value: HFC-134a (R-134a)
+    status: verified
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, pp. 590, 592"
+        accessed: 2026-12-03
+        notes: Same in the 2013 Sedan, 2014 Coupe, 2016 Sedan, 2017 Coupe and 2017 Hybrid (p. 566) manuals.
+  - key: torque.lug-nut
+    value: 80 ft-lb (108 N·m)
+    status: verified
+    notes: The 2017 Hybrid manual gives no figure; that car carries a tire repair kit instead of a spare.
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing a Flat Tire, p. 569"
+        accessed: 2026-12-03
+        notes: Same in the 2013 Sedan (p. 549), 2014 Coupe (p. 507), 2016 Sedan (p. 563) and 2017 Coupe (p. 561) manuals.
+  - key: torque.oil-drain-plug
+    value: 30 ft-lb (40 N·m) with a new washer
+    engine: 2.4l-i4
+    status: verified
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 7, p. 526"
+        accessed: 2026-12-03
+        notes: Same in the 2013 Sedan, 2014 Coupe, 2016 Sedan and 2017 Coupe manuals.
+  - key: torque.oil-drain-plug
+    value: 29 ft-lb (39 N·m) with a new washer
+    engine: 3.5l-v6
+    status: verified
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 7, p. 526"
+        accessed: 2026-12-03
+        notes: Same in the 2013 Sedan, 2014 Coupe, 2016 Sedan and 2017 Coupe manuals.
+  - key: torque.oil-drain-plug
+    value: 30 ft-lb (40 N·m) with a new washer
+    engine: 2.0l-i4-hybrid
+    years: { from: 2017, to: 2017 }
+    status: verified
+    sources:
+      - title: 2017 Accord Hybrid Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT3W1717OM/enu/AT3W1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 8, p. 501"
+        accessed: 2026-12-03
+  - key: tire.pressure
+    value: "Front 33 psi (225–230 kPa); rear 32 or 33 psi (220–225 kPa), depending on tire size"
+    status: verified
+    notes: >-
+      Front is 33 psi on every tire size. Rear: 33 psi on 215/55R17 and the Hybrid's 225/50R17;
+      32 psi on 205/65R16 and 235/40R19; on 235/45R18 it is 32 psi (2013 Sedan Sport, 2014 and 2017
+      Coupe V6) or 33 psi (2017 Coupe EX). Compact spare 60 psi (420 kPa). Go by the label on the
+      driver's doorjamb.
+    sources:
+      - title: 2017 Accord Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT2A1717OM/enu/AT2A1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, pp. 591, 593"
+        accessed: 2026-12-03
+      - title: 2013 Accord Sedan Online Reference Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/A2A1313OM/enu/2A1313OM.PDF
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, pp. 571, 573"
+        accessed: 2026-12-03
+      - title: 2017 Accord Coupe Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT3L1717OM/enu/AT3L1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, pp. 583, 585"
+        accessed: 2026-12-03
+      - title: 2017 Accord Hybrid Sedan Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT3W1717OM/enu/AT3W1717OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 567"
+        accessed: 2026-12-03
+  - key: wheel.bolt-pattern
+    value: 5 × 114.3 mm
+    status: unverified
+    sources:
+      - title: 2013 Honda Accord Bolt Pattern
+        url: https://wheel-sizes.com/bolt-pattern/honda/accord/2013/
+        publisher: wheel-sizes.com
+        type: article
+        accessed: 2026-12-03
+      - title: 2017 Honda Accord Bolt Pattern
+        url: https://wheel-sizes.com/bolt-pattern/honda/accord/2017/
+        publisher: wheel-sizes.com
+        type: article
+        accessed: 2026-12-03
+  - key: wheel.lug-thread
+    value: M12 × 1.5
+    status: unverified
+    sources:
+      - title: Honda Accord lug nut sizes
+        url: https://wheel-sizes.com/lugnuts/honda/accord/
+        publisher: wheel-sizes.com
+        type: article
+        locator: 2012–2017 row
+        accessed: 2026-12-03
+known_issues:
+  - title: "Recall: drive shafts can corrode and break (2.4L with CVT, road-salt states)"
+    engines: [2.4l-i4]
+    years: { from: 2013, to: 2015 }
+    summary: >-
+      Covers 2.4L CVT cars originally sold or ever registered in 22 road-salt states and DC (listed
+      in the recall). The lubricant used at assembly may have degraded the drive shafts' protective
+      coating, so road salt can corrode a shaft until it breaks: sudden loss of drive power, or a
+      rollaway if the parking brake is not set. Dealers inspect the left and right drive shafts and
+      replace them if needed. Recall 25V422 (Honda OM2) later expanded it for 2013 cars.
+    status: verified
+    sources:
+      - title: NHTSA recall 20V769000
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=20V769000
+        publisher: NHTSA
+        type: recall
+        locator: Campaign 20V769000
+        accessed: 2026-12-03
+      - title: NHTSA recall 25V422000 (Honda OM2)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=25V422000
+        publisher: NHTSA
+        type: recall
+        locator: Campaign 25V422000
+        accessed: 2026-12-03
+  - title: "Recall: battery sensor can let water in and short (fire risk)"
+    years: { from: 2013, to: 2016 }
+    summary: >-
+      The case of the battery sensor, part of the battery management system, may let water in and
+      short-circuit, which raises the risk of a fire. Dealers replace the sensor; the interim fix was
+      sealing the case with adhesive. Honda recall KG0.
+    status: verified
+    sources:
+      - title: NHTSA recall 17V418000
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=17V418000
+        publisher: NHTSA
+        type: recall
+        locator: Campaign 17V418000
+        accessed: 2026-12-03
+  - title: "Recall: V6 fuel pump performance drops (engine stall)"
+    engines: [3.5l-v6]
+    years: { from: 2015, to: 2017 }
+    summary: >-
+      Particles in the fuel can stick to the fuel pump's internal parts and reduce its output,
+      which can stall the engine. Dealers update the engine control unit software and replace the
+      fuel pump if needed. Honda recall N3X.
+    status: verified
+    sources:
+      - title: NHTSA recall 19V060000
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=19V060000
+        publisher: NHTSA
+        type: recall
+        locator: Campaign 19V060000
+        accessed: 2026-12-03
+  - title: "Recall: Takata front air bag inflators can rupture (2013)"
+    years: { from: 2013, to: 2013 }
+    summary: >-
+      Certain 2013 Accords have Takata front air bag inflators that can rupture after long exposure
+      to high humidity and temperature swings, throwing metal fragments. Filed November 2026:
+      interim owner letters are expected to be mailed December 18, 2026, and dealers will replace
+      the driver or passenger inflator once the final remedy is available. Check the VIN with Honda
+      or NHTSA.
+    status: verified
+    sources:
+      - title: NHTSA recall 26V765000
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=26V765000
+        publisher: NHTSA
+        type: recall
+        locator: Campaign 26V765000
+        accessed: 2026-12-03
+  - title: "Recall: Hybrid system can drop into fail-safe mode and stall (2014–2015 Hybrid)"
+    engines: [2.0l-i4-hybrid]
+    years: { from: 2014, to: 2015 }
+    summary: >-
+      Electrical interference can switch the hybrid system into fail-safe mode: the gasoline engine
+      is disabled, speed is limited to 40 mph on battery power, and the car stalls when the battery
+      runs down. Dealers update the hybrid system software. Honda recall JT7. NHTSA files this
+      recall under "Accord Hybrid", so it may not appear in a lookup for "Accord".
+    status: verified
+    sources:
+      - title: NHTSA recall 15V602000
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=15V602000
+        publisher: NHTSA
+        type: recall
+        locator: Campaign 15V602000
+        accessed: 2026-12-03

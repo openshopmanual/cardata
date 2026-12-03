@@ -1,0 +1,895 @@
+# Fluids, capacities, fuel, A/C refrigerant, lug nut torque and lug thread: verified against
+# FCA's Ram 1500 owner's manuals for 2019, 2020, 2022, 2023, 2024 and 2025 (first and second
+# editions), and the 2023 Ram 1500 TRX supplement, published at vehicleinfo.mopar.com. No
+# official 2021 manual could be found, so values that changed between the 2020 and 2022
+# manuals (the 5.7L's oil grade) leave 2021 open. Front caliper bolt torque is verified for
+# 2021 against FCA's dealer instructions for customer satisfaction notification W82
+# (published by NHTSA). No source was found for the caliper bracket torque, bolt pattern or
+# oil drain plug torque.
+# Engines by year are from EPA fueleconomy.gov ("1500", "1500 HFE", "1500 TRX", "1500 HO" and
+# "1500 RHO", 2019–2025). The HEMI, Pentastar and Hurricane names are from ramtrucks.com;
+# EcoDiesel and eTorque from NHTSA recall records. The V6 EcoDiesel and twin-turbo I6
+# Hurricane layouts are from Wikipedia. The manuals call the Hurricane engines "3.0L Standard
+# Output" and "3.0L High Output (RHO)"; EPA lists the High Output as the "1500 HO" and "1500 RHO".
+# NHTSA naming: vPIC and the recall database both use make RAM, model "1500". The recall
+# database also returns Ram 1500 Classic campaigns under "1500" for 2019 on; those trucks are
+# the 4th generation (DS), in 4th-gen.yaml.
+# Known issues are from NHTSA recall records.
+make: Ram
+model: "1500"
+generation: 5th-gen
+generation_name: 5th generation (DT)
+years: { from: 2019, to: 2025 }
+body_styles: [Quad Cab, Crew Cab]
+markets: [United States, Canada]
+nhtsa: { make: RAM, model: "1500" }
+engines:
+  - id: 3.6l-v6
+    name: 3.6L V6 Pentastar eTorque (48 V mild hybrid)
+    displacement_l: 3.6
+    cylinders: 6
+    aspiration: naturally-aspirated
+    fuel: gasoline
+    years: { from: 2019, to: 2025 }
+  - id: 5.7l-v8-hemi
+    name: 5.7L V8 HEMI, with or without eTorque (48 V mild hybrid)
+    displacement_l: 5.7
+    cylinders: 8
+    aspiration: naturally-aspirated
+    fuel: gasoline
+    years: { from: 2019, to: 2024 }
+  - id: 3.0l-ecodiesel
+    name: 3.0L V6 EcoDiesel
+    displacement_l: 3.0
+    cylinders: 6
+    aspiration: turbocharged
+    fuel: diesel
+    years: { from: 2020, to: 2023 }
+  - id: 6.2l-v8-supercharged
+    name: 6.2L V8 supercharged (TRX)
+    displacement_l: 6.2
+    cylinders: 8
+    aspiration: supercharged
+    fuel: gasoline
+    years: { from: 2021, to: 2024 }
+  - id: 3.0l-i6-turbo
+    name: 3.0L I6 Hurricane twin-turbo, Standard Output
+    displacement_l: 3.0
+    cylinders: 6
+    aspiration: twin-turbocharged
+    fuel: gasoline
+    years: { from: 2025, to: 2025 }
+  - id: 3.0l-i6-turbo-ho
+    name: 3.0L I6 Hurricane twin-turbo, High Output
+    displacement_l: 3.0
+    cylinders: 6
+    aspiration: twin-turbocharged
+    fuel: gasoline
+    years: { from: 2025, to: 2025 }
+transmissions:
+  - id: 8at
+    name: 8-speed automatic
+    type: automatic
+specs:
+  # ---------- Engine oil grade ----------
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 3.6l-v6
+    status: verified
+    notes: The 2022 and later manuals specify full synthetic.
+    sources:
+      - title: 2019 Ram 1500 Owner's Manual (19_DT_OM_EN_USC, 7th edition V1)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2019/1500_DT/P128702_19_DT_OM_EN_USC_E7_V1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Servicing And Maintenance, Engine Oil Viscosity, p. 469; Technical Specifications, Fluids And Lubricants, p. 531"
+        accessed: 2026-12-03
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants, p. 416"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (p. 318), 2022 (p. 483), 2023 (p. 391) and 2024 (p. 397) manuals. 2021 not checked.
+  - key: oil.viscosity
+    value: SAE 5W-20
+    engine: 5.7l-v8-hemi
+    years: { from: 2019, to: 2020 }
+    status: verified
+    sources:
+      - title: 2019 Ram 1500 Owner's Manual (19_DT_OM_EN_USC, 7th edition V1)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2019/1500_DT/P128702_19_DT_OM_EN_USC_E7_V1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Servicing And Maintenance, Engine Oil Viscosity, p. 470; Technical Specifications, Fluids And Lubricants, p. 531"
+        accessed: 2026-12-03
+      - title: 2020 Ram 1500 Owner's Manual (20_DT_OM_EN_USC, fourth edition V3)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2020/1500_DT/P136218_20_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluids And Lubricants — Gasoline Engines, p. 319"
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 0W-20 (full synthetic)
+    engine: 5.7l-v8-hemi
+    years: { from: 2022, to: 2024 }
+    status: verified
+    notes: Changed from the 5W-20 of the 2019 and 2020 manuals. No official 2021 manual was found, so the grade for 2021 is not confirmed. The 2019 manual says the oil filler cap also shows the recommended grade.
+    sources:
+      - title: 2022 Ram 1500 Owner's Manual (22_DT_OM_EN_USC, third edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2022/1500_DT/P132845_22_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants (Engine Oil – 3.6L & 5.7L Engine), p. 483"
+        accessed: 2026-12-03
+      - title: 2024 Ram 1500 Owner's Manual (24_DT_OM_EN_USC, first edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2024/1500_DT/5538888_24_DT_OM_EN_USC_DIGITAL_E1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants, p. 397"
+        accessed: 2026-12-03
+        notes: Same in the 2023 manual (p. 391).
+  - key: oil.viscosity
+    value: SAE 5W-40 synthetic
+    engine: 3.0l-ecodiesel
+    status: verified
+    sources:
+      - title: 2020 Ram 1500 Owner's Manual (20_DT_OM_EN_USC, fourth edition V3)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2020/1500_DT/P136218_20_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Servicing And Maintenance, Diesel Engine Oil Selection, p. 279; Technical Specifications, Fluids And Lubricants — Diesel Engine, p. 320"
+        accessed: 2026-12-03
+      - title: 2022 Ram 1500 Owner's Manual (22_DT_OM_EN_USC, third edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2022/1500_DT/P132845_22_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants (Engine Oil — 3.0L Turbo Diesel Engine), p. 484"
+        accessed: 2026-12-03
+        notes: The 2023 manual read has no diesel tables; 2021 and 2023 not checked.
+  - key: oil.viscosity
+    value: SAE 0W-40 (full synthetic)
+    engine: 6.2l-v8-supercharged
+    status: verified
+    sources:
+      - title: 2023 Ram 1500 TRX Supplement (23_DT_TRX_SU_EN_USC)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2023/1500_DT/P132076_23_DT_TRX_SU_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants, p. 96"
+        accessed: 2026-12-03
+      - title: 2024 Ram 1500 Owner's Manual (24_DT_OM_EN_USC, first edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2024/1500_DT/5538888_24_DT_OM_EN_USC_DIGITAL_E1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants (Engine Oil – 6.2L Engine), p. 397"
+        accessed: 2026-12-03
+        notes: 2021 and 2022 TRX documents not checked.
+  - key: oil.viscosity
+    value: SAE 0W-20 (full synthetic)
+    engine: 3.0l-i6-turbo
+    status: verified
+    sources:
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants (Engine Oil — 3.0L Standard Output Engine), p. 415"
+        accessed: 2026-12-03
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, first edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100150_25_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants (Engine Oil — 3.0L SO Engine), p. 352"
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 0W-40 (full synthetic)
+    engine: 3.0l-i6-turbo-ho
+    status: verified
+    sources:
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants (Engine Oil — 3.0L High Output (RHO) Engine), p. 416"
+        accessed: 2026-12-03
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, first edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100150_25_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants (Engine Oil — 3.0L HO Engine), p. 352"
+        accessed: 2026-12-03
+  # ---------- Engine oil capacity ----------
+  - key: oil.capacity
+    value: 5 US qt (4.7 L)
+    engine: 3.6l-v6
+    status: verified
+    sources:
+      - title: 2019 Ram 1500 Owner's Manual (19_DT_OM_EN_USC, 7th edition V1)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2019/1500_DT/P128702_19_DT_OM_EN_USC_E7_V1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 530"
+        accessed: 2026-12-03
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 414"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (p. 317), 2022 (p. 482), 2023 (p. 390) and 2024 (p. 396) manuals. 2021 not checked.
+  - key: oil.capacity
+    value: 7 US qt (6.6 L)
+    engine: 5.7l-v8-hemi
+    status: verified
+    sources:
+      - title: 2019 Ram 1500 Owner's Manual (19_DT_OM_EN_USC, 7th edition V1)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2019/1500_DT/P128702_19_DT_OM_EN_USC_E7_V1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 530"
+        accessed: 2026-12-03
+      - title: 2024 Ram 1500 Owner's Manual (24_DT_OM_EN_USC, first edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2024/1500_DT/5538888_24_DT_OM_EN_USC_DIGITAL_E1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 396"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (p. 317), 2022 (p. 482) and 2023 (p. 390) manuals. 2021 not checked.
+  - key: oil.capacity
+    value: 8.5 US qt (8.0 L)
+    engine: 3.0l-ecodiesel
+    status: verified
+    notes: Less than the 10.5 US qt of the 2014–2018 Ram 1500 EcoDiesel.
+    sources:
+      - title: 2020 Ram 1500 Owner's Manual (20_DT_OM_EN_USC, fourth edition V3)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2020/1500_DT/P136218_20_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities — Diesel Engine, p. 318"
+        accessed: 2026-12-03
+      - title: 2022 Ram 1500 Owner's Manual (22_DT_OM_EN_USC, third edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2022/1500_DT/P132845_22_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 483"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 7.5 US qt (7.1 L), after draining the oil cooler
+    engine: 6.2l-v8-supercharged
+    status: verified
+    sources:
+      - title: 2023 Ram 1500 TRX Supplement (23_DT_TRX_SU_EN_USC)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2023/1500_DT/P132076_23_DT_TRX_SU_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 95"
+        accessed: 2026-12-03
+      - title: 2024 Ram 1500 Owner's Manual (24_DT_OM_EN_USC, first edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2024/1500_DT/5538888_24_DT_OM_EN_USC_DIGITAL_E1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 396"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 7.5 US qt (7.1 L)
+    engine: 3.0l-i6-turbo
+    status: verified
+    sources:
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 414"
+        accessed: 2026-12-03
+        notes: One "3.0L Engine" row covers both outputs. Same in the first edition (p. 351).
+  - key: oil.capacity
+    value: 7.5 US qt (7.1 L)
+    engine: 3.0l-i6-turbo-ho
+    status: verified
+    sources:
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 414"
+        accessed: 2026-12-03
+        notes: One "3.0L Engine" row covers both outputs. Same in the first edition (p. 351).
+  # ---------- Coolant ----------
+  - key: coolant.type
+    value: Mopar Antifreeze/Coolant 10 Year/150,000 Mile Formula OAT (FCA Material Standard MS.90032)
+    status: verified
+    notes: >-
+      The 2025 manual specifies the same coolant for the 3.6L eTorque motor generator unit and the
+      3.0L intercooler circuit. The manuals warn against mixing OAT coolant with HOAT or "globally
+      compatible" coolant, and against propylene glycol coolant.
+    sources:
+      - title: 2019 Ram 1500 Owner's Manual (19_DT_OM_EN_USC, 7th edition V1)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2019/1500_DT/P128702_19_DT_OM_EN_USC_E7_V1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 530; Fluids And Lubricants, pp. 531–532"
+        accessed: 2026-12-03
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants, p. 415"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (pp. 318, 320), 2022 (p. 483), 2023 (p. 391) and 2024 (p. 396) manuals and the 2023 TRX supplement (p. 96). 2021 not checked.
+  # ---------- Automatic transmission fluid ----------
+  - key: atf.type
+    value: Mopar ZF 8 & 9 Speed ATF (or equivalent)
+    transmission: 8at
+    status: verified
+    sources:
+      - title: 2019 Ram 1500 Owner's Manual (19_DT_OM_EN_USC, 7th edition V1)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2019/1500_DT/P128702_19_DT_OM_EN_USC_E7_V1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluids And Lubricants, Chassis table, p. 533"
+        accessed: 2026-12-03
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Chassis Fluids And Lubricants, p. 417"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (pp. 319, 322), 2022 (p. 486), 2023 (p. 392) and 2024 (p. 398) manuals. 2021 not checked.
+  # ---------- Brake fluid ----------
+  - key: brake-fluid.type
+    value: Mopar DOT 3 (SAE J1703)
+    status: verified
+    notes: >-
+      The 2019 manual adds that DOT 4 is acceptable if DOT 3 is not available; later manuals do not.
+      The 2022–2024 manuals print "SAE J1709", apparently a misprint: the 2020 diesel table, the
+      2025 manual and the 2021 W82 dealer instructions give SAE J1703.
+    sources:
+      - title: 2019 Ram 1500 Owner's Manual (19_DT_OM_EN_USC, 7th edition V1)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2019/1500_DT/P128702_19_DT_OM_EN_USC_E7_V1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluids And Lubricants, Chassis table, p. 533"
+        accessed: 2026-12-03
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Chassis Fluids And Lubricants, p. 417"
+        accessed: 2026-12-03
+        notes: Same fluid in the 2020 (pp. 320, 322), 2022 (p. 486), 2023 (p. 392) and 2024 (p. 398) manuals.
+      - title: Customer Satisfaction Notification W82, Front Brake Caliper Piston (2021 DT Ram 1500)
+        url: https://static.nhtsa.gov/odi/tsbs/2021/MC-10188786-9999.pdf
+        publisher: FCA US LLC (published by NHTSA)
+        type: tsb
+        locator: "Service Procedure, step 11 note, p. 6"
+        accessed: 2026-12-03
+        notes: "Mopar brake fluid, or an equivalent meeting SAE J1703-F and DOT 3."
+  # ---------- Fuel ----------
+  - key: fuel.octane
+    value: 87 octane (R+M)/2; up to 15% ethanol, no E85
+    engine: 3.6l-v6
+    status: verified
+    sources:
+      - title: 2019 Ram 1500 Owner's Manual (19_DT_OM_EN_USC, 7th edition V1)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2019/1500_DT/P128702_19_DT_OM_EN_USC_E7_V1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fuel Requirements, p. 525; Fluids And Lubricants, p. 531"
+        accessed: 2026-12-03
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants, p. 416"
+        accessed: 2026-12-03
+        notes: Same in the 2020, 2022, 2023 and 2024 manuals.
+  - key: fuel.octane
+    value: 89 octane (R+M)/2 recommended, 87 acceptable; up to 15% ethanol, no E85
+    engine: 5.7l-v8-hemi
+    status: verified
+    sources:
+      - title: 2019 Ram 1500 Owner's Manual (19_DT_OM_EN_USC, 7th edition V1)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2019/1500_DT/P128702_19_DT_OM_EN_USC_E7_V1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fuel Requirements, p. 526; Fluids And Lubricants, p. 531"
+        accessed: 2026-12-03
+      - title: 2024 Ram 1500 Owner's Manual (24_DT_OM_EN_USC, first edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2024/1500_DT/5538888_24_DT_OM_EN_USC_DIGITAL_E1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants, p. 397"
+        accessed: 2026-12-03
+        notes: Same in the 2020, 2022 and 2023 manuals.
+  - key: fuel.octane
+    value: Ultra-low-sulfur diesel (15 ppm sulfur max.), No. 2 diesel to ASTM D975 Grade S15; biodiesel up to B20
+    engine: 3.0l-ecodiesel
+    status: verified
+    notes: Up to B5 is recommended. B6–B20 is allowed only with the shortened oil and fuel filter intervals in the manual; above B20 is not approved.
+    sources:
+      - title: 2020 Ram 1500 Owner's Manual (20_DT_OM_EN_USC, fourth edition V3)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2020/1500_DT/P136218_20_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fuel Requirements – Diesel Engine, pp. 315–317; Fluids And Lubricants — Diesel Engine, p. 321"
+        accessed: 2026-12-03
+      - title: 2022 Ram 1500 Owner's Manual (22_DT_OM_EN_USC, third edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2022/1500_DT/P132845_22_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants (Fuel Selection — 3.0L Turbo Diesel Engine), p. 485"
+        accessed: 2026-12-03
+  - key: fuel.octane
+    value: 91 octane (R+M)/2 or higher, premium required; up to 15% ethanol, no E85
+    engine: 6.2l-v8-supercharged
+    status: verified
+    notes: The TRX supplement also forbids octane-boosting additives in this engine.
+    sources:
+      - title: 2023 Ram 1500 TRX Supplement (23_DT_TRX_SU_EN_USC)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2023/1500_DT/P132076_23_DT_TRX_SU_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fuel Requirements, p. 94; Engine Fluids And Lubricants, p. 96"
+        accessed: 2026-12-03
+      - title: 2024 Ram 1500 Owner's Manual (24_DT_OM_EN_USC, first edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2024/1500_DT/5538888_24_DT_OM_EN_USC_DIGITAL_E1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants (Fuel Selection – 6.2L Engine), p. 397"
+        accessed: 2026-12-03
+  - key: fuel.octane
+    value: 87 octane (R+M)/2 minimum, 91 or higher recommended for best performance; up to 15% ethanol, no E85
+    engine: 3.0l-i6-turbo
+    status: verified
+    sources:
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants (Fuel Selection — 3.0L Standard Engine), p. 416"
+        accessed: 2026-12-03
+        notes: Same in the first edition (p. 352).
+  - key: fuel.octane
+    value: 91 octane (R+M)/2 or higher; up to 15% ethanol, no E85
+    engine: 3.0l-i6-turbo-ho
+    status: verified
+    sources:
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants (Fuel Selection — 3.0L High Output (RHO) Engine), p. 416"
+        accessed: 2026-12-03
+        notes: Same in the first edition (p. 352).
+  # ---------- Wheels: lug nuts ----------
+  - key: torque.lug-nut
+    value: 130 ft-lb (176 N·m)
+    status: verified
+    notes: Cone-seat lug nuts, 22 mm socket. Tighten in a star pattern, each nut twice, and recheck after 25 miles (40 km).
+    sources:
+      - title: 2019 Ram 1500 Owner's Manual (19_DT_OM_EN_USC, 7th edition V1)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2019/1500_DT/P128702_19_DT_OM_EN_USC_E7_V1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Wheel And Tire Torque Specifications, p. 524"
+        accessed: 2026-12-03
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Torque Specifications, p. 411"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (p. 312), 2022 (p. 476), 2023 (p. 387) and 2024 (p. 393) manuals.
+      - title: Customer Satisfaction Notification W82, Front Brake Caliper Piston (2021 DT Ram 1500)
+        url: https://static.nhtsa.gov/odi/tsbs/2021/MC-10188786-9999.pdf
+        publisher: FCA US LLC (published by NHTSA)
+        type: tsb
+        locator: "Service Procedure, step 21, p. 8"
+        accessed: 2026-12-03
+        notes: Covers 2021, for which no owner's manual was read.
+  # ---------- Brakes ----------
+  - key: torque.caliper-guide-pin-front
+    value: 55 ft-lb (75 N·m)
+    years: { from: 2021, to: 2021 }
+    status: verified
+    notes: The two bolts that hold the front caliper to the caliper adapter (bracket). Other years not checked.
+    sources:
+      - title: Customer Satisfaction Notification W82, Front Brake Caliper Piston (2021 DT Ram 1500)
+        url: https://static.nhtsa.gov/odi/tsbs/2021/MC-10188786-9999.pdf
+        publisher: FCA US LLC (published by NHTSA)
+        type: tsb
+        locator: "Service Procedure, step 8, p. 5"
+        accessed: 2026-12-03
+        notes: The same procedure gives 26 ft-lb (35 N·m) for the brake hose banjo bolt and 14 ft-lb (19 N·m) for the bleed screws.
+  # ---------- Other fluids and capacities ----------
+  - key: oil.spec
+    value: FCA Material Standard MS-6395, API certified (Starburst)
+    engine: 3.6l-v6
+    status: verified
+    notes: The 2022 and later manuals ask for full synthetic oil.
+    sources:
+      - title: 2019 Ram 1500 Owner's Manual (19_DT_OM_EN_USC, 7th edition V1)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2019/1500_DT/P128702_19_DT_OM_EN_USC_E7_V1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Servicing And Maintenance, Gasoline Engine Oil Selection, p. 469; Technical Specifications, Fluids And Lubricants, p. 531"
+        accessed: 2026-12-03
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants, p. 416"
+        accessed: 2026-12-03
+        notes: Same standard in the 2020, 2022, 2023 and 2024 manuals.
+  - key: oil.spec
+    value: FCA Material Standard MS-6395, API certified (Starburst)
+    engine: 5.7l-v8-hemi
+    status: verified
+    notes: The 2022 and later manuals ask for full synthetic oil.
+    sources:
+      - title: 2019 Ram 1500 Owner's Manual (19_DT_OM_EN_USC, 7th edition V1)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2019/1500_DT/P128702_19_DT_OM_EN_USC_E7_V1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Servicing And Maintenance, Gasoline Engine Oil Selection, pp. 469–470; Technical Specifications, Fluids And Lubricants, p. 531"
+        accessed: 2026-12-03
+      - title: 2024 Ram 1500 Owner's Manual (24_DT_OM_EN_USC, first edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2024/1500_DT/5538888_24_DT_OM_EN_USC_DIGITAL_E1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants, p. 397"
+        accessed: 2026-12-03
+        notes: Same standard in the 2020, 2022 and 2023 manuals.
+  - key: oil.spec
+    value: FCA Material Standard MS-12991; API SN (2020 manual), API SP (2022 manual)
+    engine: 3.0l-ecodiesel
+    status: verified
+    sources:
+      - title: 2020 Ram 1500 Owner's Manual (20_DT_OM_EN_USC, fourth edition V3)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2020/1500_DT/P136218_20_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Servicing And Maintenance, Diesel Engine Oil Selection, p. 279; Technical Specifications, Fluids And Lubricants — Diesel Engine, p. 320"
+        accessed: 2026-12-03
+      - title: 2022 Ram 1500 Owner's Manual (22_DT_OM_EN_USC, third edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2022/1500_DT/P132845_22_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants (Engine Oil — 3.0L Turbo Diesel Engine), p. 484"
+        accessed: 2026-12-03
+  - key: oil.spec
+    value: FCA Material Standard MS-A0921, API certified (Donut)
+    engine: 6.2l-v8-supercharged
+    status: verified
+    sources:
+      - title: 2023 Ram 1500 TRX Supplement (23_DT_TRX_SU_EN_USC)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2023/1500_DT/P132076_23_DT_TRX_SU_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants, p. 96"
+        accessed: 2026-12-03
+      - title: 2024 Ram 1500 Owner's Manual (24_DT_OM_EN_USC, first edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2024/1500_DT/5538888_24_DT_OM_EN_USC_DIGITAL_E1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants, p. 397"
+        accessed: 2026-12-03
+  - key: oil.spec
+    value: FCA Material Standard MS-6395; API SP or later (API SN Plus acceptable), with the API Starburst
+    engine: 3.0l-i6-turbo
+    status: verified
+    notes: The manual warns that API SN or earlier oils can damage the engine and are not covered by the warranty.
+    sources:
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants (Engine Oil — 3.0L Standard Output Engine), p. 415"
+        accessed: 2026-12-03
+        notes: Same in the first edition (p. 352).
+  - key: oil.spec
+    value: FCA Material Standard MS-A0921; API SP or later (API SN Plus acceptable), with the API Donut
+    engine: 3.0l-i6-turbo-ho
+    status: verified
+    notes: The manual warns that API SN or earlier oils can damage the engine and are not covered by the warranty.
+    sources:
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Engine Fluids And Lubricants (Engine Oil — 3.0L High Output (RHO) Engine), p. 416"
+        accessed: 2026-12-03
+        notes: Same in the first edition (p. 352).
+  - key: coolant.capacity
+    value: 13.7 US qt (13 L)
+    engine: 3.6l-v6
+    years: { from: 2019, to: 2022 }
+    status: verified
+    notes: The eTorque motor generator unit has its own circuit of 1.8 US qt (1.7 L). 2021 not checked.
+    sources:
+      - title: 2019 Ram 1500 Owner's Manual (19_DT_OM_EN_USC, 7th edition V1)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2019/1500_DT/P128702_19_DT_OM_EN_USC_E7_V1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 530"
+        accessed: 2026-12-03
+      - title: 2022 Ram 1500 Owner's Manual (22_DT_OM_EN_USC, third edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2022/1500_DT/P132845_22_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 482"
+        accessed: 2026-12-03
+        notes: Same in the 2020 manual (p. 317).
+  - key: coolant.capacity
+    value: 12.8 US qt (12.1 L)
+    engine: 3.6l-v6
+    years: { from: 2023, to: 2025 }
+    status: verified
+    notes: >-
+      The 2023 and 2024 manuals list the eTorque motor generator unit circuit separately, 1.8 US qt
+      (1.7 L). The 2025 manual lists 15.11 US qt (14.3 L) for trucks with the axle oil heater.
+    sources:
+      - title: 2023 Ram 1500 Owner's Manual (23_DT_OM_EN_USC)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2023/1500_DT/P140988_23_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 390"
+        accessed: 2026-12-03
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, pp. 414–415"
+        accessed: 2026-12-03
+        notes: Same in the 2024 manual (p. 396).
+  - key: coolant.capacity
+    value: 18.3 US qt (17.3 L)
+    engine: 5.7l-v8-hemi
+    years: { from: 2019, to: 2022 }
+    status: verified
+    notes: 2021 not checked.
+    sources:
+      - title: 2019 Ram 1500 Owner's Manual (19_DT_OM_EN_USC, 7th edition V1)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2019/1500_DT/P128702_19_DT_OM_EN_USC_E7_V1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 530"
+        accessed: 2026-12-03
+      - title: 2022 Ram 1500 Owner's Manual (22_DT_OM_EN_USC, third edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2022/1500_DT/P132845_22_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 482"
+        accessed: 2026-12-03
+        notes: Same in the 2020 manual (p. 317).
+  - key: coolant.capacity
+    value: 17.5 US qt (16.6 L)
+    engine: 5.7l-v8-hemi
+    years: { from: 2023, to: 2024 }
+    status: verified
+    sources:
+      - title: 2023 Ram 1500 Owner's Manual (23_DT_OM_EN_USC)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2023/1500_DT/P140988_23_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 390"
+        accessed: 2026-12-03
+      - title: 2024 Ram 1500 Owner's Manual (24_DT_OM_EN_USC, first edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2024/1500_DT/5538888_24_DT_OM_EN_USC_DIGITAL_E1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 396"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 11.6 US qt (11 L)
+    engine: 3.0l-ecodiesel
+    status: verified
+    sources:
+      - title: 2020 Ram 1500 Owner's Manual (20_DT_OM_EN_USC, fourth edition V3)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2020/1500_DT/P136218_20_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities — Diesel Engine, p. 318"
+        accessed: 2026-12-03
+      - title: 2022 Ram 1500 Owner's Manual (22_DT_OM_EN_USC, third edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2022/1500_DT/P132845_22_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 483"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 18.7 US qt (17.7 L); intercooler circuit 3.75 US qt (3.55 L)
+    engine: 6.2l-v8-supercharged
+    status: verified
+    sources:
+      - title: 2023 Ram 1500 TRX Supplement (23_DT_TRX_SU_EN_USC)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2023/1500_DT/P132076_23_DT_TRX_SU_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 95"
+        accessed: 2026-12-03
+      - title: 2024 Ram 1500 Owner's Manual (24_DT_OM_EN_USC, first edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2024/1500_DT/5538888_24_DT_OM_EN_USC_DIGITAL_E1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 396"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 16.17 US qt (15.3 L); intercooler circuit 4.33 US qt (4.1 L)
+    engine: 3.0l-i6-turbo
+    status: verified
+    notes: 18.49 US qt (17.5 L) with the axle oil heater.
+    sources:
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, pp. 414–415"
+        accessed: 2026-12-03
+        notes: Same in the first edition (p. 351).
+  - key: coolant.capacity
+    value: 16.17 US qt (15.3 L); intercooler circuit 4.33 US qt (4.1 L)
+    engine: 3.0l-i6-turbo-ho
+    status: verified
+    sources:
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, pp. 414–415"
+        accessed: 2026-12-03
+        notes: Same in the first edition (p. 351).
+  - key: fuel.tank
+    value: 23, 26 or 33 US gal (87, 98 or 124.9 L), depending on cab, bed and model
+    status: verified
+    notes: >-
+      The 2025 manual gives 23 gal for Tradesman, HFE and Big Horn Quad Cabs, 26 gal for Quad and Crew
+      Cab short beds and 33 gal for Quad and Crew Cab long beds. The 2019–2024 manuals label the
+      rows "1500 Regular Cab Shortbed/Crew Quad Cab Models" (both 23 and 26 gal) and "1500 Regular
+      Cab Longbed/Crew Quad Cab Models (Optional)" (33 gal). The 2019–2023 manuals give the 33 gal
+      tank as 121 L, the 2024 and 2025 manuals as 124.9 L. The TRX has the 33 gal tank (TRX
+      supplement p. 95; 2024 manual).
+    sources:
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 414"
+        accessed: 2026-12-03
+      - title: 2019 Ram 1500 Owner's Manual (19_DT_OM_EN_USC, 7th edition V1)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2019/1500_DT/P128702_19_DT_OM_EN_USC_E7_V1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 530"
+        accessed: 2026-12-03
+        notes: Same rows in the 2020 (p. 317), 2022 (p. 482), 2023 (p. 390) and 2024 (p. 396) manuals.
+  - key: fuel.tank
+    value: 26 US gal (98.5 L)
+    engine: 3.0l-ecodiesel
+    status: verified
+    notes: The diesel exhaust fluid (DEF) tank holds 5.14 US gal (19.5 L) on Tradesman and Rebel, 5.74 US gal (21.7 L) on other models.
+    sources:
+      - title: 2020 Ram 1500 Owner's Manual (20_DT_OM_EN_USC, fourth edition V3)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2020/1500_DT/P136218_20_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities — Diesel Engine, p. 318"
+        accessed: 2026-12-03
+      - title: 2022 Ram 1500 Owner's Manual (22_DT_OM_EN_USC, third edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2022/1500_DT/P132845_22_DT_OM_EN_USC_DIGITAL.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Fluid Capacities, p. 482"
+        accessed: 2026-12-03
+  - key: ac.refrigerant
+    value: R-1234yf
+    status: verified
+    sources:
+      - title: 2019 Ram 1500 Owner's Manual (19_DT_OM_EN_USC, 7th edition V1)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2019/1500_DT/P128702_19_DT_OM_EN_USC_E7_V1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Servicing And Maintenance, Refrigerant Recovery And Recycling — R-1234yf, p. 474"
+        accessed: 2026-12-03
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Servicing And Maintenance, Air Conditioner Maintenance, p. 360"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (p. 283), 2022 (p. 424), 2023 (p. 342) and 2024 (p. 350) manuals.
+  - key: wheel.lug-thread
+    value: M14 × 1.50
+    status: verified
+    sources:
+      - title: 2019 Ram 1500 Owner's Manual (19_DT_OM_EN_USC, 7th edition V1)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2019/1500_DT/P128702_19_DT_OM_EN_USC_E7_V1.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Wheel And Tire Torque Specifications, p. 524"
+        accessed: 2026-12-03
+      - title: 2025 Ram 1500 Owner's Manual (25_DT_OM_EN_USC, second edition)
+        url: https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2025/1500_DT/100531_25_DT_OM_EN_USC_DIGITAL_E2.pdf
+        publisher: FCA US LLC
+        type: owners-manual
+        locator: "Technical Specifications, Torque Specifications, p. 411"
+        accessed: 2026-12-03
+        notes: Same in the 2020, 2022, 2023 and 2024 manuals.
+known_issues:
+  - title: eTorque 48 V battery terminal can overheat
+    years: { from: 2019, to: 2019 }
+    summary: >-
+      On some 2019 trucks with the 48 V auxiliary battery behind the rear seat (sales code XBZ), an
+      incorrect assembly repair process means the battery wire terminal connection may overheat,
+      risking a fire in the cab even with the ignition off. Dealers properly secure the battery
+      fasteners.
+    status: verified
+    sources:
+      - title: NHTSA recall 19V142000 (FCA V17)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=19V142000
+        publisher: NHTSA
+        type: recall
+        locator: summary, consequence and remedy
+        accessed: 2026-12-03
+  - title: Engine stall from PCM software (5.7L eTorque)
+    engines: [5.7l-v8-hemi]
+    years: { from: 2021, to: 2021 }
+    summary: >-
+      On some 2021 trucks with the 5.7L eTorque, powertrain control module software can cause an
+      incorrect fuel mixture and stall the engine. Dealers update the PCM calibration.
+    status: verified
+    sources:
+      - title: NHTSA recall 23V265000 (FCA 37A)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=23V265000
+        publisher: NHTSA
+        type: recall
+        locator: summary, consequence and remedy
+        accessed: 2026-12-03
+  - title: High-pressure fuel pump failure (3.0L EcoDiesel)
+    engines: [3.0l-ecodiesel]
+    years: { from: 2020, to: 2023 }
+    summary: >-
+      The high-pressure fuel pump can fail and stall the engine. Two recalls cover 2020–2022 and
+      2022–2023 trucks; dealers replace the pump and inspect, and replace as needed, other fuel
+      system parts.
+    status: verified
+    sources:
+      - title: NHTSA recall 22V767000 (FCA Z96)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=22V767000
+        publisher: NHTSA
+        type: recall
+        locator: summary, consequence and remedy (2020–2022)
+        accessed: 2026-12-03
+      - title: NHTSA recall 23V263000 (FCA 01A)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=23V263000
+        publisher: NHTSA
+        type: recall
+        locator: summary, consequence and remedy (2022–2023)
+        accessed: 2026-12-03
+  - title: Tailgate may not latch and can open while driving
+    years: { from: 2019, to: 2022 }
+    summary: >-
+      Misaligned tailgate strikers can keep the tailgate from latching properly, so it can open
+      while driving and drop cargo. Dealers inspect the striker alignment and adjust it if needed.
+    status: verified
+    sources:
+      - title: NHTSA recall 22V904000 (FCA ZB8)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=22V904000
+        publisher: NHTSA
+        type: recall
+        locator: summary, consequence and remedy
+        accessed: 2026-12-03
+  - title: ABS module software can disable electronic stability control
+    years: { from: 2019, to: 2024 }
+    summary: >-
+      A software fault in the anti-lock brake system module can disable electronic stability
+      control on some 2019 and 2021–2024 trucks. Dealers update the ABS module software.
+    status: verified
+    sources:
+      - title: NHTSA recall 24V653000 (FCA 85B)
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=24V653000
+        publisher: NHTSA
+        type: recall
+        locator: summary, consequence and remedy
+        accessed: 2026-12-03

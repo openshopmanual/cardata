@@ -1,0 +1,520 @@
+# Verified against Ford technical service bulletins and dealer recall bulletins filed with NHTSA
+# (static.nhtsa.gov), not against the owner's manuals:
+#   - automatic transmission fluid, 6F35: TSBs 16-0043 (2012-2014) and 20-2271 (2016-2019, 2.3L);
+#   - oil grade, 2.3L EcoBoost: TSB 20-2271; 3.5L EcoBoost: TSB 14-0113 (2013-2014) and safety
+#     recall 16S46 (2017). The two disagree (5W-20, then 5W-30); see the notes on those entries.
+# Everything else is `unverified`, from videos, parts sites, a dealer article and YOUCANIC. Ford's
+# owner's manual PDFs refuse scripted downloads, so the 2011-2019 Explorer Owner's Manuals still need
+# checking by hand, above all for coolant, brake fluid, oil grades and capacities (3.5L EcoBoost from
+# 2015, 2.3L), the 6F50/6F55 fluid and the lug nut and brake torques.
+# Engine line-up: EPA fueleconomy.gov and Wikipedia (Ford Explorer, fifth generation). The Police
+# Interceptor Utility and its 3.7L V6 are left out.
+make: Ford
+model: Explorer
+generation: 5th-gen
+generation_name: 5th generation (U502)
+years: { from: 2011, to: 2019 }
+body_styles: [SUV]
+nhtsa: { make: FORD, model: Explorer }
+engines:
+  - id: 3.5l-v6
+    name: 3.5L V6 Duratec Ti-VCT
+    displacement_l: 3.5
+    cylinders: 6
+    aspiration: naturally-aspirated
+    fuel: gasoline
+    years: { from: 2011, to: 2019 }
+  - id: 2.0l-ecoboost
+    name: 2.0L I4 EcoBoost
+    displacement_l: 2.0
+    cylinders: 4
+    aspiration: turbocharged
+    fuel: gasoline
+    years: { from: 2012, to: 2015 }
+  - id: 3.5l-v6-ecoboost
+    name: 3.5L V6 EcoBoost
+    displacement_l: 3.5
+    cylinders: 6
+    aspiration: twin-turbocharged
+    fuel: gasoline
+    years: { from: 2013, to: 2019 }
+  - id: 2.3l-ecoboost
+    name: 2.3L I4 EcoBoost
+    displacement_l: 2.3
+    cylinders: 4
+    aspiration: turbocharged
+    fuel: gasoline
+    years: { from: 2016, to: 2019 }
+transmissions:
+  - id: 6f35
+    name: 6-speed automatic (6F35)
+    type: automatic
+  - id: 6f50-6f55
+    name: 6-speed automatic (6F50 or 6F55)
+    type: automatic
+specs:
+  - key: oil.viscosity
+    value: SAE 5W-20
+    engine: 3.5l-v6
+    status: unverified
+    notes: >-
+      1A Auto reads the grade off the oil filler cap. YOUCANIC lists 5W-30 for "3.5L" without saying
+      which 3.5L engine, so check the owner's manual.
+    sources:
+      - title: How to Change Oil 2011-2019 Ford Explorer 3.5L
+        url: https://www.1aauto.com/how-to-change-oil-2011-2019-ford-explorer-35l/video/63769
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refilling (grade read from the filler cap)
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 2.0l-ecoboost
+    status: unverified
+    notes: YOUCANIC does not say which years it covers.
+    sources:
+      - title: Ford Explorer 2011-2019 generation hub
+        url: https://www.youcanic.com/vehicles/ford/explorer/2011-2019-6/
+        publisher: YOUCANIC
+        type: article
+        locator: specifications, engine oil (2.0L)
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-20
+    engine: 3.5l-v6-ecoboost
+    years: { from: 2013, to: 2014 }
+    status: verified
+    notes: >-
+      The bulletin lists Motorcraft SAE 5W-20 Premium Synthetic Blend for the refill. Its parts list is
+      shared with the 2010-2014 Flex, Taurus, MKS and MKT with the same engine. Ford's 2017 recall
+      bulletin gives 5W-30, so confirm against the 2013-2014 owner's manual and the filler cap.
+    sources:
+      - title: "TSB 14-0113: 3.5L GTDI, excessive oil consumption and/or smoke from the exhaust at idle, aluminum valve cover (2013-2014 Explorer)"
+        url: https://static.nhtsa.gov/odi/tsbs/2014/SB-10056147-6440.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts table, p. 1 (XO-5W20-QSP)"
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 3.5l-v6-ecoboost
+    years: { from: 2017, to: 2017 }
+    status: verified
+    notes: >-
+      The bulletin lists Motorcraft 5W-30 Premium Synthetic Blend (up to 1 quart). Its parts list is
+      shared with the 2016 Taurus, 2017 Police Interceptor Utility and 2016-2017 Flex and MKT with the
+      3.5L EcoBoost.
+    sources:
+      - title: "Safety Recall 16S46 dealer bulletin: 2017 Explorer with 3.5L EcoBoost, turbocharger oil supply tube inspection"
+        url: https://static.nhtsa.gov/odi/rcl/2016/RCMN-16V925-6292.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Attachment II, parts requirements (XO-5W30-QSP)"
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 2.3l-ecoboost
+    status: verified
+    notes: >-
+      The bulletin lists Motorcraft SAE 5W-30 Synthetic Blend for the refill; it covers the 2016-2019
+      Explorer and 2015-2019 MKC with the 2.3L.
+    sources:
+      - title: "TSB 20-2271: 2.3L, vibration/rough idle in drive or reverse, lack of RPM/acceleration on take off and/or shudder (2016-2019 Explorer)"
+        url: https://static.nhtsa.gov/odi/tsbs/2020/MC-10184634-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 3 (XO-5W30-Q1SP)"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 6.0 US qt (5.7 L)
+    engine: 3.5l-v6
+    status: unverified
+    notes: With filter. The litre figure is converted, not quoted.
+    sources:
+      - title: How to Change Oil 2011-2019 Ford Explorer
+        url: https://www.1aauto.com/how-to-change-oil-2011-2019-ford-explorer/video/58112
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refilling ("six quarts")
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 5.7 US qt (5.4 L)
+    engine: 2.0l-ecoboost
+    status: unverified
+    notes: With filter. The litre figure is converted, not quoted.
+    sources:
+      - title: Ford Explorer 2011-2019 generation hub
+        url: https://www.youcanic.com/vehicles/ford/explorer/2011-2019-6/
+        publisher: YOUCANIC
+        type: article
+        locator: specifications, engine oil (2.0L)
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: Motorcraft Orange Antifreeze/Coolant (Ford WSS-M97B44-D2)
+    status: unverified
+    notes: YOUCANIC names the prediluted version, VC-3DIL-B. No Ford bulletin read for this generation lists a coolant.
+    sources:
+      - title: Ford Explorer 2011-2019 generation hub
+        url: https://www.youcanic.com/vehicles/ford/explorer/2011-2019-6/
+        publisher: YOUCANIC
+        type: article
+        locator: specifications, coolant
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Motorcraft MERCON LV
+    transmission: 6f35
+    years: { from: 2012, to: 2014 }
+    status: verified
+    notes: The bulletin covers 2012-2014 Explorers with the 6F35 built on or before 14 October 2013 (the 2.0L EcoBoost).
+    sources:
+      - title: "TSB 16-0043: 6F35 transmission, fluid leak at left side halfshaft seal (2012-2014 Edge, Explorer)"
+        url: https://static.nhtsa.gov/odi/tsbs/2016/SB-10075273-5448.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 3 (XT-10-QLVC)"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Motorcraft MERCON LV
+    transmission: 6f35
+    years: { from: 2016, to: 2019 }
+    status: verified
+    notes: The 2016-2019 Explorer pairs the 6F35 with the 2.3L EcoBoost (Ford Customer Satisfaction Program 20B27).
+    sources:
+      - title: "TSB 20-2271: 2.3L, vibration/rough idle in drive or reverse, lack of RPM/acceleration on take off and/or shudder (2016-2019 Explorer)"
+        url: https://static.nhtsa.gov/odi/tsbs/2020/MC-10184634-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 3 (XT-10-QLVC)"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Motorcraft MERCON LV
+    transmission: 6f50-6f55
+    status: unverified
+    notes: >-
+      YOUCANIC gives MERCON LV (XT-10-QLVC) for the 6F50 and 6F55. Ford's SSM 47547 says the same, but
+      only for the 2013-2019 Police Interceptor Sedan and Utility, so it does not verify the civilian
+      Explorer.
+    sources:
+      - title: Ford Explorer 2011-2019 generation hub
+        url: https://www.youcanic.com/vehicles/ford/explorer/2011-2019-6/
+        publisher: YOUCANIC
+        type: article
+        locator: specifications, automatic transmission fluid
+        accessed: 2026-12-03
+      - title: "SSM 47547: 2013-2019 Police Interceptor Sedan and Utility, transmission fluid"
+        url: https://static.nhtsa.gov/odi/tsbs/2018/MC-10149778-9999.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: message text ("Use only Mercon LV ... XT-10-QLVC")
+        accessed: 2026-12-03
+        notes: Police vehicles only.
+  - key: brake-fluid.type
+    value: Motorcraft DOT 4 LV High Performance Brake Fluid (PM-20, Ford WSS-M6C65-A2)
+    status: unverified
+    sources:
+      - title: Ford Explorer 2011-2019 generation hub
+        url: https://www.youcanic.com/vehicles/ford/explorer/2011-2019-6/
+        publisher: YOUCANIC
+        type: article
+        locator: specifications, brake fluid
+        accessed: 2026-12-03
+  - key: fuel.octane
+    value: Regular unleaded gasoline
+    status: unverified
+    notes: >-
+      EPA lists every 2011-2019 Explorer on regular gasoline, the turbocharged engines included. From
+      2013 some 3.5L V6 Explorers are listed as flex-fuel (E85) vehicles.
+    sources:
+      - title: fueleconomy.gov vehicle records, Ford Explorer 2011-2019
+        url: https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2015&make=Ford
+        publisher: US EPA / DOE (fueleconomy.gov)
+        type: other
+        locator: fuelType1 field of each Explorer vehicle record, model years 2011-2019
+        accessed: 2026-12-03
+  - key: torque.lug-nut
+    value: 100 ft-lb (135 N·m)
+    status: unverified
+    notes: Tightened in a cross pattern (1A Auto). The newton-metre figure is the one Jim Burke Ford gives.
+    sources:
+      - title: How to Replace Front Brake Rotor and Pads 2011-2019 Ford Explorer
+        url: https://www.1aauto.com/how-to-replace-front-brake-rotor-and-pads-2011-2019-ford-explorer/video/58000
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refitting the wheel
+        accessed: 2026-12-03
+      - title: Ford Explorer Lug Nut Torque | All Model Years
+        url: https://jimburkeford-m2en.a5.prod2.jazelc.com/ford-explorer-lug-nut-torque-research/
+        publisher: Jim Burke Ford
+        type: article
+        locator: 2019-2011 Explorer section
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 20 ft-lb (27 N·m)
+    engine: 3.5l-v6
+    status: unverified
+    notes: 15 mm drain plug. The newton-metre figure is converted, not quoted. YOUCANIC also gives 20 ft-lb without naming an engine.
+    sources:
+      - title: How to Change Oil 2011-2019 Ford Explorer
+        url: https://www.1aauto.com/how-to-change-oil-2011-2019-ford-explorer/video/58112
+        publisher: 1A Auto
+        type: video
+        locator: "transcript, refitting the drain plug (\"torque that to 20 foot-pounds\")"
+        accessed: 2026-12-03
+      - title: Ford Explorer 2011-2019 generation hub
+        url: https://www.youcanic.com/vehicles/ford/explorer/2011-2019-6/
+        publisher: YOUCANIC
+        type: article
+        locator: specifications, engine oil
+        accessed: 2026-12-03
+  - key: torque.caliper-guide-pin-front
+    value: 53 ft-lb (72 N·m) with 13-inch rotors; 55 ft-lb (75 N·m) with 14-inch rotors
+    status: unverified
+    notes: Two 17 mm caliper-to-bracket slide pin bolts. The newton-metre figures are converted, not quoted.
+    sources:
+      - title: How to Replace Front Brakes 2011-2019 Ford Explorer
+        url: https://www.1aauto.com/how-to-replace-front-brakes-2011-2019-ford-explorer/video/60969
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refitting the caliper
+        accessed: 2026-12-03
+      - title: How to Replace Front Brake Rotor and Pads 2011-2019 Ford Explorer
+        url: https://www.1aauto.com/how-to-replace-front-brake-rotor-and-pads-2011-2019-ford-explorer/video/58000
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refitting the caliper (53 ft-lb)
+        accessed: 2026-12-03
+  - key: torque.caliper-bracket-front
+    value: 122 ft-lb (165 N·m)
+    status: unverified
+    notes: >-
+      Two 18 mm bracket-to-knuckle bolts; 1A Auto applies fresh medium-strength thread locker. The
+      newton-metre figure is converted, not quoted.
+    sources:
+      - title: How to Replace Front Brakes 2011-2019 Ford Explorer
+        url: https://www.1aauto.com/how-to-replace-front-brakes-2011-2019-ford-explorer/video/60969
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refitting the caliper bracket
+        accessed: 2026-12-03
+      - title: How to Replace Front Brake Rotor and Pads 2011-2019 Ford Explorer
+        url: https://www.1aauto.com/how-to-replace-front-brake-rotor-and-pads-2011-2019-ford-explorer/video/58000
+        publisher: 1A Auto
+        type: video
+        locator: transcript, refitting the caliper bracket
+        accessed: 2026-12-03
+  - key: wheel.bolt-pattern
+    value: 5 × 114.3 mm (5 × 4.5 in)
+    status: unverified
+    sources:
+      - title: Ford Explorer bolt pattern and lug nut sizes
+        url: https://cararac.com/bolts_sizes/ford/explorer.html
+        publisher: cararac.com
+        type: other
+        locator: U502 rows (2011-2016, 2015-2018 and 2018-2019)
+        accessed: 2026-12-03
+  - key: wheel.lug-thread
+    value: 1/2"-20 UNF
+    status: unverified
+    sources:
+      - title: Ford Explorer bolt pattern and lug nut sizes
+        url: https://cararac.com/bolts_sizes/ford/explorer.html
+        publisher: cararac.com
+        type: other
+        locator: U502 rows
+        accessed: 2026-12-03
+      - title: Ford Explorer Lug Nut Torque | All Model Years
+        url: https://jimburkeford-m2en.a5.prod2.jazelc.com/ford-explorer-lug-nut-torque-research/
+        publisher: Jim Burke Ford
+        type: article
+        locator: 2019-2011 Explorer section
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 12.2 US qt (11.5 L)
+    engine: 3.5l-v6
+    status: unverified
+    sources:
+      - title: Ford Explorer 2011-2019 generation hub
+        url: https://www.youcanic.com/vehicles/ford/explorer/2011-2019-6/
+        publisher: YOUCANIC
+        type: article
+        locator: specifications, cooling system capacity
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 11.4 US qt (10.8 L)
+    engine: 3.5l-v6-ecoboost
+    status: unverified
+    sources:
+      - title: Ford Explorer 2011-2019 generation hub
+        url: https://www.youcanic.com/vehicles/ford/explorer/2011-2019-6/
+        publisher: YOUCANIC
+        type: article
+        locator: specifications, cooling system capacity
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 11.6 US qt (11.0 L)
+    engine: 2.0l-ecoboost
+    status: unverified
+    sources:
+      - title: Ford Explorer 2011-2019 generation hub
+        url: https://www.youcanic.com/vehicles/ford/explorer/2011-2019-6/
+        publisher: YOUCANIC
+        type: article
+        locator: specifications, cooling system capacity
+        accessed: 2026-12-03
+  - key: fuel.tank
+    value: 18.6 US gal (70.4 L)
+    status: unverified
+    sources:
+      - title: Ford Explorer 2011-2019 generation hub
+        url: https://www.youcanic.com/vehicles/ford/explorer/2011-2019-6/
+        publisher: YOUCANIC
+        type: article
+        locator: specifications, fuel tank
+        accessed: 2026-12-03
+  - key: ac.refrigerant
+    value: R-134a
+    status: unverified
+    notes: "Charge: 41 oz (1.16 kg) on the 3.5L V6; 47 oz (1.33 kg) on the 2.0L and 3.5L EcoBoost (YOUCANIC)."
+    sources:
+      - title: Ford Explorer 2011-2019 generation hub
+        url: https://www.youcanic.com/vehicles/ford/explorer/2011-2019-6/
+        publisher: YOUCANIC
+        type: article
+        locator: specifications, refrigerant
+        accessed: 2026-12-03
+known_issues:
+  - title: Rear suspension toe links can fracture
+    years: { from: 2011, to: 2019 }
+    summary: >-
+      A fractured rear toe link causes a clunk, unusual handling or a misaligned rear wheel, and reduces
+      steering control. Ford has recalled the Explorer several times for it: 16S18 (2014-2015, badly
+      welded links), 19S17 (2011-2017), 20S62, 21S32 and 21S43 (2011-2017 vehicles from road-salt states,
+      where the ball joint in the knuckle can corrode and seize) and 26S08 (2017-2019). Dealers replace
+      both rear toe links and set the rear toe. Check open recalls for your VIN.
+    status: verified
+    sources:
+      - title: "Safety Recall 19S17, Supplement #2 dealer bulletin: 2011-2017 Explorer, rear suspension toe link replacement"
+        url: https://static.nhtsa.gov/odi/rcl/2019/RCMN-19V435-9086.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Reason for this supplement; affected vehicles
+        accessed: 2026-12-03
+      - title: "Safety Recall 26S08 dealer bulletin: 2017-2019 Explorer, rear suspension toe link replacement"
+        url: https://static.nhtsa.gov/odi/rcl/2026/RCMN-26V101-6213.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Reason for this safety recall; service action
+        accessed: 2026-12-03
+      - title: NHTSA recalls 16V245, 19V435, 20V675 and 21V537 (2014 Explorer)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=explorer&modelYear=2014
+        publisher: NHTSA
+        type: recall
+        accessed: 2026-12-03
+  - title: Exhaust odor in the cabin
+    years: { from: 2011, to: 2017 }
+    summary: >-
+      Owners report an exhaust or sulfur smell in the cabin, worse with the climate control on
+      recirculate under hard acceleration. Ford's bulletin seals the rear body and liftgate, and its
+      no-charge program 19N05 (2011-2017, not police units) reprograms the climate control module and
+      replaces the liftgate drain valves. Ford states the vehicles are safe.
+    status: verified
+    sources:
+      - title: "TSB 17-0029: exhaust odor in vehicle (2011-2015 Explorer)"
+        url: https://static.nhtsa.gov/odi/tsbs/2017/SB-10099076-2532.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Issue; service procedure
+        accessed: 2026-12-03
+      - title: "Customer Satisfaction Program 19N05: 2011-2017 Explorer, carbon monoxide concern"
+        url: https://static.nhtsa.gov/odi/tsbs/2019/MC-10162412-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Reason for providing this service; service action
+        accessed: 2026-12-03
+  - title: Loss of power steering assist
+    years: { from: 2011, to: 2013 }
+    summary: >-
+      An intermittent connection in the electric power steering gear can make the power steering control
+      module drop to manual steering mode: a message and chime warn the driver and steering becomes
+      heavier. Safety recall 14S06 reprograms the module or replaces the steering gear if certain trouble
+      codes are stored, and program 15N01 extends coverage of the gear.
+    status: verified
+    sources:
+      - title: "Safety Recall 14S06, Supplement #3 dealer bulletin: 2011-2013 Explorer, power steering control module and steering gear"
+        url: https://static.nhtsa.gov/odi/rcl/2014/RCMN-14V286-7022.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Program terms; reason for this safety recall
+        accessed: 2026-12-03
+      - title: NHTSA recall 14V286 (2012 Explorer)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=explorer&modelYear=2012
+        publisher: NHTSA
+        type: recall
+        accessed: 2026-12-03
+  - title: Torque converter overheating, shudder and rough idle in gear (2.3L EcoBoost)
+    engines: [2.3l-ecoboost]
+    years: { from: 2016, to: 2019 }
+    summary: >-
+      Vibration or rough idle in drive or reverse, poor acceleration from a stop and shudder while driving,
+      caused by the torque converter overheating; internal transmission damage can follow. Ford's bulletin
+      reprograms the PCM and replaces the torque converter and damaged 6F35 parts, and programs 20B27 and
+      20N07 cover the PCM update and extended transmission warranty.
+    status: verified
+    sources:
+      - title: "TSB 20-2271: 2.3L, vibration/rough idle in drive or reverse, lack of RPM/acceleration on take off and/or shudder (2016-2019 Explorer)"
+        url: https://static.nhtsa.gov/odi/tsbs/2020/MC-10184634-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Issue, p. 1
+        accessed: 2026-12-03
+      - title: "Customer Satisfaction Program 20B27: 2016-2019 Explorer with 2.3L and 6F35, PCM reprogram"
+        url: https://static.nhtsa.gov/odi/tsbs/2020/MC-10181985-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Subject; affected vehicles
+        accessed: 2026-12-03
+  - title: Oil consumption or blue smoke at idle (3.5L EcoBoost)
+    engines: [3.5l-v6-ecoboost]
+    years: { from: 2013, to: 2014 }
+    summary: >-
+      Excessive oil consumption or oil smoke from the tailpipe at idle on engines with an aluminum valve
+      cover. If liquid oil is found in the crankcase vent oil separator, Ford's bulletin replaces the
+      right-hand valve cover and the separator.
+    status: verified
+    sources:
+      - title: "TSB 14-0113: 3.5L GTDI, excessive oil consumption and/or smoke from the exhaust at idle, aluminum valve cover (2013-2014 Explorer)"
+        url: https://static.nhtsa.gov/odi/tsbs/2014/SB-10056147-6440.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Issue; service procedure, p. 1
+        accessed: 2026-12-03
+
+# Owner write-ups and videos elsewhere, shown on the matching procedure for this vehicle.
+# Linked, not copied: text and photos stay with their authors. See CONTRIBUTING.md.
+references:
+  - title: How to Change Oil 2011-2019 Ford Explorer
+    url: https://www.1aauto.com/how-to-change-oil-2011-2019-ford-explorer/video/58112
+    publisher: 1A Auto
+    type: video
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+    notes: 3.5L V6; 15 mm drain plug.
+  - title: How to Change Oil 2011-2019 Ford Explorer 3.5L
+    url: https://www.1aauto.com/how-to-change-oil-2011-2019-ford-explorer-35l/video/63769
+    publisher: 1A Auto
+    type: video
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+  - title: How to Replace Front Brakes 2011-2019 Ford Explorer
+    url: https://www.1aauto.com/how-to-replace-front-brakes-2011-2019-ford-explorer/video/60969
+    publisher: 1A Auto
+    type: video
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
+    notes: Bracket and slide pin torque values (13- and 14-inch rotors) in the transcript.
+  - title: How to Replace Front Brake Rotor and Pads 2011-2019 Ford Explorer
+    url: https://www.1aauto.com/how-to-replace-front-brake-rotor-and-pads-2011-2019-ford-explorer/video/58000
+    publisher: 1A Auto
+    type: video
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03

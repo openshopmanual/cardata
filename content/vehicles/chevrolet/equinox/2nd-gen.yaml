@@ -1,0 +1,643 @@
+# Fluids, capacities, fuel, A/C refrigerant (2010–2012), tire placard, spark plug gaps and
+# wheel nut torque: verified against GM's U.S. owner's manuals for every model year 2010–2017,
+# the PDFs that chevrolet.com's "Manuals & Guides" page serves from contentdelivery.ext.gm.com.
+# Values that change between years carry `years`: wheel nut torque (2010 vs 2011–2017), the
+# oil standard (GM6094M in 2010, dexos in 2011, dexos1 from 2012) and spark plug gaps (2014+).
+# The V6 is the 3.0L for 2010–2012 and the 3.6L for 2013–2017, per the capacities tables.
+#
+# Engine codes: 2.4L LAF (2010–2011) and LEA (2012–2017) from GM special coverage bulletins
+# 14159D, 15285 and 16118, PIP5389D (2013–2017 Equinox, 2.4L LEA) and GM TechLink's 2016–2018
+# engine oil capacities chart. 3.6L LFX from that TechLink chart (2016 and 2017 pages; every
+# 2013–2017 manual gives the same VIN engine code, 3). 3.0L LF1/LFW: GM V6 timing chain bulletin
+# 12-06-01-009A lists RPOs LY7, LF1 and LFW for the 2008–2012 Equinox (LF1 and LFW for the
+# 2010–2012 Terrain), and the 3.0L is the only V6 in the 2010–2012 Equinox manuals; Paul's
+# Travel Pictures ties LF1 to the 2010 and LFW to the 2011–2012 3.0L. No primary document
+# names the 3.0L's code outright.
+#
+# Some 2011–2017 engines are flex-fuel (E85) versions (EPA fueleconomy.gov lists FFV variants);
+# see fuel.octane. Front caliper torques and wheel fitment are `unverified` (secondary sources).
+# No usable source was found for the oil drain plug torque, so that core key is left empty.
+make: Chevrolet
+model: Equinox
+generation: 2nd-gen
+generation_name: 2nd generation
+years: { from: 2010, to: 2017 }
+body_styles: [SUV]
+markets: [United States, Canada]
+nhtsa: { make: CHEVROLET, model: Equinox }
+engines:
+  - id: 2.4l-i4
+    name: 2.4L I4
+    code: LAF (2010–2011), LEA (2012–2017)
+    displacement_l: 2.4
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+    years: { from: 2010, to: 2017 }
+  - id: 3.0l-v6
+    name: 3.0L V6
+    code: LF1, LFW
+    displacement_l: 3.0
+    cylinders: 6
+    aspiration: naturally-aspirated
+    fuel: gasoline
+    years: { from: 2010, to: 2012 }
+  - id: 3.6l-v6
+    name: 3.6L V6
+    code: LFX
+    displacement_l: 3.6
+    cylinders: 6
+    aspiration: naturally-aspirated
+    fuel: gasoline
+    years: { from: 2013, to: 2017 }
+transmissions:
+  - id: 6at
+    name: 6-speed automatic
+    type: automatic
+specs:
+  - key: oil.viscosity
+    value: SAE 5W-30
+    notes: >-
+      Every 2010–2017 manual gives 5W-30 for all engines and says not to use 10W-30, 10W-40
+      or 20W-50. Below −29 °C (−20 °F) an SAE 0W-30 may be used (the 2010 manual also allows a
+      synthetic 5W-30).
+    status: verified
+    sources:
+      - title: 2013 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2013/2k13equinox7446054072857904363.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Oil, Selecting the Right Engine Oil, p. 10-10"
+        accessed: 2026-12-03
+        notes: Same viscosity in every 2010–2017 manual checked.
+      - title: 2010 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2010/2k10equinox1407947417665985113.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Oil, What Kind of Engine Oil to Use, pp. 9-10–9-11"
+        accessed: 2026-12-03
+      - title: 2017 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2017/2k17equinox2ndPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Oil, Selecting the Right Engine Oil, p. 209"
+        accessed: 2026-12-03
+  - key: oil.spec
+    value: GM Standard GM6094M, with the API Certified For Gasoline Engines starburst
+    years: { from: 2010, to: 2010 }
+    status: verified
+    sources:
+      - title: 2010 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2010/2k10equinox1407947417665985113.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Oil, pp. 9-10–9-11; Recommended Fluids and Lubricants, p. 10-7"
+        accessed: 2026-12-03
+  - key: oil.spec
+    value: GM dexos (oil carrying the dexos certification mark)
+    years: { from: 2011, to: 2011 }
+    notes: >-
+      If dexos-approved oil is unavailable, the 2011 manual allows a substitute SAE 5W-30 oil with
+      the API starburst, with possibly reduced performance in some conditions.
+    status: verified
+    sources:
+      - title: 2011 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2011/2k11equinox6080328275514263713.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Oil, Selecting the Right Engine Oil, pp. 10-11–10-12; Recommended Fluids and Lubricants, p. 11-6"
+        accessed: 2026-12-03
+  - key: oil.spec
+    value: GM dexos1
+    years: { from: 2012, to: 2017 }
+    notes: The 2012–2014, 2016 and 2017 manuals recommend ACDelco dexos1 Synthetic Blend.
+    status: verified
+    sources:
+      - title: 2013 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2013/2k13equinox7446054072857904363.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Oil, p. 10-10; Recommended Fluids and Lubricants, p. 11-12"
+        accessed: 2026-12-03
+        notes: dexos1 in every 2012–2017 manual checked.
+      - title: 2017 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2017/2k17equinox2ndPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Oil, p. 209; Recommended Fluids and Lubricants, p. 284"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 5.0 US qt (4.7 L)
+    engine: 2.4l-i4
+    status: verified
+    sources:
+      - title: 2013 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2013/2k13equinox7446054072857904363.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, p. 12-2"
+        accessed: 2026-12-03
+        notes: Same in every 2010–2017 manual checked. GM lists all capacities as approximate; recheck the dipstick.
+      - title: 2017 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2017/2k17equinox2ndPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, p. 288"
+        accessed: 2026-12-03
+      - title: GM TechLink 2016–2018 Engine Oil Capacities (with filter)
+        url: https://gm-techlink.com/wp-content/uploads/2021/12/05-TechLink-engine-oil-capacities-A-2016-2018.pdf
+        publisher: General Motors (GM TechLink)
+        type: other
+        locator: "2017 page and 2016 page, Equinox 2.4L L4 LEA"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 6.0 US qt (5.7 L)
+    engine: 3.0l-v6
+    status: verified
+    sources:
+      - title: 2012 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2012/2k12equinoxOM-7862310624010030137.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, p. 12-2"
+        accessed: 2026-12-03
+        notes: Same in the 2010 (p. 11-2) and 2011 (p. 12-2) manuals.
+  - key: oil.capacity
+    value: 6.0 US qt (5.7 L)
+    engine: 3.6l-v6
+    status: verified
+    sources:
+      - title: 2013 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2013/2k13equinox7446054072857904363.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, p. 12-2"
+        accessed: 2026-12-03
+        notes: Same in every 2013–2017 manual checked.
+      - title: GM TechLink 2016–2018 Engine Oil Capacities (with filter)
+        url: https://gm-techlink.com/wp-content/uploads/2021/12/05-TechLink-engine-oil-capacities-A-2016-2018.pdf
+        publisher: General Motors (GM TechLink)
+        type: other
+        locator: "2017 page and 2016 page, Equinox 3.6L V6 LFX"
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: GM DEX-COOL, 50/50 with clean, drinkable water
+    status: verified
+    sources:
+      - title: 2013 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2013/2k13equinox7446054072857904363.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fluids and Lubricants, p. 11-12"
+        accessed: 2026-12-03
+        notes: Same in every 2010–2017 manual checked.
+  - key: coolant.capacity
+    value: 8.2 US qt (7.8 L)
+    engine: 2.4l-i4
+    status: verified
+    sources:
+      - title: 2013 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2013/2k13equinox7446054072857904363.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Cooling System, p. 12-2"
+        accessed: 2026-12-03
+        notes: Same in every 2010–2017 manual checked.
+  - key: coolant.capacity
+    value: 10.8 US qt (10.2 L)
+    engine: 3.0l-v6
+    status: verified
+    sources:
+      - title: 2012 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2012/2k12equinoxOM-7862310624010030137.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Cooling System, p. 12-2"
+        accessed: 2026-12-03
+        notes: Same in the 2010 and 2011 manuals.
+  - key: coolant.capacity
+    value: 10.8 US qt (10.2 L)
+    engine: 3.6l-v6
+    status: verified
+    sources:
+      - title: 2013 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2013/2k13equinox7446054072857904363.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Engine Cooling System, p. 12-2"
+        accessed: 2026-12-03
+        notes: Same in every 2013–2017 manual checked.
+  - key: atf.type
+    value: DEXRON-VI
+    transmission: 6at
+    notes: >-
+      The manuals say the fluid level does not need routine checking and that the check and fill
+      procedure is a dealer job. The 2010–2012 manuals list a drain-and-refill quantity of 9.0 US qt
+      (8.5 L) with the 2.4L and 9.5 US qt (9.0 L) with the 3.0L; later manuals give none. The same
+      tables specify DEXRON-VI for the hydraulic power steering on V6 models.
+    status: verified
+    sources:
+      - title: 2013 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2013/2k13equinox7446054072857904363.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Recommended Fluids and Lubricants, p. 11-12"
+        accessed: 2026-12-03
+        notes: DEXRON-VI in every 2010–2017 manual checked.
+      - title: 2010 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2010/2k10equinox1407947417665985113.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Automatic Transmission Fluid, pp. 9-12–9-13; Capacities and Specifications, p. 11-3"
+        accessed: 2026-12-03
+  - key: brake-fluid.type
+    value: DOT 3
+    notes: The manuals say to use only new DOT 3 fluid from a sealed container and not to top off for pad wear.
+    status: verified
+    sources:
+      - title: 2013 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2013/2k13equinox7446054072857904363.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Brake Fluid, p. 10-22; Recommended Fluids and Lubricants, p. 11-12"
+        accessed: 2026-12-03
+        notes: DOT 3 in every 2010–2017 manual checked.
+      - title: 2017 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2017/2k17equinox2ndPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Brake Fluid, p. 221; Recommended Fluids and Lubricants, p. 284"
+        accessed: 2026-12-03
+  - key: fuel.octane
+    value: Regular unleaded, 87 octane (AKI) or higher
+    notes: >-
+      Per the 2011–2017 manuals, vehicles with a yellow fuel cap (2017: or a yellow sticker on the
+      fuel door) are flex-fuel and can also use E85; others must not use fuel with more than 15%
+      ethanol. The 2010 manual does not mention E85.
+    status: verified
+    sources:
+      - title: 2013 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2013/2k13equinox7446054072857904363.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Fuel, Recommended Fuel, p. 9-46"
+        accessed: 2026-12-03
+        notes: 87 octane in every 2010–2017 manual checked, all engines.
+      - title: 2017 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2017/2k17equinox2ndPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Fuel, p. 189"
+        accessed: 2026-12-03
+  - key: fuel.tank
+    value: 18.8 US gal (71.1 L)
+    engine: 2.4l-i4
+    status: verified
+    sources:
+      - title: 2013 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2013/2k13equinox7446054072857904363.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Fuel Tank, p. 12-3"
+        accessed: 2026-12-03
+        notes: Same in every 2010–2017 manual checked.
+  - key: fuel.tank
+    value: 20.9 US gal (79.1 L)
+    engine: 3.0l-v6
+    status: verified
+    sources:
+      - title: 2012 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2012/2k12equinoxOM-7862310624010030137.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Fuel Tank, p. 12-2"
+        accessed: 2026-12-03
+        notes: Same in the 2010 and 2011 manuals.
+  - key: fuel.tank
+    value: 20.9 US gal (79.1 L)
+    engine: 3.6l-v6
+    status: verified
+    sources:
+      - title: 2013 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2013/2k13equinox7446054072857904363.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Fuel Tank, p. 12-3"
+        accessed: 2026-12-03
+        notes: Same in every 2013–2017 manual checked.
+  - key: ac.refrigerant
+    value: R-134a
+    years: { from: 2010, to: 2012 }
+    notes: >-
+      The 2013–2017 manuals no longer name the refrigerant; they refer to the label under the hood
+      for the type and charge amount.
+    status: verified
+    sources:
+      - title: 2012 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2012/2k12equinoxOM-7862310624010030137.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Air Conditioning Refrigerant, p. 12-2"
+        accessed: 2026-12-03
+        notes: Same in the 2010 (p. 11-2) and 2011 (p. 12-2) manuals.
+  - key: torque.lug-nut
+    value: 125 ft-lb (170 N·m)
+    years: { from: 2010, to: 2010 }
+    notes: >-
+      The 2010 manual's figure. Every 2011–2017 manual gives 140 ft-lb (190 N·m) instead; ask a
+      dealer which applies to a 2010 if in doubt.
+    status: verified
+    sources:
+      - title: 2010 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2010/2k10equinox1407947417665985113.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Wheel Nut Torque, p. 11-3"
+        accessed: 2026-12-03
+  - key: torque.lug-nut
+    value: 140 ft-lb (190 N·m)
+    years: { from: 2011, to: 2017 }
+    status: verified
+    sources:
+      - title: 2013 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2013/2k13equinox7446054072857904363.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Wheel Nut Torque, p. 12-3"
+        accessed: 2026-12-03
+        notes: Same in every 2011–2017 manual checked.
+      - title: 2017 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2017/2k17equinox2ndPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Capacities and Specifications, Wheel Nut Torque, p. 288"
+        accessed: 2026-12-03
+  - key: torque.caliper-bracket-front
+    value: 140 ft-lb (190 N·m)
+    status: unverified
+    sources:
+      - title: Chevrolet Equinox Front Brake Pads Replacement Guide - 2010 To 2013 Model Years
+        url: https://www.paulstravelpictures.com/GM-Chevrolet-Equinox-Front-Brake-Pads-Replacement-Guide/index.html
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: rotor replacement note, after photo 018
+        accessed: 2026-12-03
+        notes: Quotes the service manual. The text says it applies to 2010–2016.
+      - title: How to Replace Front Brake Pads Rotors 2010-17 Chevy Equinox
+        url: https://www.1aauto.com/how-to-replace-front-brake-pads-rotors-2010-17-chevy-equinox/video/48336
+        publisher: 1A Auto
+        type: video
+        locator: bracket installation, in the transcript
+        accessed: 2026-12-03
+  - key: torque.caliper-guide-pin-front
+    value: 20 ft-lb (27 N·m)
+    notes: 14 mm caliper bolts; hold the slider pin with an 18 mm wrench if it spins.
+    status: unverified
+    sources:
+      - title: Chevrolet Equinox Front Brake Pads Replacement Guide - 2010 To 2013 Model Years
+        url: https://www.paulstravelpictures.com/GM-Chevrolet-Equinox-Front-Brake-Pads-Replacement-Guide/index.html
+        publisher: Paul's Travel Pictures
+        type: article
+        locator: caliper reinstallation, after photo 031
+        accessed: 2026-12-03
+      - title: How to Replace Front Brake Pads Rotors 2010-17 Chevy Equinox
+        url: https://www.1aauto.com/how-to-replace-front-brake-pads-rotors-2010-17-chevy-equinox/video/48336
+        publisher: 1A Auto
+        type: video
+        locator: caliper installation, in the transcript
+        accessed: 2026-12-03
+        notes: "\"The manufacturer recommends 20 foot pounds.\""
+  - key: wheel.bolt-pattern
+    value: 5 × 120 mm
+    notes: Not the 5 × 115 mm of the 2005–2009 and 2018–2024 Equinox. Center bore 66.9 mm per both sources.
+    status: unverified
+    sources:
+      - title: Chevrolet Equinox lug nut size, torque and thread size
+        url: https://wheel-sizes.com/lugnuts/chevrolet/equinox/
+        publisher: wheel-sizes.com
+        type: parts-catalog
+        locator: 2010-2016 and 2017 rows
+        accessed: 2026-12-03
+      - title: 2013 Chevrolet Equinox tire and wheel sizes, bolt pattern and tire pressure
+        url: https://tirewheelguide.com/sizes/chevrolet/equinox/2013/
+        publisher: tirewheelguide.com
+        type: parts-catalog
+        accessed: 2026-12-03
+  - key: wheel.lug-thread
+    value: M14 × 1.5
+    status: unverified
+    sources:
+      - title: Chevrolet Equinox lug nut size, torque and thread size
+        url: https://wheel-sizes.com/lugnuts/chevrolet/equinox/
+        publisher: wheel-sizes.com
+        type: parts-catalog
+        locator: 2010-2016 and 2017 rows
+        accessed: 2026-12-03
+        notes: This page lists 140 N·m lug torque for 2017, which contradicts the owner's manual (190 N·m); the thread size is not affected.
+      - title: 2013 Chevrolet Equinox tire and wheel sizes, bolt pattern and tire pressure
+        url: https://tirewheelguide.com/sizes/chevrolet/equinox/2013/
+        publisher: tirewheelguide.com
+        type: parts-catalog
+        accessed: 2026-12-03
+  - key: tire.pressure
+    value: See the Tire and Loading Information label on the driver-side center pillar (B-pillar). Compact spare 60 psi (420 kPa).
+    status: verified
+    sources:
+      - title: 2017 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2017/2k17equinox2ndPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Vehicle Load Limits, p. 159; Tire Pressure, When to Check, p. 240"
+        accessed: 2026-12-03
+      - title: 2013 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2013/2k13equinox7446054072857904363.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Tire Pressure, When to Check, p. 10-45"
+        accessed: 2026-12-03
+        notes: The 2010 manual gives the same compact spare pressure (p. 9-47).
+  - key: spark-plug.gap
+    value: 0.9 mm (0.035 in)
+    engine: 2.4l-i4
+    years: { from: 2010, to: 2013 }
+    status: verified
+    sources:
+      - title: 2013 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2013/2k13equinox7446054072857904363.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Specifications, p. 12-3"
+        accessed: 2026-12-03
+        notes: Same in the 2010–2012 manuals.
+  - key: spark-plug.gap
+    value: 0.75–0.90 mm (0.030–0.035 in)
+    engine: 2.4l-i4
+    years: { from: 2014, to: 2017 }
+    status: verified
+    sources:
+      - title: 2017 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2017/2k17equinox2ndPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Specifications, p. 289"
+        accessed: 2026-12-03
+        notes: Same range in the 2014–2016 manuals.
+  - key: spark-plug.gap
+    value: 1.1 mm (0.043 in)
+    engine: 3.0l-v6
+    status: verified
+    sources:
+      - title: 2012 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2012/2k12equinoxOM-7862310624010030137.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Specifications, p. 12-3"
+        accessed: 2026-12-03
+        notes: Same in the 2010 and 2011 manuals.
+  - key: spark-plug.gap
+    value: 1.1 mm (0.043 in)
+    engine: 3.6l-v6
+    years: { from: 2013, to: 2013 }
+    status: verified
+    sources:
+      - title: 2013 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2013/2k13equinox7446054072857904363.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Specifications, p. 12-3"
+        accessed: 2026-12-03
+  - key: spark-plug.gap
+    value: 0.95–1.10 mm (0.037–0.043 in)
+    engine: 3.6l-v6
+    years: { from: 2014, to: 2017 }
+    status: verified
+    sources:
+      - title: 2017 Chevrolet Equinox Owner Manual
+        url: https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2017/2k17equinox2ndPrint.pdf
+        publisher: General Motors
+        type: owners-manual
+        locator: "Engine Specifications, p. 289"
+        accessed: 2026-12-03
+        notes: Same range in the 2014–2016 manuals.
+known_issues:
+  - title: Excessive oil consumption from piston ring wear (2.4L)
+    engines: [2.4l-i4]
+    years: { from: 2010, to: 2013 }
+    summary: >-
+      Some 2.4L engines burn more than a quart of oil per 2,000 miles because the piston rings
+      wear. Signs are a low oil warning, an "Oil Pressure Low – Stop Engine" message or, on later
+      bulletins, a rattle or knock. GM's fix is an oil consumption test and new pistons and rings.
+      GM issued special coverage by model year: 10 years or 120,000 miles for 2010, and 7 years
+      6 months or 120,000 miles for 2011, 2012 and 2013 (U.S.), counted from the in-service date,
+      so it has lapsed for most vehicles. Check the oil level often and never let it run low.
+    status: verified
+    sources:
+      - title: "GM Special Coverage 14159D: Excessive Engine Oil Consumption (2010 Equinox/Terrain, 2.4L LAF)"
+        url: https://static.nhtsa.gov/odi/tsbs/2017/MC-10118904-9999.pdf
+        publisher: General Motors (via NHTSA)
+        type: tsb
+        locator: "Condition and Special Coverage Adjustment, p. 1"
+        accessed: 2026-12-03
+      - title: "GM Special Coverage 15285: Excessive Engine Oil Consumption (2011 Equinox/Terrain, 2.4L LAF)"
+        url: https://static.nhtsa.gov/odi/tsbs/2015/SB-10058791-5041.pdf
+        publisher: General Motors (via NHTSA)
+        type: tsb
+        locator: "Condition and Special Coverage Adjustment, p. 1"
+        accessed: 2026-12-03
+      - title: "GM Special Coverage 16118: Excessive Engine Oil Consumption (2012 Equinox/Terrain, 2.4L LEA)"
+        url: https://static.nhtsa.gov/odi/tsbs/2017/MC-10118906-9999.pdf
+        publisher: General Motors (via NHTSA)
+        type: tsb
+        locator: "Condition, Special Coverage Adjustment and Correction, p. 1"
+        accessed: 2026-12-03
+      - title: "GM Special Coverage N192291100: Excessive Engine Oil Consumption – US Only (2013 Equinox/Terrain, 2.4L LEA)"
+        url: https://static.nhtsa.gov/odi/tsbs/2020/MC-10171430-9999.pdf
+        publisher: General Motors (via NHTSA)
+        type: tsb
+        locator: "Condition, Special Coverage Adjustment and Correction, p. 1"
+        accessed: 2026-12-03
+      - title: "GM Bulletin 13-06-01-003I: Excessive Oil Consumption – Perform Oil Consumption Test and/or Install Piston and Piston Ring Kit"
+        url: https://static.nhtsa.gov/odi/tsbs/2019/MC-10163271-9999.pdf
+        publisher: General Motors (via NHTSA)
+        type: tsb
+        locator: "Models, Condition and Correction, pp. 1–2"
+        accessed: 2026-12-03
+        notes: 2010–2013 Equinox with the 2.4L (RPOs LAF, LEA).
+  - title: Plugged PCV orifice in the intake manifold (2.4L)
+    engines: [2.4l-i4]
+    years: { from: 2010, to: 2014 }
+    summary: >-
+      On 2.4L engines that already use a lot of oil, the PCV orifice in the intake manifold can
+      freeze or plug in cold weather. Crankcase pressure then rises and can push oil past the
+      rear crankshaft seal; ignored, the leak can lead to engine noise, the oil pressure light
+      and engine damage. GM's special coverage (10 years or 120,000 miles from the in-service
+      date) had dealers check crankcase pressure and clear the orifice.
+    status: verified
+    sources:
+      - title: "GM Special Coverage 14882: Plugged PCV Orifice in Intake Manifold"
+        url: https://static.nhtsa.gov/odi/tsbs/2015/SB-10090101-2280.pdf
+        publisher: General Motors (via NHTSA)
+        type: tsb
+        locator: "Models, Condition and Special Coverage Adjustment, p. 1"
+        accessed: 2026-12-03
+  - title: Engine balance chain wear (2.4L LAF)
+    engines: [2.4l-i4]
+    years: { from: 2010, to: 2011 }
+    summary: >-
+      On some 2010–2011 2.4L (LAF) engines the chrome layer on the balance chain pins wears and
+      the chain stretches. It starts as engine noise and, if ignored, the chain can break and
+      damage the engine. GM's special coverage (10 years or 120,000 miles from the in-service
+      date) replaced the balance chain.
+    status: verified
+    sources:
+      - title: "GM Special Coverage 12313D: Engine Balance Chain and Fuel Pump"
+        url: https://static.nhtsa.gov/odi/tsbs/2017/MC-10158886-9999.pdf
+        publisher: General Motors (via NHTSA)
+        type: tsb
+        locator: "Condition and Special Coverage Adjustment, p. 1"
+        accessed: 2026-12-03
+  - title: Windshield wiper module ball joints corrode (recalls)
+    years: { from: 2013, to: 2015 }
+    summary: >-
+      The ball joints in the front wiper module can corrode and wear until one or both wipers stop
+      working. Recall 16V582000 (GM 25302) covers certain 2013 vehicles and 22V165000 (GM
+      N212352530) certain 2014–2015 vehicles: dealers inspect and repair or replace the wiper
+      module free of charge. Check open recalls by VIN.
+    status: verified
+    sources:
+      - title: NHTSA recall 16V582000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=chevrolet&model=equinox&modelYear=2013
+        publisher: NHTSA
+        type: recall
+        locator: campaign 16V582000
+        accessed: 2026-12-03
+      - title: NHTSA recall 22V165000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=chevrolet&model=equinox&modelYear=2014
+        publisher: NHTSA
+        type: recall
+        locator: campaign 22V165000
+        accessed: 2026-12-03
+
+# Owner write-ups and videos elsewhere, shown on the matching procedure for this vehicle.
+# Linked, not copied: text and photos stay with their authors. See CONTRIBUTING.md.
+references:
+  - title: Chevrolet Equinox Front Brake Pads Replacement Guide - 2010 To 2013 Model Years
+    url: https://www.paulstravelpictures.com/GM-Chevrolet-Equinox-Front-Brake-Pads-Replacement-Guide/index.html
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
+    notes: "Numbered photos: 14 mm caliper bolts, 18 mm slider pin hold, piston, abutment clips."
+  - title: How to Replace Front Brake Pads Rotors 2010-17 Chevy Equinox
+    url: https://www.1aauto.com/how-to-replace-front-brake-pads-rotors-2010-17-chevy-equinox/video/48336
+    publisher: 1A Auto
+    type: video
+    procedure: front-brake-pad-replacement
+    accessed: 2026-12-03
+  - title: Chevrolet Equinox LFW 3.0L V6 Engine Oil Change Guide - 2011 & 2012 Model Years
+    url: https://www.paulstravelpictures.com/GM-Chevrolet-Equinox-LFW-V6-Engine-Oil-Change-Guide/index.html
+    publisher: Paul's Travel Pictures
+    type: article
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+    notes: "On the 3.0L V6: 15 mm drain bolt, spin-on filter."

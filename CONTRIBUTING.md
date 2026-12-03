@@ -95,7 +95,8 @@ passed on by the MCP server:
 Only mark something `verified` when you have the primary source in front of you. A value that
 agrees across three forum threads is still `unverified`, but it is a well-supported one. The
 build enforces this: a `verified` spec needs a source of type `owners-manual`, `service-manual` or
-`tsb` with a `locator` (the page or section).
+`tsb` with a `locator` (the page or section). A vehicle's known issue can also be `verified` by a
+`recall`: the maker's own defect report filed with NHTSA, which names the problem and the fix.
 
 Owner's manuals are the easiest primary source. Most makers publish them free:
 
@@ -125,6 +126,7 @@ long as we **cite and link** what other people made and **copy only** what is op
 | A Wikipedia article | Adapt its text with attribution (it is CC BY-SA, like ours) | a `sources` entry with `type: wiki` |
 | A photo in a forum post, on a blog, in a video or on a manufacturer site | Link it only, unless the author agrees to license it under CC BY-SA 4.0 (put their written OK in the pull request) | a `references` entry |
 | Anything from Haynes, Chilton, AllData, Mitchell, Identifix or a factory service manual | Cite an individual value. Don't copy text, tables, illustrations or photos, and don't trace diagrams. | a `sources` entry with `type: service-manual` |
+| A site that republishes factory service manuals or repair databases without the maker's permission | Nothing: don't cite or link it, even for an unverified value. Find the value somewhere else, or leave the gap | — |
 
 Example vehicle reference:
 
