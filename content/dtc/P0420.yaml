@@ -1,0 +1,29 @@
+code: P0420
+title: Catalyst system efficiency below threshold (bank 1)
+system: powertrain
+category: Emissions
+generic: true
+severity: low
+summary: The downstream oxygen sensor shows the bank 1 catalytic converter is no longer storing and
+  releasing oxygen as a healthy converter should.
+symptoms:
+  - Usually none
+  - Failed emissions inspection
+  - Rotten-egg smell (sometimes)
+common_causes:
+  - Worn-out catalytic converter
+  - Exhaust leak near the O2 sensors
+  - Faulty upstream or downstream O2 sensor
+  - Engine misfire or oil burning that damaged the converter
+diagnosis:
+  - Fix any misfire, rich or lean codes first — they cause and can mimic converter failure.
+  - "Graph upstream vs. downstream O2: upstream should switch rapidly, downstream should stay fairly
+    steady. A downstream signal that mirrors upstream means the converter isn't working."
+  - Check for exhaust leaks before replacing the converter.
+related_codes:
+  - P0430
+  - P0133
+  - P0300
+related_procedures: []
+vehicle_notes: []
+status: draft

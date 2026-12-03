@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import { CONTENT_LICENSE, GITHUB_REPO, SITE_NAME } from "../lib/config";
+import { url } from "../lib/data";
+---
+<Base title="About, sources & disclaimer">
+  <div class="wrap prose">
+    <header class="page-head">
+      <h1>About {SITE_NAME}</h1>
+      <p class="lede">An open, community-written alternative to the shop manual on the garage shelf.</p>
+    </header>
+
+    <h2>Where the data comes from</h2>
+    <ul>
+      <li><strong>Community contributions.</strong> Procedures, photos, specs, diagrams and trouble-code write-ups, reviewed in public on GitHub.</li>
+      <li><strong>NHTSA vPIC</strong> (US Department of Transportation). VIN decoding and make/model lists. Public domain.</li>
+      <li><strong>NHTSA recalls and complaints APIs.</strong> Shown live on vehicle pages. Public domain.</li>
+      <li><strong>EPA fueleconomy.gov.</strong> Engine and transmission listings used to scaffold new vehicle pages. Public domain.</li>
+    </ul>
+    <p>
+      We do not copy proprietary repair databases or published manuals (AllData, Mitchell, Haynes,
+      Chilton, factory service manuals). Facts such as torque values and capacities can be recorded with
+      a citation. Text, photos and drawings are original to this project.
+    </p>
+
+    <h2>How much to trust a page</h2>
+    <p>Every procedure, spec and diagram carries a badge:</p>
+    <ul>
+      <li><span class="badge s-draft">Draft</span> written, not yet reviewed.</li>
+      <li><span class="badge s-unverified">Unverified</span> a value without a cited source.</li>
+      <li><span class="badge s-reviewed">Community reviewed</span> checked by at least one other contributor.</li>
+      <li><span class="badge s-verified">Verified</span> backed by a cited source such as the owner's manual or factory service information.</li>
+    </ul>
+
+    <h2>Disclaimer</h2>
+    <div class="callout warning">
+      <span class="label">Read this</span>
+      <p>
+        Vehicle repair is dangerous. This manual is written by volunteers and may contain errors or
+        omissions. It is provided as-is, without warranty of any kind. Always follow the vehicle
+        manufacturer's procedures and specifications, use proper safety equipment, and consult a
+        qualified technician for safety-critical systems such as brakes, steering, airbags, fuel and
+        high-voltage hybrid/EV components. You are responsible for your own safety and your own work.
+      </p>
+    </div>
+
+    <h2>Licensing</h2>
+    <p>
+      Content (text, photos, diagrams, data) is available under <a href={CONTENT_LICENSE.url}>{CONTENT_LICENSE.name}</a>.
+      You may share and adapt it, with attribution, under the same license. Source code is MIT licensed.
+    </p>
+
+    <h2>For developers &amp; AI assistants</h2>
+    <p>
+      The whole manual is published as a static JSON API at <a href={url("api/v1/manifest.json")}><code>api/v1/</code></a>.
+      An MCP server in the repository lets Claude and other AI assistants search procedures, specs and
+      codes, decode VINs and pull recalls. See the <a href={`https://github.com/${GITHUB_REPO}/tree/main/mcp`}>mcp/ README</a>.
+    </p>
+  </div>
+</Base>

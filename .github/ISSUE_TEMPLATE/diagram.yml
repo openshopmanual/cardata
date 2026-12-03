@@ -1,0 +1,46 @@
+name: Contribute a diagram
+description: A pinout, cutaway, torque sequence, routing or wiring diagram.
+title: "[Diagram] "
+labels: [content, diagram]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Diagrams must be drawn by you. Tracing or redrawing a factory or commercial diagram is still copying — draw from the real part or from your own photos.
+        SVG is ideal (any vector editor works: Inkscape, Figma, Excalidraw); a clean PNG or a photo of a neat sketch is a fine start.
+  - type: input
+    id: subject
+    attributes:
+      label: What does it show?
+      placeholder: Serpentine belt routing — Toyota 2AR-FE
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Chapter
+      description: e.g. engine, brakes, chassis-electrical
+  - type: input
+    id: vehicle
+    attributes:
+      label: Vehicle(s)
+      description: Leave empty if it is general.
+  - type: textarea
+    id: file
+    attributes:
+      label: Diagram file
+      description: Drag and drop the SVG or image here (zip an SVG if GitHub refuses it).
+    validations:
+      required: true
+  - type: textarea
+    id: legend
+    attributes:
+      label: Key
+      description: What each numbered callout or colour means.
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License
+      options:
+        - label: I drew this myself (not traced from a factory or commercial manual) and agree to license it under CC BY-SA 4.0.
+          required: true

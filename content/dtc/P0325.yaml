@@ -1,0 +1,21 @@
+code: P0325
+title: Knock sensor 1 circuit (bank 1 or single sensor)
+system: powertrain
+category: Sensors
+generic: true
+severity: low
+summary: The knock sensor circuit signal is missing or out of range.
+symptoms:
+  - Reduced power (timing retarded as a precaution)
+  - Poor fuel economy
+common_causes:
+  - Damaged knock sensor wiring or connector
+  - Failed knock sensor
+  - Incorrect sensor mounting torque
+diagnosis:
+  - Inspect the harness — knock sensor wiring is often routed under the intake manifold where it can
+    be damaged by heat or rodents.
+related_codes: []
+related_procedures: []
+vehicle_notes: []
+status: draft

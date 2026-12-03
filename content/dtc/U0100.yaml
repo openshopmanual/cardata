@@ -1,0 +1,25 @@
+code: U0100
+title: Lost communication with ECM/PCM "A"
+system: network
+category: Network
+generic: true
+severity: high
+summary: Another module on the vehicle network stopped receiving messages from the engine computer.
+symptoms:
+  - Engine may not start
+  - Multiple warning lights
+  - Gauges drop out
+common_causes:
+  - Low battery voltage
+  - Blown ECM power fuse
+  - Damaged CAN bus wiring or connector
+  - Poor ECM ground
+  - Failed ECM (less common)
+diagnosis:
+  - Check battery voltage and the ECM fuses and grounds first.
+  - Measure CAN bus resistance at the DLC (pins 6 and 14, key off) — about 60 Ω is normal.
+related_codes: []
+related_procedures:
+  - battery-and-charging-system-test
+vehicle_notes: []
+status: draft

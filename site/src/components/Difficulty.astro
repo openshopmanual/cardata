@@ -1,0 +1,10 @@
+---
+import { DIFFICULTY_LABEL } from "../lib/data";
+interface Props { level: number; showLabel?: boolean }
+const { level, showLabel = true } = Astro.props;
+---
+<span class="difficulty" title={`Difficulty ${level} of 5: ${DIFFICULTY_LABEL[level]}`}>
+  <span class="meter" aria-hidden="true">{[1, 2, 3, 4, 5].map((i) => <i class={i <= level ? "on" : ""} />)}</span>
+  {showLabel && <span> {DIFFICULTY_LABEL[level]}</span>}
+  <span class="visually-hidden">Difficulty {level} of 5</span>
+</span>

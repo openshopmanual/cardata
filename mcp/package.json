@@ -1,0 +1,33 @@
+{
+  "name": "cardata-mcp-server",
+  "version": "0.1.0",
+  "description": "MCP server for the CarData open repair manual: search procedures, specs, trouble codes and diagrams; decode VINs; pull NHTSA recalls and complaints.",
+  "type": "module",
+  "bin": {
+    "cardata-mcp-server": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "engines": {
+    "node": ">=20.3"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "minisearch": "^7.2.0",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,35 @@
+name: Add a vehicle
+description: Start a manual for a vehicle that isn't covered yet.
+title: "[Vehicle] "
+labels: [content, vehicle]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Maintainers can scaffold the engines and transmissions from EPA and NHTSA data (`npm run scaffold-vehicle`). What we need from owners is the rest: specs with sources, known issues and procedures.
+  - type: input
+    id: vehicle
+    attributes:
+      label: Vehicle
+      description: Year(s), make, model, trim and engine
+      placeholder: 2019 Mazda CX-5 Touring 2.5L
+    validations:
+      required: true
+  - type: textarea
+    id: vin_info
+    attributes:
+      label: Decoded VIN details
+      description: Filled in automatically if you came from the VIN page. Please don't paste the full VIN.
+  - type: textarea
+    id: needs
+    attributes:
+      label: What do you need from the manual?
+      description: e.g. oil capacity, brake job, a code you're chasing
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I can supply specs from my owner's manual
+        - label: I can take photos while I work on it
+        - label: I can write up a procedure I've done on it

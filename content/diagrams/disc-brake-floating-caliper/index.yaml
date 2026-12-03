@@ -1,0 +1,26 @@
+title: Floating disc brake caliper — how it works
+type: cutaway
+system: brakes
+applies_to: { generic: true }
+image: ./diagram.svg
+description: >-
+  Section through a single-piston floating (sliding) caliper, the most common front brake
+  design. Hydraulic pressure pushes the piston and inner pad against the rotor. The caliper
+  body then slides inboard on its guide pins and pulls the outer pad against the other face.
+  That is why seized guide pins cause uneven pad wear.
+legend:
+  - { label: "1", description: "Brake rotor (disc), shown vented" }
+  - { label: "2", description: "Inner brake pad (backing plate and friction material)" }
+  - { label: "3", description: "Outer brake pad" }
+  - { label: "4", description: "Caliper piston" }
+  - { label: "5", description: "Square-cut piston seal and dust boot. The seal also retracts the piston slightly when you release the pedal." }
+  - { label: "6", description: "Caliper body (housing)" }
+  - { label: "7", description: "Guide (slide) pin and rubber boot. Lubricate with silicone brake grease only." }
+  - { label: "8", description: "Caliper bracket (anchor), bolted to the steering knuckle" }
+  - { label: "9", description: "Bleeder screw. It is always at the top of the caliper so air can escape." }
+  - { label: "10", description: "Brake hose inlet (banjo or threaded fitting)" }
+  - { label: "11", description: "Guide pin bolt" }
+status: draft
+credit: CarData contributors
+license: CC-BY-SA-4.0
+tags: [brakes, caliper, guide pins, pads, rotor]

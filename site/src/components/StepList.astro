@@ -1,0 +1,66 @@
+---
+import { getData, issueUrl, licenseInfo, specValues, vehicleLabel, type Procedure, type Vehicle } from "../lib/data";
+import { md } from "../lib/md";
+import Callout from "./Callout.astro";
+import { Image } from "astro:assets";
+interface Props { procedure: Procedure; vehicles: Vehicle[] }
+const { procedure: p, vehicles } = Astro.props;
+const d = await getData();
+const camera = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="4"/></svg>`;
+---
+<ol class="steps">
+  {p.data.steps.map((s, i) => {
+    const n = i + 1;
+    const key = s.torque ? d.specKey.get(s.torque) : undefined;
+    return (
+      <li class="step" id={`step-${n}`}>
+        <div class="step-num" aria-hidden="true">{n}</div>
+        <div class="step-body">
+          {s.title && <h3><span class="visually-hidden">Step {n}: </span>{s.title}</h3>}
+          <Fragment set:html={md(s.text)} />
+          {key && (
+            <div class="step-torque">
+              <span class="k">{key.data.label}</span>
+              {vehicles.map((v) => {
+                const vals = specValues(v, key.id);
+                return (
+                  <span data-vehicle={v.id} class="mono">
+                    {vals.length ? vals.map((x) => x.value + (x.qualifier ? ` (${x.qualifier})` : "")).join("; ") : "not documented"}
+                    {vehicles.length > 1 && <span class="muted"> — {vehicleLabel(v)}</span>}
+                  </span>
+                );
+              })}
+            </div>
+          )}
+          {s.callout && <Callout type={s.callout.type} text={s.callout.text} />}
+        </div>
+        <div class="step-media">
+          {s.image ? (
+            <figure class="step-figure">
+              <Image src={s.image} alt={s.image_alt ?? s.title ?? `Step ${n}`} widths={[320, 640]} sizes="(max-width: 760px) 90vw, 300px" />
+              <figcaption>
+                Fig. {n}
+                {(s.image_credit || s.image_source || s.image_license) && (() => {
+                  const lic = licenseInfo(s.image_license);
+                  return (
+                    <span class="credit">
+                      {s.image_source ? <a href={s.image_source} rel="noopener nofollow" target="_blank">{s.image_credit ?? "Source"}</a> : s.image_credit}
+                      {" · "}
+                      {lic.url ? <a href={lic.url} rel="license noopener" target="_blank">{lic.name}</a> : lic.name}
+                    </span>
+                  );
+                })()}
+              </figcaption>
+            </figure>
+          ) : (
+            <a class="photo-wanted no-print" rel="nofollow"
+               href={issueUrl("photo", { title: `[Photo] ${p.data.title} — step ${n}`, procedure: p.id, step: String(n) })}>
+              <Fragment set:html={camera} />
+              <span><strong>Photo wanted</strong><br />Add a picture of this step</span>
+            </a>
+          )}
+        </div>
+      </li>
+    );
+  })}
+</ol>

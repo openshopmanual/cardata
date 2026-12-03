@@ -1,0 +1,27 @@
+code: P0128
+title: Coolant thermostat — coolant temperature below thermostat regulating temperature
+system: powertrain
+category: Cooling system
+generic: true
+severity: low
+summary: The engine is taking too long to reach normal operating temperature.
+symptoms:
+  - Temperature gauge reads low
+  - Weak cabin heat
+  - Poor fuel economy
+common_causes:
+  - Thermostat stuck open
+  - Low coolant level
+  - Faulty ECT sensor reading low
+  - Cooling fan running constantly
+diagnosis:
+  - Watch coolant temperature in live data from a cold start — it should rise steadily to the
+    thermostat's rating.
+  - "Feel the upper radiator hose: if it warms up along with the engine, the thermostat is open too
+    early."
+related_codes:
+  - P0117
+  - P0118
+related_procedures: []
+vehicle_notes: []
+status: draft

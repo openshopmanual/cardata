@@ -1,0 +1,21 @@
+code: P0700
+title: Transmission control system (MIL request)
+system: powertrain
+category: Transmission & speed
+generic: true
+severity: moderate
+summary: The transmission control module has stored a fault of its own and asked the engine computer
+  to turn on the check engine light.
+symptoms:
+  - Harsh or erratic shifts
+  - Stuck in one gear (limp mode)
+common_causes:
+  - Any transmission fault — this code is a pointer, not a diagnosis
+diagnosis:
+  - Read codes from the transmission module directly; a basic code reader may only show P0700.
+related_codes:
+  - P0715
+  - P0741
+related_procedures: []
+vehicle_notes: []
+status: draft

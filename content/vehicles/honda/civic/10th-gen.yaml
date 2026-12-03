@@ -1,0 +1,83 @@
+# Seed data. Every value below is marked `unverified` until someone attaches a
+# source (owner's manual page, service information, TSB) and flips its status.
+make: Honda
+model: Civic
+generation: 10th-gen
+generation_name: 10th generation (FC/FK)
+years: { from: 2016, to: 2021 }
+body_styles: [Sedan, Coupe, Hatchback]
+nhtsa: { make: HONDA, model: Civic }
+engines:
+  - id: 2.0l-i4
+    name: 2.0L I4
+    code: K20C2
+    displacement_l: 2.0
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+  - id: 1.5l-turbo
+    name: 1.5L I4 Turbo
+    code: L15B7
+    displacement_l: 1.5
+    cylinders: 4
+    aspiration: turbocharged
+    fuel: gasoline
+transmissions:
+  - id: cvt
+    name: CVT
+    type: cvt
+  - id: 6mt
+    name: 6-speed manual
+    type: manual
+specs:
+  - key: oil.viscosity
+    value: SAE 0W-20
+    status: unverified
+  - key: oil.capacity
+    value: 3.7 US qt (3.5 L)
+    engine: 1.5l-turbo
+    status: unverified
+  - key: coolant.type
+    value: Honda Long Life Antifreeze/Coolant Type 2 (blue)
+    status: unverified
+  - key: atf.type
+    value: Honda HCF-2 (CVT)
+    status: unverified
+  - key: mtf.type
+    value: Honda Manual Transmission Fluid (MTF)
+    status: unverified
+  - key: brake-fluid.type
+    value: DOT 3
+    status: unverified
+  - key: fuel.octane
+    value: 87 AKI (regular unleaded); Si models recommend premium
+    status: unverified
+  - key: torque.lug-nut
+    value: 80 ft-lb (108 N·m)
+    status: unverified
+  - key: torque.oil-drain-plug
+    value: 29 ft-lb (39 N·m) with a new crush washer
+    status: unverified
+  - key: wheel.bolt-pattern
+    value: 5 × 114.3 mm
+    status: unverified
+  - key: wheel.lug-thread
+    value: M12 × 1.5
+    status: unverified
+known_issues:
+  - title: Fuel dilution of engine oil (1.5L turbo, cold climates)
+    engines: [1.5l-turbo]
+    years: { from: 2016, to: 2018 }
+    summary: >-
+      Owners in cold climates reported a rising oil level and a fuel smell in the
+      oil, typically after many short trips in freezing weather. Honda released
+      software updates and, in some regions, extended warranty coverage. Check the
+      oil level regularly and ask a dealer whether updates apply to your VIN.
+    status: unverified
+  - title: A/C condenser failures
+    years: { from: 2016, to: 2018 }
+    summary: >-
+      Widely reported loss of A/C cooling traced to a leaking condenser. Ask a
+      Honda dealer whether a warranty extension covers your VIN before paying for
+      the repair.
+    status: unverified

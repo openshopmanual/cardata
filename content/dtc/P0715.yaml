@@ -1,0 +1,23 @@
+code: P0715
+title: Input/turbine speed sensor "A" circuit
+system: powertrain
+category: Transmission & speed
+generic: true
+severity: moderate
+summary: The transmission input speed sensor signal is missing or implausible.
+symptoms:
+  - Harsh shifts
+  - Limp mode
+  - Speedometer problems on some vehicles
+common_causes:
+  - Failed input speed sensor
+  - Wiring or connector fault
+  - Low transmission fluid
+diagnosis:
+  - Check fluid level and condition.
+  - Inspect the connector, then test the sensor.
+related_codes:
+  - P0700
+related_procedures: []
+vehicle_notes: []
+status: draft

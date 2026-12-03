@@ -1,0 +1,34 @@
+code: P0011
+title: '"A" camshaft position — timing over-advanced or system performance (bank 1)'
+system: powertrain
+category: Variable valve timing
+generic: true
+severity: moderate
+summary: The intake camshaft on bank 1 is more advanced than the engine computer commanded, or is
+  not following its commands.
+symptoms:
+  - Rough idle
+  - Poor fuel economy
+  - Rattle on cold start (worn phaser)
+  - Hard starting
+common_causes:
+  - Low oil level or the wrong oil viscosity
+  - Sludged oil or a clogged oil control valve screen
+  - Failed variable valve timing (VVT) oil control solenoid
+  - Worn cam phaser
+  - Stretched timing chain
+diagnosis:
+  - Check the oil level and condition first — VVT systems run on engine oil pressure.
+  - Command the VVT solenoid with a scan tool and watch the actual cam angle respond.
+  - Inspect the solenoid's oil screen; compare cam/crank correlation data for chain stretch.
+related_codes:
+  - P0010
+  - P0016
+related_procedures: []
+vehicle_notes:
+  - vehicle: ford/f-150/13th-gen
+    engines:
+      - 3.5l-ecoboost
+    note: Associated with the widely reported cam phaser issue on 2017+ 3.5L EcoBoost engines — check
+      for service bulletins.
+status: draft

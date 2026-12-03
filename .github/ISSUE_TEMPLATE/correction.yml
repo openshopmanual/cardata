@@ -1,0 +1,40 @@
+name: Report a mistake
+description: Something on a page is wrong, unclear, unsafe or out of date.
+title: "[Correction] "
+labels: [correction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking our work. If you know your way around GitHub, you can also fix it directly with **Edit the source on GitHub** at the bottom of the page.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Path or link of the page, e.g. procedures/front-brake-pad-replacement or honda/civic/10th-gen
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong?
+      description: Quote the text or value and say what is wrong with it. Mention the step number for procedures.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What should it say?
+  - type: textarea
+    id: source
+    attributes:
+      label: How do you know?
+      description: Owner's manual page, service information, TSB, a label on the part, or hands-on experience (say which vehicle).
+  - type: dropdown
+    id: safety
+    attributes:
+      label: Could following the current text hurt someone or damage the vehicle?
+      options:
+        - "No"
+        - "Yes — please prioritise"
+        - Not sure

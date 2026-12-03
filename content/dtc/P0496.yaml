@@ -1,0 +1,21 @@
+code: P0496
+title: EVAP system high purge flow
+system: powertrain
+category: EVAP
+generic: true
+severity: low
+summary: More EVAP purge flow than expected — usually a purge valve stuck open.
+symptoms:
+  - Hard starting right after refuelling
+  - Rough idle
+common_causes:
+  - Purge valve stuck open
+  - Wiring fault keeping the purge valve energised
+diagnosis:
+  - With the engine idling and purge commanded off, there should be no vacuum on the canister side
+    of the purge valve.
+related_codes:
+  - P0441
+related_procedures: []
+vehicle_notes: []
+status: draft

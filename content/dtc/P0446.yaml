@@ -1,0 +1,21 @@
+code: P0446
+title: EVAP system vent control circuit
+system: powertrain
+category: EVAP
+generic: true
+severity: low
+summary: A fault in the EVAP canister vent valve or its circuit.
+symptoms:
+  - Difficulty refuelling (pump keeps clicking off)
+  - Check engine light
+common_causes:
+  - Vent valve stuck or failed
+  - Spider webs or debris blocking the vent filter
+  - Wiring fault
+diagnosis:
+  - Command the vent valve with a scan tool and listen for it clicking.
+  - Inspect the vent filter near the canister.
+related_codes: []
+related_procedures: []
+vehicle_notes: []
+status: draft

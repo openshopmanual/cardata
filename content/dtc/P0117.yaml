@@ -1,0 +1,25 @@
+code: P0117
+title: Engine coolant temperature (ECT) sensor circuit low
+system: powertrain
+category: Sensors
+generic: true
+severity: moderate
+summary: The coolant temperature sensor signal voltage is low, which reads as an implausibly hot
+  temperature.
+symptoms:
+  - Cooling fans run constantly
+  - Hard cold starting
+  - Poor fuel economy
+common_causes:
+  - Shorted ECT sensor
+  - Signal wire shorted to ground
+  - Damaged connector
+diagnosis:
+  - On a cold engine, ECT and IAT should read within a few degrees of each other.
+  - Unplug the sensor — the reading should drop to its coldest value.
+related_codes:
+  - P0118
+  - P0128
+related_procedures: []
+vehicle_notes: []
+status: draft

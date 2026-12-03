@@ -1,0 +1,31 @@
+code: P0301
+title: Cylinder 1 misfire detected
+system: powertrain
+category: Ignition & misfire
+generic: true
+severity: high
+summary: The engine computer detected that cylinder 1 is misfiring — its combustion is not adding
+  the expected crankshaft speed.
+symptoms:
+  - Rough idle or shaking
+  - Hesitation or loss of power
+  - Check engine light, possibly flashing
+common_causes:
+  - Worn or fouled spark plug in cylinder 1
+  - Failed ignition coil on cylinder 1
+  - Clogged or leaking fuel injector for cylinder 1
+  - Vacuum leak near that cylinder's intake runner
+  - Low compression (burnt valve, worn rings, head gasket)
+diagnosis:
+  - Swap the cylinder 1 ignition coil with a neighbouring cylinder, clear codes and see whether the
+    misfire follows the coil.
+  - Pull and inspect the spark plug — look for oil fouling, carbon, a cracked insulator or a worn
+    electrode.
+  - If coil and plug are good, check the injector (noid light, resistance, or swap) and run a
+    compression test.
+related_codes:
+  - P0300
+related_procedures:
+  - reading-obd2-trouble-codes
+vehicle_notes: []
+status: draft

@@ -1,0 +1,31 @@
+code: P0299
+title: Turbocharger/supercharger "A" underboost condition
+system: powertrain
+category: Forced induction
+generic: true
+severity: moderate
+summary: Boost pressure is lower than commanded.
+symptoms:
+  - Lack of power
+  - Reduced-power mode
+  - Whistling or hissing under acceleration
+common_causes:
+  - Boost leak — split intercooler hose, loose coupler or cracked charge pipe
+  - Wastegate stuck open or rattling
+  - Faulty boost control solenoid
+  - Worn turbocharger
+  - Restricted air filter or exhaust
+diagnosis:
+  - Pressure- or smoke-test the charge air system.
+  - Watch desired vs. actual boost under a full-throttle pull.
+related_codes:
+  - P0234
+related_procedures: []
+vehicle_notes:
+  - vehicle: ford/f-150/13th-gen
+    engines:
+      - 2.7l-ecoboost
+      - 3.5l-ecoboost
+    note: On EcoBoost trucks, inspect the intercooler couplers and charge pipes for leaks and check the
+      wastegate actuators. Look for applicable Ford service bulletins.
+status: draft

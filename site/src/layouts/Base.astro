@@ -1,0 +1,107 @@
+---
+import "@fontsource/barlow-condensed/600.css";
+import "@fontsource/barlow-condensed/700.css";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/600.css";
+import "../styles/global.css";
+import Wrench from "../components/Wrench.astro";
+import { CONTENT_LICENSE, GITHUB_REPO, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "../lib/config";
+import { url } from "../lib/data";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Top-level section for nav highlighting, e.g. "vehicles". */
+  section?: string;
+}
+const { title, description = SITE_DESCRIPTION, section } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} — ${SITE_TAGLINE}`;
+const nav: [string, string][] = [
+  ["vehicles", "Vehicles"],
+  ["procedures", "Procedures"],
+  ["codes", "Trouble codes"],
+  ["diagrams", "Diagrams"],
+  ["vin", "VIN lookup"],
+  ["contribute", "Contribute"],
+];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
+    <meta name="theme-color" content="#161616" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap">
+        <a class="brand" href={url()}>
+          <Wrench />
+          <span>{SITE_NAME}<small>{SITE_TAGLINE}</small></span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          {nav.map(([id, label]) => (
+            <a href={url(`${id}/`)} aria-current={section === id ? "page" : undefined}>{label}</a>
+          ))}
+        </nav>
+        <form class="header-search" action={url("search/")} method="get" role="search">
+          <label class="visually-hidden" for="q-head">Search the manual</label>
+          <input id="q-head" name="q" type="search" placeholder="Search: brake pads, P0420…" />
+          <button type="submit">Search</button>
+        </form>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap cols">
+        <div>
+          <h4>{SITE_NAME}</h4>
+          <p>
+            A free repair manual that anyone can edit. Written by owners and mechanics,
+            reviewed in the open, and kept in a public Git repository.
+          </p>
+        </div>
+        <div>
+          <h4>Manual</h4>
+          <ul>
+            <li><a href={url("vehicles/")}>Vehicles</a></li>
+            <li><a href={url("procedures/")}>Procedures by chapter</a></li>
+            <li><a href={url("codes/")}>OBD-II trouble codes</a></li>
+            <li><a href={url("diagrams/")}>Diagrams</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href={url("contribute/")}>Contribute</a></li>
+            <li><a href={url("about/")}>About, sources &amp; disclaimer</a></li>
+            <li><a href={`https://github.com/${GITHUB_REPO}`}>Source on GitHub</a></li>
+            <li><a href={url("api/v1/manifest.json")}>JSON API</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>License</h4>
+          <p class="small">
+            Content: <a href={CONTENT_LICENSE.url}>{CONTENT_LICENSE.name}</a>. Code: MIT.
+            Recall and complaint data from NHTSA. Work safely, and check critical specs against your
+            owner's manual. See the <a href={url("about/")}>disclaimer</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

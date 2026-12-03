@@ -1,0 +1,23 @@
+code: P0401
+title: Exhaust gas recirculation (EGR) "A" flow insufficient detected
+system: powertrain
+category: Emissions
+generic: true
+severity: low
+summary: The EGR system is not delivering as much exhaust gas to the intake as commanded.
+symptoms:
+  - Usually none
+  - Spark knock (pinging) under load
+  - Failed emissions test
+common_causes:
+  - Carbon-clogged EGR passages or ports
+  - Stuck EGR valve
+  - Failed EGR position sensor or DPFE sensor
+  - Leaking vacuum supply (vacuum-operated valves)
+diagnosis:
+  - Command the EGR valve open at idle — the engine should stumble noticeably if gas flows.
+  - Remove the valve and inspect the passages for carbon.
+related_codes: []
+related_procedures: []
+vehicle_notes: []
+status: draft

@@ -1,0 +1,28 @@
+code: P0087
+title: Fuel rail/system pressure — too low
+system: powertrain
+category: Fuel system
+generic: true
+severity: high
+summary: Measured fuel rail pressure is below what the engine computer commanded.
+symptoms:
+  - Lack of power under load
+  - Hesitation
+  - Long cranking
+  - Stalling
+common_causes:
+  - Weak low-pressure (in-tank) fuel pump
+  - Clogged fuel filter
+  - Failing high-pressure fuel pump (direct injection)
+  - Faulty fuel rail pressure sensor
+  - Restricted fuel line or failed pressure regulator
+diagnosis:
+  - Compare commanded vs. actual rail pressure in live data, at idle and under load.
+  - On direct injection engines, check the low-pressure supply first — the high-pressure pump
+    depends on it.
+related_codes:
+  - P0171
+  - P0174
+related_procedures: []
+vehicle_notes: []
+status: draft

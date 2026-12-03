@@ -1,0 +1,23 @@
+code: P0500
+title: Vehicle speed sensor "A"
+system: powertrain
+category: Transmission & speed
+generic: true
+severity: moderate
+summary: The vehicle speed signal is missing or implausible.
+symptoms:
+  - Speedometer erratic or dead
+  - Harsh or erratic shifting
+  - ABS or traction control light
+common_causes:
+  - Failed speed sensor
+  - Wiring fault
+  - Faulty ABS wheel speed sensor (on vehicles that use it for vehicle speed)
+diagnosis:
+  - Compare vehicle speed in live data with actual speed.
+  - Check for related ABS codes.
+related_codes:
+  - P0715
+related_procedures: []
+vehicle_notes: []
+status: draft

@@ -1,0 +1,23 @@
+code: P0562
+title: System voltage low
+system: powertrain
+category: Charging system
+generic: true
+severity: moderate
+summary: The engine computer is seeing lower supply voltage than it should.
+symptoms:
+  - Dim lights
+  - Slow cranking
+  - Multiple warning lights
+common_causes:
+  - Weak or failing alternator
+  - Loose or worn drive belt
+  - Corroded battery terminals or ground straps
+  - Failing battery
+diagnosis:
+  - Run the battery and charging system test.
+related_codes: []
+related_procedures:
+  - battery-and-charging-system-test
+vehicle_notes: []
+status: draft

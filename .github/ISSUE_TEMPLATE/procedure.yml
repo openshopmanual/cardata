@@ -1,0 +1,65 @@
+name: Write a procedure
+description: A step-by-step job — general, or for a specific vehicle.
+title: "[Procedure] "
+labels: [content, procedure]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write it as you would explain it to a friend in the garage. Rough notes are fine — maintainers and other contributors will help shape it into the manual format.
+        Prefer to write the file yourself? Copy an existing procedure in `content/procedures/` and open a pull request (see CONTRIBUTING.md).
+  - type: input
+    id: system
+    attributes:
+      label: Chapter
+      description: "maintenance, engine, cooling-hvac, fuel-exhaust, engine-electrical, engine-management, transmission, driveline, brakes, suspension-steering, body or chassis-electrical"
+    validations:
+      required: true
+  - type: input
+    id: vehicle
+    attributes:
+      label: Vehicle
+      description: Leave empty for a general procedure that works on most vehicles. Otherwise the vehicle id (e.g. ford/f-150/13th-gen) or year, make, model and engine.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What does this job do, and when is it needed?
+    validations:
+      required: true
+  - type: textarea
+    id: tools_parts
+    attributes:
+      label: Tools and parts
+      description: Include socket sizes and part numbers if you know them.
+  - type: textarea
+    id: warnings
+    attributes:
+      label: Safety warnings
+      description: Hot parts, stored energy (springs, airbags, high voltage), lifting, chemicals…
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: One step per line or paragraph. Note torque values and anything that is easy to get wrong.
+      placeholder: |
+        1. Loosen the lug nuts half a turn with the wheel on the ground.
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos
+      description: Drag and drop photos here. Your own photos only, please — one per step is perfect.
+  - type: textarea
+    id: source
+    attributes:
+      label: Where does this come from?
+      description: Done it yourself (how many times, on what), owner's manual, service information…
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License
+      options:
+        - label: This is my own writing and my own photos (not copied from Haynes, Chilton, AllData, a factory manual or a website), and I agree to license it under CC BY-SA 4.0.
+          required: true

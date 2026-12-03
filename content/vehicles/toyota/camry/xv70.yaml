@@ -1,0 +1,88 @@
+# Seed data. Every value below is marked `unverified` until someone attaches a
+# source (owner's manual page, service information, TSB) and flips its status.
+make: Toyota
+model: Camry
+generation: XV70
+generation_name: 8th generation
+years: { from: 2018, to: 2024 }
+body_styles: [Sedan]
+nhtsa: { make: TOYOTA, model: Camry }
+engines:
+  - id: 2.5l-i4
+    name: 2.5L I4
+    code: A25A-FKS
+    displacement_l: 2.5
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+  - id: 3.5l-v6
+    name: 3.5L V6
+    code: 2GR-FKS
+    displacement_l: 3.5
+    cylinders: 6
+    aspiration: naturally-aspirated
+    fuel: gasoline
+  - id: 2.5l-hybrid
+    name: 2.5L I4 Hybrid
+    code: A25A-FXS
+    displacement_l: 2.5
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: hybrid
+transmissions:
+  - id: ua80e
+    name: 8-speed automatic (UA80E)
+    type: automatic
+  - id: ecvt
+    name: Hybrid eCVT (P710)
+    type: ecvt
+specs:
+  - key: oil.viscosity
+    value: SAE 0W-16
+    engine: 2.5l-i4
+    notes: 0W-20 is allowed if 0W-16 is unavailable; switch back to 0W-16 at the next change.
+    status: unverified
+  - key: oil.viscosity
+    value: SAE 0W-20
+    engine: 3.5l-v6
+    status: unverified
+  - key: oil.capacity
+    value: 4.8 US qt (4.5 L)
+    engine: 2.5l-i4
+    status: unverified
+  - key: oil.capacity
+    value: 5.7 US qt (5.4 L)
+    engine: 3.5l-v6
+    status: unverified
+  - key: coolant.type
+    value: Toyota Super Long Life Coolant (pink, pre-mixed 50/50)
+    status: unverified
+  - key: atf.type
+    value: Toyota Genuine ATF WS
+    status: unverified
+  - key: brake-fluid.type
+    value: DOT 3 (SAE J1703 / FMVSS 116)
+    status: unverified
+  - key: fuel.octane
+    value: 87 AKI (regular unleaded)
+    status: unverified
+  - key: ac.refrigerant
+    value: R-1234yf
+    status: unverified
+  - key: torque.lug-nut
+    value: 76 ft-lb (103 N·m)
+    status: unverified
+  - key: torque.oil-drain-plug
+    value: 30 ft-lb (40 N·m) with a new gasket
+    engine: 2.5l-i4
+    status: unverified
+  - key: wheel.bolt-pattern
+    value: 5 × 114.3 mm
+    status: unverified
+  - key: wheel.lug-thread
+    value: M12 × 1.5
+    status: unverified
+  - key: tire.pressure
+    value: See the tire placard on the driver's door jamb (varies by trim and tire size)
+    status: unverified
+known_issues: []

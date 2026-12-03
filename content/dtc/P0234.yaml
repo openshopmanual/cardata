@@ -1,0 +1,23 @@
+code: P0234
+title: Turbocharger/supercharger overboost condition
+system: powertrain
+category: Forced induction
+generic: true
+severity: high
+summary: Boost pressure exceeded the commanded maximum.
+symptoms:
+  - Engine goes into reduced-power mode
+  - Surging power
+common_causes:
+  - Wastegate stuck closed or seized linkage
+  - Faulty wastegate actuator or control solenoid
+  - Boost pressure sensor fault
+  - Cracked or disconnected wastegate vacuum line
+diagnosis:
+  - Compare desired vs. actual boost in live data.
+  - Check wastegate linkage moves freely by hand (engine off and cool).
+related_codes:
+  - P0299
+related_procedures: []
+vehicle_notes: []
+status: draft

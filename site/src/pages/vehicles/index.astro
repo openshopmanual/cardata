@@ -1,0 +1,47 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getData, issueUrl, links, missingCoreSpecs, proceduresForVehicle, yearsLabel } from "../../lib/data";
+
+const d = await getData();
+const byMake = new Map<string, typeof d.vehicles>();
+for (const v of d.vehicles) {
+  if (!byMake.has(v.data.make)) byMake.set(v.data.make, []);
+  byMake.get(v.data.make)!.push(v);
+}
+---
+<Base title="Vehicles" section="vehicles">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Vehicles</h1>
+      <p class="lede">
+        Each vehicle has its own manual, with specs, procedures, known issues, diagrams and live
+        NHTSA recall data. Procedures marked general apply to every vehicle.
+      </p>
+    </header>
+    {[...byMake].map(([make, list]) => (
+      <section class="section" style="margin-top:1.5rem">
+        <div class="section-head"><h2>{make}</h2></div>
+        <div class="grid">
+          {list.map((v) => {
+            const missing = missingCoreSpecs(d, v).length;
+            return (
+              <a class="card" href={links.vehicle(v)}>
+                <div class="fig-label">{yearsLabel(v.data.years)}</div>
+                <h3>{v.data.model} <span class="muted">{v.data.generation_name ?? v.data.generation}</span></h3>
+                <p>{v.data.engines.map((e) => e.name).join(" · ")}</p>
+                <div class="meta">
+                  <span>{proceduresForVehicle(d, v.id).length} procedures</span>
+                  <span>· {v.data.specs.length} specs</span>
+                  {missing > 0 && <span>· {missing} gaps</span>}
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+    <p class="section">
+      Don't see your vehicle? <a class="btn" href={issueUrl("new-vehicle")} rel="nofollow">Request or start a vehicle</a>
+    </p>
+  </div>
+</Base>

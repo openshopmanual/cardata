@@ -1,0 +1,22 @@
+code: P0175
+title: System too rich (bank 2)
+system: powertrain
+category: Fuel & air metering
+generic: true
+severity: moderate
+summary: Same as P0172 but for bank 2.
+symptoms:
+  - Black smoke
+  - Fuel smell
+  - Poor fuel economy
+common_causes:
+  - Leaking injector on bank 2
+  - High fuel pressure
+  - MAF over-reading
+diagnosis:
+  - When both banks read rich, look for a shared cause such as fuel pressure or the MAF.
+related_codes:
+  - P0172
+related_procedures: []
+vehicle_notes: []
+status: draft

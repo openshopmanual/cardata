@@ -1,0 +1,20 @@
+---
+import { getData, links, type Procedure } from "../lib/data";
+import Difficulty from "./Difficulty.astro";
+import StatusBadge from "./StatusBadge.astro";
+interface Props { procedure: Procedure; vehicle?: string }
+const { procedure: p, vehicle } = Astro.props;
+const d = await getData();
+const sys = d.system.get(p.data.system)!;
+const href = links.procedure(p) + (vehicle ? `?vehicle=${encodeURIComponent(vehicle)}` : "");
+---
+<a class="card" href={href}>
+  <div class="fig-label">Ch. {sys.data.number} · {sys.data.title}</div>
+  <h3>{p.data.title}</h3>
+  <p>{p.data.summary}</p>
+  <div class="meta">
+    <Difficulty level={p.data.difficulty} />
+    {p.data.time_minutes && <span>{p.data.time_minutes} min</span>}
+    <StatusBadge status={p.data.status} />
+  </div>
+</a>

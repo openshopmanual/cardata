@@ -1,0 +1,22 @@
+code: P0456
+title: EVAP system leak detected (very small leak)
+system: powertrain
+category: EVAP
+generic: true
+severity: low
+summary: The EVAP self-test found a very small leak, roughly 0.020 in (0.5 mm).
+symptoms:
+  - None — check engine light only
+common_causes:
+  - Fuel cap seal
+  - Tiny crack in an EVAP hose
+  - Leaking vent or purge valve seal
+diagnosis:
+  - Replace the fuel cap if it is old.
+  - A smoke test is needed to find leaks this small.
+related_codes:
+  - P0442
+  - P0455
+related_procedures: []
+vehicle_notes: []
+status: draft

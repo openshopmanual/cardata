@@ -1,0 +1,16 @@
+# dependencies & build output
+node_modules/
+dist/
+.astro/
+*.tsbuildinfo
+
+# local tooling
+.playwright-mcp/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# research worksheets from `npm run find-references`
+reports/

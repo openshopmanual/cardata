@@ -1,0 +1,55 @@
+---
+/** All specifications for one vehicle, grouped like the spec pages at the back of a manual. Gaps are shown, not hidden. */
+import { getData, issueUrl, specValues, vehicleLabel, type Vehicle } from "../lib/data";
+import StatusBadge from "./StatusBadge.astro";
+interface Props { vehicle: Vehicle }
+const { vehicle: v } = Astro.props;
+const d = await getData();
+const groups = new Map<string, typeof d.specKeys>();
+for (const k of d.specKeys) {
+  const has = v.data.specs.some((s) => s.key === k.id);
+  if (!has && !k.data.core) continue;
+  if (!groups.has(k.data.group)) groups.set(k.data.group, []);
+  groups.get(k.data.group)!.push(k);
+}
+---
+<div class="two-col">
+  {[...groups].map(([group, keys]) => (
+    <div class="table-scroll">
+      <table class="spec-table">
+        <caption>{group}</caption>
+        <tbody>
+          {keys.map((k) => {
+            const vals = specValues(v, k.id);
+            return (
+              <tr id={`spec-${k.id}`}>
+                <th scope="row">{k.data.label}</th>
+                <td>
+                  {vals.length === 0 ? (
+                    <span class="gap">
+                      Not documented yet ·{" "}
+                      <a href={issueUrl("spec", { title: `[Spec] ${vehicleLabel(v)}: ${k.data.label}`, vehicle: v.id, spec_key: k.id })} rel="nofollow">add it</a>
+                    </span>
+                  ) : (
+                    vals.map((x) => (
+                      <div class="v">
+                        <span class="val">{x.value}</span> <StatusBadge status={x.item.status} />
+                        {x.qualifier && <span class="q">{x.qualifier}</span>}
+                        {x.item.notes && <span class="q">{x.item.notes}</span>}
+                        {x.item.sources.length > 0 && (
+                          <span class="q">Source: {x.item.sources.map((s, i) => (
+                            <>{i > 0 && "; "}{s.url ? <a href={s.url} rel="noopener nofollow" target="_blank">{s.publisher ?? s.title}</a> : s.publisher ?? s.title}{s.locator && ` (${s.locator})`}</>
+                          ))}</span>
+                        )}
+                      </div>
+                    ))
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  ))}
+</div>

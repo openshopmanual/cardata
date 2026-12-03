@@ -1,0 +1,24 @@
+code: P0741
+title: Torque converter clutch circuit performance or stuck off
+system: powertrain
+category: Transmission & speed
+generic: true
+severity: moderate
+summary: The torque converter clutch is not locking up as commanded.
+symptoms:
+  - Higher rpm at cruising speed
+  - Poor fuel economy
+  - Transmission running hot
+common_causes:
+  - Low or degraded transmission fluid
+  - Faulty TCC solenoid
+  - Worn torque converter clutch
+  - Valve body wear
+diagnosis:
+  - Check fluid level and condition.
+  - Compare engine and turbine speeds when lockup is commanded.
+related_codes:
+  - P0700
+related_procedures: []
+vehicle_notes: []
+status: draft

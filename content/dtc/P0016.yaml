@@ -1,0 +1,31 @@
+code: P0016
+title: Crankshaft position – camshaft position correlation (bank 1 sensor A)
+system: powertrain
+category: Variable valve timing
+generic: true
+severity: high
+summary: The crankshaft and bank 1 camshaft position signals are out of their expected relationship.
+symptoms:
+  - Rattle on startup
+  - Rough running
+  - Engine may crank but not start
+common_causes:
+  - Stretched timing chain or worn guides/tensioner
+  - Faulty cam phaser or VVT solenoid
+  - Timing chain jumped a tooth
+  - Faulty crank or cam position sensor (less common)
+diagnosis:
+  - Check oil level and condition.
+  - Compare cam/crank correlation values in live data against the manufacturer's limits.
+  - Inspect timing components if correlation is out of range.
+related_codes:
+  - P0011
+  - P0335
+  - P0340
+related_procedures: []
+vehicle_notes:
+  - vehicle: ford/f-150/13th-gen
+    engines:
+      - 3.5l-ecoboost
+    note: Commonly reported alongside cold-start cam phaser rattle on 2017+ 3.5L EcoBoost engines.
+status: draft

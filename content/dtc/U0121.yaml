@@ -1,0 +1,22 @@
+code: U0121
+title: Lost communication with anti-lock brake system (ABS) module
+system: network
+category: Network
+generic: true
+severity: moderate
+summary: Other modules stopped receiving messages from the ABS module.
+symptoms:
+  - ABS, traction and stability lights on
+  - Speedometer may stop working
+common_causes:
+  - Blown ABS fuse
+  - Corroded ABS module connector
+  - CAN wiring fault
+  - Failed ABS module
+diagnosis:
+  - Check the ABS module's fuses, power and ground.
+  - Inspect the module connector for corrosion.
+related_codes: []
+related_procedures: []
+vehicle_notes: []
+status: draft

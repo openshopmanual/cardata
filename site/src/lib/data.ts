@@ -1,0 +1,288 @@
+/**
+ * Loads every collection once, checks the references between them, and exposes the joins
+ * the pages need (procedures for a vehicle, spec values for a procedure, and so on).
+ * A broken reference throws, which fails `astro build` with a message naming the file.
+ */
+import { getCollection, type CollectionEntry } from "astro:content";
+import { GITHUB_BRANCH, GITHUB_REPO } from "./config";
+
+export type Vehicle = CollectionEntry<"vehicles">;
+export type Procedure = CollectionEntry<"procedures">;
+export type Code = CollectionEntry<"codes">;
+export type Diagram = CollectionEntry<"diagrams">;
+export type System = CollectionEntry<"systems">;
+export type SpecKey = CollectionEntry<"specKeys">;
+export type SpecItem = Vehicle["data"]["specs"][number];
+export type Status = SpecItem["status"];
+export type Source = SpecItem["sources"][number];
+export type Reference = Vehicle["data"]["references"][number];
+
+export interface Data {
+  systems: System[];
+  specKeys: SpecKey[];
+  vehicles: Vehicle[];
+  procedures: Procedure[];
+  codes: Code[];
+  diagrams: Diagram[];
+  system: Map<string, System>;
+  specKey: Map<string, SpecKey>;
+  vehicle: Map<string, Vehicle>;
+  procedure: Map<string, Procedure>;
+  code: Map<string, Code>;
+  diagram: Map<string, Diagram>;
+}
+
+let cached: Promise<Data> | undefined;
+
+export function getData(): Promise<Data> {
+  cached ??= load();
+  return cached;
+}
+
+async function load(): Promise<Data> {
+  const [systems, specKeys, vehicles, procedures, codes, diagrams] = await Promise.all([
+    getCollection("systems"),
+    getCollection("specKeys"),
+    getCollection("vehicles"),
+    getCollection("procedures"),
+    getCollection("codes"),
+    getCollection("diagrams"),
+  ]);
+  systems.sort((a, b) => a.data.number - b.data.number);
+  vehicles.sort((a, b) => vehicleLabel(a).localeCompare(vehicleLabel(b)));
+  procedures.sort((a, b) => a.data.title.localeCompare(b.data.title));
+  codes.sort((a, b) => a.id.localeCompare(b.id));
+  diagrams.sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+  const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((e) => [e.id, e]));
+  const data: Data = {
+    systems,
+    specKeys,
+    vehicles,
+    procedures,
+    codes,
+    diagrams,
+    system: byId(systems),
+    specKey: byId(specKeys),
+    vehicle: byId(vehicles),
+    procedure: byId(procedures),
+    code: byId(codes),
+    diagram: byId(diagrams),
+  };
+  validate(data);
+  return data;
+}
+
+function validate(d: Data) {
+  const errors: string[] = [];
+  const where = (e: { filePath?: string; id: string }) => e.filePath ?? e.id;
+
+  const checkApplies = (
+    e: Procedure | Diagram,
+    applies: Procedure["data"]["applies_to"],
+  ) => {
+    for (const a of applies.vehicles) {
+      const v = d.vehicle.get(a.vehicle);
+      if (!v) {
+        errors.push(`${where(e)}: unknown vehicle "${a.vehicle}" (known: ${[...d.vehicle.keys()].join(", ")})`);
+        continue;
+      }
+      for (const eng of a.engines ?? []) {
+        if (!v.data.engines.some((x) => x.id === eng)) errors.push(`${where(e)}: vehicle ${a.vehicle} has no engine "${eng}"`);
+      }
+    }
+  };
+
+  for (const v of d.vehicles) {
+    const engines = new Set(v.data.engines.map((e) => e.id));
+    const trans = new Set(v.data.transmissions.map((t) => t.id));
+    for (const s of v.data.specs) {
+      if (!d.specKey.has(s.key)) errors.push(`${where(v)}: unknown spec key "${s.key}" (add it to content/spec-keys.yaml)`);
+      if (s.engine && !engines.has(s.engine)) errors.push(`${where(v)}: spec ${s.key} names unknown engine "${s.engine}"`);
+      if (s.transmission && !trans.has(s.transmission))
+        errors.push(`${where(v)}: spec ${s.key} names unknown transmission "${s.transmission}"`);
+    }
+    for (const k of v.data.known_issues) {
+      for (const eng of k.engines ?? []) {
+        if (!engines.has(eng)) errors.push(`${where(v)}: known issue "${k.title}" names unknown engine "${eng}"`);
+      }
+    }
+    for (const r of v.data.references) {
+      if (r.procedure && !d.procedure.has(r.procedure)) errors.push(`${where(v)}: reference "${r.title}" names unknown procedure "${r.procedure}"`);
+      if (!r.url) errors.push(`${where(v)}: reference "${r.title}" needs a url`);
+    }
+  }
+  for (const p of d.procedures) {
+    if (!d.system.has(p.data.system)) errors.push(`${where(p)}: unknown system "${p.data.system}"`);
+    for (const k of p.data.specs) if (!d.specKey.has(k)) errors.push(`${where(p)}: unknown spec key "${k}"`);
+    p.data.steps.forEach((s, i) => {
+      const step = `${where(p)}: step ${i + 1}`;
+      if (s.torque && !d.specKey.has(s.torque)) errors.push(`${step} torque names unknown spec key "${s.torque}"`);
+      if ((s.image_source || s.image_license || s.image_credit) && !s.image) errors.push(`${step} has image credit/license/source but no image`);
+      // Imported photos must carry their license and attribution (CC BY requires credit).
+      if (s.image_source && (!s.image_license || !s.image_credit)) errors.push(`${step} imports a photo from ${s.image_source}: set image_license and image_credit`);
+    });
+    for (const g of p.data.diagrams) if (!d.diagram.has(g)) errors.push(`${where(p)}: unknown diagram "${g}"`);
+    checkApplies(p, p.data.applies_to);
+  }
+  for (const g of d.diagrams) {
+    if (!d.system.has(g.data.system)) errors.push(`${where(g)}: unknown system "${g.data.system}"`);
+    checkApplies(g, g.data.applies_to);
+  }
+  for (const c of d.codes) {
+    if (c.id !== c.data.code) errors.push(`${where(c)}: file name must match code ${c.data.code}`);
+    for (const p of c.data.related_procedures) if (!d.procedure.has(p)) errors.push(`${where(c)}: unknown procedure "${p}"`);
+    for (const n of c.data.vehicle_notes) if (!d.vehicle.has(n.vehicle)) errors.push(`${where(c)}: unknown vehicle "${n.vehicle}"`);
+  }
+  if (errors.length) {
+    throw new Error(`Content validation failed:\n  - ${errors.join("\n  - ")}`);
+  }
+}
+
+// ---------- Labels ----------
+
+export function yearsLabel(y: { from: number; to?: number }): string {
+  if (y.to === undefined) return `${y.from}–present`;
+  return y.from === y.to ? String(y.from) : `${y.from}–${y.to}`;
+}
+
+export function vehicleName(v: Vehicle): string {
+  return `${v.data.make} ${v.data.model}`;
+}
+
+export function vehicleLabel(v: Vehicle): string {
+  const gen = v.data.generation_name ?? v.data.generation;
+  return `${v.data.make} ${v.data.model} ${yearsLabel(v.data.years)} · ${gen}`;
+}
+
+export function vehicleCoversYear(v: Vehicle, year: number): boolean {
+  return year >= v.data.years.from && year <= (v.data.years.to ?? new Date().getFullYear() + 1);
+}
+
+// ---------- Joins ----------
+
+export function appliesToVehicle(applies: Procedure["data"]["applies_to"], vehicleId: string): boolean {
+  return applies.generic || applies.vehicles.some((a) => a.vehicle === vehicleId);
+}
+
+/** Vehicles a procedure lists explicitly, or every vehicle for a generic one. */
+export function vehiclesFor(d: Data, applies: Procedure["data"]["applies_to"]): Vehicle[] {
+  if (applies.generic) return d.vehicles;
+  return applies.vehicles.map((a) => d.vehicle.get(a.vehicle)!).filter(Boolean);
+}
+
+export interface SpecValue {
+  value: string;
+  qualifier?: string;
+  item: SpecItem;
+}
+
+/** Every value a vehicle has recorded for one spec key, labelled with its engine/transmission. */
+export function specValues(v: Vehicle, key: string): SpecValue[] {
+  return v.data.specs
+    .filter((s) => s.key === key)
+    .map((item) => {
+      const q: string[] = [];
+      if (item.engine) q.push(v.data.engines.find((e) => e.id === item.engine)?.name ?? item.engine);
+      if (item.transmission) q.push(v.data.transmissions.find((t) => t.id === item.transmission)?.name ?? item.transmission);
+      if (item.years) q.push(yearsLabel(item.years));
+      return { value: item.value, qualifier: q.join(", ") || undefined, item };
+    });
+}
+
+/** Core spec keys a vehicle has no value for — the "wanted" list. */
+export function missingCoreSpecs(d: Data, v: Vehicle): SpecKey[] {
+  const have = new Set(v.data.specs.map((s) => s.key));
+  return d.specKeys.filter((k) => k.data.core && !have.has(k.id));
+}
+
+export function proceduresForVehicle(d: Data, vehicleId: string): Procedure[] {
+  return d.procedures.filter((p) => appliesToVehicle(p.data.applies_to, vehicleId));
+}
+
+export function diagramsForVehicle(d: Data, vehicleId: string): Diagram[] {
+  return d.diagrams.filter((g) => appliesToVehicle(g.data.applies_to, vehicleId));
+}
+
+export function codesForProcedure(d: Data, procedureId: string): Code[] {
+  return d.codes.filter((c) => c.data.related_procedures.includes(procedureId));
+}
+
+// ---------- URLs ----------
+
+const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+
+/** Base-aware internal link: url("vehicles/") -> "/cardata/vehicles/" on GitHub Pages. */
+export function url(path = ""): string {
+  return BASE + path.replace(/^\//, "");
+}
+
+export const links = {
+  vehicle: (v: Vehicle | string) => url(`vehicles/${typeof v === "string" ? v : v.id}/`),
+  procedure: (p: Procedure | string) => url(`procedures/${typeof p === "string" ? p : p.id}/`),
+  code: (c: Code | string) => url(`codes/${(typeof c === "string" ? c : c.id).toUpperCase()}/`),
+  diagram: (g: Diagram | string) => url(`diagrams/${typeof g === "string" ? g : g.id}/`),
+  system: (s: System | string) => url(`systems/${typeof s === "string" ? s : s.id}/`),
+};
+
+/** Path of an entry's source file relative to the repository root. */
+export function repoPath(filePath: string | undefined): string | undefined {
+  return filePath?.replace(/^(\.\.\/)+/, "").replace(/^\.\//, "");
+}
+
+export function editUrl(filePath: string | undefined): string | undefined {
+  const p = repoPath(filePath);
+  return p ? `https://github.com/${GITHUB_REPO}/edit/${GITHUB_BRANCH}/${p}` : undefined;
+}
+
+export function historyUrl(filePath: string | undefined): string | undefined {
+  const p = repoPath(filePath);
+  return p ? `https://github.com/${GITHUB_REPO}/commits/${GITHUB_BRANCH}/${p}` : undefined;
+}
+
+/** Link to a GitHub issue form with fields pre-filled (field ids match .github/ISSUE_TEMPLATE). */
+export function issueUrl(template: string, fields: Record<string, string> = {}): string {
+  const q = new URLSearchParams({ template: `${template}.yml`, ...fields });
+  return `https://github.com/${GITHUB_REPO}/issues/new?${q}`;
+}
+
+export const STATUS_LABEL: Record<Status, { label: string; hint: string }> = {
+  draft: { label: "Draft", hint: "Written but not yet reviewed by a second contributor." },
+  unverified: { label: "Unverified", hint: "Not yet confirmed against a primary source (owner's manual or service information). It may cite a forum or video. Double-check before relying on it." },
+  reviewed: { label: "Community reviewed", hint: "Checked by at least one other contributor." },
+  verified: { label: "Verified", hint: "Backed by a cited source such as the owner's manual or factory service information." },
+};
+
+export const SOURCE_TYPE_LABEL: Record<Source["type"], string> = {
+  "owners-manual": "owner's manual",
+  "service-manual": "service manual",
+  tsb: "service bulletin",
+  recall: "recall",
+  "oem-website": "manufacturer",
+  "parts-catalog": "parts catalog",
+  "parts-maker": "parts maker",
+  forum: "forum",
+  video: "video",
+  article: "article",
+  wiki: "wiki",
+  "personal-experience": "hands-on",
+  other: "",
+};
+
+/** Human name and link for a license id used in content (see REUSABLE_LICENSE). */
+export function licenseInfo(id = "CC-BY-SA-4.0"): { name: string; url?: string } {
+  const cc = /^CC-(BY(?:-SA)?)-(\d\.\d)$/.exec(id);
+  if (cc) return { name: `CC ${cc[1]} ${cc[2]}`, url: `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/` };
+  if (id === "CC0-1.0") return { name: "CC0", url: "https://creativecommons.org/publicdomain/zero/1.0/" };
+  if (id === "PD-US-GOV") return { name: "Public domain (US government work)" };
+  return { name: id === "PD" ? "Public domain" : id };
+}
+
+/** Vehicle references that point at a procedure, for "photos and video elsewhere". */
+export function referencesForProcedure(d: Data, procedureId: string, vehicles: Vehicle[]) {
+  return vehicles.flatMap((v) =>
+    v.data.references.filter((r) => r.procedure === procedureId).map((r) => ({ ...r, vehicleId: v.id, vehicleLabel: vehicleLabel(v) })),
+  );
+}
+
+export const DIFFICULTY_LABEL = ["", "Beginner", "Easy", "Intermediate", "Advanced", "Expert"];

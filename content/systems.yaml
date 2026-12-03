@@ -1,0 +1,50 @@
+# The chapters of the manual. Every procedure, diagram and trouble code is filed
+# under one of these systems, like the chapters of a printed repair manual.
+- id: maintenance
+  number: 1
+  title: Routine maintenance & tune-up
+  summary: Fluids, filters, belts, plugs, inspections and service schedules.
+- id: engine
+  number: 2
+  title: Engine
+  summary: Mechanical engine work — timing, gaskets, mounts, internal repairs.
+- id: cooling-hvac
+  number: 3
+  title: Cooling, heating & air conditioning
+  summary: Radiator, thermostat, water pump, heater core, A/C system.
+- id: fuel-exhaust
+  number: 4
+  title: Fuel & exhaust
+  summary: Fuel pump, injectors, throttle body, intake, exhaust and catalytic converters.
+- id: engine-electrical
+  number: 5
+  title: Engine electrical
+  summary: Battery, starting and charging systems, ignition.
+- id: engine-management
+  number: 6
+  title: Engine management & emissions
+  summary: OBD-II diagnostics, sensors, EVAP, EGR and emissions controls.
+- id: transmission
+  number: 7
+  title: Transmission
+  summary: Automatic, manual and CVT transmissions, transfer cases.
+- id: driveline
+  number: 8
+  title: Clutch & driveline
+  summary: Clutch, driveshafts, CV axles, differentials, wheel bearings.
+- id: brakes
+  number: 9
+  title: Brakes
+  summary: Pads, rotors, calipers, hydraulics, ABS and parking brake.
+- id: suspension-steering
+  number: 10
+  title: Suspension, steering & wheels
+  summary: Shocks, struts, control arms, steering, alignment, wheels and tires.
+- id: body
+  number: 11
+  title: Body
+  summary: Doors, glass, panels, trim, latches and seats.
+- id: chassis-electrical
+  number: 12
+  title: Chassis electrical
+  summary: Lighting, fuses, wiring diagrams, accessories and body electronics.

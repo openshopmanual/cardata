@@ -1,0 +1,307 @@
+/**
+ * Content schemas. These are the contract for everything under /content: a pull request
+ * whose content does not match them fails `astro build`, so CI rejects it.
+ * Cross-references between collections (spec keys, vehicles, engines) are checked in
+ * src/lib/data.ts, which also fails the build on a broken reference.
+ */
+import { defineCollection } from "astro:content";
+import { file, glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+const CONTENT = "../content";
+
+/** How far a piece of content can be trusted. Shown as a badge everywhere it appears. */
+export const STATUS = ["draft", "unverified", "reviewed", "verified"] as const;
+const status = z.enum(STATUS).default("draft");
+
+const yearRange = z.object({
+  from: z.number().int().min(1886).max(2100),
+  /** Omit for a generation still in production. */
+  to: z.number().int().min(1886).max(2100).optional(),
+});
+
+/**
+ * A citation. Pages from forums, videos and other sites are cited and linked, never copied:
+ * facts (a torque value, a capacity) may be recorded with the page as their source, but text
+ * and photos stay where their authors posted them. See CONTRIBUTING.md → "Using outside sources".
+ */
+const source = z.object({
+  title: z.string(),
+  url: z.url().optional(),
+  type: z
+    .enum([
+      "owners-manual",
+      "service-manual",
+      "tsb",
+      "recall",
+      "oem-website",
+      "parts-catalog",
+      "parts-maker",
+      "forum",
+      "video",
+      "article",
+      "wiki",
+      "personal-experience",
+      "other",
+    ])
+    .default("other"),
+  /** Site or organisation, e.g. "f150forum.com", "Toyota Owners", "Wikimedia Commons". */
+  publisher: z.string().optional(),
+  /** Where in the source: page, section, post number, video timestamp. */
+  locator: z.string().optional(),
+  /** When the link was last checked; links rot. */
+  accessed: z.coerce.date().optional(),
+  notes: z.string().optional(),
+});
+const sources = z.array(source).default([]);
+
+/**
+ * Licenses whose material can be copied into the manual (CC BY-SA 4.0). Everything else
+ * (all rights reserved, NC, ND) can only be linked as a reference.
+ */
+export const REUSABLE_LICENSE = /^(CC-BY-SA-[1-4]\.[05]|CC-BY-[1-4]\.[05]|CC0-1\.0|PD|PD-US-GOV)$/;
+const reusableLicense = z
+  .string()
+  .regex(REUSABLE_LICENSE, "use an SPDX-style id of a reusable license: CC-BY-SA-4.0, CC-BY-4.0, CC0-1.0, PD or PD-US-GOV (NC/ND and all-rights-reserved images can only be linked, not copied)");
+
+const appliesTo = z
+  .object({
+    /** True for procedures that apply to (nearly) any vehicle, e.g. reading OBD-II codes. */
+    generic: z.boolean().default(false),
+    vehicles: z
+      .array(
+        z.object({
+          vehicle: z.string().describe("Vehicle id, e.g. toyota/camry/xv70"),
+          engines: z.array(z.string()).optional(),
+          years: yearRange.optional(),
+          notes: z.string().optional(),
+        }),
+      )
+      .default([]),
+  })
+  .refine((a) => a.generic || a.vehicles.length > 0, {
+    message: "applies_to needs `generic: true` or at least one vehicle",
+  });
+
+const systems = defineCollection({
+  loader: file(`${CONTENT}/systems.yaml`),
+  schema: z.object({
+    id: z.string(),
+    number: z.number().int(),
+    title: z.string(),
+    summary: z.string(),
+  }),
+});
+
+const specKeys = defineCollection({
+  loader: file(`${CONTENT}/spec-keys.yaml`),
+  schema: z.object({
+    id: z.string().regex(/^[a-z0-9-]+(\.[a-z0-9-]+)+$/, "spec keys look like group.name"),
+    group: z.string(),
+    label: z.string(),
+    /** Core keys are expected for every vehicle; missing ones are listed as gaps. */
+    core: z.boolean().default(false),
+    description: z.string().optional(),
+  }),
+});
+
+const vehicles = defineCollection({
+  loader: glob({ pattern: "**/*.yaml", base: `${CONTENT}/vehicles` }),
+  schema: z.object({
+    make: z.string(),
+    model: z.string(),
+    generation: z.string(),
+    generation_name: z.string().optional(),
+    years: yearRange,
+    body_styles: z.array(z.string()).default([]),
+    markets: z.array(z.string()).default([]),
+    /** Make/model names as NHTSA spells them, for live recall and complaint lookups. */
+    nhtsa: z.object({ make: z.string(), model: z.string() }).optional(),
+    engines: z
+      .array(
+        z.object({
+          id: z.string(),
+          name: z.string(),
+          code: z.string().optional(),
+          displacement_l: z.number().positive().optional(),
+          cylinders: z.number().int().positive().optional(),
+          aspiration: z
+            .enum(["naturally-aspirated", "turbocharged", "twin-turbocharged", "supercharged"])
+            .optional(),
+          fuel: z
+            .enum(["gasoline", "diesel", "hybrid", "plug-in-hybrid", "electric", "flex-fuel"])
+            .optional(),
+          years: yearRange.optional(),
+        }),
+      )
+      .default([]),
+    transmissions: z
+      .array(
+        z.object({
+          id: z.string(),
+          name: z.string(),
+          type: z.enum(["automatic", "manual", "cvt", "ecvt", "dct", "single-speed"]),
+        }),
+      )
+      .default([]),
+    specs: z
+      .array(
+        z.object({
+          key: z.string(),
+          value: z.string(),
+          engine: z.string().optional(),
+          transmission: z.string().optional(),
+          years: yearRange.optional(),
+          notes: z.string().optional(),
+          status: z.enum(STATUS).default("unverified"),
+          sources,
+        }),
+      )
+      .default([]),
+    known_issues: z
+      .array(
+        z.object({
+          title: z.string(),
+          summary: z.string(),
+          engines: z.array(z.string()).optional(),
+          years: yearRange.optional(),
+          related_codes: z.array(z.string()).default([]),
+          status: z.enum(STATUS).default("unverified"),
+          sources,
+        }),
+      )
+      .default([]),
+    /**
+     * Further reading for this vehicle: owner forums, DIY threads and videos with photos,
+     * manufacturer pages. Set `procedure` to show a link on that procedure when this vehicle
+     * is selected ("photos and video for your vehicle elsewhere").
+     */
+    references: z.array(source.extend({ procedure: z.string().optional() })).default([]),
+    contributors: z.array(z.string()).default([]),
+  }),
+});
+
+const procedures = defineCollection({
+  loader: glob({
+    pattern: "*/index.md",
+    base: `${CONTENT}/procedures`,
+    generateId: ({ entry }) => entry.split("/")[0],
+  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      system: z.string(),
+      summary: z.string(),
+      applies_to: appliesTo,
+      difficulty: z.number().int().min(1).max(5),
+      time_minutes: z.number().int().positive().optional(),
+      specs: z.array(z.string()).default([]),
+      diagrams: z.array(z.string()).default([]),
+      tools: z.array(z.string()).default([]),
+      parts: z
+        .array(
+          z.object({
+            name: z.string(),
+            notes: z.string().optional(),
+            part_numbers: z
+              .array(z.object({ brand: z.string(), number: z.string(), fits: z.string().optional() }))
+              .default([]),
+          }),
+        )
+        .default([]),
+      warnings: z.array(z.string()).default([]),
+      steps: z
+        .array(
+          z.object({
+            title: z.string().optional(),
+            text: z.string(),
+            image: image().optional(),
+            image_alt: z.string().optional(),
+            /** Photographer or uploader. Omitted for photos by the contributor of the procedure. */
+            image_credit: z.string().optional(),
+            /** Defaults to the content license (CC-BY-SA-4.0) for contributors' own photos. */
+            image_license: reusableLicense.optional(),
+            /** File page the photo was imported from, e.g. a Wikimedia Commons file page. */
+            image_source: z.url().optional(),
+            /** Search words for finding a photo of this step (npm run find-references), e.g. "oil drain plug". */
+            photo_query: z.string().optional(),
+            callout: z
+              .object({ type: z.enum(["warning", "caution", "note", "tip"]), text: z.string() })
+              .optional(),
+            /** Spec key whose per-vehicle value applies to this step, e.g. torque.lug-nut */
+            torque: z.string().optional(),
+          }),
+        )
+        .min(1),
+      status,
+      sources,
+      contributors: z.array(z.string()).default([]),
+      last_reviewed: z.coerce.date().optional(),
+      tags: z.array(z.string()).default([]),
+    }),
+});
+
+const codes = defineCollection({
+  loader: glob({
+    pattern: "*.yaml",
+    base: `${CONTENT}/dtc`,
+    generateId: ({ data }) => String(data.code).toUpperCase(),
+  }),
+  schema: z.object({
+    code: z.string().regex(/^[PBCU][0-3][0-9A-F]{3}$/, "codes look like P0420"),
+    title: z.string(),
+    system: z.enum(["powertrain", "body", "chassis", "network"]),
+    category: z.string(),
+    generic: z.boolean(),
+    severity: z.enum(["low", "moderate", "high"]),
+    summary: z.string(),
+    symptoms: z.array(z.string()).default([]),
+    common_causes: z.array(z.string()).default([]),
+    diagnosis: z.array(z.string()).default([]),
+    related_codes: z.array(z.string()).default([]),
+    related_procedures: z.array(z.string()).default([]),
+    vehicle_notes: z
+      .array(z.object({ vehicle: z.string(), engines: z.array(z.string()).optional(), note: z.string() }))
+      .default([]),
+    status,
+    sources,
+  }),
+});
+
+const diagrams = defineCollection({
+  loader: glob({
+    pattern: "*/index.yaml",
+    base: `${CONTENT}/diagrams`,
+    generateId: ({ entry }) => entry.split("/")[0],
+  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      type: z.enum([
+        "connector-pinout",
+        "wiring",
+        "exploded-view",
+        "cutaway",
+        "torque-sequence",
+        "belt-routing",
+        "vacuum",
+        "fuse-box",
+        "component-location",
+        "other",
+      ]),
+      system: z.string(),
+      applies_to: appliesTo,
+      image: image(),
+      description: z.string(),
+      legend: z.array(z.object({ label: z.string(), description: z.string() })).default([]),
+      status,
+      credit: z.string(),
+      license: reusableLicense,
+      /** File page, when the diagram was imported from elsewhere (e.g. Wikimedia Commons). */
+      source_url: z.url().optional(),
+      sources,
+      tags: z.array(z.string()).default([]),
+    }),
+});
+
+export const collections = { systems, specKeys, vehicles, procedures, codes, diagrams };

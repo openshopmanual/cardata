@@ -1,0 +1,145 @@
+---
+import Base from "../layouts/Base.astro";
+import ProcedureCard from "../components/ProcedureCard.astro";
+import { getData, issueUrl, links, url } from "../lib/data";
+
+const d = await getData();
+const pickerData = d.vehicles.map((v) => ({
+  id: v.id,
+  make: v.data.make,
+  model: v.data.model,
+  gen: v.data.generation_name ?? v.data.generation,
+  from: v.data.years.from,
+  to: v.data.years.to ?? new Date().getFullYear(),
+  href: links.vehicle(v),
+}));
+const minYear = Math.min(...pickerData.map((v) => v.from));
+const maxYear = Math.max(...pickerData.map((v) => v.to));
+const years = Array.from({ length: maxYear - minYear + 1 }, (_, i) => maxYear - i);
+const countBySystem = new Map<string, number>();
+for (const p of d.procedures) countBySystem.set(p.data.system, (countBySystem.get(p.data.system) ?? 0) + 1);
+const photosWanted = d.procedures.reduce((n, p) => n + p.data.steps.filter((s) => !s.image).length, 0);
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Fix it yourself. <em>Share what you learn.</em></h1>
+      <p class="lede">
+        A free, open repair manual with step-by-step procedures, photos, specs, wiring and
+        component diagrams, and trouble codes. Written and checked by the people who do the work.
+      </p>
+
+      <form class="picker" id="picker" onsubmit="return false">
+        <div class="field">
+          <label for="py">Year</label>
+          <select id="py">
+            <option value="">Select year</option>
+            {years.map((y) => <option value={y}>{y}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="pm">Make</label>
+          <select id="pm" disabled><option value="">Select make</option></select>
+        </div>
+        <div class="field">
+          <label for="pd">Model</label>
+          <select id="pd" disabled><option value="">Select model</option></select>
+        </div>
+        <button class="btn primary" id="pgo" disabled>Open manual</button>
+      </form>
+      <p class="small muted" style="margin-top:.9rem">
+        Vehicle not listed? <a href={url("vin/")}>Decode your VIN</a> to see recalls and complaints
+        for any vehicle, or <a href={issueUrl("new-vehicle")} rel="nofollow">start a manual for it</a>.
+      </p>
+
+      <form class="hero-search" action={url("search/")} method="get" role="search">
+        <label class="visually-hidden" for="q-hero">Search</label>
+        <input id="q-hero" name="q" type="search" placeholder="Or search everything: “squealing brakes”, “P0171”, “oil capacity”…" />
+        <button class="btn" type="submit">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="section">
+      <div class="section-head">
+        <h2>Chapters</h2>
+        <a href={url("procedures/")}>All procedures →</a>
+      </div>
+      <ol class="chapters">
+        {d.systems.map((s) => (
+          <li>
+            <a href={links.system(s)}>
+              <span class="n">{s.data.number}</span>
+              <span class="t">{s.data.title}</span>
+              <span class={`c${countBySystem.get(s.id) ? "" : " zero"}`}>{countBySystem.get(s.id) ? `${countBySystem.get(s.id)} jobs` : "empty"}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Start here</h2>
+      </div>
+      <div class="grid">
+        {d.procedures.slice(0, 6).map((p) => <ProcedureCard procedure={p} />)}
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <div class="panel">
+        <h3 class="panel-title">Check engine light on?</h3>
+        <p>Look up any OBD-II code to see what it means, the usual causes, and how to diagnose it.</p>
+        <form action={url("codes/")} method="get" class="hero-search" style="margin-top:.5rem">
+          <label class="visually-hidden" for="code-q">Trouble code</label>
+          <input id="code-q" name="q" type="search" placeholder="P0420" style="font-family:var(--font-mono)" />
+          <button class="btn" type="submit">Look up</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">This manual has gaps — help fill them</h3>
+        <p>
+          {d.vehicles.length} vehicles, {d.procedures.length} procedures, {d.codes.length} trouble codes and{" "}
+          {d.diagrams.length} diagrams so far. <strong>{photosWanted} procedure steps still need a photo.</strong>
+        </p>
+        <div class="btn-row"><a class="btn primary" href={url("contribute/")}>How to contribute</a></div>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline type="application/json" id="picker-data" set:html={JSON.stringify(pickerData)} />
+  <script>
+    type V = { id: string; make: string; model: string; gen: string; from: number; to: number; href: string };
+    const data: V[] = JSON.parse(document.getElementById("picker-data")!.textContent!);
+    const y = document.getElementById("py") as HTMLSelectElement;
+    const m = document.getElementById("pm") as HTMLSelectElement;
+    const md = document.getElementById("pd") as HTMLSelectElement;
+    const go = document.getElementById("pgo") as HTMLButtonElement;
+    const fill = (sel: HTMLSelectElement, placeholder: string, items: [string, string][]) => {
+      sel.innerHTML = "";
+      sel.add(new Option(placeholder, ""));
+      for (const [value, label] of items) sel.add(new Option(label, value));
+      sel.disabled = items.length === 0;
+    };
+    const inYear = () => data.filter((v) => !y.value || (+y.value >= v.from && +y.value <= v.to));
+    y.addEventListener("change", () => {
+      const makes = [...new Set(inYear().map((v) => v.make))].sort();
+      fill(m, "Select make", makes.map((x) => [x, x]));
+      fill(md, "Select model", []);
+      go.disabled = true;
+    });
+    m.addEventListener("change", () => {
+      const models = inYear().filter((v) => v.make === m.value);
+      fill(md, "Select model", models.map((v) => [v.id, `${v.model} — ${v.gen}`]));
+      if (models.length === 1) md.value = models[0].id;
+      go.disabled = !md.value;
+    });
+    md.addEventListener("change", () => (go.disabled = !md.value));
+    go.addEventListener("click", () => {
+      const v = data.find((x) => x.id === md.value);
+      if (v) location.href = v.href;
+    });
+  </script>
+</Base>

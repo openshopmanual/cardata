@@ -1,0 +1,26 @@
+code: P0440
+title: Evaporative emission (EVAP) system malfunction
+system: powertrain
+category: EVAP
+generic: true
+severity: low
+summary: A general fault in the EVAP system, which traps fuel vapour from the tank and burns it in
+  the engine.
+symptoms:
+  - Usually none
+  - Faint fuel smell
+common_causes:
+  - Loose or faulty fuel cap
+  - Leaking EVAP hose
+  - Faulty purge or vent valve
+  - Damaged charcoal canister
+diagnosis:
+  - Check the fuel cap first.
+  - Smoke-test the EVAP system.
+related_codes:
+  - P0442
+  - P0455
+  - P0456
+related_procedures: []
+vehicle_notes: []
+status: draft

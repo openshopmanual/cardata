@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProcedureCard from "../../components/ProcedureCard.astro";
+import { getData, issueUrl, links, url, type System } from "../../lib/data";
+
+export async function getStaticPaths() {
+  const d = await getData();
+  return d.systems.map((s) => ({ params: { id: s.id }, props: { system: s } }));
+}
+const { system: s } = Astro.props as { system: System };
+const d = await getData();
+const procs = d.procedures.filter((p) => p.data.system === s.id);
+const diagrams = d.diagrams.filter((g) => g.data.system === s.id);
+---
+<Base title={s.data.title} section="procedures" description={s.data.summary}>
+  <div class="wrap">
+    <header class="page-head">
+      <div class="crumbs"><a href={url("procedures/")}>Procedures</a></div>
+      <span class="chapter-tab"><span class="num">Chapter {s.data.number}</span></span>
+      <h1>{s.data.title}</h1>
+      <p class="lede">{s.data.summary}</p>
+    </header>
+    {procs.length ? (
+      <div class="grid">{procs.map((p) => <ProcedureCard procedure={p} />)}</div>
+    ) : (
+      <p>No procedures in this chapter yet.</p>
+    )}
+    {diagrams.length > 0 && (
+      <section class="section">
+        <div class="section-head"><h2>Diagrams</h2></div>
+        <div class="grid">
+          {diagrams.map((g) => (
+            <a class="card" href={links.diagram(g)}>
+              <div class="diagram-frame" style="padding:.4rem;margin-bottom:.6rem"><img src={g.data.image.src} alt="" loading="lazy" /></div>
+              <h3>{g.data.title}</h3>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+    <p class="section">
+      <a class="btn" href={issueUrl("procedure", { system: s.id })} rel="nofollow">Write a procedure for this chapter</a>
+    </p>
+  </div>
+</Base>

@@ -1,0 +1,22 @@
+code: P0135
+title: O2 sensor heater circuit (bank 1 sensor 1)
+system: powertrain
+category: Emissions
+generic: true
+severity: low
+summary: The heater element inside the upstream bank 1 oxygen sensor is not working.
+symptoms:
+  - Usually none
+  - Longer time to closed-loop after a cold start
+common_causes:
+  - Failed heater element in the O2 sensor
+  - Blown O2 heater fuse
+  - Damaged wiring near the exhaust
+diagnosis:
+  - Measure heater resistance at the sensor connector and compare to spec (typically a few ohms).
+  - Check for 12 V supply on the heater feed with the key on.
+related_codes:
+  - P0133
+related_procedures: []
+vehicle_notes: []
+status: draft

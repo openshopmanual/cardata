@@ -1,0 +1,36 @@
+# Validates every pull request: content schemas and cross-references (the site build fails on
+# unknown spec keys, chapters, codes or vehicles), type checks, and the MCP server end to end.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Type check (site + MCP)
+        run: npm run check
+      - name: Build site and validate content
+        run: npm run build:site
+      - name: Build MCP server
+        run: npm run build:mcp
+      - name: MCP smoke test (offline)
+        run: npm run smoke
+        env:
+          SMOKE_OFFLINE: "1"

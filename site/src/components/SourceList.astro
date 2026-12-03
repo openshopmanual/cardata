@@ -1,0 +1,26 @@
+---
+/**
+ * Citations, rendered the same way everywhere: linked title, publisher, kind of source,
+ * where in it, and when the link was last checked. Outside pages open in a new tab.
+ */
+import { SOURCE_TYPE_LABEL, type Source } from "../lib/data";
+interface Props { sources: (Source & { vehicleId?: string; vehicleLabel?: string })[]; compact?: boolean }
+const { sources, compact = false } = Astro.props;
+---
+<ul class:list={["sources", { compact }]}>
+  {sources.map((s) => (
+    <li data-vehicle={s.vehicleId}>
+      {s.url ? <a href={s.url} rel="noopener nofollow" target="_blank">{s.title}</a> : <span>{s.title}</span>}
+      <span class="src-meta">
+        {[
+          s.publisher,
+          SOURCE_TYPE_LABEL[s.type],
+          s.locator,
+          s.vehicleLabel,
+          s.accessed && `checked ${s.accessed.toISOString().slice(0, 10)}`,
+        ].filter(Boolean).join(" · ")}
+      </span>
+      {!compact && s.notes && <span class="src-note">{s.notes}</span>}
+    </li>
+  ))}
+</ul>

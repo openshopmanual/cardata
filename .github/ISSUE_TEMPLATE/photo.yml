@@ -1,0 +1,41 @@
+name: Add photos to a procedure
+description: Steps marked "photo wanted" need a clear picture of the real thing.
+title: "[Photo] "
+labels: [content, photo]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Good photos: well lit, the part in focus, taken from where your hands would be. Pointing at the bolt with a finger or a marker is great. Please avoid faces and licence plates.
+  - type: input
+    id: procedure
+    attributes:
+      label: Procedure
+      description: Procedure id from the URL, e.g. front-brake-pad-replacement
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: Step number
+  - type: input
+    id: vehicle
+    attributes:
+      label: Vehicle in the photo
+      description: Year, make, model, engine — so readers know what they're looking at.
+    validations:
+      required: true
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos
+      description: Drag and drop images here. Add a short caption under each.
+    validations:
+      required: true
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License
+      options:
+        - label: I took these photos myself and agree to license them under CC BY-SA 4.0.
+          required: true

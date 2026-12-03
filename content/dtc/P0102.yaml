@@ -1,0 +1,24 @@
+code: P0102
+title: Mass air flow (MAF) circuit low
+system: powertrain
+category: Fuel & air metering
+generic: true
+severity: moderate
+summary: The MAF sensor signal is below its normal range.
+symptoms:
+  - Stalling
+  - Hesitation
+  - Rough idle
+common_causes:
+  - Unplugged or corroded MAF connector
+  - Open or shorted signal wire
+  - Failed MAF sensor
+  - Large intake leak
+diagnosis:
+  - Check the connector and wiring for damage.
+  - Verify the sensor's power and ground with a multimeter before replacing the sensor.
+related_codes:
+  - P0101
+related_procedures: []
+vehicle_notes: []
+status: draft

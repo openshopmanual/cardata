@@ -1,0 +1,31 @@
+code: P0172
+title: System too rich (bank 1)
+system: powertrain
+category: Fuel & air metering
+generic: true
+severity: moderate
+summary: The engine computer has pulled fuel back as far as it is allowed to and bank 1 still reads rich.
+symptoms:
+  - Black smoke
+  - Fuel smell
+  - Poor fuel economy
+  - Fouled spark plugs
+common_causes:
+  - Leaking fuel injector
+  - Excessive fuel pressure / failed regulator
+  - MAF over-reading
+  - Fuel-diluted engine oil feeding through the PCV system
+  - Faulty coolant temperature sensor
+diagnosis:
+  - Check fuel trims and fuel pressure.
+  - Smell the oil for fuel; check the ECT sensor reading against actual temperature.
+related_codes:
+  - P0175
+related_procedures: []
+vehicle_notes:
+  - vehicle: honda/civic/10th-gen
+    engines:
+      - 1.5l-turbo
+    note: Fuel dilution of the oil (see known issues for this vehicle) can push trims rich via the PCV
+      system in cold weather.
+status: draft

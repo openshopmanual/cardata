@@ -1,0 +1,117 @@
+---
+import Base from "../layouts/Base.astro";
+import { GITHUB_REPO } from "../lib/config";
+import { getData, issueUrl, links, missingCoreSpecs, vehicleLabel } from "../lib/data";
+const d = await getData();
+const specGaps = d.vehicles
+  .map((v) => ({ v, missing: missingCoreSpecs(d, v) }))
+  .filter((x) => x.missing.length > 0);
+const photoGaps = d.procedures
+  .map((p) => ({ p, n: p.data.steps.filter((s) => !s.image).length }))
+  .filter((x) => x.n > 0)
+  .sort((a, b) => b.n - a.n);
+const wantedCodes = [...new Set(d.codes.flatMap((c) => c.data.related_codes))].filter((c) => !d.code.has(c)).sort();
+const unverified = d.vehicles.reduce((n, v) => n + v.data.specs.filter((s) => s.status === "unverified").length, 0);
+const drafts = d.procedures.filter((p) => p.data.status === "draft");
+---
+<Base title="Contribute" section="contribute">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Contribute</h1>
+      <p class="lede">
+        This manual is written by the people who use it. If you've done a job, you know something
+        worth sharing, even if it's a single torque spec or one good photo.
+      </p>
+    </header>
+
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      <div class="panel">
+        <h3 class="panel-title">1 · Fill in a form</h3>
+        <p>No Git needed. Pick a form, fill in what you know and attach photos. A maintainer turns it into a page and credits you.</p>
+        <ul>
+          <li><a href={issueUrl("procedure")} rel="nofollow">Write a procedure</a></li>
+          <li><a href={issueUrl("photo")} rel="nofollow">Add photos to a procedure</a></li>
+          <li><a href={issueUrl("spec")} rel="nofollow">Add or confirm a spec</a></li>
+          <li><a href={issueUrl("trouble-code")} rel="nofollow">Add a trouble code</a></li>
+          <li><a href={issueUrl("new-vehicle")} rel="nofollow">Add a vehicle</a></li>
+          <li><a href={issueUrl("correction")} rel="nofollow">Report a mistake</a></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">2 · Edit the files</h3>
+        <p>
+          All content is Markdown and YAML in the <a href={`https://github.com/${GITHUB_REPO}`}>GitHub repository</a>.
+          Every page has an <em>Edit the source</em> link. Open a pull request and CI checks your content against the schema.
+        </p>
+        <p class="small">See <a href={`https://github.com/${GITHUB_REPO}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a> for the file formats and style guide.</p>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">3 · Review &amp; verify</h3>
+        <p>
+          Every spec and procedure shows a trust badge. Confirm one against your owner's manual or service
+          information, cite the page, and it moves from <em>unverified</em> to <em>verified</em>.
+        </p>
+        <p class="small">{unverified} spec values and {drafts.length} draft procedures are waiting for review.</p>
+      </div>
+    </div>
+
+    <div class="callout warning section">
+      <span class="label">Ground rules</span>
+      <ul>
+        <li><strong>Your own words and your own photos.</strong> Do not copy text, photos or diagrams from Haynes, Chilton, AllData, Mitchell, factory service manuals or other copyrighted sources. Facts like torque specs are fine — cite where they came from.</li>
+        <li><strong>Link and cite what others made; copy only what's openly licensed.</strong> A forum thread or video with good photos of the job on your car belongs in the vehicle's references, where readers can follow the link. Photos from Wikimedia Commons or under CC BY, CC BY-SA or CC0 can be brought in with credit.</li>
+        <li><strong>Safety is not optional.</strong> Include jack stand, battery, fuel and airbag warnings wherever they apply.</li>
+        <li><strong>Say what you know and how you know it.</strong> Mark values from memory as unverified, and cite a source when you have one.</li>
+      </ul>
+    </div>
+
+    <section class="section">
+      <div class="section-head"><h2>Wanted</h2><span class="small muted">gaps found automatically on every build</span></div>
+      <div class="two-col">
+        <div class="panel">
+          <h3 class="panel-title">Photos wanted</h3>
+          <ul>
+            {photoGaps.map(({ p, n }) => <li><a href={links.procedure(p)}>{p.data.title}</a> — {n} step{n > 1 ? "s" : ""} without a photo</li>)}
+          </ul>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title">Missing core specs</h3>
+          <ul>
+            {specGaps.map(({ v, missing }) => (
+              <li>
+                <a href={`${links.vehicle(v)}#specs`}>{vehicleLabel(v)}</a>: {missing.map((k) => k.data.label.toLowerCase()).join(", ")}
+              </li>
+            ))}
+          </ul>
+        </div>
+        {wantedCodes.length > 0 && (
+          <div class="panel">
+            <h3 class="panel-title">Trouble codes referenced but not documented</h3>
+            <ul class="chips">
+              {wantedCodes.map((c) => <li><a class="chip mono redlink" rel="nofollow" href={issueUrl("trouble-code", { code: c, title: `[Code] ${c}` })}>{c}</a></li>)}
+            </ul>
+          </div>
+        )}
+        <div class="panel">
+          <h3 class="panel-title">Empty chapters</h3>
+          <ul>
+            {d.systems.filter((s) => !d.procedures.some((p) => p.data.system === s.id)).map((s) => (
+              <li><a href={links.system(s)}>{s.data.number} · {s.data.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prose">
+      <div class="section-head"><h2>Taking good repair photos</h2></div>
+      <ul>
+        <li>Shoot in landscape, with good light — a work light beats the phone flash.</li>
+        <li>Frame the part <em>and</em> enough of its surroundings to find it. Then take a close-up.</li>
+        <li>Wipe the area first. Grease hides bolt heads.</li>
+        <li>Point at the thing with a finger, a tool or a paint marker. Arrows can be added later.</li>
+        <li>No faces, license plates or VINs in shot. Photos are published under CC BY-SA 4.0 with your name.</li>
+      </ul>
+    </section>
+  </div>
+</Base>

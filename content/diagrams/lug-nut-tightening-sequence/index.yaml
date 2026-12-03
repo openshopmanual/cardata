@@ -1,0 +1,17 @@
+title: Lug nut tightening sequence (4, 5 and 6 lug)
+type: torque-sequence
+system: suspension-steering
+applies_to: { generic: true }
+image: ./diagram.svg
+description: >-
+  Tighten wheel nuts across the hub, never around the circle, so the wheel is pulled evenly
+  onto the hub face. Snug all nuts in order, then torque in two passes to the vehicle's
+  specification.
+legend:
+  - { label: "4-lug", description: "Top, bottom, right, left (criss-cross)" }
+  - { label: "5-lug", description: "Star pattern — skip one stud each time around" }
+  - { label: "6-lug", description: "Opposite pairs, moving one position around the wheel each time" }
+status: draft
+credit: CarData contributors
+license: CC-BY-SA-4.0
+tags: [lug nuts, wheel, torque, star pattern]

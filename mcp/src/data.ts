@@ -1,0 +1,368 @@
+/**
+ * Loads the CarData static JSON API (the files the site build writes to api/v1/) from a
+ * local directory or a deployed site, caches it, and builds a full-text index over it.
+ */
+import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import MiniSearch from "minisearch";
+
+// ---------- Shapes of the api/v1 files (see site/src/pages/api/v1/[name].json.ts) ----------
+
+export type Status = "draft" | "unverified" | "reviewed" | "verified";
+export interface Source {
+  title: string;
+  url?: string;
+  type: string;
+  publisher?: string;
+  locator?: string;
+  accessed?: string;
+  notes?: string;
+}
+export interface YearRange { from: number; to?: number }
+export interface AppliesTo {
+  generic: boolean;
+  vehicles: { vehicle: string; engines?: string[]; years?: YearRange; notes?: string }[];
+}
+export interface SpecItem {
+  key: string;
+  label: string;
+  group: string;
+  value: string;
+  engine?: string;
+  transmission?: string;
+  years?: YearRange;
+  notes?: string;
+  status: Status;
+  sources: Source[];
+}
+export interface Engine {
+  id: string;
+  name: string;
+  code?: string;
+  displacement_l?: number;
+  cylinders?: number;
+  aspiration?: string;
+  fuel?: string;
+  years?: YearRange;
+}
+export interface KnownIssue {
+  title: string;
+  summary: string;
+  engines?: string[];
+  years?: YearRange;
+  related_codes: string[];
+  status: Status;
+  sources: Source[];
+}
+export interface Vehicle {
+  id: string;
+  label: string;
+  make: string;
+  model: string;
+  generation: string;
+  generation_name?: string;
+  years: YearRange;
+  body_styles: string[];
+  nhtsa?: { make: string; model: string };
+  /** Outside write-ups, threads and videos; `procedure` ties one to a procedure. Linked, not copied. */
+  references: (Source & { procedure?: string })[];
+  engines: Engine[];
+  transmissions: { id: string; name: string; type: string }[];
+  specs: SpecItem[];
+  known_issues: KnownIssue[];
+  missing_core_specs: string[];
+  procedures: string[];
+  diagrams: string[];
+  url: string;
+}
+export interface Step {
+  n: number;
+  title?: string;
+  text: string;
+  callout?: { type: "warning" | "caution" | "note" | "tip"; text: string };
+  torque?: string;
+  image_url?: string;
+  image_alt?: string;
+  image_credit?: string;
+  image_license?: string;
+  image_source?: string;
+}
+export interface Procedure {
+  id: string;
+  title: string;
+  system: string;
+  system_title: string;
+  summary: string;
+  applies_to: AppliesTo;
+  difficulty: number;
+  time_minutes?: number;
+  specs: string[];
+  diagrams: string[];
+  tools: string[];
+  parts: { name: string; notes?: string; part_numbers: { brand: string; number: string; fits?: string }[] }[];
+  warnings: string[];
+  steps: Step[];
+  status: Status;
+  sources: Source[];
+  contributors: string[];
+  last_reviewed?: string;
+  tags: string[];
+  notes_markdown?: string;
+  url: string;
+}
+export interface Code {
+  id: string;
+  code: string;
+  title: string;
+  system: string;
+  category: string;
+  generic: boolean;
+  severity: "low" | "moderate" | "high";
+  summary: string;
+  symptoms: string[];
+  common_causes: string[];
+  diagnosis: string[];
+  related_codes: string[];
+  related_procedures: string[];
+  vehicle_notes: { vehicle: string; engines?: string[]; note: string }[];
+  status: Status;
+  sources: Source[];
+  url: string;
+}
+export interface Diagram {
+  id: string;
+  title: string;
+  type: string;
+  system: string;
+  applies_to: AppliesTo;
+  image_url: string;
+  description: string;
+  legend: { label: string; description: string }[];
+  status: Status;
+  credit: string;
+  license: string;
+  source_url?: string;
+  sources: Source[];
+  tags: string[];
+  url: string;
+}
+export interface SystemChapter { id: string; number: number; title: string; summary: string; url: string }
+export interface SpecKey { id: string; group: string; label: string; core: boolean; description?: string }
+export interface Manifest {
+  name: string;
+  api_version: number;
+  generated_at: string;
+  site: string;
+  counts: Record<string, number>;
+}
+
+export type DocType = "procedure" | "code" | "vehicle" | "diagram";
+export interface SearchDoc {
+  id: string;
+  type: DocType;
+  ref: string;
+  title: string;
+  text: string;
+  tags: string;
+  system?: string;
+}
+
+export interface Manual {
+  source: string;
+  manifest: Manifest;
+  systems: SystemChapter[];
+  specKeys: SpecKey[];
+  vehicles: Vehicle[];
+  procedures: Procedure[];
+  codes: Code[];
+  diagrams: Diagram[];
+  vehicle: Map<string, Vehicle>;
+  procedure: Map<string, Procedure>;
+  code: Map<string, Code>;
+  diagram: Map<string, Diagram>;
+  system: Map<string, SystemChapter>;
+  specKey: Map<string, SpecKey>;
+  index: MiniSearch<SearchDoc>;
+}
+
+// ---------- Source resolution ----------
+
+type DataSource = { kind: "dir"; location: string } | { kind: "url"; location: string };
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+/** mcp/dist or mcp/src -> repo/site/dist/api/v1, for running from a checkout after `npm run build:site`. */
+const LOCAL_BUILD = resolve(HERE, "../../site/dist/api/v1");
+
+export function resolveSource(): DataSource {
+  const dir = process.env.CARDATA_DATA_DIR?.trim();
+  if (dir) return { kind: "dir", location: resolve(dir) };
+  const url = process.env.CARDATA_API_URL?.trim();
+  if (url) return { kind: "url", location: url.replace(/\/+$/, "") };
+  if (existsSync(resolve(LOCAL_BUILD, "manifest.json"))) return { kind: "dir", location: LOCAL_BUILD };
+  throw new Error(
+    "No CarData data source found. Either set CARDATA_API_URL to a deployed site's API " +
+      "(for example https://<owner>.github.io/<repo>/api/v1), set CARDATA_DATA_DIR to a folder " +
+      "containing the api/v1 JSON files, or run `npm run build:site` in the repository first.",
+  );
+}
+
+async function readJson<T>(src: DataSource, name: string, signal?: AbortSignal): Promise<T> {
+  if (src.kind === "dir") {
+    return JSON.parse(await readFile(resolve(src.location, `${name}.json`), "utf8")) as T;
+  }
+  const res = await fetch(`${src.location}/${name}.json`, {
+    headers: { Accept: "application/json", "User-Agent": "cardata-mcp-server" },
+    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(30_000)]) : AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) {
+    throw new Error(
+      `Could not load ${name}.json from ${src.location} (HTTP ${res.status}). Check that CARDATA_API_URL points at the site's api/v1 folder.`,
+    );
+  }
+  return (await res.json()) as T;
+}
+
+// ---------- Cache ----------
+
+const TTL_MS = Number(process.env.CARDATA_CACHE_TTL_SECONDS ?? 600) * 1000;
+let cached: { at: number; manual: Manual } | undefined;
+let loading: Promise<Manual> | undefined;
+
+/** The manual, loaded once and refreshed after CARDATA_CACHE_TTL_SECONDS (default 10 minutes). */
+export async function getManual(signal?: AbortSignal): Promise<Manual> {
+  if (cached && Date.now() - cached.at < TTL_MS) return cached.manual;
+  loading ??= load(signal)
+    .then((manual) => {
+      cached = { at: Date.now(), manual };
+      return manual;
+    })
+    .finally(() => {
+      loading = undefined;
+    });
+  return loading;
+}
+
+async function load(signal?: AbortSignal): Promise<Manual> {
+  const src = resolveSource();
+  const [manifest, systems, specKeys, vehicles, procedures, codes, diagrams] = await Promise.all([
+    readJson<Manifest>(src, "manifest", signal),
+    readJson<SystemChapter[]>(src, "systems", signal),
+    readJson<SpecKey[]>(src, "spec-keys", signal),
+    readJson<Vehicle[]>(src, "vehicles", signal),
+    readJson<Procedure[]>(src, "procedures", signal),
+    readJson<Code[]>(src, "codes", signal),
+    readJson<Diagram[]>(src, "diagrams", signal),
+  ]);
+  const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]));
+  return {
+    source: src.location,
+    manifest,
+    systems,
+    specKeys,
+    vehicles,
+    procedures,
+    codes,
+    diagrams,
+    vehicle: byId(vehicles),
+    procedure: byId(procedures),
+    code: byId(codes),
+    diagram: byId(diagrams),
+    system: byId(systems),
+    specKey: byId(specKeys),
+    index: buildIndex(vehicles, procedures, codes, diagrams),
+  };
+}
+
+function buildIndex(vehicles: Vehicle[], procedures: Procedure[], codes: Code[], diagrams: Diagram[]) {
+  const docs: SearchDoc[] = [
+    ...procedures.map((p) => ({
+      id: `procedure:${p.id}`,
+      type: "procedure" as const,
+      ref: p.id,
+      title: p.title,
+      tags: [...p.tags, p.system_title].join(" "),
+      system: p.system,
+      text: [p.summary, ...p.steps.map((s) => `${s.title ?? ""} ${s.text} ${s.callout?.text ?? ""}`), ...p.tools, ...p.parts.map((x) => x.name), p.notes_markdown ?? ""].join(" "),
+    })),
+    ...codes.map((c) => ({
+      id: `code:${c.id}`,
+      type: "code" as const,
+      ref: c.id,
+      title: `${c.id} ${c.title}`,
+      tags: `${c.category} ${c.code} check engine light MIL CEL`,
+      text: [c.summary, ...c.symptoms, ...c.common_causes, ...c.diagnosis, ...c.vehicle_notes.map((n) => n.note)].join(" "),
+    })),
+    ...vehicles.map((v) => ({
+      id: `vehicle:${v.id}`,
+      type: "vehicle" as const,
+      ref: v.id,
+      title: v.label,
+      tags: [v.make, v.model, v.model.replace(/[^a-z0-9]/gi, ""), v.generation, ...v.engines.map((e) => `${e.name} ${e.code ?? ""}`)].join(" "),
+      text: [...v.specs.map((s) => `${s.label} ${s.value}`), ...v.known_issues.map((k) => `${k.title} ${k.summary}`)].join(" "),
+    })),
+    ...diagrams.map((g) => ({
+      id: `diagram:${g.id}`,
+      type: "diagram" as const,
+      ref: g.id,
+      title: g.title,
+      tags: [...g.tags, g.type].join(" "),
+      system: g.system,
+      text: [g.description, ...g.legend.map((l) => `${l.label} ${l.description}`)].join(" "),
+    })),
+  ];
+  const index = new MiniSearch<SearchDoc>({
+    fields: ["title", "tags", "text"],
+    storeFields: ["type", "ref", "title", "system"],
+    searchOptions: { boost: { title: 4, tags: 2 }, prefix: true, fuzzy: (term) => (term.length > 5 ? 0.2 : false) },
+  });
+  index.addAll(docs);
+  return index;
+}
+
+// ---------- Joins shared by the tools ----------
+
+export function appliesTo(applies: AppliesTo, vehicleId: string): boolean {
+  return applies.generic || applies.vehicles.some((a) => a.vehicle === vehicleId);
+}
+
+export function yearsLabel(y: YearRange): string {
+  if (y.to === undefined) return `${y.from}–present`;
+  return y.from === y.to ? String(y.from) : `${y.from}–${y.to}`;
+}
+
+export function coversYear(v: Vehicle, year: number): boolean {
+  return year >= v.years.from && year <= (v.years.to ?? new Date().getFullYear() + 1);
+}
+
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/**
+ * Match vehicles from free text such as "2018 honda civic 1.5" or "f150". A 4-digit year
+ * filters by production years; every other word must appear in the make, model,
+ * generation or engine names.
+ */
+export function findVehicles(m: Manual, query: string, year?: number): Vehicle[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  let y = year;
+  const terms: string[] = [];
+  for (const w of words) {
+    if (/^(19|20)\d{2}$/.test(w) && y === undefined) y = Number(w);
+    else terms.push(norm(w));
+  }
+  return m.vehicles.filter((v) => {
+    if (y !== undefined && !coversYear(v, y)) return false;
+    const hay = norm(
+      [v.make, v.model, v.generation, v.generation_name ?? "", ...v.engines.map((e) => `${e.name} ${e.code ?? ""}`)].join(" "),
+    );
+    return terms.every((t) => t === "" || hay.includes(t));
+  });
+}
+
+/** Spec values for one vehicle, optionally narrowed to an engine (values without an engine always apply). */
+export function specsFor(v: Vehicle, opts: { keys?: string[]; engine?: string } = {}): SpecItem[] {
+  return v.specs.filter(
+    (s) => (!opts.keys || opts.keys.includes(s.key)) && (!opts.engine || !s.engine || s.engine === opts.engine),
+  );
+}

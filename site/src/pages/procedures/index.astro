@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProcedureCard from "../../components/ProcedureCard.astro";
+import { getData, issueUrl, links } from "../../lib/data";
+const d = await getData();
+---
+<Base title="Procedures" section="procedures">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Procedures</h1>
+      <p class="lede">Step-by-step repair and maintenance jobs, filed by chapter like a shop manual.</p>
+    </header>
+    {d.systems.map((s) => {
+      const list = d.procedures.filter((p) => p.data.system === s.id);
+      return (
+        <section class="section" id={s.id} style="margin-top:2rem">
+          <div class="section-head">
+            <h2><a href={links.system(s)} style="color:inherit;text-decoration:none"><span style="color:var(--accent)">{s.data.number}</span> · {s.data.title}</a></h2>
+            <span class="small muted">{list.length}</span>
+          </div>
+          {list.length ? (
+            <div class="grid">{list.map((p) => <ProcedureCard procedure={p} />)}</div>
+          ) : (
+            <p class="muted">
+              No procedures in this chapter yet. <a href={issueUrl("procedure", { system: s.id })} rel="nofollow">Write the first one</a>.
+            </p>
+          )}
+        </section>
+      );
+    })}
+  </div>
+</Base>

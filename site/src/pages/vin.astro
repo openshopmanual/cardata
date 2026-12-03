@@ -1,0 +1,114 @@
+---
+import Base from "../layouts/Base.astro";
+import { getData, issueUrl, links, vehicleLabel } from "../lib/data";
+const d = await getData();
+const vehicles = d.vehicles.map((v) => ({
+  make: v.data.make,
+  model: v.data.model,
+  nhtsaMake: v.data.nhtsa?.make ?? v.data.make,
+  nhtsaModel: v.data.nhtsa?.model ?? v.data.model,
+  from: v.data.years.from,
+  to: v.data.years.to ?? 9999,
+  label: vehicleLabel(v),
+  href: links.vehicle(v),
+}));
+const newVehicle = issueUrl("new-vehicle");
+---
+<Base title="VIN lookup" section="vin" description="Decode a VIN to identify a vehicle, then open its manual, recalls and complaints.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>VIN lookup</h1>
+      <p class="lede">
+        Enter the 17-character Vehicle Identification Number. It is on the driver's side of the
+        dashboard (visible through the windshield), on the driver's door jamb, and on your
+        registration. Decoding uses NHTSA's free vPIC service.
+      </p>
+    </header>
+    <form class="panel" id="vin-form" style="max-width:720px">
+      <div class="hero-search" style="margin:0">
+        <label class="visually-hidden" for="vin">VIN</label>
+        <input id="vin" name="vin" type="text" maxlength="17" placeholder="1HGCM82633A004352" autocomplete="off"
+               style="font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.08em" />
+        <button class="btn primary" type="submit">Decode</button>
+      </div>
+      <p id="vin-msg" class="small muted" style="margin:.6rem 0 0" aria-live="polite">VINs never contain the letters I, O or Q.</p>
+    </form>
+    <div id="vin-out" class="section" aria-live="polite"></div>
+  </div>
+
+  <script is:inline type="application/json" id="vin-data" set:html={JSON.stringify({ vehicles, newVehicle })} />
+  <script>
+    type V = { make: string; model: string; nhtsaMake: string; nhtsaModel: string; from: number; to: number; label: string; href: string };
+    const { vehicles, newVehicle } = JSON.parse(document.getElementById("vin-data")!.textContent!) as { vehicles: V[]; newVehicle: string };
+    const form = document.getElementById("vin-form") as HTMLFormElement;
+    const input = document.getElementById("vin") as HTMLInputElement;
+    const msg = document.getElementById("vin-msg")!;
+    const out = document.getElementById("vin-out")!;
+    const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const el = (tag: string, props: Record<string, string> = {}, ...kids: (Node | string)[]) => {
+      const n = document.createElement(tag);
+      for (const [k, v] of Object.entries(props)) n.setAttribute(k, v);
+      n.append(...kids);
+      return n;
+    };
+
+    async function decode(vin: string) {
+      out.replaceChildren(el("p", { class: "muted" }, "Decoding…"));
+      let r: Record<string, string>;
+      try {
+        const res = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${vin}?format=json`);
+        r = (await res.json()).Results[0];
+      } catch {
+        out.replaceChildren(el("p", {}, "Couldn't reach NHTSA's VIN decoder. Try again in a moment."));
+        return;
+      }
+      if (!r.Make) {
+        out.replaceChildren(el("p", {}, `NHTSA could not decode this VIN. ${r.ErrorText ?? ""}`));
+        return;
+      }
+      const year = Number(r.ModelYear);
+      const engine = [r.DisplacementL && `${Number(r.DisplacementL).toFixed(1)}L`, r.EngineCylinders && `${r.EngineCylinders}-cyl`, r.EngineModel, r.FuelTypePrimary]
+        .filter(Boolean).join(" · ");
+      const rows: [string, string][] = [
+        ["Year", r.ModelYear], ["Make", r.Make], ["Model", r.Model], ["Trim", [r.Trim, r.Series].filter(Boolean).join(" ")],
+        ["Body", r.BodyClass], ["Engine", engine], ["Transmission", [r.TransmissionSpeeds && `${r.TransmissionSpeeds}-speed`, r.TransmissionStyle].filter(Boolean).join(" ")],
+        ["Drive", r.DriveType], ["Built in", [r.PlantCity, r.PlantCountry].filter(Boolean).join(", ")],
+      ];
+      const table = el("table", { class: "spec-table" }, el("caption", {}, "Decoded vehicle"),
+        el("tbody", {}, ...rows.filter(([, v]) => v).map(([k, v]) => el("tr", {}, el("th", { scope: "row" }, k), el("td", { class: "val" }, v)))));
+
+      const match = vehicles.find((v) =>
+        (norm(v.make) === norm(r.Make) || norm(v.nhtsaMake) === norm(r.Make)) &&
+        (norm(v.model) === norm(r.Model) || norm(v.nhtsaModel) === norm(r.Model)) &&
+        year >= v.from && year <= v.to);
+
+      const side = el("div", { class: "panel" });
+      if (match) {
+        side.append(el("h3", { class: "panel-title" }, "We have a manual for this vehicle"),
+          el("p", {}, match.label), el("a", { class: "btn primary", href: match.href }, "Open the manual →"));
+      } else {
+        const issue = `${newVehicle}&title=${encodeURIComponent(`[Vehicle] ${r.ModelYear} ${r.Make} ${r.Model}`)}&vin_info=${encodeURIComponent(rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n"))}`;
+        side.append(el("h3", { class: "panel-title" }, "No manual for this vehicle yet"),
+          el("p", {}, "The general procedures and trouble codes still apply. You can also help start a manual for this vehicle."),
+          el("div", { class: "btn-row" }, el("a", { class: "btn primary", href: issue, rel: "nofollow" }, "Start this vehicle"),
+            el("a", { class: "btn ghost", href: `https://www.nhtsa.gov/recalls?vin=${vin}` }, "Check recalls on NHTSA")));
+      }
+      out.replaceChildren(el("div", { class: "two-col" }, el("div", { class: "table-scroll" }, table), side));
+      if (r.ErrorCode && r.ErrorCode !== "0") out.append(el("p", { class: "small muted" }, `Decoder note: ${r.ErrorText}`));
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const vin = input.value.trim().toUpperCase();
+      if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)) {
+        msg.textContent = "A VIN is exactly 17 letters and digits, with no I, O or Q.";
+        return;
+      }
+      msg.textContent = "";
+      history.replaceState(null, "", `?vin=${vin}`);
+      decode(vin);
+    });
+    const initial = new URLSearchParams(location.search).get("vin");
+    if (initial) { input.value = initial; form.requestSubmit(); }
+  </script>
+</Base>

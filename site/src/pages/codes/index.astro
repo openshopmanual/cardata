@@ -1,0 +1,120 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getData, issueUrl, links } from "../../lib/data";
+const d = await getData();
+const index = d.codes.map((c) => ({ code: c.id, title: c.data.title, category: c.data.category, href: links.code(c) }));
+const newCodeUrl = issueUrl("trouble-code");
+---
+<Base title="OBD-II trouble codes" section="codes" description="What OBD-II diagnostic trouble codes mean, their common causes and how to diagnose them.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Trouble codes</h1>
+      <p class="lede">
+        Type a code from your scan tool. Each entry explains what the code means, the usual causes
+        from most to least likely, and how to narrow it down before buying parts.
+      </p>
+    </header>
+
+    <div class="panel" style="margin-bottom:1.5rem">
+      <div class="hero-search" style="margin:0">
+        <label class="visually-hidden" for="cq">Code or keyword</label>
+        <input id="cq" type="search" placeholder="P0420, misfire, EVAP…" autocomplete="off" style="font-family:var(--font-mono)" />
+      </div>
+      <div id="decode" class="small" style="margin-top:.75rem" aria-live="polite"></div>
+    </div>
+
+    <table class="code-list" id="codes">
+      <thead><tr><th style="width:7rem">Code</th><th>Meaning</th><th>Category</th></tr></thead>
+      <tbody>
+        {d.codes.map((c) => (
+          <tr data-search={`${c.id} ${c.data.title} ${c.data.category}`.toLowerCase()}>
+            <td><a href={links.code(c)}>{c.id}</a></td>
+            <td>{c.data.title}</td>
+            <td class="small muted">{c.data.category}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="small muted" style="margin-top:1rem">
+      {d.codes.length} codes documented so far. Missing one? <a href={newCodeUrl} rel="nofollow">Add a trouble code</a>.
+    </p>
+  </div>
+
+  <script is:inline type="application/json" id="code-index" set:html={JSON.stringify({ codes: index, newCodeUrl })} />
+  <script>
+    const { codes, newCodeUrl } = JSON.parse(document.getElementById("code-index")!.textContent!) as {
+      codes: { code: string; href: string }[];
+      newCodeUrl: string;
+    };
+    const input = document.getElementById("cq") as HTMLInputElement;
+    const rows = [...document.querySelectorAll<HTMLTableRowElement>("#codes tbody tr")];
+    const out = document.getElementById("decode")!;
+    const SYSTEMS: Record<string, string> = { P: "Powertrain (engine & transmission)", B: "Body", C: "Chassis", U: "Network / communication" };
+    const P_SUB: Record<string, string> = {
+      "0": "Fuel & air metering, auxiliary emission controls",
+      "1": "Fuel & air metering",
+      "2": "Fuel & air metering (injector circuit)",
+      "3": "Ignition system or misfire",
+      "4": "Auxiliary emission controls",
+      "5": "Vehicle speed, idle control and auxiliary inputs",
+      "6": "Computer and output circuits",
+      "7": "Transmission",
+      "8": "Transmission",
+      "9": "Transmission",
+      A: "Hybrid propulsion",
+      B: "Hybrid propulsion",
+      C: "Hybrid propulsion",
+    };
+    // SAE J2012: P0/P2/P34-P39 and B0/C0/U0/x3 are generic; P1, P30-P33, B1/B2, C1/C2, U1/U2 are manufacturer-specific.
+    const isGeneric = (code: string) =>
+      code[0] === "P"
+        ? code[1] === "0" || code[1] === "2" || (code[1] === "3" && parseInt(code[2], 16) >= 4)
+        : code[1] === "0" || code[1] === "3";
+    const describe = (code: string) => {
+      const kind = isGeneric(code)
+        ? "generic (same meaning on every vehicle)"
+        : "manufacturer-specific (meaning depends on the make)";
+      const parts = [`${SYSTEMS[code[0]]} code`, kind];
+      if (code[0] === "P" && P_SUB[code[2]]) parts.push(`subsystem: ${P_SUB[code[2]]}`);
+      return parts.join(" · ");
+    };
+    const run = () => {
+      const q = input.value.trim().toLowerCase();
+      rows.forEach((r) => (r.hidden = !!q && !r.dataset.search!.includes(q)));
+      out.replaceChildren();
+      const code = q.toUpperCase();
+      if (/^[PBCU][0-3][0-9A-F]{3}$/.test(code)) {
+        const hit = codes.find((c) => c.code === code);
+        const p = document.createElement("p");
+        p.style.margin = "0";
+        const strong = document.createElement("strong");
+        strong.textContent = code;
+        p.append(strong, `: ${describe(code)}. `);
+        const a = document.createElement("a");
+        if (hit) {
+          a.href = hit.href;
+          a.textContent = "Open the full entry →";
+        } else {
+          a.href = `${newCodeUrl}&code=${code}&title=${encodeURIComponent(`[Code] ${code}`)}`;
+          a.rel = "nofollow";
+          a.textContent = "Not documented yet. Add it →";
+        }
+        p.append(a);
+        out.append(p);
+      }
+    };
+    input.addEventListener("input", run);
+    input.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const hit = codes.find((c) => c.code === input.value.trim().toUpperCase());
+      if (hit) location.href = hit.href;
+    });
+    const initial = new URLSearchParams(location.search).get("q");
+    if (initial) {
+      const hit = codes.find((c) => c.code === initial.trim().toUpperCase());
+      if (hit) location.replace(hit.href);
+      input.value = initial;
+    }
+    run();
+  </script>
+</Base>

@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getData, issueUrl, links } from "../../lib/data";
+const d = await getData();
+---
+<Base title="Diagrams" section="diagrams">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Diagrams</h1>
+      <p class="lede">
+        Connector pinouts, cutaways, torque sequences, wiring, vacuum and belt-routing diagrams. All
+        are original, openly licensed drawings that you can print and take to the car.
+      </p>
+    </header>
+    <div class="grid">
+      {d.diagrams.map((g) => (
+        <a class="card" href={links.diagram(g)}>
+          <div class="diagram-frame" style="padding:.4rem;margin-bottom:.6rem"><img src={g.data.image.src} alt="" loading="lazy" /></div>
+          <div class="fig-label">{d.system.get(g.data.system)!.data.title} · {g.data.type.replace(/-/g, " ")}</div>
+          <h3>{g.data.title}</h3>
+        </a>
+      ))}
+    </div>
+    <p class="section">
+      <a class="btn" href={issueUrl("diagram")} rel="nofollow">Contribute a diagram</a>
+      <span class="small muted" style="margin-left:.75rem">Redrawn originals only. Don't scan factory or published manuals.</span>
+    </p>
+  </div>
+</Base>

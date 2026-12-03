@@ -1,0 +1,25 @@
+code: P0133
+title: O2 sensor circuit slow response (bank 1 sensor 1)
+system: powertrain
+category: Emissions
+generic: true
+severity: low
+summary: The upstream oxygen sensor on bank 1 switches between rich and lean too slowly.
+symptoms:
+  - Usually none
+  - Slightly reduced fuel economy
+common_causes:
+  - Aged or contaminated O2 sensor
+  - Exhaust leak ahead of the sensor
+  - Engine running rich or lean due to another fault
+diagnosis:
+  - Graph the sensor's voltage at 2,500 rpm — a healthy narrowband sensor switches rapidly between
+    ~0.1 V and ~0.9 V.
+  - Fix any fuel trim or misfire problems first.
+related_codes:
+  - P0135
+  - P0171
+  - P0420
+related_procedures: []
+vehicle_notes: []
+status: draft

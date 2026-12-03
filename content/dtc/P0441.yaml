@@ -1,0 +1,21 @@
+code: P0441
+title: EVAP system incorrect purge flow
+system: powertrain
+category: EVAP
+generic: true
+severity: low
+summary: The EVAP purge flow does not match what the engine computer commanded.
+symptoms:
+  - Usually none
+  - Rough idle after refuelling (purge stuck open)
+common_causes:
+  - Faulty purge valve
+  - Cracked or disconnected purge hose
+  - Blocked canister
+diagnosis:
+  - Command the purge valve on and off with a scan tool; check for vacuum at the canister side.
+related_codes:
+  - P0496
+related_procedures: []
+vehicle_notes: []
+status: draft

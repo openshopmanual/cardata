@@ -1,0 +1,22 @@
+code: P0430
+title: Catalyst system efficiency below threshold (bank 2)
+system: powertrain
+category: Emissions
+generic: true
+severity: low
+summary: Same as P0420, for the bank 2 catalytic converter on V engines.
+symptoms:
+  - Usually none
+  - Failed emissions inspection
+common_causes:
+  - Worn catalytic converter
+  - Exhaust leak
+  - Faulty O2 sensor
+  - Upstream engine problem
+diagnosis:
+  - Diagnose as for P0420, on the bank 2 side.
+related_codes:
+  - P0420
+related_procedures: []
+vehicle_notes: []
+status: draft

@@ -1,0 +1,30 @@
+code: P0101
+title: Mass air flow (MAF) circuit range/performance
+system: powertrain
+category: Fuel & air metering
+generic: true
+severity: moderate
+summary: The MAF sensor's reading does not match what the engine computer expects from engine speed,
+  throttle and load.
+symptoms:
+  - Hesitation or stumble
+  - Rough idle
+  - Poor fuel economy
+  - Hard starting
+common_causes:
+  - Dirty or contaminated MAF sensing element
+  - Air leak between the MAF and the throttle body
+  - Air filter missing, wrong size or poorly seated
+  - Damaged MAF connector or wiring
+diagnosis:
+  - Inspect the intake duct for cracks and loose clamps downstream of the MAF.
+  - Clean the MAF with dedicated MAF sensor cleaner (never touch the element).
+  - Compare MAF grams/second at idle against a known-good value for the engine size.
+related_codes:
+  - P0102
+  - P0171
+  - P0174
+related_procedures:
+  - engine-air-filter-replacement
+vehicle_notes: []
+status: draft

@@ -1,0 +1,141 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Callout from "../../components/Callout.astro";
+import Difficulty from "../../components/Difficulty.astro";
+import EditBar from "../../components/EditBar.astro";
+import SpecMatrix from "../../components/SpecMatrix.astro";
+import StatusBadge from "../../components/StatusBadge.astro";
+import SourceList from "../../components/SourceList.astro";
+import StepList from "../../components/StepList.astro";
+import VehicleFilter from "../../components/VehicleFilter.astro";
+import { codesForProcedure, getData, links, referencesForProcedure, url, vehicleLabel, vehiclesFor, type Procedure } from "../../lib/data";
+
+export async function getStaticPaths() {
+  const d = await getData();
+  return d.procedures.map((p) => ({ params: { id: p.id }, props: { procedure: p } }));
+}
+const { procedure: p } = Astro.props as { procedure: Procedure };
+const d = await getData();
+const { Content } = await render(p);
+const sys = d.system.get(p.data.system)!;
+const vehicles = vehiclesFor(d, p.data.applies_to);
+const diagrams = p.data.diagrams.map((id) => d.diagram.get(id)!);
+const codes = codesForProcedure(d, p.id);
+const photos = p.data.steps.filter((s) => s.image).length;
+const elsewhere = referencesForProcedure(d, p.id, vehicles);
+---
+<Base title={p.data.title} section="procedures" description={p.data.summary}>
+  <div class="wrap" data-pagefind-body>
+    <header class="page-head">
+      <div class="crumbs"><a href={url("procedures/")}>Procedures</a> / <a href={links.system(sys)}>{sys.data.title}</a></div>
+      <a class="chapter-tab" href={links.system(sys)}>
+        <span class="num">Ch. {sys.data.number}</span><span class="name" data-pagefind-filter="chapter">{sys.data.title}</span>
+      </a>
+      <span class="visually-hidden" data-pagefind-filter="type">Procedure</span>
+      <h1>{p.data.title}</h1>
+      <p class="lede">{p.data.summary}</p>
+      <div class="job-facts">
+        <div class="fact"><span class="k">Difficulty</span><span class="v"><Difficulty level={p.data.difficulty} /></span></div>
+        {p.data.time_minutes && <div class="fact"><span class="k">Time</span><span class="v">≈ {p.data.time_minutes} min</span></div>}
+        <div class="fact"><span class="k">Steps</span><span class="v">{p.data.steps.length} · {photos} with photos</span></div>
+        <div class="fact"><span class="k">Applies to</span><span class="v">{p.data.applies_to.generic ? "Most vehicles (general)" : vehicles.map(vehicleLabel).join("; ")}</span></div>
+        <div class="fact"><span class="k">Status</span><span class="v"><StatusBadge status={p.data.status} /></span></div>
+      </div>
+    </header>
+
+    <div class="layout-side">
+      <div>
+        {p.data.warnings.length > 0 && (
+          <Callout type="warning" label="Safety first">
+            <ul>{p.data.warnings.map((w) => <li>{w}</li>)}</ul>
+          </Callout>
+        )}
+
+        {p.data.specs.length > 0 && (
+          <section class="section" style="margin-top:1.5rem">
+            <VehicleFilter vehicles={vehicles} />
+            <SpecMatrix keys={p.data.specs} vehicles={vehicles} />
+          </section>
+        )}
+
+        <section class="section" id="steps">
+          <div class="section-head"><h2>Procedure</h2><span class="small muted">{p.data.steps.length} steps</span></div>
+          <StepList procedure={p} vehicles={vehicles} />
+        </section>
+
+        <section class="section prose">
+          <Content />
+        </section>
+
+        {diagrams.length > 0 && (
+          <section class="section">
+            <div class="section-head"><h2>Reference diagrams</h2></div>
+            {diagrams.map((g, i) => (
+              <figure style="margin:0 0 1.5rem">
+                <a class="diagram-frame" href={links.diagram(g)} style="display:block"><img src={g.data.image.src} alt={g.data.title} loading="lazy" /></a>
+                <figcaption class="small" style="margin-top:.4rem"><span class="fig-label">Diagram {i + 1}</span> · <a href={links.diagram(g)}>{g.data.title}</a></figcaption>
+              </figure>
+            ))}
+          </section>
+        )}
+
+        {elsewhere.length > 0 && (
+          <section class="section" id="elsewhere">
+            <div class="section-head"><h2>Photos &amp; video elsewhere</h2><span class="small muted">vehicle-specific</span></div>
+            <p class="small muted">Write-ups and videos by owners on other sites, for the vehicles this procedure covers. They are linked, not copied: credit and copyright stay with their authors.</p>
+            <SourceList sources={elsewhere} />
+          </section>
+        )}
+
+        {p.data.sources.length > 0 && (
+          <section class="section">
+            <div class="section-head"><h2>Sources &amp; further reading</h2></div>
+            <SourceList sources={p.data.sources} />
+          </section>
+        )}
+      </div>
+
+      <aside class="sticky">
+        <div class="panel">
+          <h3 class="panel-title">Tools</h3>
+          {p.data.tools.length ? <ul class="checklist">{p.data.tools.map((t) => <li>{t}</li>)}</ul> : <p class="muted small">No special tools.</p>}
+        </div>
+        <div class="panel" style="margin-top:1rem">
+          <h3 class="panel-title">Parts &amp; supplies</h3>
+          {p.data.parts.length ? (
+            <ul class="checklist">
+              {p.data.parts.map((x) => (
+                <li>
+                  {x.name}
+                  {x.notes && <span class="note">{x.notes}</span>}
+                  {x.part_numbers.map((n) => <span class="note mono">{n.brand} {n.number}{n.fits && ` (${n.fits})`}</span>)}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="muted small">None.</p>
+          )}
+        </div>
+        {codes.length > 0 && (
+          <div class="panel" style="margin-top:1rem">
+            <h3 class="panel-title">Related trouble codes</h3>
+            <ul class="chips">{codes.map((c) => <li><a class="chip mono" href={links.code(c)}>{c.id}</a></li>)}</ul>
+          </div>
+        )}
+        <p class="small muted" style="margin-top:1rem">
+          {p.data.contributors.length > 0 && <>Contributors: {p.data.contributors.join(", ")}. </>}
+          {p.data.last_reviewed && <>Last reviewed {p.data.last_reviewed.toISOString().slice(0, 10)}.</>}
+        </p>
+        <button class="btn ghost no-print" onclick="window.print()" style="width:100%">Print this procedure</button>
+      </aside>
+    </div>
+
+    <EditBar
+      filePath={p.filePath}
+      template="correction"
+      fields={{ title: `[Correction] ${p.data.title}`, page: `procedures/${p.id}` }}
+      what="this procedure"
+    />
+  </div>
+</Base>

@@ -1,0 +1,49 @@
+name: Add or confirm a spec
+description: Fluid type or capacity, torque value, tire size, bolt pattern… for one vehicle.
+title: "[Spec] "
+labels: [content, spec]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Specs are only as good as their source. Values with a source can be marked **reviewed**; values from memory stay **unverified**.
+  - type: input
+    id: vehicle
+    attributes:
+      label: Vehicle
+      description: Vehicle id from the URL (e.g. honda/civic/10th-gen) or year, make and model.
+    validations:
+      required: true
+  - type: input
+    id: spec_key
+    attributes:
+      label: Spec
+      description: Spec key (e.g. torque.lug-nut, oil.capacity) or a plain description. The full list is in content/spec-keys.yaml.
+    validations:
+      required: true
+  - type: input
+    id: value
+    attributes:
+      label: Value
+      description: With units, and both systems if you have them, e.g. "80 ft-lb (108 N·m)" or "4.4 US qt (4.2 L) with filter"
+    validations:
+      required: true
+  - type: input
+    id: applies_to
+    attributes:
+      label: Applies to
+      description: Engine, transmission, trim or years, if not all of them. e.g. "1.5L turbo only", "2019+"
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Where the value comes from — owner's manual (year and page), service information, TSB number, the part itself. A photo of the page or label is ideal.
+    validations:
+      required: true
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License
+      options:
+        - label: I'm sharing a fact, not copying a page from a commercial or factory manual, and I agree to license my contribution under CC BY-SA 4.0.
+          required: true

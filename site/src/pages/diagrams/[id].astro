@@ -1,0 +1,67 @@
+---
+import Base from "../../layouts/Base.astro";
+import EditBar from "../../components/EditBar.astro";
+import SourceList from "../../components/SourceList.astro";
+import StatusBadge from "../../components/StatusBadge.astro";
+import { getData, licenseInfo, links, url, vehiclesFor, vehicleLabel, type Diagram } from "../../lib/data";
+
+export async function getStaticPaths() {
+  const d = await getData();
+  return d.diagrams.map((g) => ({ params: { id: g.id }, props: { diagram: g } }));
+}
+const { diagram: g } = Astro.props as { diagram: Diagram };
+const d = await getData();
+const sys = d.system.get(g.data.system)!;
+const usedBy = d.procedures.filter((p) => p.data.diagrams.includes(g.id));
+---
+<Base title={g.data.title} section="diagrams" description={g.data.description}>
+  <div class="wrap" data-pagefind-body>
+    <header class="page-head">
+      <div class="crumbs"><a href={url("diagrams/")}>Diagrams</a> / {sys.data.title}</div>
+      <span class="visually-hidden" data-pagefind-filter="type">Diagram</span>
+      <h1>{g.data.title}</h1>
+      <div class="job-facts">
+        <div class="fact"><span class="k">Type</span><span class="v">{g.data.type.replace(/-/g, " ")}</span></div>
+        <div class="fact"><span class="k">Chapter</span><span class="v"><a href={links.system(sys)}>{sys.data.number} · {sys.data.title}</a></span></div>
+        <div class="fact"><span class="k">Applies to</span><span class="v">{g.data.applies_to.generic ? "Most vehicles (general)" : vehiclesFor(d, g.data.applies_to).map(vehicleLabel).join("; ")}</span></div>
+        <div class="fact"><span class="k">Status</span><span class="v"><StatusBadge status={g.data.status} /></span></div>
+      </div>
+    </header>
+
+    <figure style="margin:0">
+      <div class="diagram-frame"><img src={g.data.image.src} alt={g.data.title} /></div>
+      <figcaption class="small muted" style="margin-top:.4rem">
+        {g.data.source_url ? <a href={g.data.source_url} rel="noopener nofollow" target="_blank">{g.data.credit}</a> : g.data.credit}
+        {" · "}
+        {(() => { const lic = licenseInfo(g.data.license); return lic.url ? <a href={lic.url} rel="license noopener" target="_blank">{lic.name}</a> : lic.name; })()}
+        {" · "}<a href={g.data.image.src} download>Download</a>
+      </figcaption>
+    </figure>
+
+    <div class="layout-side section">
+      <div>
+        <p class="lede" style="max-width:none">{g.data.description}</p>
+        {g.data.legend.length > 0 && (
+          <section class="section">
+            <div class="section-head"><h2>Key</h2></div>
+            <dl class="legend">{g.data.legend.map((l) => <><dt>{l.label}</dt><dd>{l.description}</dd></>)}</dl>
+          </section>
+        )}
+        {g.data.sources.length > 0 && (
+          <section class="section">
+            <div class="section-head"><h2>Sources &amp; further reading</h2></div>
+            <SourceList sources={g.data.sources} />
+          </section>
+        )}
+      </div>
+      {usedBy.length > 0 && (
+        <aside class="panel">
+          <h3 class="panel-title">Used in</h3>
+          <ul>{usedBy.map((p) => <li><a href={links.procedure(p)}>{p.data.title}</a></li>)}</ul>
+        </aside>
+      )}
+    </div>
+
+    <EditBar filePath={g.filePath} template="correction" fields={{ title: `[Correction] ${g.data.title}`, page: `diagrams/${g.id}` }} what="this diagram" />
+  </div>
+</Base>

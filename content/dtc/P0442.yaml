@@ -1,0 +1,23 @@
+code: P0442
+title: EVAP system leak detected (small leak)
+system: powertrain
+category: EVAP
+generic: true
+severity: low
+summary: The EVAP self-test found a small leak, roughly equivalent to a 0.040 in (1 mm) hole.
+symptoms:
+  - None — check engine light only
+common_causes:
+  - Fuel cap not sealing
+  - Cracked EVAP hose
+  - Leaking purge or vent valve
+  - Leaking filler neck
+diagnosis:
+  - Inspect and replace the fuel cap seal.
+  - A smoke test is the fastest way to find small leaks.
+related_codes:
+  - P0455
+  - P0456
+related_procedures: []
+vehicle_notes: []
+status: draft

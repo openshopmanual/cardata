@@ -1,0 +1,119 @@
+# Seed data. Every value below is marked `unverified` until someone attaches a
+# source (owner's manual page, service information, TSB) and flips its status.
+make: Ford
+model: F-150
+generation: 13th-gen
+generation_name: 13th generation (P552)
+years: { from: 2015, to: 2020 }
+body_styles: [Regular Cab, SuperCab, SuperCrew]
+nhtsa: { make: FORD, model: F-150 }
+engines:
+  - id: 2.7l-ecoboost
+    name: 2.7L V6 EcoBoost
+    code: Nano
+    displacement_l: 2.7
+    cylinders: 6
+    aspiration: twin-turbocharged
+    fuel: gasoline
+  - id: 3.5l-ecoboost
+    name: 3.5L V6 EcoBoost
+    displacement_l: 3.5
+    cylinders: 6
+    aspiration: twin-turbocharged
+    fuel: gasoline
+  - id: 5.0l-v8
+    name: 5.0L V8
+    code: Coyote
+    displacement_l: 5.0
+    cylinders: 8
+    aspiration: naturally-aspirated
+    fuel: gasoline
+  - id: 3.3l-v6
+    name: 3.3L V6
+    displacement_l: 3.3
+    cylinders: 6
+    aspiration: naturally-aspirated
+    fuel: gasoline
+    years: { from: 2018, to: 2020 }
+  - id: 3.5l-v6
+    name: 3.5L V6 Ti-VCT
+    displacement_l: 3.5
+    cylinders: 6
+    aspiration: naturally-aspirated
+    fuel: gasoline
+    years: { from: 2015, to: 2017 }
+transmissions:
+  - id: 6r80
+    name: 6-speed automatic (6R80)
+    type: automatic
+  - id: 10r80
+    name: 10-speed automatic (10R80)
+    type: automatic
+specs:
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 2.7l-ecoboost
+    status: unverified
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 3.5l-ecoboost
+    status: unverified
+  - key: oil.viscosity
+    value: SAE 5W-20
+    engine: 5.0l-v8
+    status: unverified
+  - key: oil.capacity
+    value: 6.0 US qt (5.7 L)
+    engine: 2.7l-ecoboost
+    status: unverified
+  - key: oil.capacity
+    value: 6.0 US qt (5.7 L)
+    engine: 3.5l-ecoboost
+    status: unverified
+  - key: oil.capacity
+    value: 8.8 US qt (8.3 L)
+    engine: 5.0l-v8
+    status: unverified
+  - key: coolant.type
+    value: Motorcraft Orange Antifreeze/Coolant
+    status: unverified
+  - key: atf.type
+    value: Motorcraft MERCON LV (6R80)
+    transmission: 6r80
+    status: unverified
+  - key: atf.type
+    value: Motorcraft MERCON ULV (10R80)
+    transmission: 10r80
+    status: unverified
+  - key: brake-fluid.type
+    value: Motorcraft DOT 4 LV
+    status: unverified
+  - key: fuel.octane
+    value: 87 AKI (regular unleaded)
+    status: unverified
+  - key: torque.lug-nut
+    value: 150 ft-lb (204 N·m)
+    status: unverified
+  - key: wheel.bolt-pattern
+    value: 6 × 135 mm
+    status: unverified
+  - key: wheel.lug-thread
+    value: M14 × 1.5
+    status: unverified
+known_issues:
+  - title: Cam phaser rattle on cold start (3.5L EcoBoost)
+    engines: [3.5l-ecoboost]
+    years: { from: 2017, to: 2020 }
+    summary: >-
+      A brief rattle for a second or two on a cold start, widely reported on the
+      second-generation 3.5L EcoBoost and traced to the variable cam timing
+      phasers. Ford issued service bulletins; it can set cam/crank correlation
+      codes such as P0016 or P0011. Check for open TSBs and recalls for your VIN.
+    status: unverified
+  - title: Harsh or erratic shifts (10R80 10-speed)
+    years: { from: 2017, to: 2020 }
+    summary: >-
+      Harsh, delayed or clunky shifts are commonly reported on the 10R80. Ford has
+      released transmission control software updates and adaptive-learning
+      relearn procedures; a dealer can check for applicable bulletins.
+    status: unverified

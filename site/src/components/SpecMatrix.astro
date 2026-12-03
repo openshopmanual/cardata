@@ -1,0 +1,53 @@
+---
+/** Spec values a procedure needs, one row per vehicle (filtered by VehicleFilter). */
+import { getData, issueUrl, links, specValues, vehicleLabel, type Vehicle } from "../lib/data";
+import StatusBadge from "./StatusBadge.astro";
+interface Props { keys: string[]; vehicles: Vehicle[] }
+const { keys, vehicles } = Astro.props;
+const d = await getData();
+const specKeys = keys.map((k) => d.specKey.get(k)!);
+---
+{specKeys.length > 0 && (
+  <div class="table-scroll">
+    <table class="spec-table">
+      <caption>Specifications for this job</caption>
+      <thead>
+        <tr>
+          <th scope="col">Vehicle</th>
+          {specKeys.map((k) => <th scope="col">{k.data.label}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {vehicles.map((v) => (
+          <tr data-vehicle={v.id}>
+            <th scope="row"><a href={links.vehicle(v)}>{vehicleLabel(v)}</a></th>
+            {specKeys.map((k) => {
+              const vals = specValues(v, k.id);
+              return (
+                <td>
+                  {vals.length === 0 ? (
+                    <span class="gap">
+                      Unknown · <a href={issueUrl("spec", { title: `[Spec] ${vehicleLabel(v)}: ${k.data.label}`, vehicle: v.id, spec_key: k.id })} rel="nofollow">add</a>
+                    </span>
+                  ) : (
+                    vals.map((x) => (
+                      <div class="v">
+                        <span class="val">{x.value}</span>
+                        {x.qualifier && <span class="q">{x.qualifier}</span>}
+                        <StatusBadge status={x.item.status} />
+                      </div>
+                    ))
+                  )}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+<p class="small muted" style="margin-top:.5rem">
+  Not your vehicle? Specs differ between models. Check your owner's manual, then
+  <a href={issueUrl("new-vehicle")} rel="nofollow">add your vehicle</a>.
+</p>

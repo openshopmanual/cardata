@@ -1,0 +1,4 @@
+# Wiki-style contribution: every link on the site that says "add it", "suggest a correction",
+# "photo wanted" etc. opens one of these forms with the page, vehicle and spec pre-filled.
+# Field ids are part of that contract (see site/src/lib/data.ts → issueUrl): rename with care.
+blank_issues_enabled: true

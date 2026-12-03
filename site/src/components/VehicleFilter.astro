@@ -1,0 +1,41 @@
+---
+/**
+ * "My vehicle" selector for pages that list values for several vehicles. Elements carrying
+ * data-vehicle="<id>" are hidden unless they match. The choice comes from ?vehicle= or
+ * is remembered in localStorage, so procedures open filtered to the reader's own car.
+ */
+import { vehicleLabel, type Vehicle } from "../lib/data";
+interface Props { vehicles: Vehicle[] }
+const { vehicles } = Astro.props;
+---
+{vehicles.length > 1 && (
+  <div class="field vehicle-filter no-print" style="max-width: 420px; margin-bottom: 1rem;">
+    <label for="vf">My vehicle</label>
+    <select id="vf" data-vehicle-filter>
+      <option value="">All vehicles ({vehicles.length})</option>
+      {vehicles.map((v) => <option value={v.id}>{vehicleLabel(v)}</option>)}
+    </select>
+  </div>
+)}
+<script>
+  const KEY = "cardata:vehicle";
+  const select = document.querySelector<HTMLSelectElement>("[data-vehicle-filter]");
+  if (select) {
+    const fromUrl = new URLSearchParams(location.search).get("vehicle");
+    const known = (id: string | null) => !!id && [...select.options].some((o) => o.value === id);
+    const initial = known(fromUrl) ? fromUrl! : known(localStorage.getItem(KEY)) ? localStorage.getItem(KEY)! : "";
+    const apply = (id: string) => {
+      document.querySelectorAll<HTMLElement>("[data-vehicle]").forEach((el) => {
+        el.hidden = !!id && el.dataset.vehicle !== id;
+      });
+      document.querySelectorAll<HTMLElement>("[data-vehicle-hint]").forEach((el) => (el.hidden = !!id));
+    };
+    select.value = initial;
+    apply(initial);
+    select.addEventListener("change", () => {
+      if (select.value) localStorage.setItem(KEY, select.value);
+      else localStorage.removeItem(KEY);
+      apply(select.value);
+    });
+  }
+</script>

@@ -1,0 +1,10 @@
+---
+import { md } from "../lib/md";
+interface Props { type: "warning" | "caution" | "note" | "tip"; text?: string; label?: string }
+const { type, text, label } = Astro.props;
+const LABELS = { warning: "Warning", caution: "Caution", note: "Note", tip: "Tip" };
+---
+<aside class={`callout ${type}`} role="note">
+  <span class="label">{label ?? LABELS[type]}</span>
+  {text ? <Fragment set:html={md(text)} /> : <slot />}
+</aside>

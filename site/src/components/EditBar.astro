@@ -1,0 +1,13 @@
+---
+import { editUrl, historyUrl, issueUrl } from "../lib/data";
+interface Props { filePath?: string; template?: string; fields?: Record<string, string>; what?: string }
+const { filePath, template = "correction", fields = {}, what = "this page" } = Astro.props;
+const edit = editUrl(filePath);
+const hist = historyUrl(filePath);
+---
+<div class="edit-bar no-print">
+  <strong>Improve {what}</strong>
+  <a href={issueUrl(template, fields)} rel="nofollow">Suggest a correction</a>
+  {edit && <a href={edit} rel="nofollow">Edit the source on GitHub</a>}
+  {hist && <a href={hist} rel="nofollow">Page history</a>}
+</div>

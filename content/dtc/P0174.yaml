@@ -1,0 +1,24 @@
+code: P0174
+title: System too lean (bank 2)
+system: powertrain
+category: Fuel & air metering
+generic: true
+severity: moderate
+summary: Same as P0171 but for bank 2 — on V engines, the bank without cylinder 1.
+symptoms:
+  - Rough or surging idle
+  - Hesitation
+  - Misfires under load
+common_causes:
+  - Vacuum leak
+  - Dirty MAF
+  - Weak fuel pump
+  - Clogged injectors
+diagnosis:
+  - When P0171 and P0174 set together, the cause is something both banks share — MAF, fuel pressure
+    or a central vacuum leak.
+related_codes:
+  - P0171
+related_procedures: []
+vehicle_notes: []
+status: draft

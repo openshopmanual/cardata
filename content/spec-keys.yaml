@@ -1,0 +1,78 @@
+# Catalog of standard specification keys. Vehicles fill in values for these keys;
+# procedures reference them so a single procedure can show the right number for
+# every vehicle it covers. A key a vehicle has not filled in shows on its page as
+# a gap that anyone can contribute.
+- id: oil.viscosity
+  group: Fluids & capacities
+  label: Engine oil grade
+  core: true
+- id: oil.capacity
+  group: Fluids & capacities
+  label: Engine oil capacity (with filter)
+  core: true
+- id: oil.spec
+  group: Fluids & capacities
+  label: Engine oil specification / approval
+- id: coolant.type
+  group: Fluids & capacities
+  label: Coolant type
+  core: true
+- id: coolant.capacity
+  group: Fluids & capacities
+  label: Cooling system capacity
+- id: atf.type
+  group: Fluids & capacities
+  label: Automatic / CVT transmission fluid
+  core: true
+- id: mtf.type
+  group: Fluids & capacities
+  label: Manual transmission fluid
+- id: brake-fluid.type
+  group: Fluids & capacities
+  label: Brake fluid
+  core: true
+- id: fuel.octane
+  group: Fluids & capacities
+  label: Recommended fuel
+  core: true
+- id: fuel.tank
+  group: Fluids & capacities
+  label: Fuel tank capacity
+- id: ac.refrigerant
+  group: Fluids & capacities
+  label: A/C refrigerant type
+- id: torque.lug-nut
+  group: Torque specifications
+  label: Wheel lug nuts
+  core: true
+- id: torque.oil-drain-plug
+  group: Torque specifications
+  label: Oil drain plug
+  core: true
+- id: torque.spark-plug
+  group: Torque specifications
+  label: Spark plugs
+- id: torque.caliper-guide-pin-front
+  group: Torque specifications
+  label: Front caliper guide pin bolts
+  core: true
+- id: torque.caliper-bracket-front
+  group: Torque specifications
+  label: Front caliper bracket bolts
+  core: true
+- id: wheel.bolt-pattern
+  group: Wheels & tires
+  label: Wheel bolt pattern
+  core: true
+- id: wheel.lug-thread
+  group: Wheels & tires
+  label: Lug nut / stud thread
+- id: tire.pressure
+  group: Wheels & tires
+  label: Tire pressure
+- id: battery.group
+  group: Electrical
+  label: Battery group size
+- id: spark-plug.gap
+  group: Electrical
+  label: Spark plug gap

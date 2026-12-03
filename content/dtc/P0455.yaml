@@ -1,0 +1,24 @@
+code: P0455
+title: EVAP system leak detected (large leak)
+system: powertrain
+category: EVAP
+generic: true
+severity: low
+summary: The EVAP self-test found a large leak or no vacuum build-up at all.
+symptoms:
+  - Fuel smell
+  - Check engine light
+common_causes:
+  - Fuel cap missing or loose
+  - Disconnected EVAP hose
+  - Purge valve stuck closed
+  - Vent valve stuck open
+diagnosis:
+  - Check the fuel cap first — it is the most common cause.
+  - Smoke-test the system.
+related_codes:
+  - P0442
+  - P0456
+related_procedures: []
+vehicle_notes: []
+status: draft

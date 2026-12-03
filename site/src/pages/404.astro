@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../lib/data";
+---
+<Base title="Page not found">
+  <div class="wrap">
+    <header class="page-head">
+      <div class="code-big">404</div>
+      <h1>Page not found</h1>
+      <p class="lede">That page doesn't exist yet. Maybe you could write it?</p>
+    </header>
+    <div class="btn-row">
+      <a class="btn primary" href={url("search/")}>Search the manual</a>
+      <a class="btn ghost" href={url()}>Home</a>
+      <a class="btn ghost" href={url("contribute/")}>Contribute</a>
+    </div>
+  </div>
+</Base>

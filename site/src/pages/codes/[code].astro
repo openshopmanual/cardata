@@ -1,0 +1,114 @@
+---
+import Base from "../../layouts/Base.astro";
+import EditBar from "../../components/EditBar.astro";
+import SourceList from "../../components/SourceList.astro";
+import StatusBadge from "../../components/StatusBadge.astro";
+import { getData, issueUrl, links, url, vehicleLabel, type Code } from "../../lib/data";
+
+export async function getStaticPaths() {
+  const d = await getData();
+  return d.codes.map((c) => ({ params: { code: c.id }, props: { code: c } }));
+}
+const { code: c } = Astro.props as { code: Code };
+const d = await getData();
+const SYSTEM_LABEL = { powertrain: "Powertrain", body: "Body", chassis: "Chassis", network: "Network" };
+const SEVERITY_HELP = {
+  high: "Get it diagnosed soon — risk of damage or a breakdown.",
+  moderate: "Diagnose it soon; driving gently is usually OK in the meantime.",
+  low: "Unlikely to cause damage, but it will fail an emissions inspection.",
+};
+---
+<Base title={`${c.id}: ${c.data.title}`} section="codes" description={`${c.id} — ${c.data.title}. ${c.data.summary}`}>
+  <div class="wrap" data-pagefind-body>
+    <header class="page-head">
+      <div class="crumbs"><a href={url("codes/")}>Trouble codes</a> / {c.data.category}</div>
+      <span class="visually-hidden" data-pagefind-filter="type">Trouble code</span>
+      <div class="code-big">{c.id}</div>
+      <h1 style="text-transform:none;font-size:clamp(1.6rem,3.5vw,2.3rem);margin-top:.5rem">{c.data.title}</h1>
+      <div class="job-facts">
+        <div class="fact"><span class="k">System</span><span class="v">{SYSTEM_LABEL[c.data.system]}</span></div>
+        <div class="fact"><span class="k">Type</span><span class="v">{c.data.generic ? "Generic (all makes)" : "Manufacturer-specific"}</span></div>
+        <div class="fact"><span class="k">Severity</span><span class="v"><span class={`badge sev-${c.data.severity}`}>{c.data.severity}</span></span></div>
+        <div class="fact"><span class="k">Status</span><span class="v"><StatusBadge status={c.data.status} /></span></div>
+      </div>
+    </header>
+
+    <div class="layout-side">
+      <div>
+        <p class="lede" style="max-width:none">{c.data.summary}</p>
+        <p class="small muted">{SEVERITY_HELP[c.data.severity]}</p>
+
+        {c.data.common_causes.length > 0 && (
+          <section class="section">
+            <div class="section-head"><h2>Common causes</h2><span class="small muted">most likely first</span></div>
+            <ol>{c.data.common_causes.map((x) => <li>{x}</li>)}</ol>
+          </section>
+        )}
+
+        {c.data.diagnosis.length > 0 && (
+          <section class="section">
+            <div class="section-head"><h2>How to diagnose</h2></div>
+            <ol>{c.data.diagnosis.map((x) => <li>{x}</li>)}</ol>
+          </section>
+        )}
+
+        {c.data.vehicle_notes.length > 0 && (
+          <section class="section">
+            <div class="section-head"><h2>Vehicle-specific notes</h2></div>
+            {c.data.vehicle_notes.map((n) => {
+              const v = d.vehicle.get(n.vehicle)!;
+              return (
+                <div class="callout note">
+                  <span class="label"><a href={links.vehicle(v)}>{vehicleLabel(v)}</a></span>
+                  <p>{n.note}</p>
+                </div>
+              );
+            })}
+          </section>
+        )}
+        {c.data.sources.length > 0 && (
+          <section class="section">
+            <div class="section-head"><h2>Sources &amp; further reading</h2></div>
+            <SourceList sources={c.data.sources} />
+          </section>
+        )}
+      </div>
+
+      <aside class="sticky">
+        {c.data.symptoms.length > 0 && (
+          <div class="panel">
+            <h3 class="panel-title">Symptoms</h3>
+            <ul class="checklist">{c.data.symptoms.map((s) => <li>{s}</li>)}</ul>
+          </div>
+        )}
+        {c.data.related_codes.length > 0 && (
+          <div class="panel" style="margin-top:1rem">
+            <h3 class="panel-title">Related codes</h3>
+            <ul class="chips">
+              {c.data.related_codes.map((r) =>
+                d.code.has(r) ? (
+                  <li><a class="chip mono" href={links.code(r)}>{r}</a></li>
+                ) : (
+                  <li><a class="chip mono redlink" title="Not documented yet — add it" rel="nofollow"
+                     href={issueUrl("trouble-code", { code: r, title: `[Code] ${r}` })}>{r}</a></li>
+                ),
+              )}
+            </ul>
+          </div>
+        )}
+        {c.data.related_procedures.length > 0 && (
+          <div class="panel" style="margin-top:1rem">
+            <h3 class="panel-title">Related procedures</h3>
+            <ul>{c.data.related_procedures.map((id) => <li><a href={links.procedure(id)}>{d.procedure.get(id)!.data.title}</a></li>)}</ul>
+          </div>
+        )}
+        <div class="panel" style="margin-top:1rem">
+          <h3 class="panel-title">Reading codes</h3>
+          <p class="small">New to scan tools? <a href={links.procedure("reading-obd2-trouble-codes")}>How to read OBD-II codes</a>.</p>
+        </div>
+      </aside>
+    </div>
+
+    <EditBar filePath={c.filePath} template="correction" fields={{ title: `[Correction] ${c.id}`, page: `codes/${c.id}` }} what={`${c.id}`} />
+  </div>
+</Base>

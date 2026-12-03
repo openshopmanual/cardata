@@ -1,0 +1,30 @@
+code: P0171
+title: System too lean (bank 1)
+system: powertrain
+category: Fuel & air metering
+generic: true
+severity: moderate
+summary: The engine computer is adding the maximum fuel it is allowed to and bank 1 still reads
+  lean. More air, or less fuel, is reaching the engine than it can account for.
+symptoms:
+  - Rough or surging idle
+  - Hesitation
+  - Misfires under load
+common_causes:
+  - Vacuum leak (cracked hose, intake gasket, PCV valve or hose)
+  - Dirty or failing MAF sensor under-reporting airflow
+  - Weak fuel pump or clogged fuel filter
+  - Clogged or leaking fuel injectors
+  - Exhaust leak ahead of the upstream O2 sensor
+diagnosis:
+  - Look at long-term fuel trims. If they are high at idle but improve at 2,500 rpm, suspect a
+    vacuum leak; if they are high everywhere, suspect fuel delivery or the MAF.
+  - Smoke-test the intake for leaks.
+  - Check fuel pressure under load.
+related_codes:
+  - P0174
+  - P0101
+  - P0300
+related_procedures: []
+vehicle_notes: []
+status: draft

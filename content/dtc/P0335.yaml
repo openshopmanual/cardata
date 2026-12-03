@@ -1,0 +1,25 @@
+code: P0335
+title: Crankshaft position sensor "A" circuit
+system: powertrain
+category: Sensors
+generic: true
+severity: high
+summary: The engine computer is not seeing a valid signal from the crankshaft position sensor.
+symptoms:
+  - Engine cranks but won't start
+  - Stalling, especially when hot
+  - Tachometer drops to zero while running
+common_causes:
+  - Failed crank position sensor
+  - Damaged wiring or connector
+  - Damaged reluctor (tone) ring
+  - Excessive sensor air gap
+diagnosis:
+  - Check for an rpm signal in live data while cranking.
+  - Inspect the connector, then test sensor output with a meter or scope.
+related_codes:
+  - P0016
+  - P0340
+related_procedures: []
+vehicle_notes: []
+status: draft

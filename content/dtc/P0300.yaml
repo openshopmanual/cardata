@@ -1,0 +1,35 @@
+code: P0300
+title: Random/multiple cylinder misfire detected
+system: powertrain
+category: Ignition & misfire
+generic: true
+severity: high
+summary: Misfires are occurring on more than one cylinder, or the engine computer cannot tell which
+  cylinder.
+symptoms:
+  - Shaking and rough running
+  - Loss of power
+  - Check engine light flashing under load
+common_causes:
+  - Worn spark plugs (due for replacement)
+  - Vacuum leak or lean condition
+  - Low fuel pressure
+  - EGR valve stuck open
+  - Carbon buildup on intake valves (direct injection engines)
+  - Bad fuel
+diagnosis:
+  - Check misfire counters per cylinder in live data — they often point to one or two cylinders.
+  - Look for a lean condition (P0171/P0174) or fuel pressure problem that affects all cylinders.
+related_codes:
+  - P0301
+  - P0302
+  - P0303
+  - P0304
+  - P0305
+  - P0306
+  - P0171
+  - P0174
+related_procedures:
+  - reading-obd2-trouble-codes
+vehicle_notes: []
+status: draft

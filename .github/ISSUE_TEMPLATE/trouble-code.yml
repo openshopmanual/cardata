@@ -1,0 +1,47 @@
+name: Add a trouble code
+description: Write up an OBD-II code (P, B, C or U) or add vehicle-specific notes to one.
+title: "[Code] "
+labels: [content, trouble-code]
+body:
+  - type: input
+    id: code
+    attributes:
+      label: Code
+      placeholder: P0420
+    validations:
+      required: true
+  - type: input
+    id: meaning
+    attributes:
+      label: Meaning
+      description: The code's standard description, e.g. "Catalyst system efficiency below threshold (bank 1)"
+  - type: textarea
+    id: symptoms
+    attributes:
+      label: Symptoms
+  - type: textarea
+    id: causes
+    attributes:
+      label: Common causes
+      description: Most likely first.
+  - type: textarea
+    id: diagnosis
+    attributes:
+      label: How to diagnose it
+      description: Cheapest and quickest checks first.
+  - type: textarea
+    id: vehicle_notes
+    attributes:
+      label: Vehicle-specific notes
+      description: Known pattern failures, TSBs or fixes for a particular vehicle or engine.
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License
+      options:
+        - label: This is my own writing and I agree to license it under CC BY-SA 4.0.
+          required: true
