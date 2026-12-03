@@ -9,7 +9,7 @@ import StatusBadge from "../../components/StatusBadge.astro";
 import SourceList from "../../components/SourceList.astro";
 import StepList from "../../components/StepList.astro";
 import VehicleFilter from "../../components/VehicleFilter.astro";
-import { codesForProcedure, getData, links, referencesForProcedure, url, vehicleLabel, vehiclesFor, type Procedure } from "../../lib/data";
+import { codesForProcedure, genericLabel, getData, links, referencesForProcedure, url, vehicleLabel, vehiclesFor, type Procedure } from "../../lib/data";
 
 export async function getStaticPaths() {
   const d = await getData();
@@ -39,7 +39,7 @@ const elsewhere = referencesForProcedure(d, p.id, vehicles);
         <div class="fact"><span class="k">Difficulty</span><span class="v"><Difficulty level={p.data.difficulty} /></span></div>
         {p.data.time_minutes && <div class="fact"><span class="k">Time</span><span class="v">≈ {p.data.time_minutes} min</span></div>}
         <div class="fact"><span class="k">Steps</span><span class="v">{p.data.steps.length} · {photos} with photos</span></div>
-        <div class="fact"><span class="k">Applies to</span><span class="v">{p.data.applies_to.generic ? "Most vehicles (general)" : vehicles.map(vehicleLabel).join("; ")}</span></div>
+        <div class="fact"><span class="k">Applies to</span><span class="v">{p.data.applies_to.generic ? genericLabel(p.data.applies_to) : vehicles.map(vehicleLabel).join("; ")}</span></div>
         <div class="fact"><span class="k">Status</span><span class="v"><StatusBadge status={p.data.status} /></span></div>
       </div>
     </header>

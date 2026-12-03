@@ -1,0 +1,723 @@
+# Fluids, capacities, fuel, spark plug gap, tire pressures, 12 V battery size and lug nut torque:
+# verified against all seven North American Prius owner's manuals of the generation, from
+# assets.sipb.toyota.com: 2016 OM47A29U, 2017 OM47B54U, 2018 OM47B89U, 2019 OM47C35U, 2020
+# OM47D44U, 2021 OM47E09U, 2022 OM47F01U. Toyota Canada's manual finder (toyota.ca/en/owners/manuals,
+# series "Prius") lists one owner's manual per model year, which is how each number was matched to
+# its year; the PDFs' creation dates (Dec 2015 to Apr 2021) run in the same order. Printed page
+# numbers equal the PDF page numbers in all seven. The specifications chapter is 9-1 in the
+# 2016–2019 manuals and 8-1 from 2020.
+# Changes within the generation, all visible in the manuals: oil 0W-20 (2016–2018) to 0W-16
+# (2019–2022); engine coolant 6.2 qt (2016), 6.3 qt (2017–2020), 6.6 qt (2021–2022); brake fluid
+# DOT 3 only (2016–2017) to DOT 3 or DOT 4 (2018–2022); spark plug FC16HR-C9 (2016–2017) to
+# FC16HR-CY9 (2018–2022). 2019 brought the AWD-e (rear induction motor, 5.3 kW): smaller fuel tank,
+# rear differential filled with ATF WS. Traction battery per the manuals: 2016–2018 NiMH on ZVW50
+# and Li-ion on ZVW51 models; 2019–2022 Li-ion on 2WD and NiMH on AWD-e.
+# Wheel fitment is `unverified` (fitment sites). A/C refrigerant is `unverified`: the 2021–2022
+# manuals describe the hood label but don't name the refrigerant, and the 2016–2020 manuals don't
+# mention it. Oil drain plug and brake caliper torques are left out: no citable source found that
+# doesn't republish service-manual pages.
+# Covers the Prius liftback (2WD and AWD-e). The Prius Prime (plug-in, its own manuals and NHTSA
+# model "Prius Prime"), the Prius c (to 2019, NHTSA "Prius C") and the Prius v (to 2017) are
+# separate models and are not included. NHTSA spells this model "Prius" (vPIC and recalls API);
+# Gulf States Toyota's regional recalls 17V295000 (spare tire pressure) and 19V244000 (load label)
+# are not listed below.
+make: Toyota
+model: Prius
+generation: XW50
+generation_name: 4th generation (XW50)
+years: { from: 2016, to: 2022 }
+body_styles: [Hatchback]
+markets: [United States, Canada]
+nhtsa: { make: TOYOTA, model: Prius }
+engines:
+  - id: 1.8l-hybrid
+    name: 1.8L I4 Hybrid
+    code: 2ZR-FXE
+    displacement_l: 1.8
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: hybrid
+transmissions:
+  - id: ecvt
+    name: Hybrid transaxle (eCVT); AWD-e adds a rear electric motor (2019–2022)
+    type: ecvt
+specs:
+  # --- Engine oil ---
+  - key: oil.viscosity
+    value: SAE 0W-20
+    years: { from: 2016, to: 2018 }
+    status: verified
+    notes: 5W-20 is allowed if 0W-20 is unavailable; switch back to 0W-20 at the next oil change.
+    sources:
+      - title: 2016 Prius Owner's Manual (OM47A29U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47A29U/pdf/OM47A29U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 730"
+        accessed: 2026-12-03
+        notes: Same in the 2017 manual (OM47B54U, p. 726).
+      - title: 2018 Prius Owner's Manual (OM47B89U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47B89U/pdf/OM47B89U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 748"
+        accessed: 2026-12-03
+  - key: oil.viscosity
+    value: SAE 0W-16
+    years: { from: 2019, to: 2022 }
+    status: verified
+    notes: >-
+      0W-20 is allowed if 0W-16 is unavailable; switch back to 0W-16 at the next oil change.
+      Changed from the 0W-20 of 2016–2018.
+    sources:
+      - title: 2019 Prius Owner's Manual (OM47C35U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47C35U/pdf/OM47C35U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 758"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (OM47D44U, p. 656) and 2021 (OM47E09U, p. 668) manuals.
+      - title: 2022 Prius Owner's Manual (OM47F01U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47F01U/pdf/OM47F01U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Lubrication system, p. 664"
+        accessed: 2026-12-03
+  - key: oil.spec
+    value: ILSAC GF-5 multigrade engine oil
+    years: { from: 2016, to: 2018 }
+    status: verified
+    sources:
+      - title: 2016 Prius Owner's Manual (OM47A29U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47A29U/pdf/OM47A29U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 730"
+        accessed: 2026-12-03
+        notes: Same in the 2017 (OM47B54U, p. 726) and 2018 (OM47B89U, p. 748) manuals.
+  - key: oil.spec
+    value: API SN "Resource Conserving" (SN/RC) multigrade engine oil
+    years: { from: 2019, to: 2021 }
+    status: verified
+    sources:
+      - title: 2019 Prius Owner's Manual (OM47C35U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47C35U/pdf/OM47C35U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 758"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (OM47D44U, p. 656) and 2021 (OM47E09U, p. 668) manuals.
+  - key: oil.spec
+    value: ILSAC GF-6B multigrade engine oil
+    years: { from: 2022, to: 2022 }
+    status: verified
+    sources:
+      - title: 2022 Prius Owner's Manual (OM47F01U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47F01U/pdf/OM47F01U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Lubrication system, p. 664"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 4.4 US qt (4.2 L)
+    status: verified
+    notes: >-
+      With filter; 4.1 US qt (3.9 L) without. A reference quantity: after warming up the engine
+      and turning the hybrid system off, wait more than 5 minutes and check the dipstick.
+    sources:
+      - title: 2016 Prius Owner's Manual (OM47A29U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47A29U/pdf/OM47A29U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 730"
+        accessed: 2026-12-03
+      - title: 2019 Prius Owner's Manual (OM47C35U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47C35U/pdf/OM47C35U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Lubrication system, p. 758"
+        accessed: 2026-12-03
+      - title: 2022 Prius Owner's Manual (OM47F01U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47F01U/pdf/OM47F01U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Lubrication system, p. 664"
+        accessed: 2026-12-03
+        notes: 4.4 US qt with filter in all seven manuals, 2016–2022, 2WD and AWD-e.
+  # --- Coolant ---
+  - key: coolant.type
+    value: Toyota Super Long Life Coolant (pre-mixed 50/50 in the U.S., 55/45 in Canada)
+    status: verified
+    notes: >-
+      Engine and power control unit (inverter) circuits. Or a similar ethylene glycol-based
+      coolant that is non-silicate, non-amine, non-nitrite and non-borate with long-life hybrid
+      organic acid technology. Never plain water alone.
+    sources:
+      - title: 2019 Prius Owner's Manual (OM47C35U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47C35U/pdf/OM47C35U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Cooling system, p. 760; mixing ratio in 7-3. Do-it-yourself maintenance, p. 613"
+        accessed: 2026-12-03
+      - title: 2016 Prius Owner's Manual (OM47A29U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47A29U/pdf/OM47A29U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Cooling system, p. 732; mixing ratio, p. 596"
+        accessed: 2026-12-03
+      - title: 2022 Prius Owner's Manual (OM47F01U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47F01U/pdf/OM47F01U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Cooling system, p. 666; mixing ratio, p. 519"
+        accessed: 2026-12-03
+        notes: Same coolant in all seven manuals, 2016–2022.
+  - key: coolant.capacity
+    value: "Engine 6.2 US qt (5.9 L); power control unit (inverter) circuit 1.5 US qt (1.4 L)"
+    years: { from: 2016, to: 2016 }
+    status: verified
+    notes: Reference quantities; the manual leaves replacement to a dealer.
+    sources:
+      - title: 2016 Prius Owner's Manual (OM47A29U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47A29U/pdf/OM47A29U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Cooling system, p. 732"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: "Engine 6.3 US qt (6.0 L); power control unit (inverter) circuit 1.5 US qt (1.4 L)"
+    years: { from: 2017, to: 2020 }
+    status: verified
+    notes: Reference quantities; one figure for 2WD and AWD-e.
+    sources:
+      - title: 2019 Prius Owner's Manual (OM47C35U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47C35U/pdf/OM47C35U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Cooling system, p. 760"
+        accessed: 2026-12-03
+      - title: 2017 Prius Owner's Manual (OM47B54U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47B54U/pdf/OM47B54U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Cooling system, p. 728"
+        accessed: 2026-12-03
+        notes: Same in the 2018 (OM47B89U, p. 750) and 2020 (OM47D44U, p. 658) manuals.
+  - key: coolant.capacity
+    value: "Engine 6.6 US qt (6.2 L); power control unit (inverter) circuit 1.5 US qt (1.4 L)"
+    years: { from: 2021, to: 2022 }
+    status: verified
+    notes: Reference quantities. The engine figure rose from 6.3 qt in the 2017–2020 manuals.
+    sources:
+      - title: 2021 Prius Owner's Manual (OM47E09U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47E09U/pdf/OM47E09U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Cooling system, p. 670"
+        accessed: 2026-12-03
+      - title: 2022 Prius Owner's Manual (OM47F01U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47F01U/pdf/OM47F01U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Cooling system, p. 666"
+        accessed: 2026-12-03
+  # --- Transmission ---
+  - key: atf.type
+    value: Toyota Genuine ATF WS
+    transmission: ecvt
+    status: verified
+    notes: >-
+      Hybrid transaxle, reference capacity 3.8 US qt (3.6 L). AWD-e (2019–2022): the rear
+      differential (rear electric motor) also takes ATF WS, reference capacity 1.3 US qt (1.2 L).
+      The manuals warn that other fluids can damage the transaxle and leave replacement to a
+      dealer.
+    sources:
+      - title: 2016 Prius Owner's Manual (OM47A29U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47A29U/pdf/OM47A29U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Transmission, p. 733"
+        accessed: 2026-12-03
+        notes: Same in the 2017 (OM47B54U, p. 729) and 2018 (OM47B89U, p. 751) manuals.
+      - title: 2019 Prius Owner's Manual (OM47C35U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47C35U/pdf/OM47C35U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Transmission and Rear differential, p. 761"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (OM47D44U, p. 659) and 2021 (OM47E09U, p. 671) manuals.
+      - title: 2022 Prius Owner's Manual (OM47F01U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47F01U/pdf/OM47F01U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Transmission and Rear differential, p. 667"
+        accessed: 2026-12-03
+  # --- Brakes, fuel, A/C ---
+  - key: brake-fluid.type
+    value: DOT 3 (FMVSS No. 116 / SAE J1703)
+    years: { from: 2016, to: 2017 }
+    status: verified
+    notes: The 2016–2017 manuals list DOT 3 only; DOT 4 is added from the 2018 manual.
+    sources:
+      - title: 2016 Prius Owner's Manual (OM47A29U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47A29U/pdf/OM47A29U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Brakes, p. 733"
+        accessed: 2026-12-03
+      - title: 2017 Prius Owner's Manual (OM47B54U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47B54U/pdf/OM47B54U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Brakes, p. 729"
+        accessed: 2026-12-03
+  - key: brake-fluid.type
+    value: DOT 3 (FMVSS No. 116 / SAE J1703) or DOT 4 (FMVSS No. 116 / SAE J1704)
+    years: { from: 2018, to: 2022 }
+    status: verified
+    sources:
+      - title: 2019 Prius Owner's Manual (OM47C35U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47C35U/pdf/OM47C35U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Brakes, p. 761"
+        accessed: 2026-12-03
+        notes: Same in the 2018 (OM47B89U, p. 751), 2020 (OM47D44U, p. 659) and 2021 (OM47E09U, p. 671) manuals.
+      - title: 2022 Prius Owner's Manual (OM47F01U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47F01U/pdf/OM47F01U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Brakes, p. 667"
+        accessed: 2026-12-03
+  - key: fuel.octane
+    value: 87 octane (AKI; Research Octane Number 91) or higher, unleaded
+    status: verified
+    notes: The manuals allow gasoline with up to 15% ethanol (E15), never E30, E50 or E85.
+    sources:
+      - title: 2019 Prius Owner's Manual (OM47C35U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47C35U/pdf/OM47C35U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Fuel, p. 757; Fuel information, pp. 765–766"
+        accessed: 2026-12-03
+      - title: 2016 Prius Owner's Manual (OM47A29U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47A29U/pdf/OM47A29U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Fuel, p. 729"
+        accessed: 2026-12-03
+      - title: 2022 Prius Owner's Manual (OM47F01U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47F01U/pdf/OM47F01U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Fuel, p. 663"
+        accessed: 2026-12-03
+        notes: 87 octane in all seven manuals, 2016–2022.
+  - key: fuel.tank
+    value: 11.4 US gal (43 L)
+    years: { from: 2016, to: 2018 }
+    status: verified
+    sources:
+      - title: 2016 Prius Owner's Manual (OM47A29U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47A29U/pdf/OM47A29U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Fuel, p. 729"
+        accessed: 2026-12-03
+        notes: Same in the 2017 manual (OM47B54U, p. 725).
+      - title: 2018 Prius Owner's Manual (OM47B89U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47B89U/pdf/OM47B89U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Fuel, p. 747"
+        accessed: 2026-12-03
+  - key: fuel.tank
+    value: "11.4 US gal (43 L) 2WD; 10.6 US gal (40 L) AWD-e"
+    years: { from: 2019, to: 2022 }
+    status: verified
+    sources:
+      - title: 2019 Prius Owner's Manual (OM47C35U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47C35U/pdf/OM47C35U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Fuel, p. 757"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (OM47D44U, p. 655) and 2021 (OM47E09U, p. 667) manuals.
+      - title: 2022 Prius Owner's Manual (OM47F01U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47F01U/pdf/OM47F01U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Fuel, p. 663"
+        accessed: 2026-12-03
+  - key: ac.refrigerant
+    value: HFO-1234yf (R-1234yf), per the label under the hood
+    years: { from: 2021, to: 2022 }
+    status: unverified
+    notes: >-
+      Inferred, not stated: the manuals say a refrigerant label is attached to the hood and that
+      it carries the "flammable refrigerant" symbol, the symbol used on R-1234yf systems, but
+      they don't name the refrigerant or the charge. The
+      2016–2020 manuals don't mention the label. Read the label on your car before servicing.
+    sources:
+      - title: 2021 Prius Owner's Manual (OM47E09U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47E09U/pdf/OM47E09U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "5-1. Using the air conditioning system and defogger, Air conditioning system refrigerant, p. 444"
+        accessed: 2026-12-03
+      - title: 2022 Prius Owner's Manual (OM47F01U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47F01U/pdf/OM47F01U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "5-1. Using the air conditioning system and defogger, Air conditioning system refrigerant, p. 438"
+        accessed: 2026-12-03
+  # --- Wheels and tires ---
+  - key: torque.lug-nut
+    value: 76 ft-lb (103 N·m)
+    status: verified
+    notes: Every tire and wheel size, 2WD and AWD-e.
+    sources:
+      - title: 2016 Prius Owner's Manual (OM47A29U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47A29U/pdf/OM47A29U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Tires and wheels, pp. 734–735"
+        accessed: 2026-12-03
+      - title: 2019 Prius Owner's Manual (OM47C35U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47C35U/pdf/OM47C35U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Tires and wheels, pp. 762–763"
+        accessed: 2026-12-03
+      - title: 2022 Prius Owner's Manual (OM47F01U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47F01U/pdf/OM47F01U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Tires and wheels, pp. 668–669"
+        accessed: 2026-12-03
+        notes: 76 ft-lb in all seven manuals, 2016–2022.
+  - key: tire.pressure
+    value: "Cold, front/rear: 15-inch 195/65R15 36/35 psi (250/240 kPa), or 39/36 psi (270/250 kPa) on model code ZVW51L-AHXBBA; 17-inch 215/45R17 33/32 psi (230/220 kPa); 195/65R15 91H (type B, cars with a spare) 32/32 psi (220 kPa). Compact spare T125/70D17, where fitted, 60 psi (420 kPa)."
+    status: verified
+    notes: >-
+      Pressures are the same in all seven manuals. The 15-inch tire is listed as P195/65R15 89S
+      in the 2016–2018 manuals and 195/65R15 91S from 2019. The 2016–2018 manuals also list
+      17-inch cars with a compact spare; the 2019–2022 manuals list 17-inch cars without a spare
+      only. The type B cars carry a full-size 15-inch spare at 32 psi. The model code is on the
+      certification label. The placard on the driver's door jamb is the reference for your car.
+    sources:
+      - title: 2019 Prius Owner's Manual (OM47C35U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47C35U/pdf/OM47C35U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Tires and wheels, pp. 762–763"
+        accessed: 2026-12-03
+        notes: Same in the 2020 (OM47D44U, pp. 660–661) and 2021 (OM47E09U, pp. 672–673) manuals.
+      - title: 2016 Prius Owner's Manual (OM47A29U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47A29U/pdf/OM47A29U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Tires and wheels, pp. 734–735"
+        accessed: 2026-12-03
+        notes: Same in the 2017 (OM47B54U, pp. 730–731) and 2018 (OM47B89U, pp. 752–753) manuals.
+      - title: 2022 Prius Owner's Manual (OM47F01U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47F01U/pdf/OM47F01U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-1. Specifications, Tires and wheels, pp. 668–669"
+        accessed: 2026-12-03
+  - key: wheel.bolt-pattern
+    value: 5 × 100 mm
+    status: unverified
+    notes: Center bore 54.1 mm. Not in the owner's manual.
+    sources:
+      - title: 2019 Toyota Prius tire and wheel sizes, bolt pattern and tire pressure
+        url: https://tirewheelguide.com/sizes/toyota/prius/2019/
+        publisher: tirewheelguide.com
+        type: other
+        locator: USA market, XW50 facelift row
+        accessed: 2026-12-03
+      - title: Toyota Prius Wheel Bolt Pattern
+        url: https://cararac.com/bolts_sizes/toyota/prius.html
+        publisher: cararac.com
+        type: other
+        locator: Prius IV (XW50) and Prius IV (XW50) Restyling rows
+        accessed: 2026-12-03
+  - key: wheel.lug-thread
+    value: M12 × 1.5 (lug nuts)
+    status: unverified
+    sources:
+      - title: 2019 Toyota Prius tire and wheel sizes, bolt pattern and tire pressure
+        url: https://tirewheelguide.com/sizes/toyota/prius/2019/
+        publisher: tirewheelguide.com
+        type: other
+        locator: USA market, XW50 facelift row
+        accessed: 2026-12-03
+      - title: Toyota Prius Wheel Bolt Pattern
+        url: https://cararac.com/bolts_sizes/toyota/prius.html
+        publisher: cararac.com
+        type: other
+        locator: Prius IV (XW50) and Prius IV (XW50) Restyling rows
+        accessed: 2026-12-03
+  # --- Electrical ---
+  - key: spark-plug.gap
+    value: 0.035 in (0.9 mm)
+    status: verified
+    notes: >-
+      Iridium-tipped plugs only; do not adjust the gap. DENSO FC16HR-C9 in the 2016–2017
+      manuals, FC16HR-CY9 from 2018.
+    sources:
+      - title: 2016 Prius Owner's Manual (OM47A29U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47A29U/pdf/OM47A29U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Ignition system, p. 732"
+        accessed: 2026-12-03
+        notes: FC16HR-C9 also in the 2017 manual (OM47B54U, p. 728).
+      - title: 2019 Prius Owner's Manual (OM47C35U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47C35U/pdf/OM47C35U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, Ignition system, p. 760"
+        accessed: 2026-12-03
+        notes: FC16HR-CY9 in the 2018 (OM47B89U, p. 750), 2020 (p. 658), 2021 (p. 670) and 2022 (OM47F01U, p. 666) manuals.
+  - key: battery.group
+    value: LN1 case size (same as the original 12 V auxiliary battery)
+    years: { from: 2018, to: 2022 }
+    status: verified
+    notes: >-
+      20-hour rate capacity 45 Ah or more and 295 CCA or more, built to European standards. The
+      2016–2017 manuals only say to use the same case size as the original and don't name it.
+    sources:
+      - title: 2019 Prius Owner's Manual (OM47C35U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47C35U/pdf/OM47C35U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "8-2. Steps to take in an emergency, When replacing the 12-volt battery, p. 743"
+        accessed: 2026-12-03
+        notes: Same in the 2018 (OM47B89U, p. 732), 2020 (OM47D44U, p. 641) and 2021 (OM47E09U, p. 653) manuals.
+      - title: 2022 Prius Owner's Manual (OM47F01U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM47F01U/pdf/OM47F01U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "7-2. Steps to take in an emergency, When replacing the 12-volt battery, p. 649"
+        accessed: 2026-12-03
+known_issues:
+  # --- Recalls ---
+  - title: Front passenger air bag may partially inflate, 2016 (recall)
+    years: { from: 2016, to: 2016 }
+    summary: >-
+      On some 2016 Prius built November 30, 2015 to June 14, 2016, an inflator manufacturing
+      error may cause the front passenger air bag to partially inflate by itself. Dealers replace
+      the front passenger air bag assembly free of charge (NHTSA campaign 16V672000; Toyota G0W).
+    status: verified
+    sources:
+      - title: NHTSA recall 16V672000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=prius&modelYear=2016
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 16V672000, received 2016-09-16"
+        accessed: 2026-12-03
+  - title: Parking brake cable may disengage, 2016–2017 (recall)
+    years: { from: 2016, to: 2017 }
+    summary: >-
+      On cars built August 6, 2015 to October 3, 2016, the cable of the foot-operated parking
+      brake may come off, so the parking brake may not hold. Dealers fit a clip at the cable end
+      free of charge (NHTSA campaign 16V741000; Toyota G01).
+    status: verified
+    sources:
+      - title: NHTSA recall 16V741000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=prius&modelYear=2017
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 16V741000, received 2016-10-14"
+        accessed: 2026-12-03
+  - title: Inverter capacitor may not be bolted down, 2016 (recall)
+    years: { from: 2016, to: 2016 }
+    summary: >-
+      A capacitor inside the hybrid system may not have been properly bolted to the inverter
+      housing on some 2016 cars. Dealers replace the inverter free of charge (NHTSA campaign
+      17V658000; Toyota H0U).
+    status: verified
+    sources:
+      - title: NHTSA recall 17V658000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=prius&modelYear=2016
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 17V658000, received 2017-10-18"
+        accessed: 2026-12-03
+  - title: Air bag sensors may fail, 2016 (recall)
+    years: { from: 2016, to: 2016 }
+    summary: >-
+      The air bag pressure sensors or acceleration sensors may fail, so the side curtain shield
+      or front air bags may not deploy in a crash. Dealers replace the sensors as needed, by
+      serial number, free of charge (NHTSA campaign 18V085000; Toyota JLA/J0F).
+    status: verified
+    sources:
+      - title: NHTSA recall 18V085000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=prius&modelYear=2016
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 18V085000, received 2018-01-31"
+        accessed: 2026-12-03
+  - title: Engine wire harness can chafe at the power control unit, 2016–2018 (recall)
+    years: { from: 2016, to: 2018 }
+    summary: >-
+      Part of the engine wire harness connected to the hybrid power control unit can rub against
+      the cover at that connection and short circuit. Dealers inspect the harness, replace it if
+      damaged and add a protective sleeve or tape, free of charge (NHTSA campaign 18V579000;
+      Toyota J0T).
+    status: verified
+    sources:
+      - title: NHTSA recall 18V579000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=prius&modelYear=2018
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 18V579000, received 2018-09-05"
+        accessed: 2026-12-03
+  - title: Brake booster pump may fail, 2019 (recall)
+    years: { from: 2019, to: 2019 }
+    summary: >-
+      The brake booster pump may fail, switching off vehicle stability control and causing a
+      loss of brake assist. Dealers inspect the pump and replace it if necessary, free of charge
+      (NHTSA campaign 19V544000; Toyota K1L/K0L).
+    status: verified
+    sources:
+      - title: NHTSA recall 19V544000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=prius&modelYear=2019
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 19V544000, received 2019-07-24"
+        accessed: 2026-12-03
+  - title: Speedometer, odometer and fuel gauge may go blank, 2019 (recall)
+    years: { from: 2019, to: 2019 }
+    summary: >-
+      A short circuit in the combination meter can blank the speedometer, odometer and fuel
+      gauge. Dealers check the production date of the meter's flash memory chip and, if needed,
+      replace it with the meter circuit board, free of charge (NHTSA campaign 19V876000; Toyota
+      19TA21/19TB21).
+    status: verified
+    sources:
+      - title: NHTSA recall 19V876000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=prius&modelYear=2019
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 19V876000, received 2019-12-11"
+        accessed: 2026-12-03
+  - title: Hybrid system may shut down from an engine ECU software error, 2022 (recall)
+    years: { from: 2022, to: 2022 }
+    summary: >-
+      The engine control unit software may falsely detect an error and shut down the hybrid
+      system, causing a loss of drive power. Dealers update the ECU software free of charge
+      (NHTSA campaign 21V734000; Toyota 21TA07/21TB07). Also covers the 2022 Prius Prime.
+    status: verified
+    sources:
+      - title: NHTSA recall 21V734000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=prius&modelYear=2022
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 21V734000, received 2021-09-22"
+        accessed: 2026-12-03
+  # --- Service bulletins ---
+  - title: Coolant leak at the exhaust heat exchanger, 2016–2019 (TSB)
+    years: { from: 2016, to: 2019 }
+    related_codes: [P148F]
+    summary: >-
+      The heat exchanger in the front exhaust pipe (exhaust heat recovery) can leak coolant,
+      showing as a low coolant level, poor heater output, or a check engine light with DTC
+      P148F00. Dealers replace the front exhaust pipe assembly with an updated part; Toyota covers
+      it under the federal emission warranty (8 years or 80,000 miles).
+    status: verified
+    sources:
+      - title: "Toyota T-SB-0135-19: Low Coolant, MIL ON DTC P148F00, and/or Poor Heater Performance"
+        url: https://static.nhtsa.gov/odi/tsbs/2019/MC-10166037-9999.pdf
+        publisher: Toyota Motor Sales, U.S.A. (via NHTSA)
+        type: tsb
+        locator: "Applicability and Introduction, p. 1"
+        accessed: 2026-12-03
+  - title: Reduced power when pulling away after hot or downhill driving, NiMH cars, 2016–2019 (TSB)
+    years: { from: 2016, to: 2019 }
+    summary: >-
+      On cars with the nickel-metal hydride hybrid battery, after long downhill runs or driving
+      in high temperatures and a stop of one to two hours, the car may accelerate weakly from a
+      stop and the battery gauge may stay at one bar. Dealers reprogram the hybrid control ECU;
+      applies to cars built before the production change VINs in the bulletin.
+    status: verified
+    sources:
+      - title: "Toyota T-SB-0241-17 Rev1: Reduced Power When Accelerating From a Stop"
+        url: https://static.nhtsa.gov/odi/tsbs/2019/MC-10167969-9999.pdf
+        publisher: Toyota Motor Sales, U.S.A. (via NHTSA)
+        type: tsb
+        locator: "Applicability, Introduction and Production Change Information, pp. 1–2"
+        accessed: 2026-12-03
+  - title: Click from the left front wheel when slowing, 2016–2019 (TSB)
+    years: { from: 2016, to: 2019 }
+    summary: >-
+      Some cars click from the left front wheel area when decelerating or braking. The fix is a
+      new left front drive shaft (43420-47050), under the powertrain warranty.
+    status: verified
+    sources:
+      - title: "Toyota T-SB-0157-18: Click Noise From LF Wheel Area During Deceleration"
+        url: https://static.nhtsa.gov/odi/tsbs/2018/MC-10153229-9999.pdf
+        publisher: Toyota Motor Sales, U.S.A. (via NHTSA)
+        type: tsb
+        locator: "Applicability, Introduction and Parts Information, p. 1"
+        accessed: 2026-12-03
+  - title: Check engine light for the throttle actuator, 2016–2022 (TSB)
+    related_codes: [P2100, P2111]
+    summary: >-
+      The check engine light may come on with DTC P210015, P210019 or P211172 (throttle actuator
+      control). Toyota changed the engine ECM logic; dealers reprogram the ECM, under the federal
+      emission warranty.
+    status: verified
+    sources:
+      - title: "Toyota T-SB-0016-24 Rev1: MIL ON P210015, P210019, or P211172"
+        url: https://static.nhtsa.gov/odi/tsbs/2024/MC-11003581-0001.pdf
+        publisher: Toyota Motor Sales, U.S.A. (via NHTSA)
+        type: tsb
+        locator: "Applicability and Introduction, p. 1"
+        accessed: 2026-12-03
+  - title: Hybrid system warning in freezing weather, 2016–2022 (TSB)
+    summary: >-
+      Below 32 °F (0 °C) the hybrid system warning may come on with DTC P1C8449 or P300449 (high
+      voltage power resource circuit short). On cars built before the production change VINs in
+      the bulletin, dealers replace the HV battery junction block (HV relay assembly); the
+      procedure differs for NiMH and Li-ion battery cars.
+    status: verified
+    sources:
+      - title: "Toyota T-SB-0085-23 Rev1: MIL ON With DTC(s) P1C8449 and/or P300449 in Freezing Temperatures"
+        url: https://static.nhtsa.gov/odi/tsbs/2023/MC-10247820-9999.pdf
+        publisher: Toyota Motor Sales, U.S.A. (via NHTSA)
+        type: tsb
+        locator: "Applicability, p. 1; Introduction, p. 2"
+        accessed: 2026-12-03
+  - title: Hybrid battery cooling filter clogs with dust and lint, 2016–2020 (TSB)
+    years: { from: 2016, to: 2020 }
+    summary: >-
+      Dust, lint or other debris can build up in the hybrid battery intake filter and cooling
+      fan, reducing battery cooling. Toyota recommends inspecting the
+      filter every 5,000 miles and cleaning the filter and fan every 20,000 miles. The bulletin
+      lists the 2016–2020 Prius filter as G92DH-47070. Maintenance, not a warranty repair.
+    status: verified
+    sources:
+      - title: "Toyota T-SB-0062-20 Rev1: HV Battery Cooling System Maintenance"
+        url: https://static.nhtsa.gov/odi/tsbs/2020/MC-10183185-9999.pdf
+        publisher: Toyota Motor Sales, U.S.A. (via NHTSA)
+        type: tsb
+        locator: "Introduction, p. 1; filter applicability and part numbers, pp. 2–3"
+        accessed: 2026-12-03
+
+# Owner forums and manufacturer pages for this generation. Linked, not copied. See CONTRIBUTING.md.
+references:
+  - title: Toyota Canada owner's manual finder
+    url: https://www.toyota.ca/en/owners/manuals/
+    publisher: Toyota Canada
+    type: oem-website
+    accessed: 2026-12-03
+    notes: Choose Prius and a model year for that year's owner's manual; used to match the manual numbers above to model years.
+  - title: "PriusChat: Gen 4 (2016 to 2022) Toyota Prius forums"
+    url: https://priuschat.com/categories/gen-4-2016-to-2022-toyota-prius-forums.139/
+    publisher: priuschat.com
+    type: forum
+    accessed: 2026-12-03
+    notes: Owner discussion of maintenance and repairs on this generation.

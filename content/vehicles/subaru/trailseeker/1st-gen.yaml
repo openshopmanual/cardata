@@ -1,0 +1,286 @@
+# Battery-electric SUV, model year 2026 on. Coolants, brake fluid, tire pressures, wheel torque and
+# 12 V battery size: verified against Subaru's own North American owner's manuals for the 2026
+# Trailseeker (publication MSA5M2640A, book A6760BE-A, dated November 2025) and the 2027
+# Trailseeker (MSA5M2740A, book A6767BE-A, dated June 2026). Both come from Subaru's owner site
+# (subaru.com/owners/vehicle-resources.html, choose the Trailseeker and a model year), which
+# serves them through signed links that expire within a day, so the sources below link the
+# vehicle resources page instead of the PDFs. The two manuals give the same values except for the
+# 12 V battery rating.
+# Motors (owner's manual, 9-1. Specifications): front and rear 2XM permanent magnet synchronous
+# motors, each rated 167 kW and 198.1 ft-lb (268.6 N·m); Subaru's press kit gives 375 hp
+# combined. Traction battery: lithium-ion, 104 cells, 391.0 V; 74.7 kWh per the press kit.
+# Reduction gear oil, no spec key yet: front eAxle and rear eAxle each take e-Transaxle Fluid TE,
+# reference capacity 3.2 US qt (3.0 L) each (2026 manual p. 642, 2027 manual p. 648); Subaru's
+# 2026 EV maintenance booklet (MSA5M2601T) says to inspect it every 30,000 miles and to replace it
+# at 60,000 miles when towing or heavily loaded.
+# Every U.S. Trailseeker has AWD (EPA lists only "Trailseeker AWD" and "Trailseeker 20 inch AWD"),
+# but the North American manual also lists FWD values; those are noted where they differ.
+# The Trailseeker is built by Toyota (NHTSA lists the manufacturer as Toyota Motor Corporation) and
+# shares its platform with the Subaru Solterra and Uncharted and the Toyota bZ. No sibling's manual
+# was used here. NHTSA spells it SUBARU / Trailseeker (vPIC, recalls API); it had no recalls on
+# 2026-12-03. Recall 26V393000 (traction battery ECU) names the 2026 bZ, Lexus RZ and Solterra,
+# not the Trailseeker.
+# Oil, transmission fluid, spark plugs and fuel keys don't apply. Wheel fitment is `unverified`
+# (fitment site). A/C refrigerant is `unverified`: the manuals describe the hood label but don't
+# name the refrigerant.
+make: Subaru
+model: Trailseeker
+generation: 1st-gen
+generation_name: 1st generation
+years: { from: 2026 }
+body_styles: [SUV]
+markets: [United States, Canada]
+nhtsa: { make: SUBARU, model: Trailseeker }
+engines:
+  - id: dual-motor
+    name: Dual-motor AWD, front and rear 167 kW motors, 375 hp combined
+    code: 2XM
+    fuel: electric
+transmissions:
+  - id: single-speed
+    name: Single-speed reduction gear (front and rear eAxles)
+    type: single-speed
+specs:
+  # --- Coolant ---
+  - key: coolant.type
+    value: >-
+      Traction battery circuit: SUBARU Genuine Traction Battery Coolant; heater circuit: Genuine
+      Super Long Life Coolant (Pink), pre-mixed 50% coolant and 50% deionized water
+    status: verified
+    notes: >-
+      Two separate circuits. The traction battery circuit needs a low electrical conductivity,
+      ethylene glycol-based, non-amine, non-borate coolant with azole additives; Subaru warns that
+      it can't guarantee another product won't cause a battery short circuit, and says not to
+      reuse drained coolant. Either circuit may instead take a similar non-silicate, non-amine,
+      non-nitrite, non-borate coolant with long-life hybrid organic acid technology. Never plain
+      water. Same in the 2027 manual (pp. 646–647).
+    sources:
+      - title: 2026 Trailseeker Owner's Manual (MSA5M2640A)
+        url: https://www.subaru.com/owners/vehicle-resources.html
+        publisher: Subaru of America
+        type: owners-manual
+        locator: "9-1. Specifications, Cooling system and Heater system, pp. 640–641; heater coolant mix, p. 555"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: "Traction battery circuit 8.8 US qt (8.3 L); heater circuit 4.3 US qt (4.1 L)"
+    status: verified
+    notes: >-
+      Reference quantities; the manual leaves replacement to a Subaru retailer. The battery
+      circuit figure is for AWD; the manual lists 7.2 US qt (6.8 L) for FWD models, which the
+      U.S. lineup doesn't include. Subaru's EV maintenance booklet says to replace both coolants
+      first at 120,000 miles, then every 50,000 miles.
+    sources:
+      - title: 2026 Trailseeker Owner's Manual (MSA5M2640A)
+        url: https://www.subaru.com/owners/vehicle-resources.html
+        publisher: Subaru of America
+        type: owners-manual
+        locator: "9-1. Specifications, Cooling system, p. 640; Heater system, p. 641"
+        accessed: 2026-12-03
+      - title: 2027 Trailseeker Owner's Manual (MSA5M2740A)
+        url: https://www.subaru.com/owners/vehicle-resources.html
+        publisher: Subaru of America
+        type: owners-manual
+        locator: "9-1. Specifications, Cooling system, p. 646; Heater system, p. 647"
+        accessed: 2026-12-03
+      - title: 2026 Electric Vehicle Warranty and Maintenance Booklet (MSA5M2601T)
+        url: https://www.subaru.com/owners/vehicle-resources.html
+        publisher: Subaru of America
+        type: other
+        locator: "Schedule of Inspection and Maintenance Services, 2026 MY Battery Electric Vehicles, p. 18"
+        accessed: 2026-12-03
+        notes: Replacement interval only.
+  # --- Brakes, A/C ---
+  - key: brake-fluid.type
+    value: DOT 3 (FMVSS No. 116 / SAE J1703) or DOT 4 (FMVSS No. 116 / SAE J1704)
+    status: verified
+    sources:
+      - title: 2026 Trailseeker Owner's Manual (MSA5M2640A)
+        url: https://www.subaru.com/owners/vehicle-resources.html
+        publisher: Subaru of America
+        type: owners-manual
+        locator: "9-1. Specifications, Brakes, p. 643"
+        accessed: 2026-12-03
+      - title: 2027 Trailseeker Owner's Manual (MSA5M2740A)
+        url: https://www.subaru.com/owners/vehicle-resources.html
+        publisher: Subaru of America
+        type: owners-manual
+        locator: "9-1. Specifications, Brakes, p. 649"
+        accessed: 2026-12-03
+  - key: ac.refrigerant
+    value: HFO-1234yf (R-1234yf), per the label under the hood
+    status: unverified
+    notes: >-
+      Inferred, not stated: the manuals say a refrigerant label is attached to the hood and that
+      it carries the "flammable refrigerant" symbol, the symbol used on R-1234yf systems, but they
+      don't name the refrigerant or the charge. Subaru's EV maintenance booklet lists an
+      air conditioner refrigerant fill every 96 months. Read the label on your car before
+      servicing.
+    sources:
+      - title: 2026 Trailseeker Owner's Manual (MSA5M2640A)
+        url: https://www.subaru.com/owners/vehicle-resources.html
+        publisher: Subaru of America
+        type: owners-manual
+        locator: "6-1. Using the air conditioning system and defogger, Air conditioning system refrigerant, p. 489"
+        accessed: 2026-12-03
+        notes: Same in the 2027 manual, p. 494.
+  # --- Wheels and tires ---
+  - key: torque.lug-nut
+    value: 76 ft-lb (103 N·m)
+    status: verified
+    notes: >-
+      Both wheel sizes. The specification table calls it "wheel bolt torque"; the tire-changing
+      steps fit washer-faced wheel nuts onto the wheel bolts and tighten them in the order shown,
+      in two or three passes. The car comes with a tire puncture repair kit, not a jack or wheel nut
+      wrench.
+    sources:
+      - title: 2026 Trailseeker Owner's Manual (MSA5M2640A)
+        url: https://www.subaru.com/owners/vehicle-resources.html
+        publisher: Subaru of America
+        type: owners-manual
+        locator: "9-1. Specifications, Tires and wheels, pp. 643–644; 7-3. Do-it-yourself maintenance, Installing the tire, pp. 576–577"
+        accessed: 2026-12-03
+      - title: 2027 Trailseeker Owner's Manual (MSA5M2740A)
+        url: https://www.subaru.com/owners/vehicle-resources.html
+        publisher: Subaru of America
+        type: owners-manual
+        locator: "9-1. Specifications, Tires and wheels, pp. 649–650; Installing the tire, p. 581"
+        accessed: 2026-12-03
+  - key: tire.pressure
+    value: "Cold, front and rear: 18-inch 235/60R18 103V 39 psi (270 kPa); 20-inch 235/50R20 100V 38 psi (260 kPa). No spare tire."
+    status: verified
+    notes: >-
+      The car carries an emergency tire puncture repair kit instead of a spare. Per the press
+      kit, the Premium has 18-inch wheels and the Limited and Touring have 20-inch wheels. The
+      tire and loading information label is the reference for your car.
+    sources:
+      - title: 2026 Trailseeker Owner's Manual (MSA5M2640A)
+        url: https://www.subaru.com/owners/vehicle-resources.html
+        publisher: Subaru of America
+        type: owners-manual
+        locator: "9-1. Specifications, Tires and wheels, pp. 643–644; If you have a flat tire, p. 614"
+        accessed: 2026-12-03
+      - title: 2027 Trailseeker Owner's Manual (MSA5M2740A)
+        url: https://www.subaru.com/owners/vehicle-resources.html
+        publisher: Subaru of America
+        type: owners-manual
+        locator: "9-1. Specifications, Tires and wheels, pp. 649–650"
+        accessed: 2026-12-03
+  - key: wheel.bolt-pattern
+    value: 5 × 114.3 mm
+    status: unverified
+    notes: >-
+      Center bore 60.1 mm. Not in the owner's manual. The same site lists the same pattern for the
+      Solterra and the Toyota bZ.
+    sources:
+      - title: 2026 Subaru Trailseeker tire and wheel sizes, bolt pattern and tire pressure
+        url: https://tirewheelguide.com/sizes/subaru/trailseeker/2026/
+        publisher: tirewheelguide.com
+        type: other
+        locator: USA market, Trailseeker EV row
+        accessed: 2026-12-03
+  - key: wheel.lug-thread
+    value: M12 × 1.5
+    status: unverified
+    notes: Not in the owner's manual.
+    sources:
+      - title: 2026 Subaru Trailseeker tire and wheel sizes, bolt pattern and tire pressure
+        url: https://tirewheelguide.com/sizes/subaru/trailseeker/2026/
+        publisher: tirewheelguide.com
+        type: other
+        locator: USA market, Trailseeker EV row
+        accessed: 2026-12-03
+  # --- 12 V battery ---
+  - key: battery.group
+    value: LN1 case size (same as the original 12 V battery)
+    years: { from: 2026, to: 2026 }
+    status: verified
+    notes: 20-hour rate capacity 45 Ah or more and 286 CCA or more, built to European standards.
+    sources:
+      - title: 2026 Trailseeker Owner's Manual (MSA5M2640A)
+        url: https://www.subaru.com/owners/vehicle-resources.html
+        publisher: Subaru of America
+        type: owners-manual
+        locator: "8-2. Steps to take in an emergency, When replacing the 12-volt battery, p. 631"
+        accessed: 2026-12-03
+  - key: battery.group
+    value: LN1 case size (same as the original 12 V battery)
+    years: { from: 2027 }
+    status: verified
+    notes: >-
+      20-hour rate capacity 50 Ah or more and 315 CCA or more, built to European standards: a
+      larger rating than the 45 Ah / 286 CCA in the 2026 manual.
+    sources:
+      - title: 2027 Trailseeker Owner's Manual (MSA5M2740A)
+        url: https://www.subaru.com/owners/vehicle-resources.html
+        publisher: Subaru of America
+        type: owners-manual
+        locator: "8-2. Steps to take in an emergency, When replacing the 12-volt battery, p. 636"
+        accessed: 2026-12-03
+known_issues:
+  - title: 12 V battery runs flat while parked, 2026 (TSB)
+    years: { from: 2026, to: 2026 }
+    summary: >-
+      Owners report the 12 V battery going flat after the car sits for one to three days, leaving
+      it unable to start or unlock; 28 of the 31 NHTSA complaints about the 2026 Trailseeker
+      (as of December 2026) mention a dead or draining battery. Subaru's bulletins explain that the telematics module
+      (DCM) on its EVs is always on, and that third-party apps given the owner's SubaruConnect
+      login (Optiwatt and other charging or monitoring apps, smartwatch companions) can keep
+      waking it. The bulletin adds that a car left plugged into a charger doesn't recharge its 12 V
+      battery at regular intervals. Dealers
+      measure the average standby draw after a 25-minute sleep period (120 mA maximum); if it's
+      high they remove phone pairings and driver profiles and have the owner change the
+      SubaruConnect password before testing for a hardware fault.
+    status: verified
+    sources:
+      - title: "Subaru Service Bulletin 19-04-26: Diagnostic Procedures for 12-Volt Accessory Battery Depletion and Dark Current / Parasitic Draw Evaluation on Telematics Systems"
+        url: https://static.nhtsa.gov/odi/tsbs/2026/MC-11036801-0001.pdf
+        publisher: Subaru of America (via NHTSA)
+        type: tsb
+        locator: "Introduction, p. 1; specifications, p. 3; Steps 1–4, pp. 4–6"
+        accessed: 2026-12-03
+      - title: "Subaru Service Information Bulletin 15-334-25R: 12-Volt Accessory Battery Depletion and Parasitic/Dark Current Draw Diagnosis"
+        url: https://static.nhtsa.gov/odi/tsbs/2026/MC-11035658-0001.pdf
+        publisher: Subaru of America (via NHTSA)
+        type: tsb
+        locator: "Applicability (2026MY Trailseeker) and Step 1, pp. 1–2"
+        accessed: 2026-12-03
+      - title: NHTSA complaints, 2026 Subaru Trailseeker
+        url: https://api.nhtsa.gov/complaints/complaintsByVehicle?make=SUBARU&model=TRAILSEEKER&modelYear=2026
+        publisher: National Highway Traffic Safety Administration
+        type: other
+        accessed: 2026-12-03
+        notes: Unverified owner reports; 28 of 31 mention a flat or draining 12 V battery.
+  - title: Red telematics light with DTC B2A20, 2026 (TSB)
+    years: { from: 2026, to: 2026 }
+    related_codes: [B2A20]
+    summary: >-
+      The red telematics LED can light with DTC B2A20 and a message that the system is
+      inoperative. Per Subaru, automatic crash notification keeps working; while the code is
+      current, cloud services (traffic, online voice recognition, Wi-Fi hotspot, some remote
+      services) are unavailable and roadside or concierge calls must be made with the overhead
+      button rather than the screen. The
+      bulletin is interim guidance while the root cause is investigated. It covers all 2026
+      Subarus with Gen 4 telematics, and NHTSA files it under the 2026 Trailseeker.
+    status: verified
+    sources:
+      - title: "Subaru Service Information Bulletin 07-240-26R: DTC B2A20 Diag Strategy & Service Impact Verification"
+        url: https://static.nhtsa.gov/odi/tsbs/2026/MC-11032034-0001.pdf
+        publisher: Subaru of America (via NHTSA)
+        type: tsb
+        locator: "Introduction and Customer Assurance & Service Impact, p. 1"
+        accessed: 2026-12-03
+
+# Manufacturer pages for this vehicle. Linked, not copied. See CONTRIBUTING.md.
+references:
+  - title: Subaru vehicle resources (owner's manuals and warranty booklets)
+    url: https://www.subaru.com/owners/vehicle-resources.html
+    publisher: Subaru of America
+    type: oem-website
+    accessed: 2026-12-03
+    notes: Choose Trailseeker and a model year for the owner's manual, multimedia manual, quick guide and EV maintenance booklet.
+  - title: 2026 Subaru Trailseeker Press Kit
+    url: https://media.subaru.com/pressrelease/2400/1/2026-subaru-trailseeker-press-kit
+    publisher: Subaru of America
+    type: oem-website
+    accessed: 2026-12-03
+    notes: Trims, wheel sizes, 375 hp combined output, 74.7 kWh battery, NACS charge port.
