@@ -1,0 +1,49 @@
+# Publishes docs/ to the repository's wiki, so the technical docs are readable there too.
+# docs/ stays the source: the wiki is overwritten on every change (restrict wiki editing to
+# collaborators in Settings → Features → Wikis, so nobody's edit is lost).
+#
+# GitHub creates a wiki's git repository only when its first page is saved, so before the first
+# run, open the Wiki tab and save any page once.
+name: Wiki
+
+on:
+  push:
+    branches: [main]
+    paths: [docs/**, scripts/publish-wiki.ts, .github/workflows/wiki.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write # pushing to the wiki
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check out the wiki
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git clone -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" wiki; then
+            echo "::error::The wiki has no git repository yet. Open the Wiki tab, save any page once, and run this again."
+            exit 1
+          fi
+      - name: Write the pages
+        run: npx tsx scripts/publish-wiki.ts --out wiki --repo "$GITHUB_REPOSITORY" --branch "${GITHUB_REF_NAME}"
+      - name: Push
+        working-directory: wiki
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "The wiki is up to date."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Update from docs/ at ${GITHUB_SHA::7}" -m "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}"
+          git push -q

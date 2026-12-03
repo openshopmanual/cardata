@@ -28,7 +28,7 @@ function* files(dir: string): Generator<string> {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) yield* files(p);
-    else if (/\.(ya?ml|md)$/.test(name)) yield p;
+    else if (/\.(ya?ml|mdx?)$/.test(name)) yield p;
   }
 }
 

@@ -24,7 +24,7 @@ const newCodeUrl = issueUrl("trouble-code");
     </div>
 
     <table class="code-list" id="codes">
-      <thead><tr><th style="width:7rem">Code</th><th>Meaning</th><th>Category</th></tr></thead>
+      <thead><tr><th class="code-col">Code</th><th>Meaning</th><th>Category</th></tr></thead>
       <tbody>
         {d.codes.map((c) => (
           <tr data-search={`${c.id} ${c.data.title} ${c.data.category}`.toLowerCase()}>

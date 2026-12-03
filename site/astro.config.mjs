@@ -1,5 +1,6 @@
 // @ts-check
 import { fileURLToPath } from "node:url";
+import mdx from "@astrojs/mdx";
 import { defineConfig } from "astro/config";
 import { adsFilesystemDetected, astroVirtualModules, devToolbarStub, installAdsGuard } from "./ntfs-ads-guard.mjs";
 
@@ -16,6 +17,8 @@ export default defineConfig({
   site,
   base,
   trailingSlash: "always",
+  // "How it works" articles are MDX, so they can place interactive animations in the text.
+  integrations: [mdx()],
   devToolbar: { enabled: false },
   build: { format: "directory" },
   vite: {
