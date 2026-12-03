@@ -4,6 +4,7 @@ system: maintenance
 summary: Inspect and replace the engine air filter element in the air cleaner box.
 applies_to:
   generic: true
+  requires: combustion
 difficulty: 1
 time_minutes: 10
 specs: []

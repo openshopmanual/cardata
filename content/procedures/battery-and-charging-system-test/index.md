@@ -4,6 +4,7 @@ system: engine-electrical
 summary: Use a digital multimeter to check battery state of charge, cranking voltage, alternator output and cable voltage drop.
 applies_to:
   generic: true
+  requires: conventional
 difficulty: 1
 time_minutes: 20
 specs: [battery.group]

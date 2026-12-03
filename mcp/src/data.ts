@@ -23,6 +23,8 @@ export interface Source {
 export interface YearRange { from: number; to?: number }
 export interface AppliesTo {
   generic: boolean;
+  /** Narrows a generic procedure; see vehicleHas. */
+  requires?: Requires;
   vehicles: { vehicle: string; engines?: string[]; years?: YearRange; notes?: string }[];
 }
 export interface SpecItem {
@@ -149,7 +151,15 @@ export interface Diagram {
   url: string;
 }
 export interface SystemChapter { id: string; number: number; title: string; summary: string; url: string }
-export interface SpecKey { id: string; group: string; label: string; core: boolean; description?: string }
+export interface SpecKey {
+  id: string;
+  group: string;
+  label: string;
+  core: boolean;
+  /** Only vehicles that have this can have the key; see vehicleHas. */
+  requires?: Requires;
+  description?: string;
+}
 export interface Manifest {
   name: string;
   api_version: number;
@@ -323,8 +333,34 @@ function buildIndex(vehicles: Vehicle[], procedures: Procedure[], codes: Code[],
 
 // ---------- Joins shared by the tools ----------
 
-export function appliesTo(applies: AppliesTo, vehicleId: string): boolean {
-  return applies.generic || applies.vehicles.some((a) => a.vehicle === vehicleId);
+export function appliesTo(applies: AppliesTo, v: Vehicle): boolean {
+  return applies.vehicles.some((a) => a.vehicle === v.id) || (applies.generic && vehicleHas(v, applies.requires));
+}
+
+export type Requires = "combustion" | "conventional" | "automatic";
+const AUTOMATIC = new Set(["automatic", "cvt", "ecvt", "dct"]);
+const NOT_CONVENTIONAL = new Set(["electric", "hybrid", "plug-in-hybrid"]);
+
+/**
+ * Whether a vehicle has what a spec key or a generic procedure needs: `combustion` (an engine that
+ * burns fuel), `conventional` (one without a hybrid system) or `automatic`. Same rule as the site.
+ */
+export function vehicleHas(v: Vehicle, requires: Requires | undefined): boolean {
+  switch (requires) {
+    case "combustion":
+      return !v.engines.length || v.engines.some((e) => e.fuel !== "electric");
+    case "conventional":
+      return !v.engines.length || v.engines.some((e) => !NOT_CONVENTIONAL.has(e.fuel ?? ""));
+    case "automatic":
+      return !v.transmissions.length || v.transmissions.some((t) => AUTOMATIC.has(t.type));
+    default:
+      return true;
+  }
+}
+
+/** Whether a vehicle can have a value for a key: no oil on an electric car. */
+export function keyApplies(k: SpecKey, v: Vehicle): boolean {
+  return vehicleHas(v, k.requires);
 }
 
 export function yearsLabel(y: YearRange): string {

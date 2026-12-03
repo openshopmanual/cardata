@@ -4,7 +4,7 @@ import EditBar from "../../components/EditBar.astro";
 import ReportLink from "../../components/ReportLink.astro";
 import SourceList from "../../components/SourceList.astro";
 import StatusBadge from "../../components/StatusBadge.astro";
-import { getData, licenseInfo, links, url, vehiclesFor, vehicleLabel, type Diagram } from "../../lib/data";
+import { genericLabel, getData, licenseInfo, links, url, vehiclesFor, vehicleLabel, type Diagram } from "../../lib/data";
 
 export async function getStaticPaths() {
   const d = await getData();
@@ -24,7 +24,7 @@ const usedBy = d.procedures.filter((p) => p.data.diagrams.includes(g.id));
       <div class="job-facts">
         <div class="fact"><span class="k">Type</span><span class="v">{g.data.type.replace(/-/g, " ")}</span></div>
         <div class="fact"><span class="k">Chapter</span><span class="v"><a href={links.system(sys)}>{sys.data.number} · {sys.data.title}</a></span></div>
-        <div class="fact"><span class="k">Applies to</span><span class="v">{g.data.applies_to.generic ? "Most vehicles (general)" : vehiclesFor(d, g.data.applies_to).map(vehicleLabel).join("; ")}</span></div>
+        <div class="fact"><span class="k">Applies to</span><span class="v">{g.data.applies_to.generic ? genericLabel(g.data.applies_to) : vehiclesFor(d, g.data.applies_to).map(vehicleLabel).join("; ")}</span></div>
         <div class="fact"><span class="k">Status</span><span class="v"><StatusBadge status={g.data.status} /></span></div>
       </div>
     </header>
