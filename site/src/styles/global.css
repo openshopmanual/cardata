@@ -1488,6 +1488,17 @@ select:disabled {
 .learn-body > .video {
   max-width: none;
 }
+.learn-group {
+  margin-top: 1.5rem;
+}
+.learn-group h3 {
+  font: 700 1.2rem/1.2 var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0 0 0.2rem;
+}
+.learn-group > .muted {
+  margin: 0 0 0.75rem;
 
 /* ---------- Photo zoom (lib/photo-zoom.ts) ---------- */
 button.zoom {

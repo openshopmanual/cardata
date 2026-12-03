@@ -74,10 +74,14 @@ export class Player {
     }
   }
   private tick = (now: number) => {
+    // This frame has fired. The draw may pause the player (at the end of a step, say), or
+    // pause and play again, which schedules a frame of its own.
+    this.frame = 0;
     const dt = Math.min(0.1, (now - this.last) / 1000); // no jumps after a stall
     this.last = now;
     this.time += dt * this.speed;
     this.draw(this.time);
-    this.frame = requestAnimationFrame(this.tick);
+    if (!this.frame && this.playing && this.visible && document.visibilityState !== "hidden")
+      this.frame = requestAnimationFrame(this.tick);
   };
 }

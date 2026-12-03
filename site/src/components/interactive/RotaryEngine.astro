@@ -1,9 +1,162 @@
 ---
-// Placeholder: replaced by the real animation.
+/**
+ * <RotaryEngine />: how a Wankel rotary engine works. A Mazda 13B-sized rotor turns in its
+ * housing; the three chambers breathe in, squeeze, burn and breathe out; dials compare the
+ * shaft and the rotor (3 : 1) and a chart follows one chamber's volume. The scene (geometry,
+ * timing, drawing, words) is in lib/interactive/rotary-engine.ts; this file is the frame, the
+ * controls and the clock.
+ */
 import Interactive from "./Interactive.astro";
+import { E, R, STROKE_SAYS, VIEW, css, readout, shaftAt, strokeOf, svgMarkup } from "../../lib/interactive/rotary-engine";
+
+const phi0 = shaftAt(0);
+const body = svgMarkup(phi0);
+const style = css("[data-ix=rotary-engine] svg", (t) => (t === "font" ? "var(--font-body)" : `var(--ix-${t})`));
 ---
-<Interactive label="How a rotary engine turns (animation coming)">
-  <svg viewBox="0 0 400 120" role="img" aria-label="How a rotary engine turns: animation coming soon">
-    <text x="200" y="66" text-anchor="middle" class="ix-label">How a rotary engine turns: animation coming soon</text>
-  </svg>
-</Interactive>
+<div class="rx" data-ix="rotary-engine">
+  <Interactive label="Animated rotary engine: a three-sided rotor turning in its housing, with the chambers, ports, spark plugs and eccentric shaft">
+    <svg viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} role="img">
+      <title>A rotary engine seen from the front. A rounded triangular rotor turns clockwise inside an oval housing pinched at the top and bottom. The three spaces between the rotor and the housing take turns at intake (blue), compression (yellow), power (orange) and exhaust (grey). Two spark plugs sit at the top, the intake and exhaust ports at the bottom. Dials show the shaft turning three times for each turn of the rotor, and a chart shows the volume of one chamber rising and falling twice per rotor turn. Optionally, a one-cylinder piston engine turns alongside for comparison.</title>
+      <style is:inline set:html={style}></style>
+      <Fragment set:html={body} />
+    </svg>
+    <Fragment slot="controls">
+      <button type="button" data-act="play">Play</button>
+      <button type="button" data-act="back" aria-label="Back 30 degrees of shaft rotation">−30°</button>
+      <button type="button" data-act="fwd" aria-label="Forward 30 degrees of shaft rotation">+30°</button>
+      <div class="rx-group" role="group" aria-label="Playback speed">
+        <span class="rx-group-label" aria-hidden="true">Speed</span>
+        {[0.25, 0.5, 1, 2].map((s) => (
+          <button type="button" data-speed={s} aria-pressed={s === 1 ? "true" : "false"} aria-label={`${s} times speed`}>{s === 0.25 ? "¼×" : s === 0.5 ? "½×" : `${s}×`}</button>
+        ))}
+      </div>
+      <button type="button" data-act="labels" aria-pressed="true">Labels</button>
+      <button type="button" data-act="compare" aria-pressed="false">Compare with a piston engine</button>
+      <span class="interactive-readout" data-readout>{readout(phi0)}</span>
+    </Fragment>
+    <Fragment slot="caption">
+      <p class="rx-status" aria-live="polite" data-status>{STROKE_SAYS[strokeOf(phi0, 0).stroke]}</p>
+      <ul class="interactive-legend">
+        <li><span class="sw rx-sw-intake"></span>Fresh air and fuel</li>
+        <li><span class="sw rx-sw-compress"></span>Compressed mixture</li>
+        <li><span class="sw rx-sw-burn"></span>Burning gas</li>
+        <li><span class="sw rx-sw-exhaust"></span>Exhaust gas</li>
+        <li><span class="sw rx-sw-shaft"></span>Eccentric shaft</li>
+      </ul>
+      <p>
+        Seen from the front with the front side housing removed, drawn to the size of Mazda's 13B
+        (rotor centre to tip {R} mm, offset {E} mm). Everything turns clockwise. The intake port
+        (dashed outline) is a hole in the side housing behind the rotor, so the rotor's flat side
+        uncovers and covers it; the exhaust port goes through the outer wall, and the apex seals
+        sweep past it. Inside the rotor, its ring gear rolls round the fixed gear. The dials count
+        from the start of face A's intake stroke; the chart is face A's volume over its four strokes.
+        "Compare with a piston engine" swaps them for a one-cylinder four-stroke engine (not to scale) whose
+        crankshaft turns with the eccentric shaft: it fires once every two turns, while each rotor
+        fires once every turn.
+      </p>
+    </Fragment>
+  </Interactive>
+</div>
+
+<style>
+  .rx-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .rx-group-label {
+    font-size: 0.85rem;
+    color: var(--ink-2);
+    margin-right: 0.15rem;
+  }
+  .rx-status {
+    margin: 0 0 0.4rem;
+    color: var(--ink);
+    font-weight: 600;
+    min-height: 2.6em;
+  }
+  .rx-sw-intake { background: var(--ix-intake); }
+  .rx-sw-compress { background: var(--ix-compress); }
+  .rx-sw-burn { background: var(--ix-burn); }
+  .rx-sw-exhaust { background: var(--ix-exhaust); }
+  .rx-sw-shaft { background: var(--ix-energy); }
+</style>
+
+<script>
+  import { Player } from "../../lib/interactive/player";
+  import { SHAFT_DEG_PER_S, STROKE_SAYS, frame, readout, shaftAt, strokeOf } from "../../lib/interactive/rotary-engine";
+
+  /** Step size for the step buttons, shaft degrees. */
+  const STEP = 30;
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-ix=rotary-engine]")) {
+    const stage = root.querySelector(".interactive-stage")!;
+    const els = new Map<string, Element>();
+    for (const e of root.querySelectorAll("svg [data-k]")) els.set(e.getAttribute("data-k")!, e);
+    const status = root.querySelector<HTMLElement>("[data-status]")!;
+    const out = root.querySelector<HTMLElement>("[data-readout]")!;
+    const playBtn = root.querySelector<HTMLButtonElement>("[data-act=play]")!;
+    const labelsBtn = root.querySelector<HTMLButtonElement>("[data-act=labels]")!;
+    const compareBtn = root.querySelector<HTMLButtonElement>("[data-act=compare]")!;
+    const shown = new Map<string, string>();
+    let labels = true;
+    let compare = false;
+    let lastStroke = strokeOf(shaftAt(0), 0).stroke;
+
+    const draw = (t: number) => {
+      const phi = shaftAt(t), f = frame(phi, { labels, compare });
+      // Only touch attributes and text that changed.
+      for (const [k, { a, t: text }] of Object.entries(f)) {
+        const e = els.get(k);
+        if (!e) continue;
+        if (a)
+          for (const [name, v] of Object.entries(a)) {
+            const id = `${k}|${name}`;
+            if (shown.get(id) !== v) {
+              e.setAttribute(name, v);
+              shown.set(id, v);
+            }
+          }
+        if (text !== undefined && e.textContent !== text) e.textContent = text;
+      }
+      const r = readout(phi);
+      if (out.textContent !== r) out.textContent = r;
+      // Announce face A's stroke once, when it changes.
+      const stroke = strokeOf(phi, 0).stroke;
+      if (stroke !== lastStroke) {
+        lastStroke = stroke;
+        status.textContent = STROKE_SAYS[stroke];
+      }
+    };
+
+    const player = new Player(stage, draw);
+    player.onChange((playing) => (playBtn.textContent = playing ? "Pause" : "Play"));
+    playBtn.addEventListener("click", () => player.toggle());
+    // Step to the next (or previous) multiple of 30° of shaft rotation, and stay paused there.
+    const step = (dir: 1 | -1) => {
+      player.pause();
+      const deg = player.time * SHAFT_DEG_PER_S, snapped = Math.round(deg / STEP) * STEP;
+      const target = Math.abs(deg - snapped) < 0.5 ? snapped + dir * STEP : dir > 0 ? Math.ceil(deg / STEP) * STEP : Math.floor(deg / STEP) * STEP;
+      player.seek(target / SHAFT_DEG_PER_S);
+    };
+    root.querySelector("[data-act=back]")!.addEventListener("click", () => step(-1));
+    root.querySelector("[data-act=fwd]")!.addEventListener("click", () => step(1));
+    for (const b of root.querySelectorAll<HTMLButtonElement>("[data-speed]")) {
+      b.addEventListener("click", () => {
+        player.speed = Number(b.dataset.speed);
+        for (const o of root.querySelectorAll<HTMLButtonElement>("[data-speed]")) o.setAttribute("aria-pressed", String(o === b));
+      });
+    }
+    labelsBtn.addEventListener("click", () => {
+      labels = !labels;
+      labelsBtn.setAttribute("aria-pressed", String(labels));
+      player.seek(player.time);
+    });
+    compareBtn.addEventListener("click", () => {
+      compare = !compare;
+      compareBtn.setAttribute("aria-pressed", String(compare));
+      player.seek(player.time);
+    });
+  }
+</script>

@@ -127,7 +127,11 @@ learn ──> related_procedures, related_codes, related_articles
   or a video (`<YouTube url="…" />`) on its own line. Animations are a pure scene module in
   `site/src/lib/interactive/` (tested with `npm test`) plus a component in
   `site/src/components/interactive/`; see the README there. Videos load nothing from YouTube
-  until the reader taps play, and then use youtube-nocookie.com.
+  until the reader taps play, and then use youtube-nocookie.com. A tutorial has a `topic`
+  (`roadside`, `maintenance` or `checks`) that groups it on the Learn page.
+- **Links in content** go from the site root (`[your car's page](/vehicles/)`). A plugin on the
+  Markdown processor (`site/src/lib/base-links.mjs`) adds the base path when the site is served
+  from one, as on GitHub Pages.
 
 - **Generic procedures** (`applies_to.generic: true`) apply to every vehicle. Vehicle-specific
   values reach them through spec keys: a step with `torque: torque.lug-nut` shows each vehicle's
