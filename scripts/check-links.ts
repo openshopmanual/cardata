@@ -28,8 +28,10 @@ function* files(dir: string): Generator<string> {
 
 const found = new Map<string, Set<string>>();
 for (const f of files(join(root, "content"))) {
-  for (const m of readFileSync(f, "utf8").matchAll(/https:\/\/[^\s"'<>)\]]+/g)) {
-    const url = m[0].replace(/[.,;]+$/, "");
+  for (const m of readFileSync(f, "utf8").matchAll(/https:\/\/[^\s"'<>\]]+/g)) {
+    // Keep balanced parentheses (Commons file names have them); drop a closing one from Markdown links.
+    let url = m[0].replace(/[.,;]+$/, "");
+    while (url.endsWith(")") && url.split("(").length < url.split(")").length) url = url.slice(0, -1).replace(/[.,;]+$/, "");
     if (opts.only && !url.includes(opts.only)) continue;
     if (!found.has(url)) found.set(url, new Set());
     found.get(url)!.add(relative(root, f));

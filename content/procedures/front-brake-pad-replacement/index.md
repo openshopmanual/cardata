@@ -32,9 +32,16 @@ warnings:
 steps:
   - title: Lower the brake fluid level
     text: Open the hood and check the brake fluid reservoir. If it is at or near MAX, remove some fluid with a clean syringe. Pushing the caliper pistons back will raise the level and can overflow the reservoir. Discard the removed fluid.
+    image: ./images/step-1.jpg
+    image_alt: Brake fluid reservoir with MIN and MAX marks
+    image_credit: Frettie / Wikimedia Commons
+    image_license: CC-BY-3.0
+    image_source: https://commons.wikimedia.org/wiki/File:Brake_fluid_reservoir_in_%C5%A0koda_Fabia_I.jpg
   - title: Remove the wheel
+    photo_query: car disc brake wheel removed
     text: Loosen the lug nuts, raise the front of the vehicle, support it on jack stands and remove the wheel. Turning the steering toward the side you're working on gives better access to the caliper.
   - title: Inspect pads and rotor
+    photo_query: brake rotor caliper car
     text: Note how worn the pads are and whether wear is even between the inner and outer pad. Inspect the rotor for deep scoring, cracks, blue heat spots or a raised lip at the edge. The rotor's minimum thickness is usually cast or stamped on its hat or edge — measure with a micrometer.
     callout:
       type: note
@@ -44,38 +51,58 @@ steps:
     callout:
       type: caution
       text: Never let the caliper hang by its rubber brake hose. Hang it from the coil spring or upper control arm with a bungee or wire.
+    image: ./images/step-4.jpg
+    image_alt: Socket going onto the caliper's upper guide pin bolt
+    image_credit: dave_7 from Lethbridge, Canada / Wikimedia Commons
+    image_license: CC-BY-2.0
+    image_source: https://commons.wikimedia.org/wiki/File:Caliper_bolts_(5049987998).jpg
   - title: Remove the pads and hardware
+    photo_query: disc brake pads caliper bracket
     text: Lift the pads out of the caliper bracket, noting which side the wear indicator tab is on. Remove the abutment clips (pad hardware) from the bracket.
   - title: Clean the bracket
+    photo_query: brake caliper bracket
     text: Wire-brush the rust and scale off the bracket's abutment surfaces where the clips sit, then clean with brake parts cleaner. Pads must slide freely in the bracket.
   - title: Service the guide pins
+    photo_query: brake caliper slide pin
     text: Pull the guide pins out of the bracket. Wipe off the old grease, check the rubber boots for tears and the pins for corrosion, then coat them with high-temperature silicone brake grease and refit.
     callout:
       type: caution
       text: Do not use petroleum-based grease on guide pins. It swells the rubber boots and makes the pins stick.
   - title: Fit the new hardware
+    photo_query: brake pad clips
     text: Snap the new abutment clips into the bracket. Apply a thin film of brake grease where the pad ears touch the clips and on the back of the pads where they touch the caliper — never on the friction material.
   - title: Push the piston back
+    photo_query: brake caliper piston
     text: Place an old pad against the caliper piston and press the piston slowly back into its bore with a C-clamp or piston compressor until it is flush. Watch the fluid reservoir so it does not overflow.
     callout:
       type: note
       text: This procedure covers front calipers. Rear calipers with an integral parking brake usually need the piston turned in with a special tool, and electronic parking brakes need a service mode.
   - title: Install the pads
+    photo_query: disc brake pads caliper bracket
     text: Fit the new pads into the bracket in the same orientation as the old ones, with the wear indicator on the same side.
   - title: Refit the caliper
     text: Lower the caliper over the pads, making sure the hose is not twisted. Install the guide pin bolt(s) — with threadlocker if the manufacturer specifies — and tighten to the specified torque. If you removed the bracket, torque its bolts to spec as well.
     torque: torque.caliper-guide-pin-front
+    image: ./images/step-11.jpg
+    image_alt: Floating caliper refitted over the rotor and bracket, wheel off
+    image_credit: dave_7 from Lethbridge, Canada / Wikimedia Commons
+    image_license: CC-BY-2.0
+    image_source: https://commons.wikimedia.org/wiki/File:Passenger_side_brake_put_together_(4857792381).jpg
   - title: Repeat on the other side
+    photo_query: car disc brake caliper
     text: Always replace pads on both sides of an axle at the same time so the vehicle brakes evenly.
   - title: Refit the wheels
+    photo_query: torque wrench lug nuts
     text: Install the wheels and torque the lug nuts in a star pattern (see Wheel removal and installation).
     torque: torque.lug-nut
   - title: Pump the pedal before moving
+    photo_query: car brake pedal
     text: Sit in the vehicle and pump the brake pedal until it is firm. The first few presses will go to the floor while the pistons move out to meet the pads. Check the fluid level and top up to MAX with the specified fluid if needed.
     callout:
       type: warning
       text: Do not drive the vehicle until the pedal is firm and high.
   - title: Bed in the pads
+    photo_query: car disc brake
     text: Follow the pad manufacturer's bed-in procedure. A typical one is 8–10 moderate stops from about 35 mph (55 km/h) down to 5 mph without coming to a complete stop, then a few minutes of driving with little braking to cool the brakes. Avoid hard stops for the first 200 miles (300 km).
 status: draft
 contributors: [cardata-maintainers]

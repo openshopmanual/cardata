@@ -162,6 +162,9 @@ for (const v of vehicles) {
   }
   out.push("");
 }
+if (!(data.references as unknown[]).length) {
+  out.push("None missing: every vehicle has at least one linked write-up or video for each procedure that applies to it.", "");
+}
 
 const file = join(root, opts.out);
 mkdirSync(dirname(file), { recursive: true });

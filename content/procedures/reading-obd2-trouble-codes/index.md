@@ -29,16 +29,26 @@ steps:
     image_license: CC-BY-2.0
     image_source: https://commons.wikimedia.org/wiki/File:OBD-II_Connector_09911-01.jpg
   - title: Switch the ignition on
+    photo_query: car ignition key
     text: Turn the ignition on with the engine off (on push-button vehicles, press the start button twice without your foot on the brake). Most tools power up from pin 16 of the connector. Let the tool establish communication.
   - title: Read the codes
     text: Choose "Read codes" or "DTCs". Write down every code, including **pending** codes — they show a fault the computer has seen once but not yet confirmed. Note which codes are flagged as stored, pending or permanent.
+    image: ./images/step-4.jpg
+    image_alt: Handheld OBD-II code reader with its cable and connector
+    image_credit: Arp / Wikimedia Commons
+    image_license: PD
+    image_source: https://commons.wikimedia.org/wiki/File:MaxScan_OE509_img06.jpg
   - title: Record the freeze-frame data
+    photo_query: OBD-II scan tool
     text: If the tool supports it, view the **freeze frame**. It is a snapshot of engine speed, load, coolant temperature, fuel trims and vehicle speed taken the moment the code set, and it is often the best clue to the cause.
   - title: Check readiness monitors
+    photo_query: OBD-II scan tool
     text: View the readiness or I/M monitor status. Monitors that read "incomplete" mean the self-tests have not run since codes were last cleared or the battery was disconnected — the vehicle will usually fail an emissions inspection until they complete.
   - title: Decode what each code means
+    photo_query: check engine light
     text: Look up each code in the trouble code section. The first letter is the system — **P** powertrain, **B** body, **C** chassis, **U** network. A **0** in the second position means a generic code with the same meaning on every vehicle; a **1** means a manufacturer-specific code.
   - title: Diagnose before clearing
+    photo_query: check engine light
     text: Do not clear codes just to turn the light off. Clearing erases freeze-frame data, resets the readiness monitors and the fault comes back anyway. Fix the cause, then clear the codes and confirm they stay away after a few drive cycles.
     callout:
       type: warning

@@ -101,7 +101,8 @@ function fromCommons(p: CommonsPage): Candidate | undefined {
     page: ii.descriptionurl,
     ref: ii.descriptionurl,
     download: ii.thumburl && ii.width > 1280 ? ii.thumburl : ii.url,
-    thumb: (ii.thumburl ?? ii.url).replace("/1280px-", "/320px-"),
+    // Wikimedia serves only its standard thumbnail widths (https://w.wiki/GHai); 320 is refused.
+    thumb: (ii.thumburl ?? ii.url).replace("/1280px-", "/330px-"),
     creator: stripHtml(meta.Artist?.value) || "Unknown author",
     license,
     width: ii.width,
