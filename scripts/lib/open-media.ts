@@ -190,3 +190,39 @@ export async function resolveCandidate(ref: string): Promise<Candidate> {
 
 /** Attribution line as shown under the photo. */
 export const creditLine = (c: Candidate) => `${c.creator} / ${c.provider === "Openverse" && c.origin ? c.origin.replace(/^./, (x) => x.toUpperCase()) : c.provider}`;
+
+/** Width to show linked photos at: plenty for a step figure, small enough to load fast on a phone. */
+const LINK_WIDTH = 1280;
+
+/**
+ * How to link this photo instead of copying it, if its host allows that (see site/src/lib/photos.ts):
+ * Wikimedia Commons files through Special:FilePath, and Flickr's own image URLs. Undefined for
+ * anything else, which has to be copied.
+ */
+export function linkFor(c: Candidate): { url: string; width?: number; height?: number } | undefined {
+  let file: string | undefined;
+  if (c.provider === "Wikimedia Commons") file = /\/wiki\/File:([^?#]+)/.exec(c.page)?.[1];
+  else if (/^https:\/\/upload\.wikimedia\.org\//.test(c.download)) file = c.download.split("/").pop();
+  if (file) {
+    const shown = c.width ? Math.min(LINK_WIDTH, c.width) : undefined;
+    return {
+      url: `https://commons.wikimedia.org/wiki/Special:FilePath/${file}${c.width && c.width > LINK_WIDTH ? `?width=${LINK_WIDTH}` : ""}`,
+      width: shown,
+      height: shown && c.width && c.height ? Math.round((c.height * shown) / c.width) : undefined,
+    };
+  }
+  if (/^https:\/\/live\.staticflickr\.com\//.test(c.download)) return { url: c.download, width: c.width, height: c.height };
+  return undefined;
+}
+
+/**
+ * The image URL and size of a Flickr photo page, from Flickr's oEmbed endpoint. Flickr photos
+ * found through Openverse already carry these; this is for a Flickr page cited directly.
+ */
+export async function flickrImage(page: string): Promise<{ url: string; width?: number; height?: number }> {
+  const r = await getJson<{ url?: string; width?: number | string; height?: number | string }>(
+    `https://www.flickr.com/services/oembed/?format=json&maxwidth=${LINK_WIDTH}&url=${encodeURIComponent(page)}`,
+  );
+  if (!r.url) throw new Error(`Flickr has no image for ${page}.`);
+  return { url: r.url, width: r.width ? Number(r.width) : undefined, height: r.height ? Number(r.height) : undefined };
+}

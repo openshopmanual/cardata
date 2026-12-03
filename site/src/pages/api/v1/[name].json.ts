@@ -7,6 +7,7 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getImage } from "astro:assets";
 import { CONTENT_LICENSE, SITE_NAME } from "../../../lib/config";
+import { isLinkedPhoto } from "../../../lib/photos";
 import {
   diagramsForVehicle,
   getData,
@@ -80,7 +81,7 @@ export const GET: APIRoute = async ({ params, site }) => {
               text: s.text,
               callout: s.callout,
               torque: s.torque,
-              image_url: s.image ? abs((await getImage({ src: s.image, width: 1024, format: "webp" })).src) : undefined,
+              image_url: !s.image ? undefined : isLinkedPhoto(s.image) ? s.image : abs((await getImage({ src: s.image, width: 1024, format: "webp" })).src),
               image_alt: s.image_alt,
               image_credit: s.image_credit,
               image_license: s.image ? (s.image_license ?? "CC-BY-SA-4.0") : undefined,

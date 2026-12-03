@@ -25,11 +25,13 @@ steps:
     text: Park on firm, level ground. Set the parking brake, put an automatic in Park (manual in gear) and chock the wheel diagonally opposite the one you are removing.
   - title: Break the lug nuts loose
     text: With the tire still on the ground, loosen each lug nut about half a turn counterclockwise. The ground stops the wheel from turning. Remove the wheel lock first if one is fitted, using its key.
-    image: ./images/step-2.jpg
+    image: https://commons.wikimedia.org/wiki/Special:FilePath/Kreuzschl%C3%BCssel.jpg?width=1280
     image_alt: Four-way lug wrench on a wheel nut
     image_credit: Steffen Heinz Caronna / Wikimedia Commons
     image_license: CC-BY-SA-3.0
     image_source: https://commons.wikimedia.org/wiki/File:Kreuzschl%C3%BCssel.jpg
+    image_width: 1280
+    image_height: 1455
   - title: Raise and support the vehicle
     photo_query: jack stand car
     text: Jack the vehicle at the manufacturer's lift point until the tire clears the ground, then place a jack stand under a solid support point and lower the vehicle onto it.

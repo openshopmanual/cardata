@@ -31,7 +31,7 @@ export async function attachPhotos(ctx: Ctx, procFile: string, photos: { att: At
       replaced.push(step);
       const old = imagePath(procFile, s.image);
       const shared = steps.some((x, i) => i !== step - 1 && x.image && imagePath(procFile, x.image) === old);
-      if (old !== `${dir}/images/step-${step}.jpg` && !shared && ctx.changes.exists(old)) ctx.changes.remove(old);
+      if (old && old !== `${dir}/images/step-${step}.jpg` && !shared && ctx.changes.exists(old)) ctx.changes.remove(old);
     }
     ctx.changes.write(`${dir}/images/step-${step}.jpg`, bytes);
     const alt = stripStep(caption) || s.title || `Step ${step}`;

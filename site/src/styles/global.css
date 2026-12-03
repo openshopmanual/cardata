@@ -1488,3 +1488,99 @@ select:disabled {
 .learn-body > .video {
   max-width: none;
 }
+
+/* ---------- Photo zoom (lib/photo-zoom.ts) ---------- */
+button.zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+button.zoom:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+dialog.photo-zoom {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0d0d0d;
+  color: #f6f3ea;
+}
+dialog.photo-zoom[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog.photo-zoom::backdrop {
+  background: #000;
+}
+html:has(dialog.photo-zoom[open]) {
+  overflow: hidden;
+}
+.photo-zoom-stage {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+}
+/* margin: auto centres the photo, and still lets it scroll when it's bigger than the screen. */
+.photo-zoom-stage img {
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.photo-zoom.zoomed .photo-zoom-stage img {
+  max-width: none;
+  max-height: none;
+  cursor: grab;
+}
+.photo-zoom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 0.9rem calc(0.6rem + env(safe-area-inset-bottom));
+  border-top: 1px solid #333;
+  font-size: 0.9rem;
+}
+.photo-zoom-caption {
+  margin: 0;
+  flex: 1 1 16rem;
+  overflow-wrap: anywhere;
+}
+.photo-zoom-caption a {
+  color: #ffb380;
+}
+.photo-zoom-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+.photo-zoom-actions button {
+  font: 600 0.9rem var(--font-body);
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  border: 2px solid #f6f3ea;
+  border-radius: 4px;
+  background: transparent;
+  color: #f6f3ea;
+  cursor: pointer;
+}
+.photo-zoom-actions button[aria-pressed="true"] {
+  background: #f6f3ea;
+  color: #0d0d0d;
+}
+.photo-zoom-status {
+  align-self: center;
+  font-size: 0.85rem;
+  color: #c9c4b8;
+}

@@ -42,7 +42,7 @@ Useful scripts:
 | --- | --- |
 | `npm run scaffold-vehicle -- --make Honda --model Civic --years 2016-2021 --generation 10th-gen` | Start a vehicle file from EPA and NHTSA data |
 | `npm run find-references` | Worksheet of gaps: openly licensed photo candidates and research links |
-| `npm run import-photo -- --procedure <id> --step <n> --from <Commons/Openverse URL>` | Bring in a licensed photo with its credit |
+| `npm run import-photo -- --procedure <id> --step <n> --from <Commons/Openverse URL>` | Add an openly licensed photo with its credit: linked from Commons or Flickr, copied from elsewhere (`--download` to always copy) |
 | `npm run check-links` | Check every cited source and reference (monthly in CI, which files an issue per dead link) |
 | `npm run ingest-issues` | Turn issues opened with the site's forms into pull requests (hourly in CI; dry run by default) |
 

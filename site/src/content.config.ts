@@ -215,8 +215,16 @@ const procedures = defineCollection({
           z.object({
             title: z.string().optional(),
             text: z.string(),
-            image: image().optional(),
+            /**
+             * The photo: a file next to the procedure (./images/step-4.webp), or a link to an openly
+             * licensed photo on a host that allows it (see lib/photos.ts). npm run import-photo links
+             * Commons and Flickr photos; contributors' own photos are files.
+             */
+            image: z.union([z.url(), image()]).optional(),
             image_alt: z.string().optional(),
+            /** Size of a linked photo, so the page doesn't jump while it loads. */
+            image_width: z.number().int().positive().optional(),
+            image_height: z.number().int().positive().optional(),
             /** Photographer or uploader. Omitted for photos by the contributor of the procedure. */
             image_credit: z.string().optional(),
             /** Defaults to the content license (CC-BY-SA-4.0) for contributors' own photos. */
