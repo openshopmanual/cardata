@@ -1,0 +1,429 @@
+# Verified against Ford technical service bulletins and dealer recall bulletins filed with NHTSA
+# (static.nhtsa.gov), not against the owner's manuals:
+#   - automatic transmission fluid, 10R60, 10R80 and 10R80 MHT: TSBs 23-2120, 22-2411, 23-2144,
+#     24-2252, 26-2226, 26-2408 and 26-2263, safety recalls 23S06 and 25S19;
+#   - coolant: TSBs 23-2120 and 23-2174 and safety recall 20S72 (2020-2021); TSB 26-2269 and safety
+#     recall 26S10 (2025, 2.3L);
+#   - oil grade, 2025 2.3L: TSB 26-2269 and safety recall 26S35;
+#   - front caliper bolt torque, 2025 with standard brakes: safety recall 25S60.
+# Everything else is `unverified`, from EPA, a dealer article, cararac and YOUCANIC. Ford's owner's
+# manual PDFs refuse scripted downloads, so the 2020-2025 Explorer Owner's Manuals still need checking
+# by hand, above all for oil grades and capacities (none are given before 2025), brake fluid, lug nut
+# torque and the caliper bracket torque.
+# Engine line-up: EPA fueleconomy.gov and Wikipedia (Ford Explorer, sixth generation); engine family
+# name from NHTSA recall 24V635. The Police Interceptor Utility (including its 3.3L V6 flex-fuel
+# engine, which EPA lists as an AWD Explorer) is left out.
+make: Ford
+model: Explorer
+generation: 6th-gen
+generation_name: 6th generation (U625)
+years: { from: 2020, to: 2025 }
+body_styles: [SUV]
+nhtsa: { make: FORD, model: Explorer }
+engines:
+  - id: 2.3l-ecoboost
+    name: 2.3L I4 EcoBoost
+    displacement_l: 2.3
+    cylinders: 4
+    aspiration: turbocharged
+    fuel: gasoline
+    years: { from: 2020, to: 2025 }
+  - id: 3.0l-v6-ecoboost
+    name: 3.0L V6 EcoBoost
+    code: Nano
+    displacement_l: 3.0
+    cylinders: 6
+    aspiration: twin-turbocharged
+    fuel: gasoline
+    years: { from: 2020, to: 2025 }
+  - id: 3.3l-hybrid
+    name: 3.3L V6 Hybrid
+    displacement_l: 3.3
+    cylinders: 6
+    aspiration: naturally-aspirated
+    fuel: hybrid
+    years: { from: 2020, to: 2023 }
+transmissions:
+  - id: 10r60
+    name: 10-speed automatic (10R60)
+    type: automatic
+  - id: 10r80
+    name: 10-speed automatic (10R80)
+    type: automatic
+  - id: 10r80-mht
+    name: 10-speed hybrid automatic (10R80 MHT)
+    type: automatic
+specs:
+  - key: oil.viscosity
+    value: SAE 5W-30
+    engine: 2.3l-ecoboost
+    years: { from: 2025, to: 2025 }
+    status: verified
+    notes: >-
+      Both bulletins list Motorcraft SAE 5W-30 Synthetic Blend (XO-5W30-Q1SP). TSB 26-2269 also covers
+      the 2025 Bronco and Ranger 2.3L; recall 26S35 covers 2025-2026 Bronco, Explorer and Ranger 2.3L and
+      lists the FL-2127 oil filter.
+    sources:
+      - title: "TSB 26-2269: illuminated MIL with DTCs P0300/P0316 during a cold start (2025-2026 Explorer 2.3L)"
+        url: https://static.nhtsa.gov/odi/tsbs/2026/MC-11034968-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts - All Vehicles, p. 1 (XO-5W30-Q1SP)"
+        accessed: 2026-12-03
+      - title: "Safety Recall 26S35 dealer bulletin: 2025-2026 Bronco, Explorer and Ranger with 2.3L"
+        url: https://static.nhtsa.gov/odi/rcl/2026/RCMN-26V343-2900.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts requirements, p. 8 (XO-5W30-Q1SP, FL-2127)"
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: Motorcraft Yellow Antifreeze/Coolant (VC-13-G concentrated or VC-13DL-G prediluted)
+    years: { from: 2020, to: 2021 }
+    status: verified
+    notes: >-
+      TSB 23-2120 lists it in the Explorer/Aviator 10R60 and 10R80 MHT parts lists, recall 20S72 for
+      the 3.0L 4x2, and TSB 23-2174 for AWD Explorers with every engine.
+    sources:
+      - title: "TSB 23-2120: momentary neutral-out condition in drive (2020-2021 Explorer 10R60 and 10R80 MHT)"
+        url: https://static.nhtsa.gov/odi/tsbs/2023/MC-10236573-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts, Explorer/Aviator 10R60, p. 3; Explorer/Aviator 10R80 MHT, p. 5 (VC-13-G)"
+        accessed: 2026-12-03
+      - title: "Safety Recall 20S72 dealer bulletin: 2020-2021 Explorer and Aviator, engine mount fasteners"
+        url: https://static.nhtsa.gov/odi/rcl/2020/RCMN-20V788-1174.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts requirements, 3.0L engines 4x2 only, p. 2 of 3 (VC-13DL-G)"
+        accessed: 2026-12-03
+      - title: "TSB 23-2174: AWD, illuminated powertrain malfunction (wrench) indicator with DTCs C00A6 and/or C0631 (2020-2021 Explorer)"
+        url: https://static.nhtsa.gov/odi/tsbs/2023/MC-10240240-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts list, p. 2 (VC-13-G)"
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: Motorcraft Yellow Antifreeze/Coolant (Ford WSS-M97B57-A2)
+    years: { from: 2022, to: 2024 }
+    status: unverified
+    notes: >-
+      No Ford bulletin read covers every engine for these years. Safety recall 23S55 (2020-2022) lists
+      Motorcraft Yellow Concentrated (VC-13-G) for the 3.3L hybrid only, and TSB 25-2361 lists Yellow
+      Prediluted for the 2024-2025 Explorer 3.3L.
+    sources:
+      - title: Ford Explorer 2020-present generation hub
+        url: https://www.youcanic.com/vehicles/ford/explorer/2020-present-2/
+        publisher: YOUCANIC
+        type: article
+        locator: specifications, coolant
+        accessed: 2026-12-03
+      - title: "Safety Recall 23S55, Supplement #3 dealer bulletin: 2020-2022 Explorer, rear axle bolt fractures"
+        url: https://static.nhtsa.gov/odi/rcl/2023/RCMN-23V675-4699.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts requirements (VC-13-G, \"3.3 Hybrid ONLY\")"
+        accessed: 2026-12-03
+  - key: coolant.type
+    value: Motorcraft Yellow Antifreeze/Coolant (VC-13-G concentrated or VC-13DL-G prediluted)
+    engine: 2.3l-ecoboost
+    years: { from: 2025, to: 2025 }
+    status: verified
+    notes: Both parts lists are shared with other 2025 Ford models.
+    sources:
+      - title: "TSB 26-2269: illuminated MIL with DTCs P0300/P0316 during a cold start (2025-2026 Explorer 2.3L)"
+        url: https://static.nhtsa.gov/odi/tsbs/2026/MC-11034968-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts - All Vehicles, p. 1 (VC-13-G)"
+        accessed: 2026-12-03
+      - title: "Safety Recall 26S10 dealer bulletin: 2025 Explorer and other models, EGR valve replacement"
+        url: https://static.nhtsa.gov/odi/rcl/2026/RCMN-26V122-6505.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Allowances and parts ordering information, parts requirements (VC-13DL-G)"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Motorcraft MERCON ULV
+    transmission: 10r60
+    years: { from: 2020, to: 2023 }
+    status: verified
+    notes: >-
+      The 10R60 is paired with the 2.3L (NHTSA recall 23V069). Ford's bulletins list MERCON LV
+      (XT-10-QLVC) only as transfer case fluid on 4WD models.
+    sources:
+      - title: "TSB 23-2120: momentary neutral-out condition in drive (2020-2021 Explorer 10R60 and 10R80 MHT)"
+        url: https://static.nhtsa.gov/odi/tsbs/2023/MC-10236573-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts, Explorer/Aviator 10R60, p. 3 (XT-12-QULV)"
+        accessed: 2026-12-03
+      - title: "TSB 22-2411: 10R60 automatic transmission, harsh 7-6 downshift (2022 Explorer)"
+        url: https://static.nhtsa.gov/odi/tsbs/2023/MC-10233579-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Explorer/Aviator 10R60 parts, p. 3 (XT-12-QULV)"
+        accessed: 2026-12-03
+      - title: "TSB 23-2144: 10R60, whine noise during deceleration or acceleration (2023 Explorer)"
+        url: https://static.nhtsa.gov/odi/tsbs/2023/MC-10237578-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts, p. 1 (XT-12-QULV)"
+        accessed: 2026-12-03
+      - title: "Safety Recall 23S06 dealer bulletin: 2022-2023 Explorer and other models with 10-speed transmissions"
+        url: https://static.nhtsa.gov/odi/rcl/2023/RCMN-23V070-6488.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts requirements, \"Transmission Fluid – All\" (XT-12-QULV, up to 13 quarts)"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Motorcraft MERCON ULV
+    transmission: 10r60
+    years: { from: 2025, to: 2025 }
+    status: verified
+    sources:
+      - title: "Safety Recall 25S19 dealer bulletin: 2025 Explorer"
+        url: https://static.nhtsa.gov/odi/rcl/2025/RCMN-25V164-3068.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts requirements, page 3 of 8, \"Explorer 10R60\" (XT-12-QULV)"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Motorcraft MERCON ULV
+    transmission: 10r80
+    status: verified
+    notes: Ford's bulletins list MERCON LV (XT-10-QLVC) only as transfer case fluid on 4WD models.
+    sources:
+      - title: "TSB 26-2226: harsh/delayed engagement and/or harsh/delayed shift (2020-2022 Explorer 10R80)"
+        url: https://static.nhtsa.gov/odi/tsbs/2026/MC-11032697-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts - Explorer Transmission Removal And Installation, p. 5 (XT-12-QULV)"
+        accessed: 2026-12-03
+      - title: "TSB 26-2408: harsh shifts between 3rd and 5th gears and/or harsh reverse engagement (2022-2024 Explorer 10R80 / 10R80 MHT)"
+        url: https://static.nhtsa.gov/odi/tsbs/2026/MC-11037559-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts - All Vehicles - Clutch And Planetary Container Cylinder, p. 2 (XT-12-QULV)"
+        accessed: 2026-12-03
+      - title: "TSB 26-2263: no upshift past second gear, DTCs P0757 and P2701 (2024-2026 Explorer 10R80 / 10R80 MHT)"
+        url: https://static.nhtsa.gov/odi/tsbs/2026/MC-11033575-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts - Explorer Transmission Removal And Installation, p. 9 (XT-12-QULV)"
+        accessed: 2026-12-03
+      - title: "Safety Recall 25S19 dealer bulletin: 2025 Explorer"
+        url: https://static.nhtsa.gov/odi/rcl/2025/RCMN-25V164-3068.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts requirements, page 3 of 8, \"Explorer 10R80\" (XT-12-QULV)"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Motorcraft MERCON ULV
+    transmission: 10r80-mht
+    years: { from: 2020, to: 2023 }
+    status: verified
+    notes: >-
+      Years follow the retail hybrid (EPA). Ford's later bulletins (TSBs 26-2408 and 26-2263, recall
+      25S19) also list MERCON ULV for the Explorer 10R80 MHT in 2024-2025, probably the Police
+      Interceptor Utility hybrid.
+    sources:
+      - title: "TSB 24-2252: 10R80 MHT transmission, harsh/delayed engagement and/or shift (2020-2023 Explorer)"
+        url: https://static.nhtsa.gov/odi/tsbs/2024/MC-11006770-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts - Main Control Overhaul - All Vehicles, p. 1 (XT-12-QULV)"
+        accessed: 2026-12-03
+      - title: "TSB 23-2120: momentary neutral-out condition in drive (2020-2021 Explorer 10R60 and 10R80 MHT)"
+        url: https://static.nhtsa.gov/odi/tsbs/2023/MC-10236573-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts, Explorer/Aviator 10R80 MHT, p. 5 (XT-12-QULV)"
+        accessed: 2026-12-03
+      - title: "Safety Recall 23S06 dealer bulletin: 2022-2023 Explorer and other models with 10-speed transmissions"
+        url: https://static.nhtsa.gov/odi/rcl/2023/RCMN-23V070-6488.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: "Parts requirements, \"Transmission Fluid – All\" (XT-12-QULV, up to 13 quarts)"
+        accessed: 2026-12-03
+  - key: brake-fluid.type
+    value: Motorcraft DOT 4 LV High Performance Brake Fluid (Ford WSS-M6C65-A2)
+    status: unverified
+    sources:
+      - title: Ford Explorer 2020-present generation hub
+        url: https://www.youcanic.com/vehicles/ford/explorer/2020-present-2/
+        publisher: YOUCANIC
+        type: article
+        locator: specifications, brake fluid
+        accessed: 2026-12-03
+        notes: The page's specification section names a 3.5L engine the sixth generation does not have, so treat its figures with care.
+  - key: fuel.octane
+    value: Regular unleaded gasoline
+    status: unverified
+    notes: EPA lists every 2020-2025 Explorer on regular gasoline, the 3.0L EcoBoost (ST) included.
+    sources:
+      - title: fueleconomy.gov vehicle records, Ford Explorer 2020-2025
+        url: https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2022&make=Ford
+        publisher: US EPA / DOE (fueleconomy.gov)
+        type: other
+        locator: fuelType1 field of each Explorer vehicle record, model years 2020-2025
+        accessed: 2026-12-03
+  - key: torque.lug-nut
+    value: 150 ft-lb (204 N·m)
+    status: unverified
+    notes: The newton-metre figure is the one the source gives.
+    sources:
+      - title: Ford Explorer Lug Nut Torque | All Model Years
+        url: https://jimburkeford-m2en.a5.prod2.jazelc.com/ford-explorer-lug-nut-torque-research/
+        publisher: Jim Burke Ford
+        type: article
+        locator: 2026-2020 Explorer section
+        accessed: 2026-12-03
+  - key: torque.caliper-guide-pin-front
+    value: 20 ft-lb (27 N·m) with M8 bolts; 34 ft-lb (46 N·m) with M10 bolts
+    years: { from: 2025, to: 2025 }
+    status: verified
+    notes: >-
+      Ford's bulletin calls them the front caliper bolts, the bolts that hold the caliper to the anchor
+      bracket's guide pins; the anchor bracket bolts are a separate part. It covers 2025 Explorers with
+      standard brakes.
+    sources:
+      - title: "Safety Recall 25S60 dealer bulletin: 2025 Explorer with standard brakes, front brake caliper bolt inspection"
+        url: https://static.nhtsa.gov/odi/rcl/2025/RCMN-25V371-4170.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Technical instructions, step 6
+        accessed: 2026-12-03
+  - key: wheel.bolt-pattern
+    value: 5 × 114.3 mm (5 × 4.5 in)
+    years: { from: 2020, to: 2021 }
+    status: unverified
+    sources:
+      - title: Ford Explorer bolt pattern and lug nut sizes
+        url: https://cararac.com/bolts_sizes/ford/explorer.html
+        publisher: cararac.com
+        type: other
+        locator: U625 row (2020-2021)
+        accessed: 2026-12-03
+  - key: wheel.lug-thread
+    value: M14 × 1.5
+    status: unverified
+    sources:
+      - title: Ford Explorer Lug Nut Torque | All Model Years
+        url: https://jimburkeford-m2en.a5.prod2.jazelc.com/ford-explorer-lug-nut-torque-research/
+        publisher: Jim Burke Ford
+        type: article
+        locator: 2026-2020 Explorer section
+        accessed: 2026-12-03
+      - title: Ford Explorer bolt pattern and lug nut sizes
+        url: https://cararac.com/bolts_sizes/ford/explorer.html
+        publisher: cararac.com
+        type: other
+        locator: U625 row (2020-2021)
+        accessed: 2026-12-03
+  - key: fuel.tank
+    value: 17.9 US gal (67.8 L)
+    status: unverified
+    notes: The page does not say which engines or drivetrains this applies to.
+    sources:
+      - title: Ford Explorer 2020-present generation hub
+        url: https://www.youcanic.com/vehicles/ford/explorer/2020-present-2/
+        publisher: YOUCANIC
+        type: article
+        locator: specifications, fuel tank
+        accessed: 2026-12-03
+  - key: ac.refrigerant
+    value: R-1234yf (Ford WSS-M17B21-A)
+    status: unverified
+    notes: "Charge: 35 oz (0.99 kg) (YOUCANIC, engine not stated)."
+    sources:
+      - title: Ford Explorer 2020-present generation hub
+        url: https://www.youcanic.com/vehicles/ford/explorer/2020-present-2/
+        publisher: YOUCANIC
+        type: article
+        locator: specifications, refrigerant
+        accessed: 2026-12-03
+known_issues:
+  - title: Rear axle bolt can fracture, letting the vehicle roll away in park
+    years: { from: 2020, to: 2022 }
+    summary: >-
+      The rear axle horizontal mounting bolt can break. The axle housing then shifts, with severe noise and
+      vibration, and the driveshaft or half shafts can disconnect, so the transmission can no longer hold
+      the vehicle in park. Ford first updated the PCM to apply the electronic parking brake in park
+      (recalls 22V255 and 23V199), then had dealers replace the rear differential subframe bushing
+      (23S55); 25S22 covers vehicles repaired incorrectly under the earlier recalls. Check open recalls
+      for your VIN.
+    status: verified
+    sources:
+      - title: "Safety Recall 23S55, Supplement #3 dealer bulletin: 2020-2022 Explorer, rear axle bolt fractures"
+        url: https://static.nhtsa.gov/odi/rcl/2023/RCMN-23V675-4699.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Reason for this safety recall; service action
+        accessed: 2026-12-03
+      - title: NHTSA recalls 23V199, 23V675 and 25V166 (2021 Explorer)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=explorer&modelYear=2021
+        publisher: NHTSA
+        type: recall
+        accessed: 2026-12-03
+  - title: Intake valve can break, causing engine failure (3.0L EcoBoost)
+    engines: [3.0l-v6-ecoboost]
+    years: { from: 2021, to: 2022 }
+    summary: >-
+      On some vehicles built between June and October 2021, an engine valve can break at the stem and drop
+      into the cylinder, destroying the engine and cutting drive power. Safety recall 24S55 has dealers run
+      an engine valve inspection test and replace the engine if it fails.
+    status: verified
+    sources:
+      - title: "Safety Recall 24S55, Supplement #2 dealer bulletin: 2021-2022 Explorer and other models, engine valve inspection test"
+        url: https://static.nhtsa.gov/odi/rcl/2024/RCMN-24V635-8859.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: Affected vehicles; reason for this safety recall; service action
+        accessed: 2026-12-03
+      - title: NHTSA recall 24V635 (2021 Explorer, 2.7L and 3.0L Nano EcoBoost)
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=explorer&modelYear=2021
+        publisher: NHTSA
+        type: recall
+        accessed: 2026-12-03
+  - title: Oil level appears low on the dipstick (3.0L EcoBoost)
+    engines: [3.0l-v6-ecoboost]
+    years: { from: 2020, to: 2022 }
+    summary: >-
+      The dipstick can read low if it is checked too soon after the engine has run. Ford says to wait at
+      least 15 minutes after shut-off for the oil to drain back to the pan (or check before starting the
+      engine). At an oil change, drain the oil with the engine at operating temperature and the filter
+      removed, and let the pan drain for up to 5 minutes.
+    status: verified
+    sources:
+      - title: "SSM 50639: 2020-2022 Explorer/Aviator 3.0L EcoBoost, appears to have low oil level"
+        url: https://static.nhtsa.gov/odi/tsbs/2022/MC-10209382-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: message text
+        accessed: 2026-12-03
+  - title: Rising oil level or fuel smell in the oil on short trips (2.3L EcoBoost)
+    engines: [2.3l-ecoboost]
+    years: { from: 2020, to: 2021 }
+    summary: >-
+      Frequent short trips, long idling, stop-and-go traffic or cold climates can stop the oil reaching full
+      temperature, so fuel collects in it and the level rises. Ford calls this normal: drive so the oil
+      gets fully warm, and change it when the oil-life monitor asks.
+    status: verified
+    sources:
+      - title: "SSM 50736: 2019-2021 Ranger / 2020-2021 Explorer 2.3L EcoBoost, increased engine oil level and/or fuel smell in oil"
+        url: https://static.nhtsa.gov/odi/tsbs/2022/MC-10211722-0001.pdf
+        publisher: Ford Motor Company (NHTSA copy)
+        type: tsb
+        locator: message text
+        accessed: 2026-12-03
+
+# Owner write-ups and videos elsewhere, shown on the matching procedure for this vehicle.
+# Linked, not copied: text and photos stay with their authors. See CONTRIBUTING.md.
+references:
+  - title: "SSM 50639: 2020-2022 Explorer/Aviator 3.0L EcoBoost, appears to have low oil level"
+    url: https://static.nhtsa.gov/odi/tsbs/2022/MC-10209382-0001.pdf
+    publisher: Ford Motor Company (NHTSA copy)
+    type: tsb
+    procedure: engine-oil-and-filter-change
+    accessed: 2026-12-03
+    notes: Ford's draining and oil-level check advice for the 3.0L.

@@ -1,0 +1,363 @@
+# Fluids, capacities, fuel, refrigerant, tire pressures, lug nut and drain plug torque:
+# verified against Honda's 2014 CR-V Online Reference Owner's Manual (served by honda.ca,
+# U.S. and Canadian values) and the 2016 CR-V Owner's Manual (techinfo.honda.com). The 2012,
+# 2013 and 2015 manuals could not be found at techinfo.honda.com, so 2012–2014 values were
+# read in the 2014 manual and 2015–2016 values in the 2016 manual. Honda's 2015 CR-V press
+# overview (hondanews.com) confirms the 2015 change to a direct-injected 2.4L and a CVT
+# replacing the 5-speed automatic. Engine codes are from NHTSA vPIC VIN decodes (K24Z7 for
+# 2012–2014, K24W9 for 2015–2016); chassis codes from Wikipedia. Wheel specs are
+# `unverified`: no primary source was found for them.
+make: Honda
+model: CR-V
+generation: 4th-gen
+generation_name: 4th generation (RM)
+years: { from: 2012, to: 2016 }
+body_styles: [SUV]
+markets: [United States, Canada]
+nhtsa: { make: HONDA, model: CR-V }
+engines:
+  - id: 2.4l-i4
+    name: 2.4L I4
+    code: K24Z7
+    displacement_l: 2.4
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+    years: { from: 2012, to: 2014 }
+  - id: 2.4l-i4-di
+    name: 2.4L I4 direct injection
+    code: K24W9
+    displacement_l: 2.4
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+    years: { from: 2015, to: 2016 }
+transmissions:
+  - id: 5at
+    name: 5-speed automatic (2012–2014)
+    type: automatic
+  - id: cvt
+    name: CVT (2015–2016)
+    type: cvt
+specs:
+  - key: oil.viscosity
+    value: SAE 0W-20
+    status: verified
+    notes: Genuine Honda Motor Oil, or a premium-grade 0W-20 detergent oil with the API Certification Seal.
+    sources:
+      - title: 2016 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT0A1616OM/enu/AT0A1616OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Recommended Engine Oil, p. 452; Specifications, p. 521"
+        accessed: 2026-12-03
+      - title: 2014 CR-V Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2013/09/05/e8082fbed2ee0410VgnVCM1000009ba782cf____EN.pdf
+        publisher: Honda Canada
+        type: owners-manual
+        locator: "Recommended Engine Oil, p. 279; Specifications, p. 345"
+        accessed: 2026-12-03
+  - key: oil.capacity
+    value: 4.2 US qt (4.0 L)
+    engine: 2.4l-i4
+    status: verified
+    notes: Without the filter, 4.0 US qt (3.8 L).
+    sources:
+      - title: 2014 CR-V Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2013/09/05/e8082fbed2ee0410VgnVCM1000009ba782cf____EN.pdf
+        publisher: Honda Canada
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 9, p. 283; Specifications, p. 345"
+        accessed: 2026-12-03
+        notes: The 2012 and 2013 manuals were not available to check; same engine and transmission.
+  - key: oil.capacity
+    value: 4.6 US qt (4.4 L)
+    engine: 2.4l-i4-di
+    status: verified
+    notes: Without the filter, 4.4 US qt (4.2 L).
+    sources:
+      - title: 2016 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT0A1616OM/enu/AT0A1616OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 8, p. 456; Specifications, p. 521"
+        accessed: 2026-12-03
+        notes: The 2015 manual was not available to check; same engine and transmission.
+  - key: coolant.type
+    value: Honda Long Life Antifreeze/Coolant Type 2 (premixed 50/50)
+    status: verified
+    notes: >-
+      Do not add straight antifreeze or water. If Honda coolant is unavailable, the manuals allow
+      another major brand of non-silicate coolant for aluminum engines as a temporary replacement,
+      then a flush and refill with Honda coolant.
+    sources:
+      - title: 2016 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT0A1616OM/enu/AT0A1616OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Engine Coolant, p. 457; Specifications, p. 521"
+        accessed: 2026-12-03
+      - title: 2014 CR-V Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2013/09/05/e8082fbed2ee0410VgnVCM1000009ba782cf____EN.pdf
+        publisher: Honda Canada
+        type: owners-manual
+        locator: "Engine Coolant, p. 284; Specifications, p. 345"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Honda ATF DW-1
+    transmission: 5at
+    status: verified
+    notes: >-
+      Change capacity 2.3 US qt (2.2 L) on 2WD, 2.7 US qt (2.6 L) on AWD. The manual gives a
+      dipstick check with the engine at normal operating temperature, and says not to mix DW-1
+      with other fluids.
+    sources:
+      - title: 2014 CR-V Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2013/09/05/e8082fbed2ee0410VgnVCM1000009ba782cf____EN.pdf
+        publisher: Honda Canada
+        type: owners-manual
+        locator: "Automatic Transmission Fluid, p. 286; Specifications, p. 345"
+        accessed: 2026-12-03
+  - key: atf.type
+    value: Honda HCF-2
+    transmission: cvt
+    status: verified
+    notes: >-
+      Change capacity 3.9 US qt (3.7 L) on 2WD, 4.5 US qt (4.3 L) on AWD. The manual says not to
+      mix HCF-2 with other fluids and leaves checking and changing it to a dealer.
+    sources:
+      - title: 2016 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT0A1616OM/enu/AT0A1616OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Transmission Fluid, p. 459; Specifications, p. 521"
+        accessed: 2026-12-03
+  - key: brake-fluid.type
+    value: Honda Heavy Duty Brake Fluid DOT 3
+    status: verified
+    notes: >-
+      If the specified fluid is unavailable, the manuals allow DOT 3 or DOT 4 from a sealed
+      container as a temporary replacement, then a flush back to the specified fluid. Never DOT 5.
+    sources:
+      - title: 2016 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT0A1616OM/enu/AT0A1616OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Brake Fluid, p. 460; Specifications, p. 521"
+        accessed: 2026-12-03
+      - title: 2014 CR-V Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2013/09/05/e8082fbed2ee0410VgnVCM1000009ba782cf____EN.pdf
+        publisher: Honda Canada
+        type: owners-manual
+        locator: "Brake Fluid, p. 287; Specifications, p. 345"
+        accessed: 2026-12-03
+  - key: fuel.octane
+    value: Unleaded, 87 pump octane (AKI) or higher
+    status: verified
+    notes: Designed for gasoline with up to 15% ethanol; not for gasoline containing methanol.
+    sources:
+      - title: 2016 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT0A1616OM/enu/AT0A1616OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Fuel Information, p. 429; Specifications, p. 520"
+        accessed: 2026-12-03
+      - title: 2014 CR-V Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2013/09/05/e8082fbed2ee0410VgnVCM1000009ba782cf____EN.pdf
+        publisher: Honda Canada
+        type: owners-manual
+        locator: "Fuel Information, p. 262; Specifications, p. 344"
+        accessed: 2026-12-03
+  - key: torque.lug-nut
+    value: 80 ft-lb (108 N·m)
+    status: verified
+    sources:
+      - title: 2016 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT0A1616OM/enu/AT0A1616OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing a Flat Tire, p. 499"
+        accessed: 2026-12-03
+      - title: 2014 CR-V Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2013/09/05/e8082fbed2ee0410VgnVCM1000009ba782cf____EN.pdf
+        publisher: Honda Canada
+        type: owners-manual
+        locator: "Changing a Flat Tire, p. 325"
+        accessed: 2026-12-03
+  - key: torque.oil-drain-plug
+    value: 30 ft-lb (40 N·m) with a new washer
+    status: verified
+    sources:
+      - title: 2016 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT0A1616OM/enu/AT0A1616OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 7, p. 456"
+        accessed: 2026-12-03
+      - title: 2014 CR-V Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2013/09/05/e8082fbed2ee0410VgnVCM1000009ba782cf____EN.pdf
+        publisher: Honda Canada
+        type: owners-manual
+        locator: "Changing the Engine Oil and Oil Filter, step 8, p. 283"
+        accessed: 2026-12-03
+  - key: wheel.bolt-pattern
+    value: 5 × 114.3 mm
+    status: unverified
+    sources:
+      - title: Honda CR-V lug nut size, torque and thread size
+        url: https://wheel-sizes.com/lugnuts/honda/cr-v/
+        publisher: wheel-sizes.com
+        type: other
+        locator: 2007–2016 row
+        accessed: 2026-12-03
+      - title: Honda CR-V bolt pattern
+        url: https://wheeloffset.net/bolt-pattern/honda/cr-v
+        publisher: wheeloffset.net
+        type: other
+        locator: 1999–2022 listing
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 1.64 US gal (6.2 L)
+    engine: 2.4l-i4
+    status: verified
+    notes: Change capacity, including 0.16 US gal (0.62 L) in the reserve tank.
+    sources:
+      - title: 2014 CR-V Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2013/09/05/e8082fbed2ee0410VgnVCM1000009ba782cf____EN.pdf
+        publisher: Honda Canada
+        type: owners-manual
+        locator: "Specifications, p. 345"
+        accessed: 2026-12-03
+  - key: coolant.capacity
+    value: 1.66 US gal (6.30 L)
+    engine: 2.4l-i4-di
+    status: verified
+    notes: Change capacity, including 0.16 US gal (0.62 L) in the reserve tank.
+    sources:
+      - title: 2016 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT0A1616OM/enu/AT0A1616OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 521"
+        accessed: 2026-12-03
+  - key: fuel.tank
+    value: 15.3 US gal (58 L)
+    status: verified
+    sources:
+      - title: 2016 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT0A1616OM/enu/AT0A1616OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 520"
+        accessed: 2026-12-03
+      - title: 2014 CR-V Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2013/09/05/e8082fbed2ee0410VgnVCM1000009ba782cf____EN.pdf
+        publisher: Honda Canada
+        type: owners-manual
+        locator: "Specifications, p. 344"
+        accessed: 2026-12-03
+  - key: ac.refrigerant
+    value: HFC-134a (R-134a)
+    status: verified
+    notes: "Charge 13.6–15.4 oz (385–435 g); compressor lubricant SP-10."
+    sources:
+      - title: 2016 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT0A1616OM/enu/AT0A1616OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 520"
+        accessed: 2026-12-03
+      - title: 2014 CR-V Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2013/09/05/e8082fbed2ee0410VgnVCM1000009ba782cf____EN.pdf
+        publisher: Honda Canada
+        type: owners-manual
+        locator: "Specifications, p. 344"
+        accessed: 2026-12-03
+  - key: wheel.lug-thread
+    value: M12 × 1.5
+    status: unverified
+    sources:
+      - title: Honda CR-V lug nut size, torque and thread size
+        url: https://wheel-sizes.com/lugnuts/honda/cr-v/
+        publisher: wheel-sizes.com
+        type: other
+        locator: 2007–2016 row
+        accessed: 2026-12-03
+      - title: Honda CR-V bolt pattern
+        url: https://wheeloffset.net/bolt-pattern/honda/cr-v
+        publisher: wheeloffset.net
+        type: other
+        locator: 1999–2022 listing
+        accessed: 2026-12-03
+  - key: tire.pressure
+    value: "16-inch wheels: 32 psi (220 kPa); 17-inch wheels: 30 psi (210 kPa), front and rear"
+    years: { from: 2012, to: 2014 }
+    status: verified
+    notes: Compact spare 60 psi (420 kPa). The tire label on the driver's doorjamb is the reference for your vehicle.
+    sources:
+      - title: 2014 CR-V Online Reference Owner's Manual
+        url: https://www.honda.ca/Content/ownermanuals/eBizPublication/A/OwnersManual/2013/09/05/e8082fbed2ee0410VgnVCM1000009ba782cf____EN.pdf
+        publisher: Honda Canada
+        type: owners-manual
+        locator: "Specifications, p. 345"
+        accessed: 2026-12-03
+        notes: The 2012 and 2013 manuals were not available to check.
+  - key: tire.pressure
+    value: "16-inch wheels: 32 psi (220 kPa) front and rear; 17-inch: 33 psi (230 kPa) front and rear; 18-inch: 32 psi (220 kPa) front, 30 psi (210 kPa) rear"
+    years: { from: 2015, to: 2016 }
+    status: verified
+    notes: Compact spare 60 psi (420 kPa). The tire label on the driver's doorjamb is the reference for your vehicle.
+    sources:
+      - title: 2016 CR-V Owner's Manual
+        url: https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT0A1616OM/enu/AT0A1616OM.pdf
+        publisher: American Honda Motor Co.
+        type: owners-manual
+        locator: "Specifications, p. 521"
+        accessed: 2026-12-03
+        notes: The 2015 manual was not available to check.
+known_issues:
+  - title: Shift lever can leave Park without the brake pedal in sub-freezing weather (recall 13V-143)
+    years: { from: 2012, to: 2013 }
+    summary: >-
+      In sub-freezing temperatures the brake-shift interlock can become slow, so the shift lever
+      can be moved out of Park without pressing the brake pedal, and the vehicle can roll away.
+      Honda recalled certain 2012–2013 CR-Vs; dealers install an updated interlock part free of
+      charge. Check your VIN for open recalls.
+    status: verified
+    sources:
+      - title: NHTSA recall 13V143000
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=13V143000
+        publisher: NHTSA
+        type: recall
+        locator: Summary, Consequence, Remedy
+        accessed: 2026-12-03
+  - title: Takata front air bag inflators (recall 26V-765)
+    years: { from: 2012, to: 2013 }
+    summary: >-
+      Certain 2012–2013 CR-Vs have Takata driver or passenger front air bag inflators that can
+      rupture after long exposure to high humidity and temperature swings, throwing metal
+      fragments. Recalled in November 2026; dealers will replace the inflator free of charge.
+      Interim owner letters were expected to be mailed December 18, 2026, with further letters
+      once the final remedy is available. Check your VIN for open recalls.
+    status: verified
+    sources:
+      - title: NHTSA recall 26V765000
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=26V765000
+        publisher: NHTSA
+        type: recall
+        locator: Summary, Consequence, Remedy
+        accessed: 2026-12-03
+  - title: Low-pressure fuel pump failure (recall 23V-858)
+    years: { from: 2013, to: 2016 }
+    summary: >-
+      The fuel pump inside the tank may fail, which can stall the engine while driving. Recall
+      23V-858 covers certain 2013–2023 CR-Vs among many other Honda and Acura models; dealers
+      replace the fuel pump module free of charge. Check your VIN for open recalls.
+    status: verified
+    sources:
+      - title: NHTSA recall 23V858000
+        url: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=23V858000
+        publisher: NHTSA
+        type: recall
+        locator: Summary, Consequence, Remedy
+        accessed: 2026-12-03

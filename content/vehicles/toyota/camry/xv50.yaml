@@ -1,0 +1,449 @@
+# Fluids, capacities, fuel, spark plug gap, tire pressures and lug nut torque: verified against
+# Toyota's owner's manuals for every model year 2012–2017, gas (OM33856U, OM33A27U, OM33A33U,
+# OM33B27U, OM33A82U, OM33A86U, OM33C34U, OM33C64U) and hybrid (OM33857U, OM33A28U, OM33A34U,
+# OM33B28U, OM33A83U, OM33A87U, OM33C35U, OM33C65U). Toyota Canada's manual finder
+# (toyota.ca/en/owners/manuals) gives the model year and production dates of each manual; the
+# PDFs are served from assets.sipb.toyota.com, except OM33857U, which is only on toyota.ca.
+# Wheel fitment is `unverified` (secondary source). Drain plug and brake caliper torques are
+# left out: no source found that quotes Toyota's service information for this generation.
+make: Toyota
+model: Camry
+generation: XV50
+generation_name: 7th generation (XV50)
+years: { from: 2012, to: 2017 }
+body_styles: [Sedan]
+markets: [United States, Canada]
+nhtsa: { make: TOYOTA, model: Camry }
+engines:
+  - id: 2.5l-i4
+    name: 2.5L I4
+    code: 2AR-FE
+    displacement_l: 2.5
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: gasoline
+  - id: 3.5l-v6
+    name: 3.5L V6
+    code: 2GR-FE
+    displacement_l: 3.5
+    cylinders: 6
+    aspiration: naturally-aspirated
+    fuel: gasoline
+  - id: 2.5l-hybrid
+    name: 2.5L I4 Hybrid
+    code: 2AR-FXE
+    displacement_l: 2.5
+    cylinders: 4
+    aspiration: naturally-aspirated
+    fuel: hybrid
+transmissions:
+  - id: 6at
+    name: 6-speed automatic
+    type: automatic
+  - id: ecvt
+    name: Hybrid transmission (eCVT)
+    type: ecvt
+specs:
+  - key: oil.viscosity
+    value: SAE 0W-20
+    notes: >-
+      5W-20 is allowed if 0W-20 is unavailable; switch back to 0W-20 at the next change. Oil
+      standard: "ILSAC multigrade" in the 2012 gas manuals, ILSAC GF-5 from 2013 and in every
+      hybrid manual.
+    status: verified
+    sources:
+      - title: 2015 Camry Owner's Manual (OM33A86U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A86U/pdf/OM33A86U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 503"
+        accessed: 2026-12-03
+        notes: Same in the 2012–2017 gas manuals, both engines.
+      - title: 2015 Camry Hybrid Owner's Manual (OM33A87U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A87U/pdf/OM33A87U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 501"
+        accessed: 2026-12-03
+        notes: Same in the 2012–2017 hybrid manuals.
+  - key: oil.capacity
+    value: 4.6 US qt (4.4 L)
+    engine: 2.5l-i4
+    status: verified
+    notes: >-
+      With filter; Toyota calls it a reference quantity, so finish by checking the dipstick. The
+      first 2012 manual (OM33856U, cars built September–December 2011) prints 4.7 qt for the
+      same 4.4 L.
+    sources:
+      - title: 2015 Camry Owner's Manual (OM33A86U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A86U/pdf/OM33A86U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 503"
+        accessed: 2026-12-03
+        notes: Same in the 2012 (June 2012 on), 2013, 2014, 2016 and 2017 manuals.
+      - title: 2012 Camry Owner's Manual (OM33856U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33856U/pdf/OM33856U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 469"
+        accessed: 2026-12-03
+        notes: 4.7 qt (4.4 L). Toyota Canada lists this manual for cars built September–December 2011.
+      - title: "Tech Tip T-TT-0262-13: Oil Viscosity Applicability and Change Interval Guide"
+        url: https://static.nhtsa.gov/odi/tsbs/2014/SB-10066731-0699.pdf
+        publisher: Toyota Motor Sales, U.S.A. (via NHTSA)
+        type: tsb
+        locator: "Recommendations table, p. 3"
+        accessed: 2026-12-03
+        notes: Lists 4.7 qt for the 2010–2015 Camry 2AR-FE, against 4.6 qt in the owner's manuals.
+  - key: oil.capacity
+    value: 6.4 US qt (6.1 L)
+    engine: 3.5l-v6
+    status: verified
+    notes: With filter; a reference quantity, so finish by checking the dipstick.
+    sources:
+      - title: 2015 Camry Owner's Manual (OM33A86U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A86U/pdf/OM33A86U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 503"
+        accessed: 2026-12-03
+        notes: Same in every 2012–2017 manual.
+  - key: oil.capacity
+    value: 4.6 US qt (4.4 L)
+    engine: 2.5l-hybrid
+    status: verified
+    notes: >-
+      With filter; a reference quantity, so finish by checking the dipstick. The first 2012
+      hybrid manual (OM33857U) prints 4.7 qt for the same 4.4 L, and Toyota's Tech Tip
+      T-TT-0262-13 lists 4.5 qt for the 2012–2015 Camry HV.
+    sources:
+      - title: 2015 Camry Hybrid Owner's Manual (OM33A87U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A87U/pdf/OM33A87U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 501"
+        accessed: 2026-12-03
+        notes: Same in the 2012 (June 2012 on), 2013, 2014, 2016 and 2017 hybrid manuals.
+      - title: 2012 Camry Hybrid Owner's Manual (OM33857U)
+        url: https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM33857U/OM33857U.pdf
+        publisher: Toyota Canada
+        type: owners-manual
+        locator: "6-1. Specifications, p. 477"
+        accessed: 2026-12-03
+        notes: 4.7 qt (4.4 L). Listed by Toyota Canada for cars built October–December 2011.
+  - key: coolant.type
+    value: Toyota Super Long Life Coolant (pre-mixed 50/50 in the U.S., 55/45 in Canada)
+    status: verified
+    notes: >-
+      The manual also allows a similar ethylene glycol-based coolant that is non-silicate,
+      non-amine, non-nitrite and non-borate with long-life hybrid organic acid technology. Never
+      plain water.
+    sources:
+      - title: 2015 Camry Owner's Manual (OM33A86U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A86U/pdf/OM33A86U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 504; mixing ratio in 7-3. Do-it-yourself maintenance, p. 388"
+        accessed: 2026-12-03
+        notes: Same in every 2012–2017 manual, gas and hybrid.
+  - key: coolant.capacity
+    value: 7.7 US qt (7.3 L)
+    engine: 2.5l-i4
+    status: verified
+    sources:
+      - title: 2015 Camry Owner's Manual (OM33A86U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A86U/pdf/OM33A86U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 504"
+        accessed: 2026-12-03
+        notes: Same in every 2012–2017 manual.
+  - key: coolant.capacity
+    value: 9.7 US qt (9.2 L)
+    engine: 3.5l-v6
+    years: { from: 2012, to: 2012 }
+    status: verified
+    sources:
+      - title: 2012 Camry Owner's Manual (OM33A27U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A27U/pdf/OM33A27U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "6-1. Specifications, p. 471"
+        accessed: 2026-12-03
+        notes: Same in the earlier 2012 manual (OM33856U, p. 471).
+  - key: coolant.capacity
+    value: 9.6 US qt (9.1 L)
+    engine: 3.5l-v6
+    years: { from: 2013, to: 2017 }
+    status: verified
+    sources:
+      - title: 2015 Camry Owner's Manual (OM33A86U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A86U/pdf/OM33A86U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 504"
+        accessed: 2026-12-03
+        notes: Same in the 2013, 2014, 2016 and 2017 manuals.
+  - key: coolant.capacity
+    value: "Engine 7.6 US qt (7.2 L); power control unit (inverter) circuit 3.4 US qt (3.2 L)"
+    engine: 2.5l-hybrid
+    status: verified
+    sources:
+      - title: 2015 Camry Hybrid Owner's Manual (OM33A87U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A87U/pdf/OM33A87U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 503"
+        accessed: 2026-12-03
+        notes: Same in every 2012–2017 hybrid manual.
+  - key: atf.type
+    value: Toyota Genuine ATF WS
+    transmission: 6at
+    status: verified
+    notes: >-
+      Reference capacity 6.9 US qt (6.5 L). The manual warns that other fluids can damage the
+      transmission and leaves replacement to a dealer.
+    sources:
+      - title: 2015 Camry Owner's Manual (OM33A86U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A86U/pdf/OM33A86U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 505"
+        accessed: 2026-12-03
+        notes: Same fluid and capacity in every 2012–2017 manual.
+  - key: atf.type
+    value: Toyota Genuine ATF WS
+    transmission: ecvt
+    status: verified
+    notes: Hybrid transmission, reference capacity 3.9 US qt (3.7 L). Replacement is left to a dealer.
+    sources:
+      - title: 2015 Camry Hybrid Owner's Manual (OM33A87U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A87U/pdf/OM33A87U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 504"
+        accessed: 2026-12-03
+        notes: Same fluid and capacity in every 2012–2017 hybrid manual.
+  - key: brake-fluid.type
+    value: DOT 3 (FMVSS No. 116 / SAE J1703)
+    status: verified
+    sources:
+      - title: 2015 Camry Owner's Manual (OM33A86U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A86U/pdf/OM33A86U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 506"
+        accessed: 2026-12-03
+        notes: Same in every 2012–2017 manual, gas and hybrid.
+  - key: fuel.octane
+    value: 87 octane (AKI; RON 91) or higher, unleaded
+    status: verified
+    notes: The 2015 manual allows gasoline with up to 15% ethanol and rules out E30, E50 and E85.
+    sources:
+      - title: 2015 Camry Owner's Manual (OM33A86U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A86U/pdf/OM33A86U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, pp. 502, 509–510"
+        accessed: 2026-12-03
+        notes: 87 octane in every 2012–2017 manual, gas and hybrid.
+  - key: fuel.tank
+    value: 17.0 US gal (64.35 L)
+    status: verified
+    sources:
+      - title: 2015 Camry Owner's Manual (OM33A86U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A86U/pdf/OM33A86U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 502"
+        accessed: 2026-12-03
+        notes: Same in every 2012–2017 manual, gas and hybrid (OM33A87U, p. 500).
+  - key: torque.lug-nut
+    value: 76 ft-lb (103 N·m)
+    status: verified
+    sources:
+      - title: 2015 Camry Owner's Manual (OM33A86U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A86U/pdf/OM33A86U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, pp. 506–507; 8-2. Steps to take in an emergency (flat tire), p. 479"
+        accessed: 2026-12-03
+        notes: Same in every 2012–2017 manual, gas and hybrid.
+  - key: spark-plug.gap
+    value: 0.043 in (1.1 mm)
+    engine: 2.5l-i4
+    status: verified
+    notes: >-
+      DENSO SK16HR11 iridium plugs; the manual says not to adjust the gap. The 2013 manual also
+      lists a 2AR-FBE version of the engine with DENSO SK16HR-G11 plugs at the same gap.
+    sources:
+      - title: 2015 Camry Owner's Manual (OM33A86U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A86U/pdf/OM33A86U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 505"
+        accessed: 2026-12-03
+        notes: Same in every 2012–2017 manual.
+  - key: spark-plug.gap
+    value: 0.043 in (1.1 mm)
+    engine: 3.5l-v6
+    status: verified
+    notes: DENSO FK20HR11 iridium plugs; do not adjust the gap.
+    sources:
+      - title: 2015 Camry Owner's Manual (OM33A86U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A86U/pdf/OM33A86U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 505"
+        accessed: 2026-12-03
+        notes: Same in every 2012–2017 manual.
+  - key: spark-plug.gap
+    value: 0.031 in (0.8 mm)
+    engine: 2.5l-hybrid
+    status: verified
+    notes: DENSO FK16HR-A8 iridium plugs; do not adjust the gap.
+    sources:
+      - title: 2015 Camry Hybrid Owner's Manual (OM33A87U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A87U/pdf/OM33A87U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications, p. 503"
+        accessed: 2026-12-03
+        notes: Same in every 2012–2017 hybrid manual.
+  - key: tire.pressure
+    value: "Cold: 35 psi (240 kPa) front and rear on P205/65R16 and P215/55R17 tires; 33 psi (230 kPa) on P225/45R18. Compact spare 60 psi (420 kPa)."
+    status: verified
+    notes: >-
+      The hybrid manuals list the 16- and 17-inch sizes only. Both manuals give higher pressures
+      for sustained driving above 100 mph. The placard on the driver's door jamb is the
+      reference for your car.
+    sources:
+      - title: 2015 Camry Owner's Manual (OM33A86U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A86U/pdf/OM33A86U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications (Tires and wheels), pp. 506–507"
+        accessed: 2026-12-03
+        notes: Same sizes and pressures in every 2012–2017 gas manual.
+      - title: 2015 Camry Hybrid Owner's Manual (OM33A87U)
+        url: https://assets.sipb.toyota.com/publications/en/om-s/OM33A87U/pdf/OM33A87U.pdf
+        publisher: Toyota Motor Sales, U.S.A.
+        type: owners-manual
+        locator: "9-1. Specifications (Tires and wheels), p. 505"
+        accessed: 2026-12-03
+        notes: Same in every 2012–2017 hybrid manual.
+  - key: wheel.bolt-pattern
+    value: 5 × 114.3 mm
+    status: unverified
+    sources:
+      - title: Toyota Camry Wheel Bolt Pattern
+        url: https://cararac.com/bolts_sizes/toyota/camry.html
+        publisher: cararac.com
+        type: other
+        locator: Camry VIII (XV50) rows, 2011–2018
+        accessed: 2026-12-03
+        notes: Fitment table; does not say which market. Not in the owner's manual.
+  - key: wheel.lug-thread
+    value: M12 × 1.5
+    status: unverified
+    sources:
+      - title: Toyota Camry Wheel Bolt Pattern
+        url: https://cararac.com/bolts_sizes/toyota/camry.html
+        publisher: cararac.com
+        type: other
+        locator: Camry VIII (XV50) rows, 2011–2018
+        accessed: 2026-12-03
+        notes: Five lug nuts.
+known_issues:
+  - title: Water from the A/C condenser drain can short the air bag control module (recall)
+    years: { from: 2012, to: 2013 }
+    summary: >-
+      The A/C condenser drain hose may clog, and water collecting in the housing can leak onto
+      the air bag control module. A short circuit there can disable the air bags or deploy them
+      without a crash, and can also cut power steering assist. Dealers seal the condenser
+      housing and fit a protective cover on the module free of charge (NHTSA campaign
+      13V442000).
+    status: verified
+    sources:
+      - title: NHTSA recall 13V442000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=camry&modelYear=2012
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 13V442000, received 2013-10-17"
+        accessed: 2026-12-03
+        notes: Returned for the 2012 and 2013 Camry; the recall text names the Camry HV too.
+  - title: Windshield wiper switch may short circuit (recall)
+    years: { from: 2013, to: 2014 }
+    summary: >-
+      The wiper switch assembly may short circuit and leave the wipers inoperative. Dealers
+      replace the wiper switch assembly free of charge (NHTSA campaign 13V505000).
+    status: verified
+    sources:
+      - title: NHTSA recall 13V505000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=camry&modelYear=2013
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 13V505000, received 2013-10-17"
+        accessed: 2026-12-03
+        notes: Returned for the 2013–2014 Camry and Camry Hybrid.
+  - title: Fuel delivery pipe may leak in the engine compartment, 2014 (recall)
+    years: { from: 2014, to: 2014 }
+    summary: >-
+      Fuel may leak from one of the fuel delivery pipes in the engine compartment, a fire risk
+      near an ignition source. Dealers replace suspect pipes free of charge (NHTSA campaign
+      14V576000). NHTSA returns it for the 2014 Camry but not the Camry Hybrid; the recall text
+      does not name the engine.
+    status: verified
+    sources:
+      - title: NHTSA recall 14V576000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=camry&modelYear=2014
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 14V576000, received 2014-09-19"
+        accessed: 2026-12-03
+  - title: Left front lower control arm may separate from the ball joint, 2014 (recall)
+    years: { from: 2014, to: 2014 }
+    summary: >-
+      On some 2014 Camry and Camry Hybrid cars with 16- or 17-inch wheels, the left front lower
+      arm may have been made with too little clamping surface for a ball joint bolt, so the arm
+      can separate from the ball joint. Dealers replace the left lower arm free of charge (NHTSA
+      campaign 14V715000).
+    status: verified
+    sources:
+      - title: NHTSA recall 14V715000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=camry&modelYear=2014
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 14V715000, received 2014-11-07"
+        accessed: 2026-12-03
+  - title: Electric power steering control unit may fail, 2015 (recall)
+    years: { from: 2015, to: 2015 }
+    summary: >-
+      A part of the electric power steering control unit may have been damaged in manufacture,
+      which over time can lead to loss of power steering assist. Dealers check the unit's serial
+      number and replace affected units free of charge (NHTSA campaign 15V144000).
+    status: verified
+    sources:
+      - title: NHTSA recall 15V144000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=camry&modelYear=2015
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 15V144000, received 2015-03-13"
+        accessed: 2026-12-03
+        notes: Covers the 2015 Camry and Camry Hybrid.
+  - title: Front drive shaft may separate, 2016 Camry Hybrid (recall)
+    years: { from: 2016, to: 2016 }
+    engines: [2.5l-hybrid]
+    summary: >-
+      The front drive shaft may separate, causing a loss of drive; a car left without the
+      parking brake applied could roll. Dealers check the drive shaft serial number and replace
+      affected shafts free of charge (NHTSA campaign 17V462000; Toyota H0M).
+    status: verified
+    sources:
+      - title: NHTSA recall 17V462000
+        url: https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=camry%20hybrid&modelYear=2016
+        publisher: National Highway Traffic Safety Administration
+        type: recall
+        locator: "Campaign 17V462000, received 2017-07-20"
+        accessed: 2026-12-03
