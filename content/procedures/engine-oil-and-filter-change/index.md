@@ -38,11 +38,13 @@ steps:
       text: Shake the vehicle firmly before going underneath to make sure it is stable on the stands.
   - title: Open the oil filler cap
     text: Remove the oil filler cap on top of the engine. Letting air in helps the oil drain quickly and completely.
-    image: ./images/step-3.jpg
+    image: https://commons.wikimedia.org/wiki/Special:FilePath/Cover_of_refill_oil_tank_in_1,2_HTP_engine_in_%C5%A0koda_Fabia_I.jpg?width=1280
     image_alt: Oil filler cap on top of the engine
     image_credit: Frettie / Wikimedia Commons
     image_license: CC-BY-3.0
     image_source: https://commons.wikimedia.org/wiki/File:Cover_of_refill_oil_tank_in_1,2_HTP_engine_in_%C5%A0koda_Fabia_I.jpg
+    image_width: 1280
+    image_height: 853
   - title: Locate the drain plug
     photo_query: oil drain plug
     text: Find the drain plug at the lowest point of the engine oil pan and place the drain pan under it, slightly to the side the oil will stream toward.
@@ -61,11 +63,13 @@ steps:
       text: Overtightening strips the oil pan threads — an expensive repair. Use a torque wrench.
   - title: Remove the oil filter
     text: Move the drain pan under the oil filter. Turn the filter counterclockwise with a filter wrench, then unscrew it by hand, keeping it upright to limit spills. On engines with a cartridge filter, unscrew the housing cap instead and lift out the element.
-    image: ./images/step-7.jpg
+    image: https://commons.wikimedia.org/wiki/Special:FilePath/Engine_oil_filter.JPG?width=1280
     image_alt: Spin-on oil filter on the engine block, seen from under the car
     image_credit: Dvortygirl / Wikimedia Commons
     image_license: CC-BY-SA-3.0
     image_source: https://commons.wikimedia.org/wiki/File:Engine_oil_filter.JPG
+    image_width: 1280
+    image_height: 960
   - title: Check the old gasket came off
     photo_query: oil filter gasket
     text: Make sure the old filter's rubber gasket came off with the filter and is not stuck to the engine. Two gaskets stacked together will leak oil quickly. Wipe the mounting surface clean.
@@ -80,21 +84,25 @@ steps:
     callout:
       type: note
       text: Some newer vehicles have no dipstick. Check the level using the electronic procedure in the owner's manual.
-    image: ./images/step-10.jpg
+    image: https://commons.wikimedia.org/wiki/Special:FilePath/Pouring_engine_oil_to_motor.jpg?width=1280
     image_alt: Pouring fresh oil into the filler opening
     image_credit: Santeri Viinamäki / Wikimedia Commons
     image_license: CC-BY-SA-4.0
     image_source: https://commons.wikimedia.org/wiki/File:Pouring_engine_oil_to_motor.jpg
+    image_width: 1280
+    image_height: 960
   - title: Check for leaks
     photo_query: oil pan car
     text: Start the engine. The oil pressure warning light should go out within a few seconds — if it does not, shut the engine off immediately and find out why. Let the engine idle for a minute and check underneath for leaks at the drain plug and filter.
   - title: Recheck the level and reset the reminder
     text: Shut the engine off, wait a few minutes for the oil to drain back, and recheck the level. Reset the oil life monitor or maintenance reminder as described in the owner's manual.
-    image: ./images/step-12.jpg
+    image: https://commons.wikimedia.org/wiki/Special:FilePath/Engine_oil_dipstick.JPG?width=1280
     image_alt: Pulling out the engine oil dipstick by its handle
     image_credit: Dvortygirl / Wikimedia Commons
     image_license: CC-BY-SA-3.0
     image_source: https://commons.wikimedia.org/wiki/File:Engine_oil_dipstick.JPG
+    image_width: 1280
+    image_height: 960
   - title: Recycle the old oil
     photo_query: used motor oil recycling
     text: Pour the used oil into a sealed container. Most auto parts stores and municipal recycling centers accept used oil and filters free of charge. Never pour oil on the ground or down a drain.
