@@ -1,6 +1,6 @@
 /**
  * Static JSON API, generated at build time and served next to the site, e.g.
- *   https://<owner>.github.io/<repo>/api/v1/procedures.json
+ *   https://openshopmanual.github.io/cardata/api/v1/procedures.json
  * The MCP server reads these files, and anyone else can too. Bump the version path
  * (v1 -> v2) for breaking changes to the shapes below.
  */

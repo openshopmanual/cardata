@@ -1,0 +1,47 @@
+name: Report a dead link or image
+description: A source or further-reading link that no longer works, or a photo that doesn't load or shouldn't be there.
+title: "[Dead link] "
+labels: [dead-link]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for flagging it. The importer checks the link, then swaps in a working one, points it at an archived copy, or takes it out, and a maintainer reviews the change. If you came from the site, the fields below are already filled in.
+  - type: input
+    id: url
+    attributes:
+      label: Link or image
+      description: The address that doesn't work.
+      placeholder: https://…
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What's wrong?
+      options:
+        - The link is dead (page not found, or the site is gone)
+        - The link goes to the wrong page
+        - The image doesn't load
+        - The image is wrong, or shows a face or licence plate
+    validations:
+      required: true
+  - type: input
+    id: replacement
+    attributes:
+      label: Working link
+      description: If you know where the page moved to, paste it here.
+  - type: input
+    id: page
+    attributes:
+      label: Where did you see it?
+      description: The page on the site.
+  - type: input
+    id: reference
+    attributes:
+      label: Reference
+      description: Filled in by the site so the importer can find the right file. Leave it as it is.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?

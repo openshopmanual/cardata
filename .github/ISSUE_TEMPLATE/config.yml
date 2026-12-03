@@ -2,3 +2,10 @@
 # "photo wanted" etc. opens one of these forms with the page, vehicle and spec pre-filled.
 # Field ids are part of that contract (see site/src/lib/data.ts → issueUrl): rename with care.
 blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/openshopmanual/cardata/security/advisories/new
+    about: Report a vulnerability in the site, the MCP server or the workflows privately.
+  - name: Code of conduct
+    url: https://github.com/openshopmanual/.github/blob/main/CODE_OF_CONDUCT.md
+    about: How we treat each other, and how to report a problem.

@@ -4,6 +4,7 @@
  * where in it, and when the link was last checked. Outside pages open in a new tab.
  */
 import { SOURCE_TYPE_LABEL, type Source } from "../lib/data";
+import ReportLink from "./ReportLink.astro";
 interface Props { sources: (Source & { vehicleId?: string; vehicleLabel?: string })[]; compact?: boolean }
 const { sources, compact = false } = Astro.props;
 ---
@@ -19,6 +20,7 @@ const { sources, compact = false } = Astro.props;
           s.vehicleLabel,
           s.accessed && `checked ${s.accessed.toISOString().slice(0, 10)}`,
         ].filter(Boolean).join(" · ")}
+        {s.url && <>{" · "}<ReportLink link={s.url} /></>}
       </span>
       {!compact && s.notes && <span class="src-note">{s.notes}</span>}
     </li>

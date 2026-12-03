@@ -1173,6 +1173,43 @@ select:disabled {
   display: block;
 }
 
+/* "dead link?" / "Report photo": present, but quieter than the link it reports */
+.report-link,
+.sources .report-link {
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  text-decoration: underline dotted;
+}
+.report-link:hover {
+  color: var(--accent-ink);
+}
+.report-link.icon {
+  display: inline-block;
+  vertical-align: -0.15em;
+  margin-left: 0.25em;
+  text-decoration: none;
+}
+.report-link.icon svg {
+  width: 0.95em;
+  height: 0.95em;
+}
+.step-figure .report-link {
+  display: inline-block;
+  margin-top: 0.15rem;
+}
+.img-broken-msg {
+  display: none;
+}
+.step-figure.img-broken img {
+  min-height: 4rem;
+}
+.step-figure.img-broken .img-broken-msg {
+  display: block;
+  color: var(--red);
+  font-weight: 600;
+}
+
 /* ---------- Edit bar ---------- */
 
 .edit-bar {

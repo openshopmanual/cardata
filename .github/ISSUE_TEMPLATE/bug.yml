@@ -1,0 +1,22 @@
+name: Something's broken
+description: The site, search, the MCP server or a script doesn't work as it should. (Wrong content? Use "Report a mistake".)
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where?
+      description: The page address, or the command and tool (e.g. the MCP server in Claude Desktop).
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Browser and device, error messages, screenshots.

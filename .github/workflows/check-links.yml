@@ -1,5 +1,6 @@
-# Outside links rot. Once a month, check every cited source and reference in content/.
-# A failure lists the broken links and the files that cite them.
+# Outside links rot. Once a month, check every cited source and reference in content/, and
+# file a "dead link" issue for each broken one. The hourly issue importer then swaps in an
+# archived copy or removes the link, through a pull request a maintainer reviews.
 name: Check links
 
 on:
@@ -9,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   links:
@@ -20,6 +22,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run check-links
+      - run: npm run check-links -- --open-issues
         env:
+          GH_TOKEN: ${{ github.token }}
           CARDATA_CONTACT: https://github.com/${{ github.repository }}

@@ -51,7 +51,7 @@ claude mcp add cardata -- node /absolute/path/to/cardata/mcp/dist/index.js
     "cardata": {
       "command": "node",
       "args": ["/absolute/path/to/cardata/mcp/dist/index.js"],
-      "env": { "CARDATA_API_URL": "https://<owner>.github.io/<repo>/api/v1" }
+      "env": { "CARDATA_API_URL": "https://openshopmanual.github.io/cardata/api/v1" }
     }
   }
 }
@@ -62,7 +62,7 @@ claude mcp add cardata -- node /absolute/path/to/cardata/mcp/dist/index.js
 The server reads the JSON API that the site build writes. It uses the first of these that is set:
 
 1. `CARDATA_DATA_DIR`: a folder containing `manifest.json`, `vehicles.json`, …
-2. `CARDATA_API_URL`: a deployed site's API, e.g. `https://<owner>.github.io/<repo>/api/v1`. This
+2. `CARDATA_API_URL`: a deployed site's API, e.g. `https://openshopmanual.github.io/cardata/api/v1`. This
    always serves the latest reviewed content without a local build.
 3. `../site/dist/api/v1` in a repository checkout.
 

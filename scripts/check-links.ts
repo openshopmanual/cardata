@@ -4,19 +4,25 @@
  *
  *   npm run check-links            # all links
  *   npm run check-links -- --only youtube.com --verbose
+ *   npm run check-links -- --open-issues   # file a "dead link" issue for each broken link (CI)
  *
  * YouTube links are checked through oEmbed, which also returns the real title and channel.
  * 401/403/429 answers mean "the site blocks scripts", not "broken"; they are listed separately.
- * Exits 1 if any link is definitely broken (404/410, unknown video, DNS failure).
+ * Exits 1 if any link is definitely broken (404/410, unknown video, DNS failure), unless
+ * --open-issues filed them: the issue importer then fixes each one through a pull request.
  */
+import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { checkLink, urlsIn, type LinkResult } from "./lib/links.ts";
+import { loadTemplates, renderBody } from "./ingest/forms.ts";
 
-const { values: opts } = parseArgs({ options: { only: { type: "string" }, verbose: { type: "boolean", default: false } } });
+const { values: opts } = parseArgs({
+  options: { only: { type: "string" }, verbose: { type: "boolean", default: false }, "open-issues": { type: "boolean", default: false }, repo: { type: "string" } },
+});
 const root = fileURLToPath(new URL("..", import.meta.url));
-const UA = `cardata-link-check/0.1 (${process.env.CARDATA_CONTACT ?? "open community repair manual"})`;
 
 function* files(dir: string): Generator<string> {
   for (const name of readdirSync(dir)) {
@@ -28,41 +34,16 @@ function* files(dir: string): Generator<string> {
 
 const found = new Map<string, Set<string>>();
 for (const f of files(join(root, "content"))) {
-  for (const m of readFileSync(f, "utf8").matchAll(/https:\/\/[^\s"'<>\]]+/g)) {
-    // Keep balanced parentheses (Commons file names have them); drop a closing one from Markdown links.
-    let url = m[0].replace(/[.,;]+$/, "");
-    while (url.endsWith(")") && url.split("(").length < url.split(")").length) url = url.slice(0, -1).replace(/[.,;]+$/, "");
+  for (const url of urlsIn(readFileSync(f, "utf8"))) {
+    if (!url.startsWith("https://")) continue;
     if (opts.only && !url.includes(opts.only)) continue;
     if (!found.has(url)) found.set(url, new Set());
     found.get(url)!.add(relative(root, f));
   }
 }
 
-type Result = { url: string; state: "ok" | "blocked" | "broken" | "error"; detail: string };
-
-async function check(url: string): Promise<Result> {
-  try {
-    if (/^https:\/\/(www\.)?youtube\.com\/watch|^https:\/\/youtu\.be\//.test(url)) {
-      const res = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(20_000) });
-      if (res.ok) {
-        const j = (await res.json()) as { title: string; author_name: string };
-        return { url, state: "ok", detail: `"${j.title}" — ${j.author_name}` };
-      }
-      return { url, state: "broken", detail: `video unavailable or private (oEmbed ${res.status})` };
-    }
-    let res = await fetch(url, { method: "HEAD", redirect: "follow", headers: { "User-Agent": UA }, signal: AbortSignal.timeout(20_000) });
-    if (res.status === 405 || res.status === 501 || res.status === 400) {
-      res = await fetch(url, { method: "GET", redirect: "follow", headers: { "User-Agent": UA }, signal: AbortSignal.timeout(20_000) });
-    }
-    if (res.ok) return { url, state: "ok", detail: String(res.status) };
-    if ([401, 403, 429, 999].includes(res.status)) return { url, state: "blocked", detail: `${res.status} (site refuses scripts; check in a browser)` };
-    if (res.status === 404 || res.status === 410) return { url, state: "broken", detail: String(res.status) };
-    return { url, state: "error", detail: String(res.status) };
-  } catch (e) {
-    const msg = (e as Error & { cause?: { code?: string } }).cause?.code ?? (e as Error).message;
-    return { url, state: msg === "ENOTFOUND" ? "broken" : "error", detail: msg };
-  }
-}
+type Result = LinkResult;
+const check = checkLink;
 
 // A few at a time, never two requests to the same host at once.
 const urls = [...found.keys()];
@@ -98,4 +79,32 @@ if (opts.verbose) {
   for (const r of by("ok")) console.log(`  ${r.url}  ${r.detail}`);
 }
 console.log(`\n${results.length} links: ${by("ok").length} ok, ${by("blocked").length} blocked, ${by("error").length} errors, ${by("broken").length} broken`);
+
+/** One "dead link" issue per broken link, unless one is already open; the importer does the rest. */
+function openIssues(broken: Result[]) {
+  const repo = opts.repo ?? process.env.GITHUB_REPOSITORY;
+  if (!repo) throw new Error("--open-issues needs --repo owner/name (or GITHUB_REPOSITORY).");
+  const gh = (args: string[], input?: string) => execFileSync("gh", args, { encoding: "utf8", input, maxBuffer: 64 * 1024 * 1024 });
+  const template = loadTemplates(join(root, ".github/ISSUE_TEMPLATE")).get("dead-link")!;
+  const open = (JSON.parse(gh(["api", "--paginate", "--slurp", `repos/${repo}/issues?state=open&labels=dead-link&per_page=100`])) as { body: string | null }[][]).flat();
+  let filed = 0;
+  for (const r of broken) {
+    if (open.some((i) => (i.body ?? "").includes(r.url))) continue;
+    const where = [...found.get(r.url)!];
+    const body = renderBody(template, {
+      url: r.url,
+      problem: template.fields.find((f) => f.id === "problem")!.options[0],
+      page: where.join(", "),
+      notes: `Found by the monthly link check: ${r.detail}.`,
+    });
+    const short = r.url.replace(/^https?:\/\/(www\.)?/, "");
+    gh(["api", `repos/${repo}/issues`, "--input", "-"], JSON.stringify({ title: `[Dead link] ${short.length > 70 ? `${short.slice(0, 67)}…` : short}`, body, labels: template.labels }));
+    filed++;
+  }
+  console.log(`Filed ${filed} dead-link issue(s); ${broken.length - filed} already had one.`);
+}
+if (opts["open-issues"] && by("broken").length) {
+  openIssues(by("broken"));
+  process.exit(0);
+}
 process.exit(by("broken").length ? 1 : 0);

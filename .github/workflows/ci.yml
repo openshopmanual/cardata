@@ -1,11 +1,15 @@
 # Validates every pull request: content schemas and cross-references (the site build fails on
-# unknown spec keys, chapters, codes or vehicles), type checks, and the MCP server end to end.
+# unknown spec keys, chapters, codes or vehicles), type checks, the issue importer's tests, and
+# the MCP server end to end. The job is named "check"; the main branch ruleset requires it.
+# workflow_dispatch: the issue importer starts this on its pull requests, because pull requests
+# opened with the workflow token don't trigger other workflows.
 name: CI
 
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,6 +30,8 @@ jobs:
       - run: npm ci
       - name: Type check (site + MCP)
         run: npm run check
+      - name: Tests (issue importer, YAML editing)
+        run: npm test
       - name: Build site and validate content
         run: npm run build:site
       - name: Build MCP server

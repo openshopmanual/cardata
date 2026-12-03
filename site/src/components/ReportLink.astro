@@ -1,0 +1,12 @@
+---
+/**
+ * Small "dead link?" control after an outside link. Opens the dead-link issue form pre-filled
+ * with the link and this page; the issue importer takes it from there.
+ */
+import { deadLinkUrl } from "../lib/data";
+interface Props { link: string; label?: string; icon?: boolean }
+const { link, label = "Link broken? Report it", icon = false } = Astro.props;
+const page = new URL(Astro.url.pathname, Astro.site ?? "http://localhost").href;
+const broken = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 17H7a5 5 0 0 1 0-10h2M15 7h2a5 5 0 0 1 4 8M8 12h3M4 4l16 16"/></svg>`;
+---
+<a class:list={["report-link", "no-print", { icon }]} href={deadLinkUrl(link, page)} rel="nofollow" title={label} aria-label={label}>{icon ? <Fragment set:html={broken} /> : "dead link?"}</a>

@@ -203,7 +203,7 @@ export function resolveSource(): DataSource {
   if (existsSync(resolve(LOCAL_BUILD, "manifest.json"))) return { kind: "dir", location: LOCAL_BUILD };
   throw new Error(
     "No CarData data source found. Either set CARDATA_API_URL to a deployed site's API " +
-      "(for example https://<owner>.github.io/<repo>/api/v1), set CARDATA_DATA_DIR to a folder " +
+      "(for example https://openshopmanual.github.io/cardata/api/v1), set CARDATA_DATA_DIR to a folder " +
       "containing the api/v1 JSON files, or run `npm run build:site` in the repository first.",
   );
 }

@@ -256,6 +256,26 @@ export function issueUrl(template: string, fields: Record<string, string> = {}):
   return `https://github.com/${GITHUB_REPO}/issues/new?${q}`;
 }
 
+const shortUrl = (u: string) => (u.length > 70 ? `${u.replace(/^https?:\/\/(www\.)?/, "").slice(0, 67)}…` : u.replace(/^https?:\/\/(www\.)?/, ""));
+
+/**
+ * "Report a dead link" for an outside link cited on `page`. The issue importer finds the link in
+ * content/ by its address, checks it, and swaps in a working or archived link or removes it.
+ */
+export const deadLinkUrl = (link: string, page: string) => issueUrl("dead-link", { title: `[Dead link] ${shortUrl(link)}`, url: link, page });
+
+/**
+ * "Report this photo" for a procedure step. `reference` tells the importer which step's photo
+ * it is, since the address of the built image changes with every build.
+ */
+export const reportPhotoUrl = (procedureId: string, procedureTitle: string, step: number, page: string) =>
+  issueUrl("dead-link", {
+    title: `[Photo] ${procedureTitle} — step ${step}`,
+    url: `${page}#step-${step}`,
+    page: `${page}#step-${step}`,
+    reference: `procedures/${procedureId}#step-${step}`,
+  });
+
 export const STATUS_LABEL: Record<Status, { label: string; hint: string }> = {
   draft: { label: "Draft", hint: "Written but not yet reviewed by a second contributor." },
   unverified: { label: "Unverified", hint: "Not yet confirmed against a primary source (owner's manual or service information). It may cite a forum or video. Double-check before relying on it." },

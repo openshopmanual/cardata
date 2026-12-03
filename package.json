@@ -13,19 +13,22 @@
     "build": "npm run build -w site && npm run build -w mcp",
     "build:site": "npm run build -w site",
     "build:mcp": "npm run build -w mcp",
-    "check": "npm run check -w site && npm run typecheck -w mcp",
+    "check": "npm run check -w site && npm run typecheck -w mcp && tsc -p scripts",
     "preview": "npm run preview -w site",
     "mcp": "npm run start -w mcp",
     "smoke": "npm run smoke -w mcp",
     "scaffold-vehicle": "tsx scripts/scaffold-vehicle.ts",
     "find-references": "tsx scripts/find-references.ts",
     "import-photo": "tsx scripts/import-photo.ts",
-    "check-links": "tsx scripts/check-links.ts"
+    "check-links": "tsx scripts/check-links.ts",
+    "test": "node --import tsx --test \"scripts/**/*.test.ts\"",
+    "ingest-issues": "tsx scripts/ingest-issues.ts"
   },
   "engines": {
     "node": ">=22.23.4"
   },
   "devDependencies": {
+    "sharp": "^0.35.6",
     "tsx": "^4.23.15",
     "yaml": "^2.9.1"
   },

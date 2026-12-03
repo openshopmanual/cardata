@@ -9,7 +9,7 @@ export const SITE_DESCRIPTION =
  * PUBLIC_GITHUB_REPO from github.repository, so edit and contribution links point at the
  * real repo once it is pushed.
  */
-export const GITHUB_REPO: string = import.meta.env.PUBLIC_GITHUB_REPO || "OWNER/cardata";
+export const GITHUB_REPO: string = import.meta.env.PUBLIC_GITHUB_REPO || "openshopmanual/cardata";
 export const GITHUB_BRANCH: string = import.meta.env.PUBLIC_GITHUB_BRANCH || "main";
 
 export const CONTENT_LICENSE = { name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" };

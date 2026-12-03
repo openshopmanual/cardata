@@ -23,13 +23,23 @@ content/  (YAML + Markdown + photos, in git)  ──►  site build (Astro)  ─
 
 ## Hosting: GitHub Pages now
 
-Recommended to start: public repository + GitHub Pages, deployed by
+The manual lives in the public **openshopmanual** organization: `openshopmanual/cardata` is this
+repository, served at https://openshopmanual.github.io/cardata/ by
 [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml).
+`openshopmanual/.github` holds the organization's profile and default community files (code of
+conduct, security policy, contributing basics); this repository keeps its own issue forms because
+the site's links and the issue importer depend on their field ids.
 
-1. Create the repository on GitHub and push.
-2. Settings → Pages → Source: **GitHub Actions**.
-3. Push to `main`. The workflow sets the site URL, the base path (`/<repo>/`) and the repository
-   for "Edit" and issue links.
+Setting it up from scratch:
+
+1. Create the organization in the browser (GitHub has no API for it):
+   https://github.com/account/organizations/new, Free plan.
+2. `gh repo create openshopmanual/cardata --public --source . --push`
+3. `scripts/setup-github.sh openshopmanual/cardata`: labels, Pages, permission for Actions to
+   open pull requests, private vulnerability reporting, and the `main` ruleset (pull request,
+   CI's `check` job and one approval; admins can bypass).
+4. The first push to `main` deploys. The workflow sets the site URL, the base path (`/<repo>/`)
+   and the repository for "Edit" and issue links.
 
 It costs nothing for a public repository, and the issue forms and pull requests contributors use
 are already there. GitHub's published limits for Pages (check current terms): sites up to about
@@ -53,6 +63,48 @@ These steps are independent. Take each one when it becomes necessary.
 approaches the bandwidth limit, then move hosting to Cloudflare Pages and photos to R2 together.
 The CMS and remote MCP are worth doing earlier if non-technical contributors or AI-assistant
 users show up.
+
+## Contributions by issue form
+
+Most contributors never touch Git. The site's "add it", "photo wanted", "dead link?" and
+"report photo" links open GitHub issue forms with the page, vehicle and spec filled in. Every hour
+[`import-issues.yml`](../.github/workflows/import-issues.yml) runs
+[`scripts/ingest-issues.ts`](../scripts/ingest-issues.ts) over the open form issues:
+
+```
+issue form ──> check the form ──┬─ problems ──> comment "please fix …" + needs-info ──> (contributor edits) ─┐
+     ^                          │                                                                         │
+     └──────────────────────────┼─────────────────────────────── next hourly run <───────────────────────┘
+                                ├─ needs a person (corrections, new vehicles, diagrams) ──> needs-maintainer
+                                └─ valid ──> branch import/issue-N ──> site build ──> pull request + CI
+                                                                                      └─> maintainer merges ──> issue closes
+```
+
+| Form | Becomes |
+| --- | --- |
+| Add or confirm a spec | A spec entry in the vehicle's file (or a new source on a matching one), `unverified` |
+| Add photos | Web-sized JPEGs on the steps (metadata and GPS stripped), credited to the uploader, CC BY-SA 4.0 |
+| Add a trouble code | A draft code page, or new symptoms, causes and checks on an existing one |
+| Write a procedure | A draft procedure page |
+| Report a dead link or photo | The link swapped for a working one or the Internet Archive's copy, removed if neither exists, or the photo taken off its step |
+
+Design points:
+
+- **Nothing merges itself.** The importer only opens pull requests; branch rules require CI and a
+  maintainer's approval. Values arrive as `unverified`, pages as `draft`.
+- **Small diffs.** Files are edited in place ([`scripts/lib/yaml-edit.ts`](../scripts/lib/yaml-edit.ts)),
+  so a pull request shows only the lines that changed.
+- **State lives on GitHub.** The importer's comments carry a fingerprint of the issue text, so an
+  issue is looked at again only after it is edited. A branch a person has changed is never
+  overwritten.
+- **Untrusted input stays data.** Issue text never reaches a shell; photos are downloaded only
+  from GitHub's own attachment storage and re-encoded.
+- **Dead links are found as well as reported.** The monthly link check files a "dead link" issue
+  for each broken link, which the importer then fixes the same way.
+
+Pull requests opened with a workflow's token don't trigger other workflows, so the importer
+starts CI on its branches itself (`workflow_dispatch`). A GitHub App token would make that
+unnecessary if the project ever wants one.
 
 ## Content model
 
@@ -82,4 +134,4 @@ codes ──> related_procedures, vehicle_notes ──> vehicles
 | `site/src/pages/api/v1/[name].json.ts` | The JSON API |
 | `site/ntfs-ads-guard.mjs` | Local build workaround, see [DEVELOPMENT.md](DEVELOPMENT.md) |
 | `mcp/src/` | MCP server: `data.ts` (loading and search), `tools.ts` (11 tools), `format.ts`, `nhtsa.ts` |
-| `scripts/` | `scaffold-vehicle`, `find-references`, `import-photo`, `check-links` |
+| `scripts/` | `scaffold-vehicle`, `find-references`, `import-photo`, `check-links`, `ingest-issues` (the issue importer; converters in `scripts/ingest/`), `setup-github.sh` |

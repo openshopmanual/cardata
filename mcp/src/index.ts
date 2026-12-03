@@ -5,7 +5,7 @@
  *
  * Data source (first that applies):
  *   CARDATA_DATA_DIR  folder with the api/v1 JSON files
- *   CARDATA_API_URL   a deployed site's API, e.g. https://<owner>.github.io/<repo>/api/v1
+ *   CARDATA_API_URL   a deployed site's API, e.g. https://openshopmanual.github.io/cardata/api/v1
  *   ../site/dist/api/v1 in a repository checkout after `npm run build:site`
  *
  * Serves stdio. The same createServer() factory can be mounted over Streamable HTTP with

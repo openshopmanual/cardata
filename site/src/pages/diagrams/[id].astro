@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import EditBar from "../../components/EditBar.astro";
+import ReportLink from "../../components/ReportLink.astro";
 import SourceList from "../../components/SourceList.astro";
 import StatusBadge from "../../components/StatusBadge.astro";
 import { getData, licenseInfo, links, url, vehiclesFor, vehicleLabel, type Diagram } from "../../lib/data";
@@ -31,7 +32,7 @@ const usedBy = d.procedures.filter((p) => p.data.diagrams.includes(g.id));
     <figure style="margin:0">
       <div class="diagram-frame"><img src={g.data.image.src} alt={g.data.title} /></div>
       <figcaption class="small muted" style="margin-top:.4rem">
-        {g.data.source_url ? <a href={g.data.source_url} rel="noopener nofollow" target="_blank">{g.data.credit}</a> : g.data.credit}
+        {g.data.source_url ? <><a href={g.data.source_url} rel="noopener nofollow" target="_blank">{g.data.credit}</a> <ReportLink link={g.data.source_url} icon /></> : g.data.credit}
         {" · "}
         {(() => { const lic = licenseInfo(g.data.license); return lic.url ? <a href={lic.url} rel="license noopener" target="_blank">{lic.name}</a> : lic.name; })()}
         {" · "}<a href={g.data.image.src} download>Download</a>

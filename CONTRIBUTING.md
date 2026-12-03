@@ -16,9 +16,19 @@ Every page has links that open a pre-filled GitHub form:
 | **write a procedure** in a vehicle's chapter list | [Write a procedure](.github/ISSUE_TEMPLATE/procedure.yml) |
 | a red code chip | [Add a trouble code](.github/ISSUE_TEMPLATE/trouble-code.yml) |
 | **Start this vehicle** after a VIN decode | [Add a vehicle](.github/ISSUE_TEMPLATE/new-vehicle.yml) |
+| **dead link?** after a source, **Report photo** under a step photo | [Report a dead link or image](.github/ISSUE_TEMPLATE/dead-link.yml) |
 
-Fill it in, drag your photos into the form, and a maintainer or another contributor turns it
-into content.
+Fill it in and drag your photos into the form. Then:
+
+1. Within the hour, the importer checks the form. If something is missing or unclear (a vehicle
+   the manual doesn't cover yet, an engine it can't tell apart, a photo without a step number),
+   it comments with what to fix. Edit the issue and it checks again.
+2. Once it's complete, the importer opens a pull request with the change and credits you as
+   co-author. Specs, procedures, codes, photos and dead links are imported this way;
+   corrections, new vehicles and diagrams go to a maintainer.
+3. A maintainer reviews the pull request and merges it, which closes your issue.
+
+Photos are resized and their metadata, including any GPS location, is removed.
 
 ## The direct way: edit the files
 

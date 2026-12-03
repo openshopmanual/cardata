@@ -1,0 +1,56 @@
+# Turns issues opened with the site's forms into pull requests (scripts/ingest-issues.ts).
+# Every hour: checks each new or edited form issue, comments with what to fix, or writes the
+# change on branch import/issue-<n>, runs the site build, opens a pull request and starts CI.
+# Nothing reaches main without a maintainer merging the pull request.
+#
+# Needs "Allow GitHub Actions to create and approve pull requests" in the org's and the repo's
+# Settings → Actions → General (scripts/setup-github.sh sets it).
+name: Import issues
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Only this issue number (handled again even if it hasn't changed)
+        required: false
+
+permissions:
+  contents: write # push import/issue-* branches
+  pull-requests: write # open and update pull requests
+  issues: write # comment and label
+  actions: write # start CI on import branches
+
+concurrency:
+  group: import-issues
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Import
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ inputs.issue }}
+          CARDATA_CONTACT: https://github.com/${{ github.repository }}
+        run: |
+          if [ -n "$ISSUE" ]; then
+            npm run ingest-issues -- --apply --issue "$ISSUE" --force
+          else
+            npm run ingest-issues -- --apply
+          fi

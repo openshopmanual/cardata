@@ -1,6 +1,7 @@
 ---
 /** All specifications for one vehicle, grouped like the spec pages at the back of a manual. Gaps are shown, not hidden. */
 import { citeName, getData, issueUrl, specValues, vehicleLabel, type Vehicle } from "../lib/data";
+import ReportLink from "./ReportLink.astro";
 import StatusBadge from "./StatusBadge.astro";
 interface Props { vehicle: Vehicle }
 const { vehicle: v } = Astro.props;
@@ -38,7 +39,7 @@ for (const k of d.specKeys) {
                         {x.item.notes && <span class="q">{x.item.notes}</span>}
                         {x.item.sources.length > 0 && (
                           <span class="q">Source: {x.item.sources.map((s, i) => (
-                            <>{i > 0 && "; "}{s.url ? <a href={s.url} rel="noopener nofollow" target="_blank">{citeName(s)}</a> : citeName(s)}{s.locator && `, ${s.locator}`}</>
+                            <>{i > 0 && "; "}{s.url ? <a href={s.url} rel="noopener nofollow" target="_blank">{citeName(s)}</a> : citeName(s)}{s.locator && `, ${s.locator}`}{s.url && <ReportLink link={s.url} icon />}</>
                           ))}</span>
                         )}
                       </div>

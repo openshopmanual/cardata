@@ -1,11 +1,12 @@
 ---
-import { getData, issueUrl, licenseInfo, specValues, vehicleLabel, type Procedure, type Vehicle } from "../lib/data";
+import { getData, issueUrl, licenseInfo, reportPhotoUrl, specValues, vehicleLabel, type Procedure, type Vehicle } from "../lib/data";
 import { md } from "../lib/md";
 import Callout from "./Callout.astro";
 import { Image } from "astro:assets";
 interface Props { procedure: Procedure; vehicles: Vehicle[] }
 const { procedure: p, vehicles } = Astro.props;
 const d = await getData();
+const page = new URL(Astro.url.pathname, Astro.site ?? "http://localhost").href;
 const camera = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="4"/></svg>`;
 ---
 <ol class="steps">
@@ -50,6 +51,8 @@ const camera = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
                     </span>
                   );
                 })()}
+                <a class="report-link no-print" rel="nofollow" href={reportPhotoUrl(p.id, p.data.title, n, page)}>Report photo</a>
+                <span class="img-broken-msg" role="status">This photo didn't load. <a rel="nofollow" href={reportPhotoUrl(p.id, p.data.title, n, page)}>Tell us</a>.</span>
               </figcaption>
             </figure>
           ) : (
@@ -64,3 +67,12 @@ const camera = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
     );
   })}
 </ol>
+
+<script>
+  // A photo that fails to load says so, with a link to report it.
+  for (const img of document.querySelectorAll<HTMLImageElement>(".step-figure img")) {
+    const mark = () => img.closest(".step-figure")?.classList.add("img-broken");
+    if (img.complete && img.naturalWidth === 0) mark();
+    else img.addEventListener("error", mark, { once: true });
+  }
+</script>
