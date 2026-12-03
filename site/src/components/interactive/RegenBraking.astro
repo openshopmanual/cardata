@@ -1,9 +1,183 @@
 ---
-// Placeholder: replaced by the real animation.
+/**
+ * <RegenBraking />: an electric car slows from 80 km/h. Its motor works as a generator and
+ * charges the battery; the friction brakes add whatever regen can't take. The scene (physics,
+ * drawing, words) is in lib/interactive/regen-braking.ts; this file is the frame, the controls
+ * and the clock.
+ */
 import Interactive from "./Interactive.astro";
+import { BATTERY, CAR, DEFAULTS, ETA, INPUT, P_SCALE, ROUND_TRIP, VIEW, frame, phaseText, sample, sceneCss, simulate, svgBody } from "../../lib/interactive/regen-braking";
+
+const sim = simulate(DEFAULTS);
+const st0 = sample(sim, 0);
+const body = svgBody(frame(sim, st0));
+const css = sceneCss((token) => `var(--ix-${token})`);
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+const kw = (w: number) => `${Math.round(w / 1000)} kW`;
 ---
-<Interactive label="Regenerative braking (animation coming)">
-  <svg viewBox="0 0 400 120" role="img" aria-label="Regenerative braking: animation coming soon">
-    <text x="200" y="66" text-anchor="middle" class="ix-label">Regenerative braking: animation coming soon</text>
-  </svg>
-</Interactive>
+<div class="rb" data-ix="regen-braking">
+  <Interactive label="Animated regenerative braking: an electric car slows to a stop while its motor, working as a generator, charges the battery">
+    <svg class="rb-svg" viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} role="img">
+      <title>An electric car slowing from 80 km/h. Power flows from the front wheels to the motor/generator, through the inverter into the battery. Bars show regen and friction braking power, and where the car's motion energy has gone.</title>
+      <style is:inline set:html={css}></style>
+      <Fragment set:html={body} />
+    </svg>
+    <Fragment slot="controls">
+      <button type="button" data-act="play">Play</button>
+      <button type="button" data-act="restart">Restart</button>
+      <label>Time <input type="range" data-act="scrub" min="0" max={sim.period.toFixed(2)} step="0.05" value="0" /></label>
+      <div class="rb-group" role="group" aria-label="Driver">
+        <span class="rb-group-label" aria-hidden="true">Driver</span>
+        {Object.entries(INPUT).map(([k, v]) => (
+          <button type="button" data-input={k} aria-pressed={k === DEFAULTS.input ? "true" : "false"}>
+            {k === "one-pedal" ? "One-pedal (lift off)" : `${v.label.replace(" braking", "")} brake`}
+          </button>
+        ))}
+      </div>
+      <div class="rb-group" role="group" aria-label="Battery">
+        <span class="rb-group-label" aria-hidden="true">Battery</span>
+        {Object.entries(BATTERY).map(([k, v]) => (
+          <button type="button" data-battery={k} aria-pressed={k === DEFAULTS.battery ? "true" : "false"}>{v.label}</button>
+        ))}
+      </div>
+      <div class="rb-group" role="group" aria-label="Playback speed">
+        <span class="rb-group-label" aria-hidden="true">Speed</span>
+        {[0.5, 1, 2].map((s) => (
+          <button type="button" data-speed={s} aria-pressed={s === 1 ? "true" : "false"} aria-label={s === 0.5 ? "Half speed" : s === 1 ? "Normal speed" : "Double speed"}>{s === 0.5 ? "½×" : `${s}×`}</button>
+        ))}
+      </div>
+    </Fragment>
+    <Fragment slot="caption">
+      <p class="rb-status" aria-live="polite" data-status>{phaseText(sim, st0)}</p>
+      <ul class="interactive-legend">
+        <li><span class="sw rb-sw-regen"></span>Regen (motor as generator)</li>
+        <li><span class="sw rb-sw-friction"></span>Friction brakes</li>
+        <li><span class="sw rb-sw-loss"></span>Conversion losses</li>
+        <li><span class="sw rb-sw-road"></span>Air and tyres</li>
+        <li><span class="sw rb-sw-drive"></span>Driving power</li>
+      </ul>
+      <p>
+        The top bar is braking power now (0 to {kw(P_SCALE)}); the dashed line marks the most regen the
+        motor and battery can take at that moment. The bottom bar is where the car's motion energy has gone.
+        The model: a {CAR.mass.toLocaleString("en-US")} kg electric car braking from 80 km/h (50 mph) at a steady
+        {" "}{INPUT.light.g} g, {INPUT.medium.g} g or {INPUT.hard.g} g; one-pedal mode slows at {INPUT["one-pedal"].g} g,
+        the most Nissan quotes for its e-Pedal. Regen is capped at {kw(CAR.regenPowerMax)} and 0.3 g; a nearly full battery
+        accepts {kw(BATTERY.full.accept)}, a cold one {kw(BATTERY.cold.accept)}. These limits are round illustrative
+        numbers, not one car's. {pct(ETA)} of the regen power reaches the battery: the square root of the
+        {" "}{pct(ROUND_TRIP)} round trip measured on a Nissan Leaf. Wheels and road are drawn slowed down.
+      </p>
+    </Fragment>
+  </Interactive>
+</div>
+
+<style>
+  .rb-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .rb-group-label {
+    font-size: 0.85rem;
+    color: var(--ink-2);
+    margin-right: 0.15rem;
+  }
+  .rb-status {
+    margin: 0 0 0.4rem;
+    color: var(--ink);
+    font-weight: 600;
+    min-height: 2.6em;
+  }
+  .rb-sw-regen { background: var(--ix-energy); }
+  .rb-sw-friction { background: var(--ix-burn); }
+  .rb-sw-loss { background: var(--ix-compress); }
+  .rb-sw-road { background: var(--ix-exhaust); }
+  .rb-sw-drive { background: var(--ix-intake); }
+</style>
+
+<script>
+  import { Player } from "../../lib/interactive/player";
+  import {
+    DEFAULTS, frame, phaseKey, phaseText, sample, simulate,
+    type Battery, type Input, type Options,
+  } from "../../lib/interactive/regen-braking";
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-ix=regen-braking]")) {
+    const stage = root.querySelector(".interactive-stage")!;
+    const els = new Map<string, Element>();
+    for (const e of root.querySelectorAll("svg [data-k]")) els.set(e.getAttribute("data-k")!, e);
+    const status = root.querySelector<HTMLElement>("[data-status]")!;
+    const scrub = root.querySelector<HTMLInputElement>("[data-act=scrub]")!;
+    const playBtn = root.querySelector<HTMLButtonElement>("[data-act=play]")!;
+    const opts: Options = { ...DEFAULTS };
+    let sim = simulate(opts);
+    let lastKey = phaseKey(sample(sim, 0));
+    const shown = new Map<string, string>();
+
+    const draw = (t: number) => {
+      const st = sample(sim, t);
+      const f = frame(sim, st);
+      // Only touch attributes whose value changed.
+      for (const [k, attrs] of Object.entries(f.attrs)) {
+        const e = els.get(k);
+        if (!e) continue;
+        for (const [name, v] of Object.entries(attrs)) {
+          const id = `${k}|${name}`, s = String(v);
+          if (shown.get(id) !== s) {
+            e.setAttribute(name, s);
+            shown.set(id, s);
+          }
+        }
+      }
+      for (const [k, s] of Object.entries(f.text)) {
+        const e = els.get(k);
+        if (e && e.textContent !== s) e.textContent = s;
+      }
+      // Announce a phase once, when it changes.
+      const key = phaseKey(st);
+      if (key !== lastKey) {
+        lastKey = key;
+        status.textContent = phaseText(sim, st);
+      }
+      if (document.activeElement !== scrub) scrub.value = st.t.toFixed(2);
+    };
+
+    const player = new Player(stage, draw);
+    player.onChange((playing) => (playBtn.textContent = playing ? "Pause" : "Play"));
+    playBtn.addEventListener("click", () => player.toggle());
+    root.querySelector("[data-act=restart]")!.addEventListener("click", () => player.seek(0));
+    scrub.addEventListener("input", () => {
+      player.pause();
+      player.seek(Number(scrub.value));
+    });
+
+    const choose = (attr: string, value: string) => {
+      for (const b of root.querySelectorAll<HTMLButtonElement>(`[${attr}]`)) b.setAttribute("aria-pressed", String(b.getAttribute(attr) === value));
+    };
+    const rerun = () => {
+      sim = simulate(opts);
+      scrub.max = sim.period.toFixed(2);
+      player.seek(0);
+    };
+    for (const b of root.querySelectorAll<HTMLButtonElement>("[data-input]")) {
+      b.addEventListener("click", () => {
+        opts.input = b.dataset.input as Input;
+        choose("data-input", opts.input);
+        rerun();
+      });
+    }
+    for (const b of root.querySelectorAll<HTMLButtonElement>("[data-battery]")) {
+      b.addEventListener("click", () => {
+        opts.battery = b.dataset.battery as Battery;
+        choose("data-battery", opts.battery);
+        rerun();
+      });
+    }
+    for (const b of root.querySelectorAll<HTMLButtonElement>("[data-speed]")) {
+      b.addEventListener("click", () => {
+        player.speed = Number(b.dataset.speed);
+        choose("data-speed", b.dataset.speed!);
+      });
+    }
+  }
+</script>

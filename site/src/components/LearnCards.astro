@@ -1,0 +1,17 @@
+---
+/** A grid of Learn article cards. */
+import StatusBadge from "./StatusBadge.astro";
+import { getData, links, type Article } from "../lib/data";
+interface Props { list: Article[] }
+const d = await getData();
+---
+<div class="grid">
+  {Astro.props.list.map((a) => (
+    <a class="card" href={links.article(a)}>
+      <div class="fig-label">{d.system.get(a.data.system)?.data.title}</div>
+      <h3>{a.data.title}</h3>
+      <p>{a.data.summary}</p>
+      <StatusBadge status={a.data.status} />
+    </a>
+  ))}
+</div>

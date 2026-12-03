@@ -167,6 +167,8 @@ function validate(d: Data) {
     for (const c of a.data.related_codes) if (!d.code.has(c.toUpperCase()) && !d.code.has(c)) errors.push(`${where(a)}: unknown trouble code "${c}"`);
     for (const r of a.data.related_articles) if (!d.article.has(r)) errors.push(`${where(a)}: unknown article "${r}"`);
     if (a.data.status === "verified" && !a.data.sources.length) errors.push(`${where(a)}: a verified article needs sources`);
+    if (a.data.kind === "tutorial" && !a.data.topic) errors.push(`${where(a)}: a tutorial needs a topic (roadside, maintenance or checks)`);
+    if (a.data.kind !== "tutorial" && a.data.topic) errors.push(`${where(a)}: only tutorials have a topic`);
   }
 
   if (errors.length) {

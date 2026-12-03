@@ -1,0 +1,212 @@
+---
+/**
+ * <JumpStart />: a step-through diagram of the order to connect and remove jumper cables.
+ * The scene, its timing and its words are in lib/interactive/jump-start.ts, tested in
+ * jump-start.test.ts. This component draws the first frame on the server, then updates the
+ * same elements each frame.
+ *
+ * Controls: Back and Next step through one step at a time and stop when the step has settled,
+ * so a reader can follow along at the car. Play runs through the rest by itself. Restart goes
+ * back to the beginning.
+ */
+import Interactive from "./Interactive.astro";
+import { H, TOKENS, W, announcement, frame, readout, sceneMarkup, sceneStyle } from "../../lib/interactive/jump-start.ts";
+
+const css = sceneStyle(TOKENS, { scope: '[data-ix="jump-start"]', font: "var(--font-body)" });
+---
+<div class="jump-start" data-ix="jump-start">
+  <Fragment set:html={`<style>${css}</style>`} />
+  <Interactive label="Jump-starting a car: the order to connect and remove the cables">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img">
+      <title>Jumper cable order. Two batteries side by side: the good car's on the left, the dead car's on the right, with the dead car's engine above it. The red cable goes on first, dead battery's plus terminal then good battery's plus. The black cable goes on the good battery's minus terminal, then on a bare metal bolt on the dead car's engine, away from its battery, where the last connection can spark. The cables come off in the reverse order.</title>
+      <Fragment set:html={sceneMarkup(frame(0))} />
+    </svg>
+    <Fragment slot="controls">
+      <button type="button" data-act="back" aria-disabled="true">Back</button>
+      <button type="button" data-act="next">Next step</button>
+      <button type="button" data-act="play" aria-pressed="false">Play</button>
+      <button type="button" data-act="restart">Restart</button>
+      <span class="interactive-readout" data-part="readout">{readout(0)}</span>
+    </Fragment>
+    <Fragment slot="caption">
+      <p class="jump-start-text" data-part="text" aria-live="polite">{announcement(0)}</p>
+      <ul class="interactive-legend">
+        <li><span class="sw sw-red"></span>Red cable (+)</li>
+        <li><span class="sw sw-black"></span>Black cable (−)</li>
+        <li><span class="sw sw-ring"></span>Where the clamp goes (dashed: where it comes off)</li>
+        <li><span class="sw sw-haze"></span>Hydrogen gas a battery can give off</li>
+        <li><span class="sw sw-spark"></span>Spark</li>
+        <li><span class="sw sw-flow"></span>Current</li>
+      </ul>
+    </Fragment>
+  </Interactive>
+</div>
+
+<style>
+  .jump-start button[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .jump-start-text {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1rem;
+    min-height: 4.5em;
+  }
+  .sw-red {
+    background: var(--ix-highlight);
+  }
+  .sw-black {
+    background: var(--ix-line);
+  }
+  .sw-ring {
+    background: transparent;
+    border: 3px solid var(--ix-energy);
+    border-radius: 50%;
+  }
+  .sw-haze {
+    background: var(--ix-intake);
+    opacity: 0.45;
+  }
+  .sw-spark {
+    background: var(--ix-compress);
+    border: 2px solid var(--ix-burn);
+  }
+  .sw-flow {
+    background: var(--ix-energy);
+    border-radius: 50%;
+  }
+</style>
+
+<script>
+  import { Player } from "../../lib/interactive/player.ts";
+  import {
+    CONNECT_ORDER,
+    FLOW_DOTS,
+    STEP_STARTS,
+    STEPS,
+    TOTAL,
+    announcement,
+    carLabel,
+    clampTransform,
+    engineTransform,
+    frame,
+    readout,
+    settledTime,
+    sparkTransform,
+    stepAt,
+  } from "../../lib/interactive/jump-start.ts";
+  import { n } from "../../lib/interactive/svg.ts";
+
+  const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vis = (on: boolean) => (on ? "visible" : "hidden");
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-ix=jump-start]")) {
+    const svg = root.querySelector("svg")!;
+    const part = <T extends Element = SVGElement>(name: string) => root.querySelector<T>(`[data-part="${name}"]`)!;
+    const button = (act: string) => root.querySelector<HTMLButtonElement>(`[data-act="${act}"]`)!;
+    const set = (el: Element, attrs: Record<string, string>) => {
+      for (const [k, v] of Object.entries(attrs)) if (el.getAttribute(k) !== v) el.setAttribute(k, v);
+    };
+
+    const el = {
+      labelGood: part("label-good"),
+      labelDead: part("label-dead"),
+      engine: part("engine"),
+      haze: part("haze"),
+      notHere: part("not-here"),
+      cableRed: part("cable-red"),
+      cableBlack: part("cable-black"),
+      flow: Array.from({ length: 2 * FLOW_DOTS }, (_, i) => part(`flow-${i}`)),
+      ring: part("ring"),
+      clamps: CONNECT_ORDER.map((id) => part(`clamp-${id}`)),
+      spark: part("spark"),
+      badges: CONNECT_ORDER.map((_, i) => part(`badge-${i + 1}`)),
+      readout: part<HTMLElement>("readout"),
+      text: part<HTMLElement>("text"),
+    };
+    const back = button("back"), next = button("next"), play = button("play"), restart = button("restart");
+
+    let shown = 0; // the step whose text is showing (the server rendered step 0)
+    let stopAt: number | null = null; // where a Back/Next step stops playing
+    let player: Player | undefined;
+
+    const draw = (t: number) => {
+      const f = frame(t);
+      const good = carLabel("good", f.running.good), dead = carLabel("dead", f.running.dead);
+      if (el.labelGood.textContent !== good) el.labelGood.textContent = good;
+      if (el.labelDead.textContent !== dead) el.labelDead.textContent = dead;
+      set(el.engine, { transform: engineTransform(f.shake) });
+      set(el.haze, { opacity: String(n(f.haze)) });
+      set(el.notHere, { visibility: vis(f.notHere) });
+      set(el.cableRed, { d: f.cables.red });
+      set(el.cableBlack, { d: f.cables.black });
+      f.flow.forEach((d, i) => set(el.flow[i], { cx: String(n(d.x)), cy: String(n(d.y)), visibility: vis(d.on) }));
+      set(el.ring, { visibility: vis(!!f.ring), class: `ring ${f.ring?.mode ?? ""}` });
+      if (f.ring) set(el.ring, { cx: String(n(f.ring.x)), cy: String(n(f.ring.y)), r: String(n(f.ring.r)) });
+      CONNECT_ORDER.forEach((id, i) => set(el.clamps[i], { transform: clampTransform(f.clamps[id]) }));
+      set(el.spark, { transform: sparkTransform(f.spark), visibility: vis(f.spark.scale > 0) });
+      f.badges.forEach((b, i) => set(el.badges[i], { visibility: vis(b.on) }));
+
+      // Words only when the step changes, so the live region isn't chattering every frame.
+      if (f.index !== shown) {
+        shown = f.index;
+        el.text.textContent = announcement(f.index);
+        el.readout.textContent = readout(f.index);
+      }
+      // aria-disabled rather than disabled, so a keyboard user's focus stays on the button.
+      set(back, { "aria-disabled": String(f.index === 0) });
+      set(next, { "aria-disabled": String(f.index === STEPS.length - 1) });
+
+      // Stop at the end of a Back/Next step, or at the very end. Pause after this frame is
+      // finished, so the clock doesn't schedule another one behind our back.
+      if (player?.playing) {
+        const end = stopAt ?? TOTAL;
+        if (t >= end) {
+          stopAt = null;
+          queueMicrotask(() => {
+            player!.pause();
+            player!.seek(end);
+          });
+        }
+      }
+    };
+
+    player = new Player(svg, draw, { autoplay: false });
+    player.onChange((playing) => play.setAttribute("aria-pressed", String(playing)));
+
+    /** Show step i: animate it from its start (or jump straight there for reduced motion or going back). */
+    const goTo = (i: number) => {
+      const p = player!;
+      const target = Math.max(0, Math.min(STEPS.length - 1, i));
+      if (reducedMotion() || target < stepAt(p.time).index) {
+        stopAt = null;
+        p.pause();
+        p.seek(settledTime(target));
+      } else {
+        stopAt = settledTime(target);
+        p.seek(STEP_STARTS[target]);
+        p.play();
+      }
+    };
+
+    const enabled = (b: HTMLButtonElement) => b.getAttribute("aria-disabled") !== "true";
+    back.addEventListener("click", () => enabled(back) && goTo(stepAt(player!.time).index - 1));
+    next.addEventListener("click", () => enabled(next) && goTo(stepAt(player!.time).index + 1));
+    play.addEventListener("click", () => {
+      const p = player!;
+      // Playing on its own: pause. Paused, or part-way through one Back/Next step: play on from here.
+      if (p.playing && stopAt === null) return p.pause();
+      stopAt = null;
+      if (p.time >= TOTAL) p.seek(0);
+      if (!p.playing) p.play();
+    });
+    restart.addEventListener("click", () => {
+      const p = player!;
+      const keepPlaying = p.playing && stopAt === null;
+      stopAt = null;
+      if (!keepPlaying) p.pause();
+      p.seek(0);
+    });
+  }
+</script>

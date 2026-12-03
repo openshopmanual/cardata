@@ -328,6 +328,13 @@ const learn = defineCollection({
   schema: z.object({
     title: z.string(),
     kind: z.enum(["how-it-works", "tutorial"]),
+    /**
+     * Tutorials only: the group it's listed under on the Learn page.
+     * - roadside: roadside and emergency essentials (dead battery, flat tire, oil level, tires).
+     * - maintenance: routine DIY jobs (wipers, filters, fluids, fuses).
+     * - checks: diagnosis and ownership habits (check engine light, brake pads).
+     */
+    topic: z.enum(["roadside", "maintenance", "checks"]).optional(),
     /** One or two sentences: shown under the title, in lists and in search results. */
     summary: z.string(),
     system: z.string(),
