@@ -21,8 +21,9 @@
     "find-references": "tsx scripts/find-references.ts",
     "import-photo": "tsx scripts/import-photo.ts",
     "check-links": "tsx scripts/check-links.ts",
-    "test": "node --import tsx --test \"scripts/**/*.test.ts\"",
-    "ingest-issues": "tsx scripts/ingest-issues.ts"
+    "test": "node --import tsx --test \"scripts/**/*.test.ts\" \"site/src/lib/**/*.test.ts\"",
+    "ingest-issues": "tsx scripts/ingest-issues.ts",
+    "icons": "tsx scripts/make-icons.ts"
   },
   "engines": {
     "node": ">=22.23.4"

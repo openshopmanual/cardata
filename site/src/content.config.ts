@@ -304,4 +304,34 @@ const diagrams = defineCollection({
     }),
 });
 
-export const collections = { systems, specKeys, vehicles, procedures, codes, diagrams };
+/**
+ * The Learn section: "how it works" explainers (usually built around an interactive
+ * animation) and beginner tutorials. MDX, so the text can place an animation or a video on its
+ * own line: <RotaryEngine /> or <YouTube url="https://www.youtube.com/watch?v=…" title="…" />.
+ * The names available are in site/src/components/interactive/index.ts (no import needed).
+ * Each article is a folder, content/learn/<slug>/index.mdx, so its images can sit next to it.
+ */
+const learn = defineCollection({
+  loader: glob({
+    pattern: "*/index.mdx",
+    base: `${CONTENT}/learn`,
+    generateId: ({ entry }) => entry.split("/")[0],
+  }),
+  schema: z.object({
+    title: z.string(),
+    kind: z.enum(["how-it-works", "tutorial"]),
+    /** One or two sentences: shown under the title, in lists and in search results. */
+    summary: z.string(),
+    system: z.string(),
+    related_procedures: z.array(z.string()).default([]),
+    related_codes: z.array(z.string()).default([]),
+    related_articles: z.array(z.string()).default([]),
+    status,
+    sources,
+    contributors: z.array(z.string()).default([]),
+    last_reviewed: z.coerce.date().optional(),
+    tags: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { systems, specKeys, vehicles, procedures, codes, diagrams, learn };

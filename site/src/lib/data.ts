@@ -10,6 +10,8 @@ export type Vehicle = CollectionEntry<"vehicles">;
 export type Procedure = CollectionEntry<"procedures">;
 export type Code = CollectionEntry<"codes">;
 export type Diagram = CollectionEntry<"diagrams">;
+/** A Learn article: a "how it works" explainer or a tutorial. */
+export type Article = CollectionEntry<"learn">;
 export type System = CollectionEntry<"systems">;
 export type SpecKey = CollectionEntry<"specKeys">;
 export type SpecItem = Vehicle["data"]["specs"][number];
@@ -24,12 +26,14 @@ export interface Data {
   procedures: Procedure[];
   codes: Code[];
   diagrams: Diagram[];
+  articles: Article[];
   system: Map<string, System>;
   specKey: Map<string, SpecKey>;
   vehicle: Map<string, Vehicle>;
   procedure: Map<string, Procedure>;
   code: Map<string, Code>;
   diagram: Map<string, Diagram>;
+  article: Map<string, Article>;
 }
 
 let cached: Promise<Data> | undefined;
@@ -40,19 +44,21 @@ export function getData(): Promise<Data> {
 }
 
 async function load(): Promise<Data> {
-  const [systems, specKeys, vehicles, procedures, codes, diagrams] = await Promise.all([
+  const [systems, specKeys, vehicles, procedures, codes, diagrams, articles] = await Promise.all([
     getCollection("systems"),
     getCollection("specKeys"),
     getCollection("vehicles"),
     getCollection("procedures"),
     getCollection("codes"),
     getCollection("diagrams"),
+    getCollection("learn"),
   ]);
   systems.sort((a, b) => a.data.number - b.data.number);
   vehicles.sort((a, b) => vehicleLabel(a).localeCompare(vehicleLabel(b)));
   procedures.sort((a, b) => a.data.title.localeCompare(b.data.title));
   codes.sort((a, b) => a.id.localeCompare(b.id));
   diagrams.sort((a, b) => a.data.title.localeCompare(b.data.title));
+  articles.sort((a, b) => a.data.title.localeCompare(b.data.title));
 
   const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((e) => [e.id, e]));
   const data: Data = {
@@ -62,12 +68,14 @@ async function load(): Promise<Data> {
     procedures,
     codes,
     diagrams,
+    articles,
     system: byId(systems),
     specKey: byId(specKeys),
     vehicle: byId(vehicles),
     procedure: byId(procedures),
     code: byId(codes),
     diagram: byId(diagrams),
+    article: byId(articles),
   };
   validate(data);
   return data;
@@ -144,6 +152,14 @@ function validate(d: Data) {
     for (const p of c.data.related_procedures) if (!d.procedure.has(p)) errors.push(`${where(c)}: unknown procedure "${p}"`);
     for (const n of c.data.vehicle_notes) if (!d.vehicle.has(n.vehicle)) errors.push(`${where(c)}: unknown vehicle "${n.vehicle}"`);
   }
+  for (const a of d.articles) {
+    if (!d.system.has(a.data.system)) errors.push(`${where(a)}: unknown system "${a.data.system}"`);
+    for (const p of a.data.related_procedures) if (!d.procedure.has(p)) errors.push(`${where(a)}: unknown procedure "${p}"`);
+    for (const c of a.data.related_codes) if (!d.code.has(c.toUpperCase()) && !d.code.has(c)) errors.push(`${where(a)}: unknown trouble code "${c}"`);
+    for (const r of a.data.related_articles) if (!d.article.has(r)) errors.push(`${where(a)}: unknown article "${r}"`);
+    if (a.data.status === "verified" && !a.data.sources.length) errors.push(`${where(a)}: a verified article needs sources`);
+  }
+
   if (errors.length) {
     throw new Error(`Content validation failed:\n  - ${errors.join("\n  - ")}`);
   }
@@ -232,6 +248,7 @@ export const links = {
   procedure: (p: Procedure | string) => url(`procedures/${typeof p === "string" ? p : p.id}/`),
   code: (c: Code | string) => url(`codes/${(typeof c === "string" ? c : c.id).toUpperCase()}/`),
   diagram: (g: Diagram | string) => url(`diagrams/${typeof g === "string" ? g : g.id}/`),
+  article: (a: Article | string) => url(`learn/${typeof a === "string" ? a : a.id}/`),
   system: (s: System | string) => url(`systems/${typeof s === "string" ? s : s.id}/`),
 };
 

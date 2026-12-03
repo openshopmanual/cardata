@@ -1,0 +1,47 @@
+---
+import Base from "../../layouts/Base.astro";
+import StatusBadge from "../../components/StatusBadge.astro";
+import { getData, issueUrl, links, url } from "../../lib/data";
+const d = await getData();
+const groups = [
+  { kind: "how-it-works", title: "How it works", blurb: "What's going on inside the car, with animations you can play, pause and step through." },
+  { kind: "tutorial", title: "Tutorials", blurb: "Skills to start with, explained from the beginning, with videos." },
+] as const;
+---
+<Base title="Learn" section="learn" description="How car systems work, with interactive animations, and beginner tutorials with videos.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Learn</h1>
+      <p class="lede">
+        How engines, brakes and transmissions work, and the basic skills for looking after a car.
+        For the repair jobs themselves, see the <a href={url("procedures/")}>procedures</a>.
+      </p>
+    </header>
+    {groups.map((g) => {
+      const list = d.articles.filter((a) => a.data.kind === g.kind);
+      return (
+        <section class="section">
+          <div class="section-head"><h2>{g.title}</h2></div>
+          <p class="muted" style="margin-top:0">{g.blurb}</p>
+          {list.length ? (
+            <div class="grid">
+              {list.map((a) => (
+                <a class="card" href={links.article(a)}>
+                  <div class="fig-label">{d.system.get(a.data.system)?.data.title}</div>
+                  <h3>{a.data.title}</h3>
+                  <p>{a.data.summary}</p>
+                  <StatusBadge status={a.data.status} />
+                </a>
+              ))}
+            </div>
+          ) : (
+            <p>Nothing here yet.</p>
+          )}
+        </section>
+      );
+    })}
+    <p class="section">
+      <a class="btn" href={issueUrl("idea", { title: "[Idea] Article: " })} rel="nofollow">Suggest an article</a>
+    </p>
+  </div>
+</Base>

@@ -7,6 +7,8 @@ body:
     attributes:
       value: |
         Good photos: well lit, the part in focus, taken from where your hands would be. Pointing at the bolt with a finger or a marker is great. Please avoid faces and licence plates.
+
+        **On a phone?** You can take the photos from this form: tap the Photos box, then the attach bar under it (*Paste, drop, or click to add files*), and choose the camera or your photo library. Location data in the photos is removed when they're imported.
   - type: input
     id: procedure
     attributes:
@@ -29,7 +31,10 @@ body:
     id: photos
     attributes:
       label: Photos
-      description: Drag and drop images here. Add a short caption under each.
+      description: "Drag photos in, or on a phone tap the attach bar under this box. Under each photo, write the step it shows, e.g. Step 3: the two caliper bolts. Up to 10 MB each (GitHub's limit)."
+      placeholder: |
+        (attach a photo here)
+        Step 3: the two caliper bolts, 14 mm
     validations:
       required: true
   - type: checkboxes

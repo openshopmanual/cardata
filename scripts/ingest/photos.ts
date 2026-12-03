@@ -69,7 +69,25 @@ export async function downloadImage(url: string): Promise<Buffer> {
 export type WebPhoto = { bytes: Buffer; width: number; height: number };
 
 /** A JPEG at most 1600 px on its long side and about 500 KB, upright, with no metadata. */
+/**
+ * HEIC, the iPhone's photo format (HEVC inside an ISO "ftyp" container), which sharp's
+ * prebuilt libvips can't decode. Phone browsers convert to JPEG when uploading from the camera
+ * or photo library; HEIC files mostly come from computers. AVIF uses the same container and
+ * decodes fine, so look at the brands, not the container.
+ */
+export function isHeic(buf: Buffer): boolean {
+  if (buf.length < 16 || buf.toString("latin1", 4, 8) !== "ftyp") return false;
+  const end = Math.min(buf.readUInt32BE(0), buf.length, 64);
+  const brands = [buf.toString("latin1", 8, 12)];
+  for (let i = 16; i + 4 <= end; i += 4) brands.push(buf.toString("latin1", i, i + 4)); // skip the minor version at 12
+  return brands.some((b) => ["heic", "heix", "heim", "heis", "hevc", "hevx", "hevm", "hevs"].includes(b));
+}
+
+export const HEIC_HELP =
+  "it's a HEIC photo (the iPhone's format), which can't be converted here. Convert it to JPEG and attach it again: on a Mac, open it in Preview → File → Export → JPEG. To have an iPhone take JPEGs, set Settings → Camera → Formats → Most Compatible";
+
 export async function toWebPhoto(input: Buffer): Promise<WebPhoto> {
+  if (isHeic(input)) throw new Error(HEIC_HELP);
   const meta = await sharp(input, { limitInputPixels: 120_000_000 }).metadata();
   if (!meta.format || !["jpeg", "png", "webp", "heif", "avif", "tiff"].includes(meta.format)) throw new Error(`not a photo (${meta.format ?? "unknown format"})`);
   const w = meta.autoOrient?.width ?? meta.width ?? 0;

@@ -35,9 +35,13 @@ Setting it up from scratch:
 1. Create the organization in the browser (GitHub has no API for it):
    https://github.com/account/organizations/new, Free plan.
 2. `gh repo create openshopmanual/cardata --public --source . --push`
-3. `scripts/setup-github.sh openshopmanual/cardata`: labels, Pages, permission for Actions to
-   open pull requests, private vulnerability reporting, and the `main` ruleset (pull request,
-   CI's `check` job and one approval; admins can bypass).
+3. The organization's settings are code: [`infra/` in
+   openshopmanual/.github](https://github.com/openshopmanual/.github/tree/main/infra) (Pulumi).
+   That covers this repository's labels, Pages, the `main` ruleset (pull request, CI's `check`
+   job and one approval; admins can bypass), the permission for Actions to open pull requests,
+   wiki and projects, and the *New vehicles* project board. Change them there, in a pull
+   request. `scripts/setup-github.sh owner/repo` does the same basics for a fork that isn't
+   managed that way, and turns on private vulnerability reporting (no Pulumi support yet).
 4. The first push to `main` deploys. The workflow sets the site URL, the base path (`/<repo>/`)
    and the repository for "Edit" and issue links.
 
@@ -115,7 +119,15 @@ systems ──< procedures >── applies_to ──> vehicles ──< specs >�
    │            └── diagrams                  ├── known_issues ──> codes
    └──────────< diagrams                      └── references (→ procedure)
 codes ──> related_procedures, vehicle_notes ──> vehicles
+learn ──> related_procedures, related_codes, related_articles
 ```
+
+- **Learn** (`content/learn/<slug>/index.mdx`) holds "how it works" explainers and beginner
+  tutorials. They're MDX, so an article can place an interactive animation (`<RotaryEngine />`)
+  or a video (`<YouTube url="…" />`) on its own line. Animations are a pure scene module in
+  `site/src/lib/interactive/` (tested with `npm test`) plus a component in
+  `site/src/components/interactive/`; see the README there. Videos load nothing from YouTube
+  until the reader taps play, and then use youtube-nocookie.com.
 
 - **Generic procedures** (`applies_to.generic: true`) apply to every vehicle. Vehicle-specific
   values reach them through spec keys: a step with `torque: torque.lug-nut` shows each vehicle's
@@ -132,6 +144,8 @@ codes ──> related_procedures, vehicle_notes ──> vehicles
 | `site/src/content.config.ts` | Schemas: the contract for `content/` |
 | `site/src/lib/data.ts` | Loads collections, cross-reference validation, URL helpers |
 | `site/src/pages/api/v1/[name].json.ts` | The JSON API |
+| `site/src/components/interactive/`, `site/src/lib/interactive/` | Learn's interactive animations: components, and their pure, tested scenes |
+| `site/public/favicon.svg` | The mark. `npm run icons` makes every icon and the web manifest from it |
 | `site/ntfs-ads-guard.mjs` | Local build workaround, see [DEVELOPMENT.md](DEVELOPMENT.md) |
 | `mcp/src/` | MCP server: `data.ts` (loading and search), `tools.ts` (11 tools), `format.ts`, `nhtsa.ts` |
-| `scripts/` | `scaffold-vehicle`, `find-references`, `import-photo`, `check-links`, `ingest-issues` (the issue importer; converters in `scripts/ingest/`), `setup-github.sh` |
+| `scripts/` | `scaffold-vehicle`, `find-references`, `import-photo`, `check-links`, `ingest-issues` (the issue importer; converters in `scripts/ingest/`), `make-icons`, `publish-wiki` (docs/ → the GitHub wiki, run by `.github/workflows/wiki.yml`), `setup-github.sh` |

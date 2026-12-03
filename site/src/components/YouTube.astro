@@ -1,0 +1,55 @@
+---
+/**
+ * A YouTube video that loads nothing from YouTube until the reader asks for it: a plain card
+ * with the title and channel, and on a tap the youtube-nocookie.com player. Give the watch URL
+ * (`url`), not just the id, so the link checker notices when a video disappears.
+ *
+ *   <YouTube url="https://www.youtube.com/watch?v=…" title="Changing a flat tire" channel="…" />
+ */
+import ReportLink from "./ReportLink.astro";
+interface Props {
+  url: string;
+  title: string;
+  channel?: string;
+  /** Start here (seconds); a t= in the URL works too. */
+  start?: number;
+  caption?: string;
+}
+const { url: watch, title, channel, start, caption } = Astro.props;
+const u = new URL(watch);
+const id = u.hostname === "youtu.be" ? u.pathname.slice(1) : /^\/(shorts|embed|live)\//.test(u.pathname) ? u.pathname.split("/")[2] : u.searchParams.get("v");
+if (!id || !/^[\w-]{11}$/.test(id)) throw new Error(`<YouTube>: can't find a video id in ${watch}`);
+const t = start ?? (Number.parseInt(u.searchParams.get("t") ?? "", 10) || undefined);
+const embed = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${t ? `&start=${t}` : ""}`;
+---
+<figure class="video">
+  <div class="video-frame" data-embed={embed} data-title={title}>
+    <button type="button" class="video-play">
+      <svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="12" /><path d="M27 15v18l16-9z" /></svg>
+      <span class="video-title">{title}</span>
+      {channel && <span class="video-channel">{channel} · YouTube</span>}
+      <span class="video-note">Tap to play. Nothing loads from YouTube until you do.</span>
+    </button>
+  </div>
+  <figcaption class="small muted">
+    {caption && <>{caption} · </>}<a href={watch} rel="noopener nofollow" target="_blank">Watch on YouTube</a>
+    <ReportLink link={watch} icon label="Video gone? Report it" />
+  </figcaption>
+</figure>
+<script>
+  for (const frame of document.querySelectorAll<HTMLElement>(".video-frame[data-embed]")) {
+    frame.querySelector("button")?.addEventListener(
+      "click",
+      () => {
+        const iframe = document.createElement("iframe");
+        iframe.src = frame.dataset.embed!;
+        iframe.title = frame.dataset.title ?? "YouTube video";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.replaceChildren(iframe);
+      },
+      { once: true },
+    );
+  }
+</script>

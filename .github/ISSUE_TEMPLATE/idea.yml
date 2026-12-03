@@ -1,0 +1,17 @@
+name: Suggest an idea
+description: An article you'd like to read, a feature for the site, or anything else.
+title: "[Idea] "
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: For an article, what would you like explained? A "how it works" (like how a turbocharger works) or a tutorial (like how to jump-start a car)?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Anything else
+      description: Links, videos you found helpful, or why it would help.

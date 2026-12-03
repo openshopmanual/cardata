@@ -1,0 +1,57 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import EditBar from "../../components/EditBar.astro";
+import SourceList from "../../components/SourceList.astro";
+import StatusBadge from "../../components/StatusBadge.astro";
+import { learnComponents } from "../../components/interactive";
+import { getData, links, url, type Article } from "../../lib/data";
+
+export async function getStaticPaths() {
+  const d = await getData();
+  return d.articles.map((a) => ({ params: { id: a.id }, props: { article: a } }));
+}
+const { article: a } = Astro.props as { article: Article };
+const d = await getData();
+const { Content } = await render(a);
+const sys = d.system.get(a.data.system)!;
+const procedures = a.data.related_procedures.map((p) => d.procedure.get(p)!);
+const codes = a.data.related_codes.map((c) => d.code.get(c.toUpperCase()) ?? d.code.get(c)!);
+const articles = a.data.related_articles.map((r) => d.article.get(r)!);
+const KIND = { "how-it-works": "How it works", tutorial: "Tutorial" } as const;
+---
+<Base title={a.data.title} section="learn" description={a.data.summary}>
+  <div class="wrap" data-pagefind-body>
+    <header class="page-head">
+      <div class="crumbs"><a href={url("learn/")}>Learn</a> / {KIND[a.data.kind]}</div>
+      <span class="visually-hidden" data-pagefind-filter="type">{KIND[a.data.kind]}</span>
+      <h1>{a.data.title}</h1>
+      <p class="lede">{a.data.summary}</p>
+      <div class="job-facts">
+        <div class="fact"><span class="k">Chapter</span><span class="v"><a href={links.system(sys)}>{sys.data.number} · {sys.data.title}</a></span></div>
+        <div class="fact"><span class="k">Status</span><span class="v"><StatusBadge status={a.data.status} /></span></div>
+      </div>
+    </header>
+
+    <div class="layout-side section">
+      <article class="prose learn-body">
+        <Content components={learnComponents} />
+        {a.data.sources.length > 0 && (
+          <section class="section">
+            <div class="section-head"><h2>Sources &amp; further reading</h2></div>
+            <SourceList sources={a.data.sources} />
+          </section>
+        )}
+      </article>
+      {(procedures.length > 0 || codes.length > 0 || articles.length > 0) && (
+        <aside class="panel sticky">
+          {procedures.length > 0 && (<><h3 class="panel-title">Do the job</h3><ul>{procedures.map((p) => <li><a href={links.procedure(p)}>{p.data.title}</a></li>)}</ul></>)}
+          {articles.length > 0 && (<><h3 class="panel-title">Learn more</h3><ul>{articles.map((r) => <li><a href={links.article(r)}>{r.data.title}</a></li>)}</ul></>)}
+          {codes.length > 0 && (<><h3 class="panel-title">Related trouble codes</h3><ul>{codes.map((c) => <li><a href={links.code(c)}>{c.id}</a> {c.data.title}</li>)}</ul></>)}
+        </aside>
+      )}
+    </div>
+
+    <EditBar filePath={a.filePath} template="correction" fields={{ title: `[Correction] ${a.data.title}`, page: `learn/${a.id}` }} what="this article" />
+  </div>
+</Base>

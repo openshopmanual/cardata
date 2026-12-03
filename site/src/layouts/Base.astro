@@ -22,8 +22,8 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} — ${SITE_
 const nav: [string, string][] = [
   ["vehicles", "Vehicles"],
   ["procedures", "Procedures"],
-  ["codes", "Trouble codes"],
   ["diagrams", "Diagrams"],
+  ["learn", "Learn"],
   ["vin", "VIN lookup"],
   ["contribute", "Contribute"],
 ];
@@ -37,7 +37,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" href={url("favicon.ico")} sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
+    <link rel="apple-touch-icon" href={url("apple-touch-icon.png")} />
+    <link rel="manifest" href={url("site.webmanifest")} />
     <meta name="theme-color" content="#161616" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -82,6 +85,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
             <li><a href={url("procedures/")}>Procedures by chapter</a></li>
             <li><a href={url("codes/")}>OBD-II trouble codes</a></li>
             <li><a href={url("diagrams/")}>Diagrams</a></li>
+            <li><a href={url("learn/")}>Learn: how it works &amp; tutorials</a></li>
           </ul>
         </div>
         <div>

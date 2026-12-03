@@ -7,7 +7,8 @@ npm install
 npm run dev          # site at http://localhost:4321 (Astro 7 runs it as a background daemon: `npx astro dev stop` in site/)
 npm run build        # site (+ Pagefind index + JSON API) and MCP server
 npm run check        # astro check + tsc for the MCP server and scripts/
-npm test             # issue importer and YAML editing tests
+npm test             # issue importer, YAML editing, wiki and animation scene tests
+npm run icons        # every icon and the web manifest, from site/public/favicon.svg
 npm run smoke        # starts the built MCP server and calls every tool (SMOKE_OFFLINE=1 skips NHTSA)
 npm run preview      # serve site/dist
 ```
