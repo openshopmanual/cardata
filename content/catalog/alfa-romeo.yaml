@@ -1,0 +1,27 @@
+# Alfa Romeo models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# Alfa Romeo left the US after 1995 and returned with the 8C (2008) and the 4C (2015).
+# NHTSA's other make "ALFA" is a trailer maker, not Alfa Romeo.
+make: Alfa Romeo
+models:
+  - name: 4C
+    wikipedia: Alfa Romeo 4C
+    generations:
+      - { slug: 1st-gen, name: 1st generation (960), years: { from: 2015, to: 2020 } }
+  - name: 8C
+    epa: [8 C]
+    wikipedia: Alfa Romeo 8C Competizione
+    generations:
+      - { slug: 1st-gen, name: 1st generation (920), years: { from: 2008, to: 2009 }, notes: 8C Competizione coupe (2008) and 8C Spider (2009) }
+  - name: Giulia
+    wikipedia: Alfa Romeo Giulia (2015)
+    generations:
+      - { slug: 1st-gen, name: 1st generation (952), years: { from: 2017 } }
+  - name: Stelvio
+    wikipedia: Alfa Romeo Stelvio
+    generations:
+      - { slug: 1st-gen, name: 1st generation (949), years: { from: 2018 } }
+  - name: Tonale
+    wikipedia: Alfa Romeo Tonale
+    generations:
+      - { slug: 1st-gen, name: 1st generation (965), years: { from: 2024, to: 2026 } }

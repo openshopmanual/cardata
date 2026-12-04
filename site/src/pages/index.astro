@@ -1,20 +1,18 @@
 ---
 import Base from "../layouts/Base.astro";
 import ProcedureCard from "../components/ProcedureCard.astro";
-import { getData, issueUrl, links, url } from "../lib/data";
+import { generationPages, getData, issueUrl, links, url } from "../lib/data";
+import { CATALOG_FIRST_YEAR } from "../lib/config";
 
 const d = await getData();
-const pickerData = d.vehicles.map((v) => ({
-  id: v.id,
-  make: v.data.make,
-  model: v.data.model,
-  gen: v.data.generation_name ?? v.data.generation,
-  from: v.data.years.from,
-  to: v.data.years.to ?? new Date().getFullYear(),
-  href: links.vehicle(v),
-}));
-const minYear = Math.min(...pickerData.map((v) => v.from));
-const maxYear = Math.max(...pickerData.map((v) => v.to));
+// Every generation, compact: [make, model, generation name, first year, last year, page id, has a manual].
+const thisYear = new Date().getFullYear();
+const pickerData = d.generations.map((g) => {
+  const page = g.see ?? g.id;
+  return [g.make, g.model, g.name, g.years.from, g.years.to ?? thisYear + 1, page, d.generation.get(page)?.vehicle ? 1 : 0] as const;
+});
+const minYear = Math.min(CATALOG_FIRST_YEAR, ...d.vehicles.map((v) => v.data.years.from));
+const maxYear = Math.max(...pickerData.map((v) => v[4]));
 const years = Array.from({ length: maxYear - minYear + 1 }, (_, i) => maxYear - i);
 const countBySystem = new Map<string, number>();
 for (const p of d.procedures) countBySystem.set(p.data.system, (countBySystem.get(p.data.system) ?? 0) + 1);
@@ -101,7 +99,7 @@ const photosWanted = d.procedures.reduce((n, p) => n + p.data.steps.filter((s) =
       <div class="panel">
         <h3 class="panel-title">This manual has gaps — help fill them</h3>
         <p>
-          {d.vehicles.length} vehicles, {d.procedures.length} procedures, {d.codes.length} trouble codes and{" "}
+          {d.vehicles.length} of {generationPages(d).length.toLocaleString("en-US")} vehicle generations have a manual, with {d.procedures.length} procedures, {d.codes.length} trouble codes and{" "}
           {d.diagrams.length} diagrams so far. <strong>{photosWanted} procedure steps still need a photo.</strong>
         </p>
         <div class="btn-row"><a class="btn primary" href={url("contribute/")}>How to contribute</a></div>
@@ -109,37 +107,48 @@ const photosWanted = d.procedures.reduce((n, p) => n + p.data.steps.filter((s) =
     </section>
   </div>
 
-  <script is:inline type="application/json" id="picker-data" set:html={JSON.stringify(pickerData)} />
+  <script is:inline type="application/json" id="picker-data" set:html={JSON.stringify({ base: url("vehicles/"), generations: pickerData })} />
   <script>
-    type V = { id: string; make: string; model: string; gen: string; from: number; to: number; href: string };
-    const data: V[] = JSON.parse(document.getElementById("picker-data")!.textContent!);
+    type G = [make: string, model: string, gen: string, from: number, to: number, page: string, manual: 0 | 1];
+    const { base, generations: data } = JSON.parse(document.getElementById("picker-data")!.textContent!) as { base: string; generations: G[] };
     const y = document.getElementById("py") as HTMLSelectElement;
     const m = document.getElementById("pm") as HTMLSelectElement;
     const md = document.getElementById("pd") as HTMLSelectElement;
     const go = document.getElementById("pgo") as HTMLButtonElement;
-    const fill = (sel: HTMLSelectElement, placeholder: string, items: [string, string][]) => {
-      sel.innerHTML = "";
-      sel.add(new Option(placeholder, ""));
-      for (const [value, label] of items) sel.add(new Option(label, value));
-      sel.disabled = items.length === 0;
+    const reset = (sel: HTMLSelectElement, placeholder: string) => {
+      sel.replaceChildren(new Option(placeholder, ""));
+      sel.disabled = true;
     };
-    const inYear = () => data.filter((v) => !y.value || (+y.value >= v.from && +y.value <= v.to));
+    const inYear = () => data.filter((v) => !y.value || (+y.value >= v[3] && +y.value <= v[4]));
+    const update = () => {
+      const v = data.find((x) => x[5] === md.value);
+      go.disabled = !v;
+      go.textContent = v && !v[6] ? "Open vehicle page" : "Open manual";
+    };
     y.addEventListener("change", () => {
-      const makes = [...new Set(inYear().map((v) => v.make))].sort();
-      fill(m, "Select make", makes.map((x) => [x, x]));
-      fill(md, "Select model", []);
-      go.disabled = true;
+      reset(m, "Select make");
+      for (const make of [...new Set(inYear().map((v) => v[0]))].sort((a, b) => a.localeCompare(b))) m.add(new Option(make, make));
+      m.disabled = m.options.length === 1;
+      reset(md, "Select model");
+      update();
     });
     m.addEventListener("change", () => {
-      const models = inYear().filter((v) => v.make === m.value);
-      fill(md, "Select model", models.map((v) => [v.id, `${v.model} — ${v.gen}`]));
-      if (models.length === 1) md.value = models[0].id;
-      go.disabled = !md.value;
+      reset(md, "Select model");
+      const models = inYear().filter((v) => v[0] === m.value).sort((a, b) => a[1].localeCompare(b[1]) || a[3] - b[3]);
+      // Manuals first; the rest open a page with recalls and the general procedures.
+      const groups = [["Manuals", models.filter((v) => v[6])], ["No manual yet", models.filter((v) => !v[6])]] as const;
+      for (const [label, list] of groups) {
+        if (!list.length) continue;
+        const parent = groups.every(([, l]) => l.length) ? md.appendChild(Object.assign(document.createElement("optgroup"), { label })) : md;
+        for (const v of list) parent.append(new Option(`${v[1]} — ${v[2]}`, v[5]));
+      }
+      md.disabled = !models.length;
+      if (models.length === 1) md.value = models[0][5];
+      update();
     });
-    md.addEventListener("change", () => (go.disabled = !md.value));
+    md.addEventListener("change", update);
     go.addEventListener("click", () => {
-      const v = data.find((x) => x.id === md.value);
-      if (v) location.href = v.href;
+      if (md.value) location.href = `${base}${md.value}/`;
     });
   </script>
 </Base>

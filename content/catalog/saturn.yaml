@@ -1,0 +1,47 @@
+# Saturn models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Saturn
+models:
+  - name: Astra
+    wikipedia: Opel Astra
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Astra H), years: { from: 2008, to: 2009 } }
+  - name: Aura
+    wikipedia: Saturn Aura
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Epsilon), years: { from: 2007, to: 2010 } }
+  - name: Ion
+    wikipedia: Saturn Ion
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Delta), years: { from: 2003, to: 2007 } }
+  - name: L-Series
+    nhtsa: LS
+    epa: [LS, L100/200, L300, LW]
+    wikipedia: Saturn L-Series
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2000, to: 2005 } }
+  - name: Outlook
+    wikipedia: Saturn Outlook
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Lambda), years: { from: 2007, to: 2010 } }
+  - name: Relay
+    wikipedia: Saturn Relay
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT201), years: { from: 2005, to: 2007 } }
+  - name: S-Series
+    nhtsa: SL
+    epa: [SC, SL, SW]
+    wikipedia: Saturn S-Series
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Z-body), years: { from: 1991, to: 1996 }, notes: SC coupe through 1996 }
+      - { slug: 2nd-gen, name: 2nd generation (Z-body), years: { from: 1996, to: 1999 }, notes: SC coupe from 1997 }
+      - { slug: 3rd-gen, name: 3rd generation (Z-body), years: { from: 2000, to: 2002 } }
+  - name: Sky
+    wikipedia: Pontiac Solstice
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Kappa), years: { from: 2007, to: 2010 } }
+  - name: Vue
+    wikipedia: Saturn Vue
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2002, to: 2007 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2008, to: 2010 } }

@@ -1,0 +1,52 @@
+# MINI models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: MINI
+models:
+  - name: Cooper
+    epa: [Cooper, John Cooper Works, JCW Hardtop 2 Door, JCW 2 Door, MiniE]
+    wikipedia: Mini Hatch
+    generations:
+      - { slug: r50, name: 1st generation (R50/R53), years: { from: 2002, to: 2006 } }
+      - { slug: r56, name: 2nd generation (R56), years: { from: 2007, to: 2013 }, nhtsa: COOPER S }
+      - { slug: f56, name: 3rd generation (F56/F55), years: { from: 2014, to: 2024 } }
+      - { slug: f66, name: 4th generation (F66/F65), years: { from: 2025 } }
+  - name: Convertible
+    nhtsa: COOPER CONVERTIBLE
+    epa: [Cooper Convertible, Cooper S Convertible, Cooper C Convertible, John Cooper Works Convertible, JCW Convertible]
+    wikipedia: Mini Hatch
+    generations:
+      - { slug: r52, name: 1st generation (R52), years: { from: 2005, to: 2008 } }
+      - { slug: r57, name: 2nd generation (R57), years: { from: 2009, to: 2015 }, nhtsa: COOPER S CONVERTIBLE }
+      - { slug: f57, name: 3rd generation (F57), years: { from: 2016, to: 2024 } }
+      - { slug: f67, name: 4th generation (F67), years: { from: 2025 } }
+  - name: Clubman
+    epa: [Clubman, Cooper Clubman, Cooper S Clubman, John Cooper Works Clubman, Cooper Clubvan]
+    wikipedia: Mini Clubman
+    generations:
+      - { slug: r55, name: 1st generation (R55), years: { from: 2008, to: 2014 }, nhtsa: COOPER CLUBMAN }
+      - { slug: f54, name: 2nd generation (F54), years: { from: 2016, to: 2024 } }
+  - name: Countryman
+    epa: [Countryman, Cooper Countryman, Cooper S Countryman, Cooper SE Countryman, JCW Countryman]
+    wikipedia: Mini Countryman
+    generations:
+      - { slug: r60, name: 1st generation (R60), years: { from: 2011, to: 2016 }, nhtsa: COOPER S COUNTRYMAN }
+      - { slug: f60, name: 2nd generation (F60), years: { from: 2017, to: 2024 } }
+      - { slug: u25, name: 3rd generation (U25), years: { from: 2025 }, nhtsa: COUNTRYMAN S ALL4 }
+  - name: Coupe
+    nhtsa: COOPER
+    epa: [Cooper Coupe, Cooper S Coupe, John Cooper Works Coupe]
+    wikipedia: Mini Coupé and Roadster
+    generations:
+      - { slug: r58, name: 1st generation (R58), years: { from: 2012, to: 2015 } }
+  - name: Roadster
+    nhtsa: COOPER
+    epa: [Cooper Roadster, Cooper S Roadster, John Cooper Works Roadster]
+    wikipedia: Mini Coupé and Roadster
+    generations:
+      - { slug: r59, name: 1st generation (R59), years: { from: 2012, to: 2015 } }
+  - name: Paceman
+    nhtsa: COOPER
+    epa: [Cooper Paceman, Cooper S Paceman, JCW Paceman, Cooper Countryman Coupe, Cooper S Countryman Coupe, JCW Countryman Coupe]
+    wikipedia: Mini Paceman
+    generations:
+      - { slug: r61, name: 1st generation (R61), years: { from: 2013, to: 2016 } }

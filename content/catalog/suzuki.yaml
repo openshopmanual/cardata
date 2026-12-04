@@ -1,0 +1,65 @@
+# Suzuki models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# American Suzuki stopped selling cars in the US after the 2013 model year; motorcycles aren't listed.
+make: Suzuki
+models:
+  - name: Aerio
+    wikipedia: Suzuki Aerio
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2002, to: 2007 } }
+  - name: Equator
+    wikipedia: Suzuki Equator
+    generations:
+      - { slug: 1st-gen, name: 1st generation (D40), years: { from: 2009, to: 2012 } }
+  - name: Esteem
+    wikipedia: Suzuki Cultus Crescent
+    generations:
+      - { slug: 1st-gen, name: 1st generation (SY), years: { from: 1995, to: 2002 } }
+  - name: Forenza
+    wikipedia: Daewoo Lacetti
+    generations:
+      - { slug: 1st-gen, name: 1st generation (J200), years: { from: 2004, to: 2008 } }
+  - name: Grand Vitara
+    wikipedia: Suzuki Vitara
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (FT/GT), years: { from: 1999, to: 2005 } }
+      - { slug: 3rd-gen, name: 3rd generation (JT), years: { from: 2006, to: 2013 } }
+  - name: Kizashi
+    wikipedia: Suzuki Kizashi
+    generations:
+      - { slug: 1st-gen, name: 1st generation (RE/RF), years: { from: 2010, to: 2013 } }
+  - name: Reno
+    wikipedia: Daewoo Lacetti
+    generations:
+      - { slug: 1st-gen, name: 1st generation (J200), years: { from: 2005, to: 2008 } }
+  - name: Sidekick
+    wikipedia: Suzuki Vitara
+    generations:
+      - { slug: 1st-gen, name: 1st generation (ET/TA), years: { from: 1989, to: 1998 } }
+  - name: Swift
+    epa: [Swift, SW]
+    wikipedia: Suzuki Cultus
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (SF), years: { from: 1989, to: 2001 } }
+  - name: SX4
+    wikipedia: Suzuki SX4
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GY), years: { from: 2007, to: 2013 } }
+  - name: Verona
+    wikipedia: Daewoo Magnus
+    generations:
+      - { slug: 1st-gen, name: 1st generation (V200), years: { from: 2004, to: 2006 } }
+  - name: Vitara
+    wikipedia: Suzuki Vitara
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (FT/GT), years: { from: 1999, to: 2004 } }
+  - name: X-90
+    wikipedia: Suzuki X-90
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1996, to: 1998 } }
+  - name: XL-7
+    epa: [XL7, Grand Vitara XL7]
+    wikipedia: Suzuki XL-7
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2001, to: 2006 }, nhtsa: GRAND VITARA XL-7, notes: Sold as the Grand Vitara XL-7 }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2007, to: 2009 }, nhtsa: XL7 }

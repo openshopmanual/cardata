@@ -1,0 +1,147 @@
+# Infiniti models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# Models are named as badged (G35, M37, FX50…). Where one generation was sold under several badges,
+# it has one page, under the badge it was sold as longest (or last), and the other badges point to it with `see`.
+make: Infiniti
+models:
+  - name: EX35
+    wikipedia: Infiniti QX50
+    generations:
+      - { slug: 1st-gen, name: 1st generation (J50), years: { from: 2008, to: 2012 }, see: infiniti/qx50/1st-gen }
+  - name: EX37
+    wikipedia: Infiniti QX50
+    generations:
+      - { slug: 1st-gen, name: 1st generation (J50), years: { from: 2013, to: 2013 }, see: infiniti/qx50/1st-gen }
+  - name: FX35
+    wikipedia: Infiniti QX70
+    generations:
+      - { slug: 1st-gen, name: 1st generation (S50), years: { from: 2003, to: 2008 }, notes: Also sold as the FX45 }
+      - { slug: 2nd-gen, name: 2nd generation (S51), years: { from: 2009, to: 2012 }, see: infiniti/qx70/2nd-gen }
+  - name: FX37
+    wikipedia: Infiniti QX70
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (S51), years: { from: 2013, to: 2013 }, see: infiniti/qx70/2nd-gen }
+  - name: FX45
+    wikipedia: Infiniti QX70
+    generations:
+      - { slug: 1st-gen, name: 1st generation (S50), years: { from: 2003, to: 2008 }, see: infiniti/fx35/1st-gen }
+  - name: FX50
+    wikipedia: Infiniti QX70
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (S51), years: { from: 2009, to: 2013 }, see: infiniti/qx70/2nd-gen }
+  - name: G20
+    wikipedia: Infiniti G Line
+    generations:
+      - { slug: 1st-gen, name: 1st generation (P10), years: { from: 1991, to: 1996 } }
+      - { slug: 2nd-gen, name: 2nd generation (P11), years: { from: 1999, to: 2002 } }
+  - name: G25
+    wikipedia: Infiniti G Line
+    generations:
+      - { slug: 4th-gen, name: 4th generation (V36), years: { from: 2011, to: 2012 }, see: infiniti/g37/4th-gen }
+  - name: G35
+    wikipedia: Infiniti G Line
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (V35), years: { from: 2003, to: 2007 } }
+      - { slug: 4th-gen, name: 4th generation (V36), years: { from: 2007, to: 2008 }, see: infiniti/g37/4th-gen, notes: Sedan }
+  - name: G37
+    wikipedia: Infiniti G Line
+    generations:
+      - { slug: 4th-gen, name: 4th generation (V36), years: { from: 2007, to: 2015 }, notes: "Also sold as the G35 and G25 sedans, the Q60 coupe and convertible (2014–2015) and the Q40 sedan (2015)" }
+  - name: I30
+    wikipedia: Nissan Cefiro
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (A32), years: { from: 1996, to: 1999 } }
+      - { slug: 3rd-gen, name: 3rd generation (A33), years: { from: 2000, to: 2004 }, notes: Sold as the I35 for 2002–2004 }
+  - name: I35
+    wikipedia: Nissan Cefiro
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (A33), years: { from: 2002, to: 2004 }, see: infiniti/i30/3rd-gen }
+  - name: J30
+    wikipedia: Infiniti J30
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Y32), years: { from: 1993, to: 1997 } }
+  - name: JX35
+    wikipedia: Infiniti QX60
+    generations:
+      - { slug: 1st-gen, name: 1st generation (L50), years: { from: 2013, to: 2013 }, see: infiniti/qx60/1st-gen }
+  - name: M35
+    wikipedia: Infiniti M
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (Y50), years: { from: 2006, to: 2010 }, notes: Also sold as the M45 }
+      - { slug: 4th-gen, name: 4th generation (Y51), years: { from: 2012, to: 2013 }, see: infiniti/q70/4th-gen, notes: M35h hybrid }
+  - name: M37
+    wikipedia: Infiniti M
+    generations:
+      - { slug: 4th-gen, name: 4th generation (Y51), years: { from: 2011, to: 2013 }, see: infiniti/q70/4th-gen }
+  - name: M45
+    wikipedia: Infiniti M
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (Y34), years: { from: 2003, to: 2004 } }
+      - { slug: 3rd-gen, name: 3rd generation (Y50), years: { from: 2006, to: 2010 }, see: infiniti/m35/3rd-gen }
+  - name: M56
+    wikipedia: Infiniti M
+    generations:
+      - { slug: 4th-gen, name: 4th generation (Y51), years: { from: 2011, to: 2013 }, see: infiniti/q70/4th-gen }
+  - name: Q40
+    wikipedia: Infiniti G Line
+    generations:
+      - { slug: 4th-gen, name: 4th generation (V36), years: { from: 2015, to: 2015 }, see: infiniti/g37/4th-gen }
+  - name: Q45
+    wikipedia: Infiniti Q45
+    generations:
+      - { slug: 1st-gen, name: 1st generation (G50), years: { from: 1990, to: 1996 } }
+      - { slug: 2nd-gen, name: 2nd generation (Y33), years: { from: 1997, to: 2001 } }
+      - { slug: 3rd-gen, name: 3rd generation (F50), years: { from: 2002, to: 2006 } }
+  - name: Q50
+    wikipedia: Infiniti Q50
+    generations:
+      - { slug: 1st-gen, name: 1st generation (V37), years: { from: 2014, to: 2024 } }
+  - name: Q60
+    wikipedia: Infiniti Q60
+    generations:
+      - { slug: 1st-gen, name: 1st generation (V36), years: { from: 2014, to: 2015 }, see: infiniti/g37/4th-gen }
+      - { slug: 2nd-gen, name: 2nd generation (V37), years: { from: 2017, to: 2022 } }
+  - name: Q70
+    wikipedia: Infiniti M
+    generations:
+      - { slug: 4th-gen, name: 4th generation (Y51), years: { from: 2011, to: 2019 }, notes: "Sold as the M37, M56 and M35h until 2013" }
+  - name: QX30
+    wikipedia: Infiniti QX30
+    generations:
+      - { slug: 1st-gen, name: 1st generation (H15), years: { from: 2017, to: 2019 } }
+  - name: QX4
+    wikipedia: Nissan Pathfinder
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (R50), years: { from: 1997, to: 2003 } }
+  - name: QX50
+    wikipedia: Infiniti QX50
+    generations:
+      - { slug: 1st-gen, name: 1st generation (J50), years: { from: 2008, to: 2017 }, notes: Sold as the EX35 and EX37 until 2013 }
+      - { slug: 2nd-gen, name: 2nd generation (J55), years: { from: 2019, to: 2025 } }
+  - name: QX55
+    wikipedia: Infiniti QX50
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (J55), years: { from: 2022, to: 2025 } }
+  - name: QX56
+    wikipedia: Infiniti QX80
+    generations:
+      - { slug: 1st-gen, name: 1st generation (JA60), years: { from: 2004, to: 2010 } }
+      - { slug: 2nd-gen, name: 2nd generation (Z62), years: { from: 2011, to: 2013 }, see: infiniti/qx80/2nd-gen }
+  - name: QX60
+    wikipedia: Infiniti QX60
+    generations:
+      - { slug: 1st-gen, name: 1st generation (L50), years: { from: 2013, to: 2020 }, notes: Sold as the JX35 for 2013 }
+      - { slug: 2nd-gen, name: 2nd generation (L51), years: { from: 2022 } }
+  - name: QX65
+    wikipedia: Infiniti QX65
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2027 } }
+  - name: QX70
+    wikipedia: Infiniti QX70
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (S51), years: { from: 2009, to: 2017 }, notes: "Sold as the FX35, FX50 and FX37 until 2013" }
+  - name: QX80
+    wikipedia: Infiniti QX80
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (Z62), years: { from: 2011, to: 2024 }, notes: Sold as the QX56 until 2013 }
+      - { slug: 3rd-gen, name: 3rd generation (Z63), years: { from: 2025 } }

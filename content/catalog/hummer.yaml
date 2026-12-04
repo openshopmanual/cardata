@@ -1,0 +1,24 @@
+# Hummer models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# EPA doesn't rate the H1 and H2 (over 8,500 lb GVWR): their years are from Wikipedia.
+# The 2022-on GMC Hummer EV is in gmc.yaml.
+make: Hummer
+models:
+  - name: H1
+    nhtsa: { make: AM GENERAL, model: HUMMER }
+    wikipedia: Hummer H1
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1992, to: 2006 }, notes: Sold as the Hummer until 2002; no 2005 model year }
+  - name: H2
+    wikipedia: Hummer H2
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT820), years: { from: 2003, to: 2009 } }
+  - name: H3
+    wikipedia: Hummer H3
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT345), years: { from: 2006, to: 2010 } }
+  - name: H3T
+    nhtsa: H3
+    wikipedia: Hummer H3
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT345), years: { from: 2009, to: 2010 } }

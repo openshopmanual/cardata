@@ -1,0 +1,82 @@
+# Acura models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Acura
+models:
+  - name: ADX
+    wikipedia: Acura ADX
+    generations:
+      - { slug: 1st-gen, name: 1st generation (SA1/SA2), years: { from: 2025 } }
+  - name: CL
+    epa: [2.2CL/3.0CL, 2.3CL/3.0CL, 3.2CL]
+    wikipedia: Acura CL
+    generations:
+      - { slug: 1st-gen, name: 1st generation (YA1), years: { from: 1997, to: 1999 } }
+      - { slug: 2nd-gen, name: 2nd generation (YA4), years: { from: 2001, to: 2003 } }
+  - name: ILX
+    wikipedia: Acura ILX
+    generations:
+      - { slug: 1st-gen, name: 1st generation (DE1/DE2), years: { from: 2013, to: 2022 } }
+  - name: Integra
+    wikipedia: Honda Integra
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (DC2/DB8), years: { from: 1994, to: 2001 } }
+      - { slug: 5th-gen, name: 5th generation (DE4/DE5), years: { from: 2023 } }
+  - name: MDX
+    wikipedia: Acura MDX
+    generations:
+      - { slug: 1st-gen, name: 1st generation (YD1), years: { from: 2001, to: 2006 } }
+      - { slug: 2nd-gen, name: 2nd generation (YD2), years: { from: 2007, to: 2013 } }
+      - { slug: 3rd-gen, name: 3rd generation (YD3/YD4), years: { from: 2014, to: 2020 } }
+      - { slug: 4th-gen, name: 4th generation (YD8/YE1), years: { from: 2022 } }
+  - name: NSX
+    wikipedia: Honda NSX
+    generations:
+      - { slug: 1st-gen, name: 1st generation (NA1/NA2), years: { from: 1991, to: 2005 } }
+      - { slug: 2nd-gen, name: 2nd generation (NC1), years: { from: 2017, to: 2022 } }
+  - name: RDX
+    wikipedia: Acura RDX
+    generations:
+      - { slug: 1st-gen, name: 1st generation (TB1/TB2), years: { from: 2007, to: 2012 } }
+      - { slug: 2nd-gen, name: 2nd generation (TB3/TB4), years: { from: 2013, to: 2018 } }
+      - { slug: 3rd-gen, name: 3rd generation (TC1/TC2), years: { from: 2019, to: 2026 } }
+  - name: RL
+    epa: [RL, 3.5RL]
+    wikipedia: Acura RL
+    generations:
+      - { slug: 1st-gen, name: 1st generation (KA9), years: { from: 1996, to: 2004 } }
+      - { slug: 2nd-gen, name: 2nd generation (KB1/KB2), years: { from: 2005, to: 2012 } }
+  - name: RLX
+    wikipedia: Acura RLX
+    generations:
+      - { slug: 1st-gen, name: 1st generation (KC1/KC2), years: { from: 2014, to: 2020 } }
+  - name: RSX
+    wikipedia: Acura RSX
+    generations:
+      - { slug: 1st-gen, name: 1st generation (DC5), years: { from: 2002, to: 2006 } }
+  - name: SLX
+    wikipedia: Isuzu Trooper
+    generations:
+      - { slug: 1st-gen, name: 1st generation (UBS), years: { from: 1996, to: 1999 } }
+  - name: TL
+    epa: [TL, 2.5TL/3.2TL, 3.2TL]
+    wikipedia: Acura TL
+    generations:
+      - { slug: 1st-gen, name: 1st generation (UA1/UA2), years: { from: 1996, to: 1998 } }
+      - { slug: 2nd-gen, name: 2nd generation (UA4/UA5), years: { from: 1999, to: 2003 } }
+      - { slug: 3rd-gen, name: 3rd generation (UA6/UA7), years: { from: 2004, to: 2008 } }
+      - { slug: 4th-gen, name: 4th generation (UA8/UA9), years: { from: 2009, to: 2014 } }
+  - name: TLX
+    wikipedia: Acura TLX
+    generations:
+      - { slug: 1st-gen, name: 1st generation (UB1/UB2), years: { from: 2015, to: 2020 } }
+      - { slug: 2nd-gen, name: 2nd generation (UB5/UB6), years: { from: 2021, to: 2025 } }
+  - name: TSX
+    wikipedia: Acura TSX
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CL9), years: { from: 2004, to: 2008 } }
+      - { slug: 2nd-gen, name: 2nd generation (CU2), years: { from: 2009, to: 2014 } }
+  - name: ZDX
+    wikipedia: Acura ZDX
+    generations:
+      - { slug: 1st-gen, name: 1st generation (YB1), years: { from: 2010, to: 2013 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2024, to: 2026 } }

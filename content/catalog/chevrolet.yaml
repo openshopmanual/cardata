@@ -1,0 +1,292 @@
+# Chevrolet models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# EPA doesn't rate vehicles over 8,500 lb GVWR (Silverado 2500HD/3500HD, most Express vans): their
+# years are from Wikipedia. Medium-duty trucks (Kodiak, Silverado 4500HD and up) are left out.
+make: Chevrolet
+models:
+  - name: Astro
+    wikipedia: Chevrolet Astro
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1995, to: 2005 } }
+  - name: Avalanche
+    wikipedia: Chevrolet Avalanche
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT800), years: { from: 2002, to: 2006 } }
+      - { slug: 2nd-gen, name: 2nd generation (GMT900), years: { from: 2007, to: 2013 } }
+  - name: Aveo
+    wikipedia: Chevrolet Aveo
+    generations:
+      - { slug: 1st-gen, name: 1st generation (T200/T250), years: { from: 2004, to: 2011 } }
+  - name: Beretta
+    wikipedia: Chevrolet Beretta
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1987, to: 1996 } }
+  - name: Blazer
+    wikipedia: Chevrolet S-10 Blazer
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (GMT330), years: { from: 1995, to: 2005 } }
+      - { slug: crossover, name: "Crossover, 1st generation", years: { from: 2019 } }
+  - name: Blazer EV
+    wikipedia: Chevrolet Blazer EV
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2024 } }
+  - name: Bolt
+    nhtsa: BOLT EV
+    wikipedia: Chevrolet Bolt
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2027 } }
+  - name: Bolt EUV
+    wikipedia: Chevrolet Bolt
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2022, to: 2023 } }
+  - name: Bolt EV
+    wikipedia: Chevrolet Bolt
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2017, to: 2023 } }
+  - name: BrightDrop
+    wikipedia: Chevrolet BrightDrop
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2025, to: 2026 }, notes: Sold under the BrightDrop brand until 2024 }
+  - name: C/K
+    epa: [C1500 Pickup, K1500 Pickup, Pickup 2500]
+    nhtsa: K1500
+    wikipedia: Chevrolet C/K
+    generations:
+      - { slug: 4th-gen, name: 4th generation (GMT400), years: { from: 1988, to: 2000 }, notes: Sold alongside the Silverado for 1999–2000 }
+  - name: Camaro
+    wikipedia: Chevrolet Camaro
+    generations:
+      - { slug: 4th-gen, name: 4th generation (F-body), years: { from: 1993, to: 2002 } }
+      - { slug: 5th-gen, name: 5th generation (Zeta), years: { from: 2010, to: 2015 } }
+      - { slug: 6th-gen, name: 6th generation (Alpha), years: { from: 2016, to: 2024 } }
+  - name: Caprice
+    epa: [Caprice/Impala]
+    wikipedia: Chevrolet Caprice
+    generations:
+      - { slug: 4th-gen, name: 4th generation (B-body), years: { from: 1991, to: 1996 } }
+      - { slug: 6th-gen, name: 6th generation (Caprice PPV), years: { from: 2011, to: 2017 }, notes: Police car only }
+  - name: Captiva Sport
+    epa: [Captiva]
+    wikipedia: Opel Antara
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Theta), years: { from: 2012, to: 2015 } }
+  - name: Cavalier
+    wikipedia: Chevrolet Cavalier
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (J-body), years: { from: 1995, to: 2005 } }
+  - name: Chevy Van
+    nhtsa: G20
+    wikipedia: Chevrolet van
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (G-series), years: { from: 1971, to: 1996 }, notes: Passenger version sold as the Sportvan }
+      - { slug: 4th-gen, name: 4th generation (GMT600), years: { from: 1996, to: 1998 }, see: chevrolet/express/1st-gen }
+  - name: City Express
+    wikipedia: Chevrolet City Express
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2015, to: 2018 } }
+  - name: Classic
+    wikipedia: Chevrolet Malibu
+    generations:
+      - { slug: 5th-gen, name: 5th generation (N-body), years: { from: 2004, to: 2005 }, see: chevrolet/malibu/5th-gen }
+  - name: Cobalt
+    wikipedia: Chevrolet Cobalt
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Delta), years: { from: 2005, to: 2010 } }
+  - name: Colorado
+    wikipedia: Chevrolet Colorado
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT355), years: { from: 2004, to: 2012 } }
+      - { slug: 2nd-gen, name: 2nd generation (RG), years: { from: 2015, to: 2022 } }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2023 } }
+  - name: Corsica
+    wikipedia: Chevrolet Corsica
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1987, to: 1996 } }
+  - name: Corvette
+    wikipedia: Chevrolet Corvette
+    generations:
+      - { slug: c4, name: 4th generation (C4), years: { from: 1984, to: 1996 } }
+      - { slug: c5, name: 5th generation (C5), years: { from: 1997, to: 2004 } }
+      - { slug: c6, name: 6th generation (C6), years: { from: 2005, to: 2013 } }
+      - { slug: c7, name: 7th generation (C7), years: { from: 2014, to: 2019 } }
+      - { slug: c8, name: 8th generation (C8), years: { from: 2020 } }
+  - name: Cruze
+    wikipedia: Chevrolet Cruze
+    generations:
+      - { slug: 1st-gen, name: 1st generation (J300), years: { from: 2011, to: 2016 }, notes: Sold as the Cruze Limited for 2016 }
+      - { slug: 2nd-gen, name: 2nd generation (J400), years: { from: 2016, to: 2019 } }
+  - name: Epica
+    nhtsa: false
+    wikipedia: Daewoo Magnus
+    generations:
+      - { slug: 1st-gen, name: 1st generation (V200), years: { from: 2004, to: 2006 }, notes: Sold mainly in Canada }
+  - name: Equinox
+    wikipedia: Chevrolet Equinox
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Theta), years: { from: 2005, to: 2009 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2010, to: 2017 } }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2018, to: 2024 } }
+      - { slug: 4th-gen, name: 4th generation, years: { from: 2025 } }
+  - name: Equinox EV
+    wikipedia: Chevrolet Equinox EV
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2024 } }
+  - name: Express
+    epa: [Express, Van]
+    wikipedia: Chevrolet Express
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT600), years: { from: 1996, to: 2002 }, notes: Cargo van sold as the Chevy Van until 1998 }
+      - { slug: 2nd-gen, name: 2nd generation (GMT610), years: { from: 2003 } }
+  - name: HHR
+    wikipedia: Chevrolet HHR
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2006, to: 2011 } }
+  - name: Impala
+    epa: [Impala, Caprice/Impala]
+    wikipedia: Chevrolet Impala
+    generations:
+      - { slug: 7th-gen, name: 7th generation (B-body), years: { from: 1994, to: 1996 } }
+      - { slug: 8th-gen, name: 8th generation (W-body), years: { from: 2000, to: 2005 } }
+      - { slug: 9th-gen, name: 9th generation (W-body), years: { from: 2006, to: 2016 }, notes: Sold to fleets as the Impala Limited 2014–2016 }
+      - { slug: 10th-gen, name: 10th generation (Epsilon II), years: { from: 2014, to: 2020 } }
+  - name: Lumina
+    epa: [Lumina, Lumina/Monte Carlo]
+    wikipedia: Chevrolet Lumina
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (W-body), years: { from: 1995, to: 2001 } }
+  - name: Lumina APV
+    epa: [Lumina Minivan]
+    wikipedia: Chevrolet Lumina APV
+    generations:
+      - { slug: 1st-gen, name: 1st generation (U-body), years: { from: 1990, to: 1996 }, notes: Sold as the Lumina Minivan from 1994 }
+  - name: Malibu
+    epa: [Malibu, Classic]
+    wikipedia: Chevrolet Malibu
+    generations:
+      - { slug: 5th-gen, name: 5th generation (N-body), years: { from: 1997, to: 2005 }, notes: Sold to fleets as the Chevrolet Classic 2004–2005 }
+      - { slug: 6th-gen, name: 6th generation (Epsilon), years: { from: 2004, to: 2008 }, notes: Sold to fleets as the Malibu Classic for 2008 }
+      - { slug: 7th-gen, name: 7th generation (Epsilon), years: { from: 2008, to: 2012 } }
+      - { slug: 8th-gen, name: 8th generation (Epsilon II), years: { from: 2013, to: 2016 }, notes: Sold as the Malibu Limited for 2016 }
+      - { slug: 9th-gen, name: 9th generation (E2XX), years: { from: 2016, to: 2025 } }
+  - name: Metro
+    nhtsa: { make: GEO, model: METRO }
+    wikipedia: Geo Metro
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1995, to: 2001 }, notes: Sold as the Geo Metro until 1997 }
+  - name: Monte Carlo
+    epa: [Monte Carlo, Lumina/Monte Carlo]
+    wikipedia: Chevrolet Monte Carlo
+    generations:
+      - { slug: 5th-gen, name: 5th generation (W-body), years: { from: 1995, to: 1999 } }
+      - { slug: 6th-gen, name: 6th generation (W-body), years: { from: 2000, to: 2007 } }
+  - name: Optra
+    wikipedia: Daewoo Lacetti
+    generations:
+      - { slug: 1st-gen, name: 1st generation (J200), years: { from: 2004, to: 2007 }, notes: Sold mainly in Canada }
+  - name: Prizm
+    wikipedia: Geo Prizm
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (E110), years: { from: 1998, to: 2002 } }
+  - name: S-10
+    epa: [S10]
+    nhtsa: S10
+    wikipedia: Chevrolet S-10
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (GMT325), years: { from: 1994, to: 2004 } }
+  - name: Silverado 1500
+    epa: [Silverado]
+    wikipedia: Chevrolet Silverado
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT800), years: { from: 1999, to: 2007 }, nhtsa: SILVERADO, notes: Sold as the Silverado Classic for 2007 }
+      - { slug: 2nd-gen, name: 2nd generation (GMT900), years: { from: 2007, to: 2013 } }
+      - { slug: 3rd-gen, name: 3rd generation (K2XX), years: { from: 2014, to: 2018 } }
+      - { slug: 4th-gen, name: 4th generation (T1XX), years: { from: 2019, to: 2026 } }
+      - { slug: 5th-gen, name: 5th generation, years: { from: 2027 } }
+  - name: Silverado 2500HD
+    nhtsa: SILVERADO 2500
+    wikipedia: Chevrolet Silverado
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT800), years: { from: 1999, to: 2007 }, notes: Light-duty Silverado 2500 from 1999; 2500HD from 2001 }
+      - { slug: 2nd-gen, name: 2nd generation (GMT900), years: { from: 2007, to: 2014 } }
+      - { slug: 3rd-gen, name: 3rd generation (K2XX), years: { from: 2015, to: 2019 } }
+      - { slug: 4th-gen, name: 4th generation (T1XX), years: { from: 2020 } }
+  - name: Silverado 3500HD
+    nhtsa: SILVERADO 3500
+    wikipedia: Chevrolet Silverado
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT800), years: { from: 2001, to: 2007 }, notes: Sold as the Silverado 3500 }
+      - { slug: 2nd-gen, name: 2nd generation (GMT900), years: { from: 2007, to: 2014 } }
+      - { slug: 3rd-gen, name: 3rd generation (K2XX), years: { from: 2015, to: 2019 } }
+      - { slug: 4th-gen, name: 4th generation (T1XX), years: { from: 2020 } }
+  - name: Silverado EV
+    wikipedia: Chevrolet Silverado EV
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2024 } }
+  - name: Sonic
+    wikipedia: Chevrolet Sonic
+    generations:
+      - { slug: 1st-gen, name: 1st generation (T300), years: { from: 2012, to: 2020 } }
+  - name: Spark
+    wikipedia: Chevrolet Spark
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (M300), years: { from: 2013, to: 2016 }, notes: Spark EV only for 2016 }
+      - { slug: 4th-gen, name: 4th generation (M400), years: { from: 2016, to: 2022 } }
+  - name: SS
+    wikipedia: Chevrolet SS
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Zeta), years: { from: 2014, to: 2017 } }
+  - name: SSR
+    wikipedia: Chevrolet SSR
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT368), years: { from: 2003, to: 2006 } }
+  - name: Suburban
+    wikipedia: Chevrolet Suburban
+    generations:
+      - { slug: 8th-gen, name: 8th generation (GMT400), years: { from: 1992, to: 1999 } }
+      - { slug: 9th-gen, name: 9th generation (GMT800), years: { from: 2000, to: 2006 } }
+      - { slug: 10th-gen, name: 10th generation (GMT900), years: { from: 2007, to: 2014 } }
+      - { slug: 11th-gen, name: 11th generation (K2XX), years: { from: 2015, to: 2020 } }
+      - { slug: 12th-gen, name: 12th generation (T1XX), years: { from: 2021 } }
+  - name: Tahoe
+    wikipedia: Chevrolet Tahoe
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT400), years: { from: 1995, to: 2000 } }
+      - { slug: 2nd-gen, name: 2nd generation (GMT800), years: { from: 2000, to: 2006 } }
+      - { slug: 3rd-gen, name: 3rd generation (GMT900), years: { from: 2007, to: 2014 } }
+      - { slug: 4th-gen, name: 4th generation (K2XX), years: { from: 2015, to: 2020 } }
+      - { slug: 5th-gen, name: 5th generation (T1XX), years: { from: 2021 } }
+  - name: Tracker
+    nhtsa: { make: GEO, model: TRACKER }
+    wikipedia: Chevrolet Tracker (Americas)
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1998, to: 1998 }, see: geo/tracker/1st-gen }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1999, to: 2004 } }
+  - name: Trailblazer
+    wikipedia: Chevrolet TrailBlazer (SUV)
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT360), years: { from: 2002, to: 2009 } }
+      - { slug: crossover, name: "Crossover, 1st generation (9BYC)", years: { from: 2021 } }
+  - name: Traverse
+    wikipedia: Chevrolet Traverse
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Lambda), years: { from: 2009, to: 2017 } }
+      - { slug: 2nd-gen, name: 2nd generation (C1XX), years: { from: 2018, to: 2024 }, notes: Sold to fleets as the Traverse Limited for 2024 }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2024 } }
+  - name: Trax
+    wikipedia: Chevrolet Trax
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2015, to: 2022 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2024 } }
+  - name: Uplander
+    wikipedia: Chevrolet Uplander
+    generations:
+      - { slug: 1st-gen, name: 1st generation (U-body), years: { from: 2005, to: 2008 } }
+  - name: Venture
+    wikipedia: Chevrolet Venture
+    generations:
+      - { slug: 1st-gen, name: 1st generation (U-body), years: { from: 1997, to: 2005 } }
+  - name: Volt
+    wikipedia: Chevrolet Volt
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2011, to: 2015 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2016, to: 2019 } }

@@ -1,0 +1,51 @@
+# Bentley models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Bentley
+models:
+  - name: Turbo R
+    epa: [Turbo R, Turbo RT]
+    wikipedia: Bentley Turbo R
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1989, to: 1999 }, notes: "Turbo RT from 1998" }
+  - name: Brooklands
+    wikipedia: Bentley Brooklands
+    generations:
+      - { slug: 1st-gen, name: 1st generation (saloon), years: { from: 1993, to: 1999 } }
+      - { slug: 2nd-gen, name: 2nd generation (coupé), years: { from: 2009, to: 2010 } }
+  - name: Continental R
+    epa: [Continental R, Continental T, Continental SC]
+    wikipedia: Bentley Continental R
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1993, to: 2003 }, notes: "Includes the Continental T and SC" }
+  - name: Azure
+    wikipedia: Bentley Azure
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1996, to: 2003 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2007, to: 2010 } }
+  - name: Arnage
+    wikipedia: Bentley Arnage
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1999, to: 2009 } }
+  - name: Continental GT
+    epa: [Continental GT, Continental GTC, Continental GT3-R, Continental Supersports, Supersports]
+    wikipedia: Bentley Continental GT
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2004, to: 2011 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2012, to: 2018 } }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2020, to: 2024 } }
+      - { slug: 4th-gen, name: 4th generation, years: { from: 2025 }, nhtsa: CONTINENTAL GT CABRIO }
+  - name: Flying Spur
+    epa: [Flying Spur, Continental Flying Spur]
+    wikipedia: Bentley Flying Spur (2005)
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Continental Flying Spur), years: { from: 2006, to: 2013 }, nhtsa: CONTINENTAL FLYING SPUR }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2014, to: 2018 } }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2020 } }
+  - name: Mulsanne
+    wikipedia: Bentley Mulsanne (2010)
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2011, to: 2020 } }
+  - name: Bentayga
+    wikipedia: Bentley Bentayga
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2017 } }

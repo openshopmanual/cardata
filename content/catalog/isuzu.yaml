@@ -1,0 +1,48 @@
+# Isuzu models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# Isuzu left the US light-vehicle market after the 2008 model year; its medium-duty N-Series trucks aren't listed.
+make: Isuzu
+models:
+  - name: Amigo
+    wikipedia: Isuzu MU
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1998, to: 2003 }, notes: Sold as the Rodeo Sport for 2001–2003 }
+  - name: Ascender
+    wikipedia: Isuzu Ascender
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT360), years: { from: 2003, to: 2009 } }
+  - name: Axiom
+    wikipedia: Isuzu Axiom
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2002, to: 2004 } }
+  - name: Hombre
+    wikipedia: Chevrolet S-10
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1996, to: 2002 } }
+  - name: i-Series
+    nhtsa: I-370
+    epa: [i-280, i-290, i-350, i-370]
+    wikipedia: Chevrolet Colorado
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT355), years: { from: 2006, to: 2008 } }
+  - name: Oasis
+    wikipedia: Honda Odyssey (North America)
+    generations:
+      - { slug: 1st-gen, name: 1st generation (RA), years: { from: 1996, to: 1999 } }
+  - name: Rodeo
+    wikipedia: Isuzu MU
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1991, to: 1997 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1998, to: 2004 } }
+  - name: Rodeo Sport
+    wikipedia: Isuzu MU
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2001, to: 2003 }, see: isuzu/amigo/2nd-gen }
+  - name: Trooper
+    wikipedia: Isuzu Trooper
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (UBS), years: { from: 1992, to: 2002 } }
+  - name: VehiCROSS
+    wikipedia: Isuzu VehiCROSS
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1999, to: 2001 } }

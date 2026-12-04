@@ -1,0 +1,20 @@
+# Bugatti models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Bugatti
+models:
+  - name: Veyron
+    wikipedia: Bugatti Veyron
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2006, to: 2015 } }
+  - name: Chiron
+    wikipedia: Bugatti Chiron
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2018, to: 2024 } }
+  - name: Divo
+    wikipedia: Bugatti Divo
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2020, to: 2020 } }
+  - name: Mistral
+    wikipedia: Bugatti Mistral
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2025, to: 2025 } }

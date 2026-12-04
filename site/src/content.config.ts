@@ -363,4 +363,67 @@ const learn = defineCollection({
   }),
 });
 
-export const collections = { systems, specKeys, vehicles, procedures, codes, diagrams, learn };
+const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "lower-case letters, digits and hyphens, e.g. 10th-gen");
+
+/**
+ * The make and model NHTSA's recall database files a vehicle under: a model name (the make is the
+ * file's `nhtsa_make`), or both when the make differs, e.g. { make: TOYOTA, model: SCION XB }.
+ */
+const nhtsaName = z.union([z.string(), z.object({ make: z.string(), model: z.string() })]);
+
+/**
+ * Every generation of every model sold in the US since the 1996 model year, whether or not it has a
+ * manual yet: one file per make, content/catalog/<make>.yaml. It fills the vehicle picker, and each
+ * generation without a manual gets a page with its recalls and the general procedures. A
+ * generation's id is <make>/<model>/<generation> (file name, model slug, generation slug), the
+ * same id its manual has in content/vehicles/.
+ */
+const catalog = defineCollection({
+  loader: glob({ pattern: "*.yaml", base: `${CONTENT}/catalog` }),
+  schema: z.object({
+    make: z.string(),
+    /** Make as NHTSA's recall database spells it. Defaults to the make in capitals. */
+    nhtsa_make: z.string().optional(),
+    /** Make as EPA fueleconomy.gov spells it, when it differs, e.g. "McLaren Automotive". */
+    epa_make: z.string().optional(),
+    models: z
+      .array(
+        z.object({
+          name: z.string(),
+          /** Defaults to the name in lower case with hyphens: "Silverado 1500" -> silverado-1500. */
+          slug: slug.optional(),
+          /** NHTSA's spelling, when it differs from `name`. `false`: NHTSA has no recalls file for it. */
+          nhtsa: z.union([nhtsaName, z.literal(false)]).optional(),
+          /** Wikipedia article the generations and their years were checked against. */
+          wikipedia: z.string().optional(),
+          /**
+           * What EPA fueleconomy.gov model names start with, when not `name`: [Silverado] for the
+           * Silverado 1500 ("Silverado 2WD", "Silverado 4WD"…). npm run scaffold-vehicle -- --id uses it.
+           */
+          epa: z.array(z.string()).optional(),
+          generations: z
+            .array(
+              z.object({
+                slug,
+                /** e.g. "8th generation (XV70)" */
+                name: z.string(),
+                /** US model years. Omit `to` for a generation still on sale. */
+                years: yearRange,
+                /** NHTSA's spelling for this generation only, e.g. after a rename. */
+                nhtsa: z.union([nhtsaName, z.literal(false)]).optional(),
+                /**
+                 * The same vehicle under another make or model name, e.g. the 2009–2010 Dodge Ram 1500
+                 * is ram/1500/4th-gen: listed in the picker under this name, opening that page.
+                 */
+                see: z.string().optional(),
+                notes: z.string().optional(),
+              }),
+            )
+            .min(1),
+        }),
+      )
+      .min(1),
+  }),
+});
+
+export const collections = { systems, specKeys, vehicles, procedures, codes, diagrams, learn, catalog };
