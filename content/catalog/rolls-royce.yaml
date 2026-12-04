@@ -1,0 +1,51 @@
+# Rolls-Royce models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# EPA files the 1996–1997 Bentley Azure, Brooklands, Turbo R and Continental R/T under Rolls-Royce: they're Bentleys.
+make: Rolls-Royce
+models:
+  - name: Silver Spur
+    epa: [Silver Spur, Silver Spur/Silver Dawn, Limousine, Park Ward]
+    wikipedia: Rolls-Royce Silver Spirit
+    generations:
+      - { slug: 1st-gen, name: 1st generation (SZ), years: { from: 1981, to: 1999 }, notes: Includes the Touring Limousine and Park Ward limousine }
+  - name: Silver Dawn
+    wikipedia: Rolls-Royce Silver Spirit
+    generations:
+      - { slug: 1st-gen, name: 1st generation (SZ), years: { from: 1995, to: 1998 } }
+  - name: Silver Seraph
+    epa: [Silver Seraph, Park Ward]
+    wikipedia: Rolls-Royce Silver Seraph
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1999, to: 2002 }, notes: Includes the long-wheelbase Park Ward }
+  - name: Corniche
+    epa: [Corniche]
+    wikipedia: Rolls-Royce Corniche
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2000, to: 2001 } }
+  - name: Phantom
+    wikipedia: Rolls-Royce Phantom
+    generations:
+      - { slug: 7th-gen, name: 7th generation (Phantom VII), years: { from: 2004, to: 2017 } }
+      - { slug: 8th-gen, name: 8th generation (Phantom VIII), years: { from: 2018 } }
+  - name: Ghost
+    wikipedia: Rolls-Royce Ghost
+    generations:
+      - { slug: 1st-gen, name: 1st generation (RR4), years: { from: 2010, to: 2020 } }
+      - { slug: 2nd-gen, name: 2nd generation (RR21), years: { from: 2021 } }
+  - name: Wraith
+    nhtsa: false
+    wikipedia: Rolls-Royce Wraith (2013)
+    generations:
+      - { slug: 1st-gen, name: 1st generation (RR5), years: { from: 2014, to: 2021 } }
+  - name: Dawn
+    wikipedia: Rolls-Royce Dawn (2015)
+    generations:
+      - { slug: 1st-gen, name: 1st generation (RR6), years: { from: 2016, to: 2021 } }
+  - name: Cullinan
+    wikipedia: Rolls-Royce Cullinan
+    generations:
+      - { slug: 1st-gen, name: 1st generation (RR31), years: { from: 2019 } }
+  - name: Spectre
+    wikipedia: Rolls-Royce Spectre
+    generations:
+      - { slug: 1st-gen, name: 1st generation (RR25), years: { from: 2024 } }

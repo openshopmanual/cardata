@@ -1,0 +1,236 @@
+# Toyota models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Toyota
+models:
+  - name: 4Runner
+    wikipedia: Toyota 4Runner
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (N180), years: { from: 1996, to: 2002 } }
+      - { slug: 4th-gen, name: 4th generation (N210), years: { from: 2003, to: 2009 } }
+      - { slug: 5th-gen, name: 5th generation (N280), years: { from: 2010, to: 2024 } }
+      - { slug: 6th-gen, name: 6th generation (N500), years: { from: 2025 } }
+  - name: "86"
+    epa: ["86", GR 86]
+    wikipedia: Toyota 86
+    generations:
+      - { slug: zn6, name: 1st generation (ZN6), years: { from: 2013, to: 2020 }, notes: Sold as the Scion FR-S until 2016 }
+      - { slug: zn8, name: 2nd generation (ZN8), years: { from: 2022 }, nhtsa: GR86, notes: Sold as the GR86 }
+  - name: Avalon
+    wikipedia: Toyota Avalon
+    generations:
+      - { slug: xx10, name: 1st generation (XX10), years: { from: 1995, to: 1999 } }
+      - { slug: xx20, name: 2nd generation (XX20), years: { from: 2000, to: 2004 } }
+      - { slug: xx30, name: 3rd generation (XX30), years: { from: 2005, to: 2012 } }
+      - { slug: xx40, name: 4th generation (XX40), years: { from: 2013, to: 2018 } }
+      - { slug: xx50, name: 5th generation (XX50), years: { from: 2019, to: 2022 } }
+  - name: bZ
+    wikipedia: Toyota bZ4X
+    generations:
+      - { slug: 1st-gen, name: 1st generation (EA10), years: { from: 2026 }, see: toyota/bz4x/1st-gen }
+  - name: bZ4X
+    wikipedia: Toyota bZ4X
+    generations:
+      - { slug: 1st-gen, name: 1st generation (EA10), years: { from: 2023 }, notes: Sold as the bZ from 2026 }
+  - name: C-HR
+    wikipedia: Toyota C-HR
+    generations:
+      - { slug: 1st-gen, name: 1st generation (AX10), years: { from: 2018, to: 2022 } }
+      - { slug: 2nd-gen, name: 2nd generation (C-HR+), years: { from: 2026 }, notes: Battery-electric; sold elsewhere as the C-HR+ }
+  - name: Camry
+    wikipedia: Toyota Camry
+    generations:
+      - { slug: xv10, name: 3rd generation (XV10), years: { from: 1992, to: 1996 } }
+      - { slug: xv20, name: 4th generation (XV20), years: { from: 1997, to: 2001 } }
+      - { slug: xv30, name: 5th generation (XV30), years: { from: 2002, to: 2006 } }
+      - { slug: xv40, name: 6th generation (XV40), years: { from: 2007, to: 2011 } }
+      - { slug: xv50, name: 7th generation (XV50), years: { from: 2012, to: 2017 } }
+      - { slug: xv70, name: 8th generation (XV70), years: { from: 2018, to: 2024 } }
+      - { slug: xv80, name: 9th generation (XV80), years: { from: 2025 }, nhtsa: CAMRY HYBRID }
+  - name: Camry Solara
+    wikipedia: Toyota Camry Solara
+    generations:
+      - { slug: xv20, name: 1st generation (XV20), years: { from: 1999, to: 2003 } }
+      - { slug: xv30, name: 2nd generation (XV30), years: { from: 2004, to: 2008 } }
+  - name: Celica
+    wikipedia: Toyota Celica
+    generations:
+      - { slug: t200, name: 6th generation (T200), years: { from: 1994, to: 1999 } }
+      - { slug: t230, name: 7th generation (T230), years: { from: 2000, to: 2005 } }
+  - name: Corolla
+    wikipedia: Toyota Corolla
+    generations:
+      - { slug: e100, name: 7th generation (E100), years: { from: 1993, to: 1997 } }
+      - { slug: e110, name: 8th generation (E110), years: { from: 1998, to: 2002 } }
+      - { slug: e120, name: 9th generation (E120), years: { from: 2003, to: 2008 } }
+      - { slug: e140, name: 10th generation (E140), years: { from: 2009, to: 2013 } }
+      - { slug: e170, name: 11th generation (E170), years: { from: 2014, to: 2019 } }
+      - { slug: e210, name: 12th generation (E210), years: { from: 2019 } }
+  - name: Corolla Cross
+    nhtsa: COROLLA CROSS HYBRID
+    wikipedia: Toyota Corolla Cross
+    generations:
+      - { slug: 1st-gen, name: 1st generation (XG10), years: { from: 2022 } }
+  - name: Corolla iM
+    wikipedia: Toyota Auris
+    generations:
+      - { slug: e180, name: 1st generation (E180), years: { from: 2016, to: 2018 }, notes: Sold as the Scion iM for 2016 }
+  - name: Crown
+    wikipedia: Toyota Crown
+    generations:
+      - { slug: s235, name: 16th generation (S235), years: { from: 2023 } }
+  - name: Crown Signia
+    wikipedia: Toyota Crown
+    generations:
+      - { slug: s238, name: 1st generation (S238), years: { from: 2025 } }
+  - name: Echo
+    wikipedia: Toyota Yaris
+    generations:
+      - { slug: xp10, name: 1st generation (XP10), years: { from: 2000, to: 2005 } }
+  - name: FJ Cruiser
+    wikipedia: Toyota FJ Cruiser
+    generations:
+      - { slug: 1st-gen, name: 1st generation (XJ10), years: { from: 2007, to: 2014 } }
+  - name: Grand Highlander
+    wikipedia: Toyota Grand Highlander
+    generations:
+      - { slug: 1st-gen, name: 1st generation (AS10), years: { from: 2024 } }
+  - name: Highlander
+    wikipedia: Toyota Highlander
+    generations:
+      - { slug: 1st-gen, name: 1st generation (XU20), years: { from: 2001, to: 2007 } }
+      - { slug: 2nd-gen, name: 2nd generation (XU40), years: { from: 2008, to: 2013 } }
+      - { slug: 3rd-gen, name: 3rd generation (XU50), years: { from: 2014, to: 2019 } }
+      - { slug: 4th-gen, name: 4th generation (XU70), years: { from: 2020, to: 2026 } }
+  - name: Land Cruiser
+    wikipedia: Toyota Land Cruiser
+    generations:
+      - { slug: j80, name: J80, years: { from: 1991, to: 1997 } }
+      - { slug: j100, name: J100, years: { from: 1998, to: 2007 } }
+      - { slug: j200, name: J200, years: { from: 2008, to: 2021 } }
+      - { slug: j250, name: J250, years: { from: 2024 } }
+  - name: Matrix
+    wikipedia: Toyota Matrix
+    generations:
+      - { slug: e130, name: 1st generation (E130), years: { from: 2003, to: 2008 } }
+      - { slug: e140, name: 2nd generation (E140), years: { from: 2009, to: 2013 } }
+  - name: Mirai
+    wikipedia: Toyota Mirai
+    generations:
+      - { slug: jpd10, name: 1st generation (JPD10), years: { from: 2016, to: 2020 } }
+      - { slug: jpd20, name: 2nd generation (JPD20), years: { from: 2021 } }
+  - name: MR2
+    wikipedia: Toyota MR2
+    generations:
+      - { slug: w30, name: 3rd generation (W30), years: { from: 2000, to: 2005 }, notes: Sold as the MR2 Spyder }
+  - name: Paseo
+    wikipedia: Toyota Paseo
+    generations:
+      - { slug: l50, name: 2nd generation (L50), years: { from: 1996, to: 1999 } }
+  - name: Previa
+    wikipedia: Toyota Previa
+    generations:
+      - { slug: 1st-gen, name: 1st generation (XR10/XR20), years: { from: 1991, to: 1997 } }
+  - name: Prius
+    wikipedia: Toyota Prius
+    generations:
+      - { slug: xw10, name: 1st generation (XW10), years: { from: 2001, to: 2003 } }
+      - { slug: xw20, name: 2nd generation (XW20), years: { from: 2004, to: 2009 } }
+      - { slug: xw30, name: 3rd generation (XW30), years: { from: 2010, to: 2015 } }
+      - { slug: xw50, name: 4th generation (XW50), years: { from: 2016, to: 2022 } }
+      - { slug: xw60, name: 5th generation (XW60), years: { from: 2023 } }
+  - name: Prius c
+    wikipedia: Toyota Aqua
+    generations:
+      - { slug: 1st-gen, name: 1st generation (NHP10), years: { from: 2012, to: 2019 } }
+  - name: Prius Plug-in Hybrid
+    wikipedia: Toyota Prius Plug-in Hybrid
+    generations:
+      - { slug: xw35, name: 1st generation (XW35), years: { from: 2012, to: 2015 } }
+      - { slug: xw60, name: 3rd generation (XW60), years: { from: 2025 }, see: toyota/prius-prime/xw60 }
+  - name: Prius Prime
+    wikipedia: Toyota Prius Plug-in Hybrid
+    generations:
+      - { slug: xw52, name: 2nd generation (XW52), years: { from: 2017, to: 2022 } }
+      - { slug: xw60, name: 3rd generation (XW60), years: { from: 2023 }, notes: Sold as the Prius Plug-in Hybrid from 2025 }
+  - name: Prius v
+    wikipedia: Toyota Prius V
+    generations:
+      - { slug: 1st-gen, name: 1st generation (ZVW40), years: { from: 2012, to: 2017 } }
+  - name: RAV4
+    wikipedia: Toyota RAV4
+    generations:
+      - { slug: xa10, name: 1st generation (XA10), years: { from: 1996, to: 2000 } }
+      - { slug: xa20, name: 2nd generation (XA20), years: { from: 2001, to: 2005 } }
+      - { slug: xa30, name: 3rd generation (XA30), years: { from: 2006, to: 2012 } }
+      - { slug: xa40, name: 4th generation (XA40), years: { from: 2013, to: 2018 } }
+      - { slug: xa50, name: 5th generation (XA50), years: { from: 2019, to: 2025 } }
+      - { slug: xa60, name: 6th generation (XA60), years: { from: 2026 }, nhtsa: RAV4 HYBRID }
+  - name: RAV4 EV
+    wikipedia: Toyota RAV4 EV
+    generations:
+      - { slug: 1st-gen, name: 1st generation (XA10), years: { from: 2000, to: 2003 } }
+      - { slug: 2nd-gen, name: 2nd generation (XA30), years: { from: 2012, to: 2014 } }
+  - name: RAV4 Plug-in Hybrid
+    wikipedia: Toyota RAV4
+    generations:
+      - { slug: xa50, name: 5th generation (XA50), years: { from: 2025, to: 2025 }, see: toyota/rav4-prime/xa50 }
+      - { slug: xa60, name: 6th generation (XA60), years: { from: 2026 } }
+  - name: RAV4 Prime
+    wikipedia: Toyota RAV4
+    generations:
+      - { slug: xa50, name: 5th generation (XA50), years: { from: 2021, to: 2025 }, notes: Sold as the RAV4 Plug-in Hybrid for 2025 }
+  - name: Sequoia
+    wikipedia: Toyota Sequoia
+    generations:
+      - { slug: 1st-gen, name: 1st generation (XK30/XK40), years: { from: 2001, to: 2007 } }
+      - { slug: 2nd-gen, name: 2nd generation (XK60), years: { from: 2008, to: 2022 } }
+      - { slug: 3rd-gen, name: 3rd generation (XK80), years: { from: 2023 }, nhtsa: SEQUOIA HYBRID }
+  - name: Sienna
+    wikipedia: Toyota Sienna
+    generations:
+      - { slug: 1st-gen, name: 1st generation (XL10), years: { from: 1998, to: 2003 } }
+      - { slug: 2nd-gen, name: 2nd generation (XL20), years: { from: 2004, to: 2010 } }
+      - { slug: 3rd-gen, name: 3rd generation (XL30), years: { from: 2011, to: 2020 } }
+      - { slug: 4th-gen, name: 4th generation (XL40), years: { from: 2021 }, nhtsa: SIENNA HYBRID }
+  - name: Supra
+    epa: [Supra, GR Supra]
+    wikipedia: Toyota Supra
+    generations:
+      - { slug: a80, name: 4th generation (A80), years: { from: 1993, to: 1998 } }
+      - { slug: a90, name: 5th generation (A90), years: { from: 2020, to: 2026 }, notes: Sold as the GR Supra }
+  - name: T100
+    wikipedia: Toyota T100
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1993, to: 1998 } }
+  - name: Tacoma
+    wikipedia: Toyota Tacoma
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1995, to: 2004 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2005, to: 2015 } }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2016, to: 2023 } }
+      - { slug: 4th-gen, name: 4th generation (N400), years: { from: 2024 } }
+  - name: Tercel
+    wikipedia: Toyota Tercel
+    generations:
+      - { slug: l50, name: 5th generation (L50), years: { from: 1995, to: 1999 } }
+  - name: Tundra
+    wikipedia: Toyota Tundra
+    generations:
+      - { slug: 1st-gen, name: 1st generation (XK30/XK40), years: { from: 2000, to: 2006 } }
+      - { slug: 2nd-gen, name: 2nd generation (XK50), years: { from: 2007, to: 2021 } }
+      - { slug: 3rd-gen, name: 3rd generation (XK70), years: { from: 2022 } }
+  - name: Venza
+    wikipedia: Toyota Venza
+    generations:
+      - { slug: 1st-gen, name: 1st generation (AV10), years: { from: 2009, to: 2015 } }
+      - { slug: 2nd-gen, name: 2nd generation (XU80), years: { from: 2021, to: 2024 }, nhtsa: VENZA HYBRID }
+  - name: Yaris
+    wikipedia: Toyota Yaris
+    generations:
+      - { slug: xp90, name: 2nd generation (XP90), years: { from: 2007, to: 2011 } }
+      - { slug: xp130, name: 3rd generation (XP130), years: { from: 2012, to: 2019 } }
+      - { slug: dj, name: Mazda2-based (DJ/DL), years: { from: 2016, to: 2020 }, notes: Sold as the Scion iA for 2016 and the Yaris iA for 2017–2018 }
+  - name: Yaris iA
+    wikipedia: Mazda2
+    generations:
+      - { slug: dj, name: Mazda2-based (DJ/DL), years: { from: 2017, to: 2018 }, see: toyota/yaris/dj }

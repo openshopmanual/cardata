@@ -1,0 +1,17 @@
+# Daewoo models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# Daewoo sold cars in the US for the 1999–2002 model years.
+make: Daewoo
+models:
+  - name: Lanos
+    wikipedia: Daewoo Lanos
+    generations:
+      - { slug: 1st-gen, name: 1st generation (T100), years: { from: 1998, to: 2003 } }
+  - name: Leganza
+    wikipedia: Daewoo Leganza
+    generations:
+      - { slug: 1st-gen, name: 1st generation (V100), years: { from: 1998, to: 2002 } }
+  - name: Nubira
+    wikipedia: Daewoo Nubira
+    generations:
+      - { slug: 1st-gen, name: 1st generation (J100), years: { from: 1998, to: 2003 } }

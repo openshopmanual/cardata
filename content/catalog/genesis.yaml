@@ -1,0 +1,32 @@
+# Genesis models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Genesis
+models:
+  - name: G70
+    wikipedia: Genesis G70
+    generations:
+      - { slug: 1st-gen, name: 1st generation (IK), years: { from: 2019 } }
+  - name: G80
+    epa: [G80, Electrified G80]
+    wikipedia: Genesis G80
+    generations:
+      - { slug: 1st-gen, name: 1st generation (DH), years: { from: 2017, to: 2020 }, notes: Sold as the Hyundai Genesis for 2015–2016 }
+      - { slug: 2nd-gen, name: 2nd generation (RG3), years: { from: 2021 } }
+  - name: G90
+    wikipedia: Genesis G90
+    generations:
+      - { slug: 1st-gen, name: 1st generation (HI), years: { from: 2017, to: 2022 } }
+      - { slug: 2nd-gen, name: 2nd generation (RS4), years: { from: 2023 } }
+  - name: GV60
+    wikipedia: Genesis GV60
+    generations:
+      - { slug: 1st-gen, name: 1st generation (JW), years: { from: 2023 } }
+  - name: GV70
+    epa: [GV70, Electrified GV70]
+    wikipedia: Genesis GV70
+    generations:
+      - { slug: 1st-gen, name: 1st generation (JK1), years: { from: 2022 } }
+  - name: GV80
+    wikipedia: Genesis GV80
+    generations:
+      - { slug: 1st-gen, name: 1st generation (JX1), years: { from: 2021 } }

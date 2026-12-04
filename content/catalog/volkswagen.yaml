@@ -1,0 +1,140 @@
+# Volkswagen models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Volkswagen
+models:
+  - name: Arteon
+    wikipedia: Volkswagen Arteon
+    generations:
+      - { slug: 1st-gen, name: 1st generation (3H), years: { from: 2019, to: 2024 } }
+  - name: Atlas
+    wikipedia: Volkswagen Atlas
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CA1), years: { from: 2018, to: 2026 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2027 } }
+  - name: Atlas Cross Sport
+    wikipedia: Volkswagen Atlas
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CA1), years: { from: 2020 } }
+  - name: Beetle
+    wikipedia: Volkswagen Beetle (A5)
+    generations:
+      - { slug: a5, name: A5, years: { from: 2012, to: 2019 } }
+  - name: Cabrio
+    wikipedia: Volkswagen Golf Mk3
+    generations:
+      - { slug: mk3, name: 3rd generation (Mk3), years: { from: 1995, to: 2002 } }
+  - name: CC
+    wikipedia: Volkswagen CC
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2009, to: 2017 } }
+  - name: e-Golf
+    wikipedia: Volkswagen Golf Mk7
+    generations:
+      - { slug: mk7, name: 7th generation (Mk7), years: { from: 2015, to: 2019 } }
+  - name: Eos
+    wikipedia: Volkswagen Eos
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Typ 1F), years: { from: 2007, to: 2016 } }
+  - name: Eurovan
+    wikipedia: Volkswagen Transporter (T4)
+    generations:
+      - { slug: t4, name: T4, years: { from: 1993, to: 2003 } }
+  - name: Golf
+    epa: [Golf, Golf/GTI, New Golf]
+    wikipedia: Volkswagen Golf
+    generations:
+      - { slug: mk3, name: 3rd generation (Mk3), years: { from: 1993, to: 1999 } }
+      - { slug: mk4, name: 4th generation (Mk4), years: { from: 1999, to: 2006 } }
+      - { slug: mk6, name: 6th generation (Mk6), years: { from: 2010, to: 2014 } }
+      - { slug: mk7, name: 7th generation (Mk7), years: { from: 2015, to: 2021 } }
+  - name: Golf Alltrack
+    wikipedia: Volkswagen Golf Mk7
+    generations:
+      - { slug: mk7, name: 7th generation (Mk7), years: { from: 2017, to: 2019 } }
+  - name: Golf R
+    epa: [Golf R, Golf-R]
+    wikipedia: Volkswagen Golf
+    generations:
+      - { slug: mk6, name: 6th generation (Mk6), years: { from: 2012, to: 2013 } }
+      - { slug: mk7, name: 7th generation (Mk7), years: { from: 2015, to: 2019 } }
+      - { slug: mk8, name: 8th generation (Mk8), years: { from: 2022 } }
+  - name: Golf SportWagen
+    wikipedia: Volkswagen Golf Mk7
+    generations:
+      - { slug: mk7, name: 7th generation (Mk7), years: { from: 2015, to: 2019 } }
+  - name: GTI
+    epa: [GTI, Golf GTI, New GTI]
+    wikipedia: Volkswagen Golf
+    generations:
+      - { slug: mk3, name: 3rd generation (Mk3), years: { from: 1995, to: 1999 } }
+      - { slug: mk4, name: 4th generation (Mk4), years: { from: 1999, to: 2005 } }
+      - { slug: mk5, name: 5th generation (Mk5), years: { from: 2006, to: 2009 } }
+      - { slug: mk6, name: 6th generation (Mk6), years: { from: 2010, to: 2014 } }
+      - { slug: mk7, name: 7th generation (Mk7), years: { from: 2015, to: 2021 } }
+      - { slug: mk8, name: 8th generation (Mk8), years: { from: 2022 } }
+  - name: ID. Buzz
+    wikipedia: Volkswagen ID. Buzz
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2025, to: 2025 } }
+  - name: ID.4
+    wikipedia: Volkswagen ID.4
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2021 } }
+  - name: Jetta
+    epa: [Jetta, GLI, New Jetta]
+    wikipedia: Volkswagen Jetta
+    generations:
+      - { slug: mk3, name: 3rd generation (Mk3), years: { from: 1993, to: 1999 } }
+      - { slug: mk4, name: 4th generation (Mk4), years: { from: 1999, to: 2005 } }
+      - { slug: mk5, name: 5th generation (Mk5), years: { from: 2005, to: 2010 } }
+      - { slug: mk6, name: 6th generation (Mk6), years: { from: 2011, to: 2018 } }
+      - { slug: mk7, name: 7th generation (Mk7), years: { from: 2019 } }
+  - name: Jetta SportWagen
+    wikipedia: Volkswagen Golf Mk5
+    generations:
+      - { slug: mk5, name: 5th generation (Mk5), years: { from: 2009, to: 2014 } }
+  - name: New Beetle
+    nhtsa: BEETLE
+    wikipedia: Volkswagen New Beetle
+    generations:
+      - { slug: 1st-gen, name: 1st generation (A4), years: { from: 1998, to: 2010 } }
+  - name: Passat
+    wikipedia: Volkswagen Passat
+    generations:
+      - { slug: b4, name: B4, years: { from: 1995, to: 1997 } }
+      - { slug: b5, name: B5, years: { from: 1998, to: 2005 } }
+      - { slug: b6, name: B6, years: { from: 2006, to: 2010 } }
+      - { slug: b7-nms, name: B7 (NMS), years: { from: 2012, to: 2019 } }
+      - { slug: b8-nms, name: B8 (NMS), years: { from: 2020, to: 2022 } }
+  - name: Phaeton
+    wikipedia: Volkswagen Phaeton
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Typ 3D), years: { from: 2004, to: 2006 } }
+  - name: R32
+    wikipedia: Volkswagen Golf
+    generations:
+      - { slug: mk4, name: 4th generation (Mk4), years: { from: 2004, to: 2004 } }
+      - { slug: mk5, name: 5th generation (Mk5), years: { from: 2008, to: 2008 } }
+  - name: Rabbit
+    wikipedia: Volkswagen Golf Mk5
+    generations:
+      - { slug: mk5, name: 5th generation (Mk5), years: { from: 2006, to: 2009 } }
+  - name: Routan
+    wikipedia: Volkswagen Routan
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2009, to: 2014 } }
+  - name: Taos
+    wikipedia: Volkswagen Taos
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2022 } }
+  - name: Tiguan
+    wikipedia: Volkswagen Tiguan
+    generations:
+      - { slug: 1st-gen, name: 1st generation (5N), years: { from: 2009, to: 2018 }, notes: Sold as the Tiguan Limited for 2018 }
+      - { slug: 2nd-gen, name: 2nd generation (AD/BW), years: { from: 2018, to: 2024 } }
+      - { slug: 3rd-gen, name: 3rd generation (CT1), years: { from: 2025 } }
+  - name: Touareg
+    wikipedia: Volkswagen Touareg
+    generations:
+      - { slug: 1st-gen, name: 1st generation (7L), years: { from: 2004, to: 2010 } }
+      - { slug: 2nd-gen, name: 2nd generation (7P), years: { from: 2011, to: 2017 } }

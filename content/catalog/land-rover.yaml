@@ -1,0 +1,60 @@
+# Land Rover models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Land Rover
+models:
+  - name: Range Rover
+    epa: [Range Rover, New Range Rover]
+    wikipedia: Range Rover
+    generations:
+      - { slug: p38a, name: 2nd generation (P38A), years: { from: 1995, to: 2002 } }
+      - { slug: l322, name: 3rd generation (L322), years: { from: 2003, to: 2012 } }
+      - { slug: l405, name: 4th generation (L405), years: { from: 2013, to: 2022 } }
+      - { slug: l460, name: 5th generation (L460), years: { from: 2022 } }
+  - name: Range Rover Sport
+    epa: [Range Rover Sport, New Range Rover Sport]
+    wikipedia: Range Rover Sport
+    generations:
+      - { slug: l320, name: 1st generation (L320), years: { from: 2006, to: 2013 } }
+      - { slug: l494, name: 2nd generation (L494), years: { from: 2014, to: 2022 } }
+      - { slug: l461, name: 3rd generation (L461), years: { from: 2023 } }
+  - name: Range Rover Evoque
+    epa: [Range Rover Evoque, Evoque]
+    wikipedia: Range Rover Evoque
+    generations:
+      - { slug: l538, name: 1st generation (L538), years: { from: 2012, to: 2019 } }
+      - { slug: l551, name: 2nd generation (L551), years: { from: 2020 } }
+  - name: Range Rover Velar
+    wikipedia: Range Rover Velar
+    generations:
+      - { slug: l560, name: 1st generation (L560), years: { from: 2018 } }
+  - name: Discovery
+    wikipedia: Land Rover Discovery
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Series I), years: { from: 1994, to: 1999 } }
+      - { slug: l318, name: 2nd generation (L318), years: { from: 1999, to: 2004 }, nhtsa: DISCOVERY II, notes: Discovery Series II }
+      - { slug: l462, name: 5th generation (L462), years: { from: 2017 } }
+  - name: LR3
+    wikipedia: Land Rover Discovery
+    generations:
+      - { slug: l319, name: 3rd generation (L319), years: { from: 2005, to: 2009 }, notes: Discovery 3 outside North America }
+  - name: LR4
+    wikipedia: Land Rover Discovery
+    generations:
+      - { slug: l319, name: 4th generation (L319), years: { from: 2010, to: 2016 }, notes: Discovery 4 outside North America }
+  - name: Discovery Sport
+    wikipedia: Land Rover Discovery Sport
+    generations:
+      - { slug: l550, name: 1st generation (L550), years: { from: 2015 } }
+  - name: Freelander
+    wikipedia: Land Rover Freelander
+    generations:
+      - { slug: l314, name: 1st generation (L314), years: { from: 2002, to: 2005 } }
+  - name: LR2
+    wikipedia: Land Rover Freelander
+    generations:
+      - { slug: l359, name: 2nd generation (L359), years: { from: 2008, to: 2015 }, notes: Freelander 2 outside North America }
+  - name: Defender
+    wikipedia: Land Rover Defender
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1993, to: 1997 }, notes: North American Specification Defender 110 (1993) and 90 }
+      - { slug: l663, name: 2nd generation (L663), years: { from: 2020 } }

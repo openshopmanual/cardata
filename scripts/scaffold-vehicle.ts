@@ -4,20 +4,22 @@
  *
  *   npm run scaffold-vehicle -- --make Honda --model Civic --years 2016-2021 --generation 10th-gen
  *   npm run scaffold-vehicle -- --make Toyota --model Camry --years 2018-2024 --generation xv70 --name "XV70" --write
+ *   npm run scaffold-vehicle -- --id toyota/camry/xv40 --write     (names and years from content/catalog/)
  *
  * Sources: EPA fueleconomy.gov (engines, transmissions, drive, fuel) and NHTSA vPIC (the make and
  * model spelling NHTSA uses, for live recall/complaint lookups). Both are public domain.
  * Specs and known issues are left empty: those need a cited source (see CONTRIBUTING.md).
  * Without --write the YAML is printed; with it, written to content/vehicles/<make>/<model>/<generation>.yaml.
  */
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { Document, isMap, isScalar, visit } from "yaml";
+import { Document, isMap, isScalar, parse, visit } from "yaml";
 
 const { values: opts } = parseArgs({
   options: {
+    id: { type: "string" },
     make: { type: "string" },
     model: { type: "string" },
     years: { type: "string" },
@@ -32,6 +34,9 @@ const { values: opts } = parseArgs({
 function usage(msg?: string): never {
   if (msg) console.error(`Error: ${msg}\n`);
   console.error(`Usage: npm run scaffold-vehicle -- --make <Make> --model <Model> --years <from>-<to> --generation <slug> [options]
+       npm run scaffold-vehicle -- --id <make>/<model>/<generation> [options]
+
+  --id           A generation from content/catalog/, e.g. toyota/camry/xv40: fills in all of the below
 
   --make         Make, e.g. Honda
   --model        Model, e.g. Civic (EPA names that start with it are included: "Civic 4Dr", "Civic Si 2Dr"…)
@@ -44,6 +49,49 @@ function usage(msg?: string): never {
 }
 
 if (opts.help) usage();
+
+const slug = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const root = fileURLToPath(new URL("..", import.meta.url));
+
+/** Make, model, years, names and EPA/NHTSA spellings of a catalog generation (content/catalog/<make>.yaml). */
+type CatalogFile = {
+  make: string;
+  nhtsa_make?: string;
+  epa_make?: string;
+  models: {
+    name: string;
+    slug?: string;
+    nhtsa?: string | { make: string; model: string } | false;
+    epa?: string[];
+    generations: { slug: string; name: string; years: { from: number; to?: number }; nhtsa?: string | { make: string; model: string } | false; see?: string }[];
+  }[];
+};
+let catalogPath: string[] | undefined;
+let epaMake: string | undefined;
+let epaPrefixes: string[] | undefined;
+let catalogNhtsa: { make: string; model: string } | false | undefined;
+if (opts.id) {
+  const [makeSlug, modelSlug, genSlug, ...rest] = opts.id.split("/");
+  if (!genSlug || rest.length) usage(`--id looks like toyota/camry/xv40, got "${opts.id}".`);
+  const file = join(root, "content", "catalog", `${makeSlug}.yaml`);
+  if (!existsSync(file)) usage(`No content/catalog/${makeSlug}.yaml.`);
+  const c = parse(readFileSync(file, "utf8")) as CatalogFile;
+  const m = c.models.find((x) => (x.slug ?? slug(x.name)) === modelSlug);
+  const g = m?.generations.find((x) => x.slug === genSlug);
+  if (!m || !g) usage(`content/catalog/${makeSlug}.yaml has no ${opts.id}.`);
+  if (g.see) usage(`${opts.id} is the same vehicle as ${g.see}: scaffold that instead.`);
+  opts.make ??= c.make;
+  opts.model ??= m.name;
+  opts.years ??= `${g.years.from}-${g.years.to ?? ""}`;
+  opts.generation ??= genSlug;
+  opts.name ??= g.name;
+  catalogPath = [makeSlug, modelSlug];
+  epaMake = c.epa_make;
+  epaPrefixes = m.epa;
+  const n = g.nhtsa !== undefined ? g.nhtsa : m.nhtsa;
+  const nhtsaMake = c.nhtsa_make ?? c.make.toUpperCase();
+  catalogNhtsa = n === false ? false : typeof n === "object" ? n : { make: nhtsaMake, model: n ?? m.name };
+}
 if (!opts.make || !opts.model || !opts.years || !opts.generation) usage("--make, --model, --years and --generation are required.");
 const yearMatch = /^(\d{4})-(\d{4})?$/.exec(opts.years);
 if (!yearMatch) usage(`--years must look like 2016-2021 or 2022-, got "${opts.years}".`);
@@ -53,7 +101,6 @@ const thisYear = new Date().getFullYear() + 1;
 if (from < 1984 || (to ?? from) < from) usage("EPA data starts in 1984, and --years must run forwards.");
 if (!/^[a-z0-9][a-z0-9-]*$/.test(opts.generation)) usage("--generation must be lowercase letters, digits and dashes, e.g. 10th-gen.");
 
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 /** Like slug, but keeps dots: "2.5l-turbo", matching the hand-written vehicle files. */
 const idOf = (s: string) => s.toLowerCase().replace(/[^a-z0-9.]+/g, "-").replace(/^-|-$/g, "");
 const UA = { "User-Agent": "cardata-scaffold", Accept: "application/json" };
@@ -88,18 +135,21 @@ type EpaVehicle = {
 
 const make = opts.make;
 const model = opts.model;
+/** EPA spells a few makes differently ("McLaren Automotive"); its model names start with these. */
+const epaMakeName = epaMake ?? make;
+const prefixes = (epaPrefixes ?? [model]).map((p) => p.toLowerCase());
 const lastYear = Math.min(to ?? thisYear, thisYear);
 const records: EpaVehicle[] = [];
 const epaModels = new Set<string>();
 
 for (let year = from; year <= lastYear; year++) {
-  const models = items(await getJson<Menu>(`${EPA}/menu/model?year=${year}&make=${encodeURIComponent(make)}`)).map((i) => i.value);
+  const models = items(await getJson<Menu>(`${EPA}/menu/model?year=${year}&make=${encodeURIComponent(epaMakeName)}`)).map((i) => i.value);
   const wanted = opts["epa-model"]?.length
     ? models.filter((m) => opts["epa-model"]!.includes(m))
-    : models.filter((m) => m.toLowerCase() === model.toLowerCase() || m.toLowerCase().startsWith(`${model.toLowerCase()} `));
+    : models.filter((m) => prefixes.some((p) => m.toLowerCase() === p || m.toLowerCase().startsWith(`${p} `)));
   for (const m of wanted) {
     epaModels.add(m);
-    const options = items(await getJson<Menu>(`${EPA}/menu/options?year=${year}&make=${encodeURIComponent(make)}&model=${encodeURIComponent(m)}`));
+    const options = items(await getJson<Menu>(`${EPA}/menu/options?year=${year}&make=${encodeURIComponent(epaMakeName)}&model=${encodeURIComponent(m)}`));
     for (const o of options) {
       const v = await getJson<EpaVehicle>(`${EPA}/${o.value}`);
       if (v) records.push(v);
@@ -186,7 +236,7 @@ const vpic = await getJson<VpicModels>(
   `https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/${encodeURIComponent(make)}/modelyear/${from}?format=json`,
 );
 const nhtsaHit = vpic?.Results.find((r) => r.Model_Name.toLowerCase() === model.toLowerCase());
-if (!nhtsaHit) console.error(`Note: NHTSA vPIC has no model named exactly "${model}" for ${make} ${from}; check the nhtsa: block by hand.`);
+if (!nhtsaHit && !catalogNhtsa) console.error(`Note: NHTSA vPIC has no model named exactly "${model}" for ${make} ${from}; check the nhtsa: block by hand.`);
 
 const bodies = [...new Set(records.map((r) => r.VClass))].sort();
 const sortYears = (a: Engine, b: Engine) => (a.displacement_l ?? 99) - (b.displacement_l ?? 99) || a.years.from - b.years.from;
@@ -197,7 +247,8 @@ const doc = {
   ...(opts.name ? { generation_name: opts.name } : {}),
   years: to ? { from, to } : { from },
   body_styles: [],
-  nhtsa: { make: nhtsaHit?.Make_Name ?? make.toUpperCase(), model: nhtsaHit?.Model_Name ?? model },
+  // The catalog's spelling is the recall database's own; vPIC's is the next best guess.
+  ...(catalogNhtsa === false ? {} : { nhtsa: catalogNhtsa ?? { make: nhtsaHit?.Make_Name ?? make.toUpperCase(), model: nhtsaHit?.Model_Name ?? model } }),
   engines: [...engines.values()].sort(sortYears).map((e) => ({
     ...e,
     years: e.years.from === from && (e.years.to === lastYear || e.years.to === to) ? undefined : e.years,
@@ -222,8 +273,8 @@ const yaml = header + out.toString({ lineWidth: 0, flowCollectionPadding: true }
 if (!opts.write) {
   process.stdout.write(yaml);
 } else {
-  const root = fileURLToPath(new URL("..", import.meta.url));
-  const file = join(root, "content", "vehicles", slug(make), slug(model), `${opts.generation}.yaml`);
+  const [makeDir, modelDir] = catalogPath ?? [slug(make), slug(model)];
+  const file = join(root, "content", "vehicles", makeDir, modelDir, `${opts.generation}.yaml`);
   if (existsSync(file)) {
     console.error(`${file} already exists; not overwriting. Print without --write and merge by hand.`);
     process.exit(1);

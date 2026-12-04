@@ -1,0 +1,166 @@
+# Nissan models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Nissan
+models:
+  - name: 200SX
+    epa: [200SX, Sentra/200SX]
+    wikipedia: Nissan Sentra
+    generations:
+      - { slug: 4th-gen, name: 4th generation (B14), years: { from: 1995, to: 1998 } }
+  - name: 240SX
+    wikipedia: Nissan 240SX
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (S14), years: { from: 1995, to: 1998 } }
+  - name: 300ZX
+    wikipedia: Nissan 300ZX
+    generations:
+      - { slug: z32, name: Z32, years: { from: 1990, to: 1996 } }
+  - name: 350Z
+    wikipedia: Nissan 350Z
+    generations:
+      - { slug: z33, name: Z33, years: { from: 2003, to: 2009 } }
+  - name: 370Z
+    wikipedia: Nissan 370Z
+    generations:
+      - { slug: z34, name: Z34, years: { from: 2009, to: 2021 } }
+  - name: Altima
+    wikipedia: Nissan Altima
+    generations:
+      - { slug: 1st-gen, name: 1st generation (U13), years: { from: 1993, to: 1997 } }
+      - { slug: 2nd-gen, name: 2nd generation (L30), years: { from: 1998, to: 2001 } }
+      - { slug: 3rd-gen, name: 3rd generation (L31), years: { from: 2002, to: 2006 } }
+      - { slug: 4th-gen, name: 4th generation (L32), years: { from: 2007, to: 2013 } }
+      - { slug: 5th-gen, name: 5th generation (L33), years: { from: 2013, to: 2018 } }
+      - { slug: 6th-gen, name: 6th generation (L34), years: { from: 2019 } }
+  - name: Ariya
+    wikipedia: Nissan Ariya
+    generations:
+      - { slug: 1st-gen, name: 1st generation (FE0), years: { from: 2023 } }
+  - name: Armada
+    epa: [Armada, Pathfinder Armada]
+    wikipedia: Nissan Armada
+    generations:
+      - { slug: 1st-gen, name: 1st generation (TA60), years: { from: 2004, to: 2015 }, notes: Sold as the Pathfinder Armada for 2004 }
+      - { slug: 2nd-gen, name: 2nd generation (Y62), years: { from: 2017, to: 2024 } }
+      - { slug: 3rd-gen, name: 3rd generation (Y63), years: { from: 2025 } }
+  - name: Cube
+    wikipedia: Nissan Cube
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (Z12), years: { from: 2009, to: 2014 } }
+  - name: Frontier
+    wikipedia: Nissan Frontier (North America)
+    generations:
+      - { slug: 1st-gen, name: 1st generation (D22), years: { from: 1998, to: 2004 } }
+      - { slug: 2nd-gen, name: 2nd generation (D40), years: { from: 2005, to: 2021 } }
+      - { slug: 3rd-gen, name: 3rd generation (D41), years: { from: 2022 } }
+  - name: GT-R
+    wikipedia: Nissan GT-R
+    generations:
+      - { slug: r35, name: R35, years: { from: 2009, to: 2024 }, notes: Not sold for 2022 }
+  - name: Hardbody
+    nhtsa: PICK UP XE
+    epa: [Truck]
+    wikipedia: Nissan Navara
+    generations:
+      - { slug: d21, name: D21, years: { from: 1986, to: 1997 } }
+  - name: Juke
+    wikipedia: Nissan Juke
+    generations:
+      - { slug: 1st-gen, name: 1st generation (F15), years: { from: 2011, to: 2017 } }
+  - name: Kicks
+    wikipedia: Nissan Kicks
+    generations:
+      - { slug: 1st-gen, name: 1st generation (P15), years: { from: 2018, to: 2025 }, notes: Sold as the Kicks Play alongside the 2nd generation for 2025 }
+      - { slug: 2nd-gen, name: 2nd generation (P16), years: { from: 2025 } }
+  - name: Leaf
+    wikipedia: Nissan Leaf
+    generations:
+      - { slug: 1st-gen, name: 1st generation (ZE0), years: { from: 2011, to: 2017 } }
+      - { slug: 2nd-gen, name: 2nd generation (ZE1), years: { from: 2018, to: 2025 } }
+      - { slug: 3rd-gen, name: 3rd generation (ZE2), years: { from: 2026 } }
+  - name: Maxima
+    wikipedia: Nissan Maxima
+    generations:
+      - { slug: 4th-gen, name: 4th generation (A32), years: { from: 1995, to: 1999 } }
+      - { slug: 5th-gen, name: 5th generation (A33), years: { from: 2000, to: 2003 } }
+      - { slug: 6th-gen, name: 6th generation (A34), years: { from: 2004, to: 2008 } }
+      - { slug: 7th-gen, name: 7th generation (A35), years: { from: 2009, to: 2014 } }
+      - { slug: 8th-gen, name: 8th generation (A36), years: { from: 2016, to: 2023 } }
+  - name: Murano
+    wikipedia: Nissan Murano
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Z50), years: { from: 2003, to: 2007 } }
+      - { slug: 2nd-gen, name: 2nd generation (Z51), years: { from: 2009, to: 2014 } }
+      - { slug: 3rd-gen, name: 3rd generation (Z52), years: { from: 2015, to: 2024 } }
+      - { slug: 4th-gen, name: 4th generation (Z53), years: { from: 2025 } }
+  - name: NV
+    wikipedia: Nissan NV
+    generations:
+      - { slug: 1st-gen, name: 1st generation (F80), years: { from: 2012, to: 2021 }, notes: "NV1500, NV2500 HD and NV3500 HD" }
+  - name: NV200
+    wikipedia: Nissan NV200
+    generations:
+      - { slug: 1st-gen, name: 1st generation (M20), years: { from: 2013, to: 2021 } }
+  - name: Pathfinder
+    wikipedia: Nissan Pathfinder
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (R50), years: { from: 1996, to: 2004 } }
+      - { slug: 3rd-gen, name: 3rd generation (R51), years: { from: 2005, to: 2012 } }
+      - { slug: 4th-gen, name: 4th generation (R52), years: { from: 2013, to: 2020 } }
+      - { slug: 5th-gen, name: 5th generation (R53), years: { from: 2022 } }
+  - name: Quest
+    wikipedia: Nissan Quest
+    generations:
+      - { slug: 1st-gen, name: 1st generation (V40), years: { from: 1993, to: 1998 } }
+      - { slug: 2nd-gen, name: 2nd generation (V41), years: { from: 1999, to: 2002 } }
+      - { slug: 3rd-gen, name: 3rd generation (V42), years: { from: 2004, to: 2009 } }
+      - { slug: 4th-gen, name: 4th generation (RE52), years: { from: 2011, to: 2017 } }
+  - name: Rogue
+    wikipedia: Nissan Rogue
+    generations:
+      - { slug: 1st-gen, name: 1st generation (S35), years: { from: 2008, to: 2015 }, notes: Sold as the Rogue Select alongside the 2nd generation in 2014–2015 }
+      - { slug: 2nd-gen, name: 2nd generation (T32), years: { from: 2014, to: 2020 } }
+      - { slug: 3rd-gen, name: 3rd generation (T33), years: { from: 2021 } }
+      - { slug: plug-in-hybrid, name: Rogue Plug-in Hybrid (Mitsubishi Outlander GN), years: { from: 2026 }, see: mitsubishi/outlander/4th-gen }
+  - name: Rogue Sport
+    wikipedia: Nissan Qashqai
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (J11), years: { from: 2017, to: 2022 } }
+  - name: Sentra
+    epa: [Sentra, Sentra/200SX]
+    wikipedia: Nissan Sentra
+    generations:
+      - { slug: 4th-gen, name: 4th generation (B14), years: { from: 1995, to: 1999 } }
+      - { slug: 5th-gen, name: 5th generation (B15), years: { from: 2000, to: 2006 } }
+      - { slug: 6th-gen, name: 6th generation (B16), years: { from: 2007, to: 2012 } }
+      - { slug: 7th-gen, name: 7th generation (B17), years: { from: 2013, to: 2019 } }
+      - { slug: 8th-gen, name: 8th generation (B18), years: { from: 2020, to: 2025 } }
+      - { slug: 9th-gen, name: 9th generation (B19), years: { from: 2026 } }
+  - name: Titan
+    wikipedia: Nissan Titan
+    generations:
+      - { slug: 1st-gen, name: 1st generation (A60), years: { from: 2004, to: 2015 } }
+      - { slug: 2nd-gen, name: 2nd generation (A61), years: { from: 2017, to: 2024 } }
+  - name: Titan XD
+    wikipedia: Nissan Titan
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (A61), years: { from: 2016, to: 2024 } }
+  - name: Versa
+    wikipedia: Nissan Versa
+    generations:
+      - { slug: 1st-gen, name: 1st generation (C11), years: { from: 2007, to: 2012 } }
+      - { slug: 2nd-gen, name: 2nd generation (N17), years: { from: 2012, to: 2019 } }
+      - { slug: 3rd-gen, name: 3rd generation (N18), years: { from: 2020, to: 2025 } }
+  - name: Versa Note
+    wikipedia: Nissan Note
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (E12), years: { from: 2014, to: 2019 } }
+  - name: Xterra
+    wikipedia: Nissan Xterra
+    generations:
+      - { slug: 1st-gen, name: 1st generation (WD22), years: { from: 2000, to: 2004 } }
+      - { slug: 2nd-gen, name: 2nd generation (N50), years: { from: 2005, to: 2015 } }
+  - name: Z
+    wikipedia: Nissan Z (RZ34)
+    generations:
+      - { slug: rz34, name: RZ34, years: { from: 2023 } }

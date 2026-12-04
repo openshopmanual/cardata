@@ -1,0 +1,90 @@
+# Chrysler models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# The minivans (Town & Country, Voyager, Grand Voyager, Pacifica) are numbered as Chrysler's minivan
+# generations, the same as the Dodge Caravan/Grand Caravan and Plymouth Voyager/Grand Voyager.
+make: Chrysler
+models:
+  - name: "200"
+    wikipedia: Chrysler 200
+    generations:
+      - { slug: 1st-gen, name: 1st generation (JS), years: { from: 2011, to: 2014 } }
+      - { slug: 2nd-gen, name: 2nd generation (UF), years: { from: 2015, to: 2017 } }
+  - name: "300"
+    wikipedia: Chrysler 300
+    generations:
+      - { slug: 1st-gen, name: 1st generation (LX), years: { from: 2005, to: 2010 } }
+      - { slug: 2nd-gen, name: 2nd generation (LD), years: { from: 2011, to: 2023 } }
+  - name: 300M
+    epa: [300 M]
+    wikipedia: Chrysler 300M
+    generations:
+      - { slug: 1st-gen, name: 1st generation (LH), years: { from: 1999, to: 2004 } }
+  - name: Aspen
+    wikipedia: Dodge Durango
+    generations:
+      - { slug: 1st-gen, name: 1st generation (HG), years: { from: 2007, to: 2009 } }
+  - name: Cirrus
+    wikipedia: Chrysler Cirrus
+    generations:
+      - { slug: 1st-gen, name: 1st generation (JA), years: { from: 1995, to: 2000 } }
+  - name: Concorde
+    epa: [Concorde, Concorde/LHS]
+    wikipedia: Chrysler Concorde
+    generations:
+      - { slug: 1st-gen, name: 1st generation (LH), years: { from: 1993, to: 1997 } }
+      - { slug: 2nd-gen, name: 2nd generation (LH), years: { from: 1998, to: 2004 } }
+  - name: Crossfire
+    wikipedia: Chrysler Crossfire
+    generations:
+      - { slug: 1st-gen, name: 1st generation (ZH), years: { from: 2004, to: 2008 } }
+  - name: Grand Voyager
+    epa: [Town and Country/Voyager/Grand Voy.]
+    wikipedia: Chrysler Voyager
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (NS), years: { from: 2000, to: 2000 }, see: plymouth/grand-voyager/3rd-gen }
+  - name: LHS
+    epa: [LHS, New Yorker/LHS]
+    wikipedia: Chrysler LHS
+    generations:
+      - { slug: 1st-gen, name: 1st generation (LH), years: { from: 1994, to: 1997 } }
+      - { slug: 2nd-gen, name: 2nd generation (LH), years: { from: 1999, to: 2001 } }
+  - name: New Yorker
+    epa: [New Yorker/LHS]
+    wikipedia: Chrysler New Yorker
+    generations:
+      - { slug: 14th-gen, name: 14th generation (LH), years: { from: 1994, to: 1996 } }
+  - name: Pacifica
+    wikipedia: Chrysler Pacifica (minivan)
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CS), years: { from: 2004, to: 2008 }, notes: Crossover SUV }
+      - { slug: 6th-gen, name: 6th generation (RU), years: { from: 2017 }, notes: Minivan; the 6th generation of Chrysler's minivans }
+  - name: Prowler
+    wikipedia: Plymouth Prowler
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2002, to: 2002 }, see: plymouth/prowler/1st-gen }
+  - name: PT Cruiser
+    wikipedia: Chrysler PT Cruiser
+    generations:
+      - { slug: 1st-gen, name: 1st generation (PT), years: { from: 2001, to: 2010 } }
+  - name: Sebring
+    epa: [Sebring, JX/JXI/Limited Convertible]
+    wikipedia: Chrysler Sebring
+    generations:
+      - { slug: 1st-gen, name: 1st generation (FJ/JX), years: { from: 1995, to: 2000 } }
+      - { slug: 2nd-gen, name: 2nd generation (ST-22/JR), years: { from: 2001, to: 2006 } }
+      - { slug: 3rd-gen, name: 3rd generation (JS), years: { from: 2007, to: 2010 } }
+  - name: Town & Country
+    nhtsa: TOWN AND COUNTRY
+    epa: [Town and Country, Town and Country/Voyager/Grand Voy., Voyager/Town and Country]
+    wikipedia: Chrysler Town & Country (minivan)
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (NS), years: { from: 1996, to: 2000 } }
+      - { slug: 4th-gen, name: 4th generation (RS), years: { from: 2001, to: 2007 } }
+      - { slug: 5th-gen, name: 5th generation (RT), years: { from: 2008, to: 2016 } }
+  - name: Voyager
+    epa: [Voyager, Town and Country/Voyager/Grand Voy.]
+    wikipedia: Chrysler Voyager
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (NS), years: { from: 2000, to: 2000 }, see: plymouth/voyager/3rd-gen }
+      - { slug: 4th-gen, name: 4th generation (RS), years: { from: 2001, to: 2003 } }
+      - { slug: 6th-gen, name: 6th generation (RU), years: { from: 2020, to: 2026 }, notes: Fleet-only for 2022–2024 }

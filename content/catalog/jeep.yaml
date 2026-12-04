@@ -1,0 +1,82 @@
+# Jeep models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# Generations are slugged by Jeep's model codes (XJ, TJ, WK2…), the names they're known by.
+make: Jeep
+models:
+  - name: Cherokee
+    wikipedia: Jeep Cherokee
+    generations:
+      - { slug: xj, name: 2nd generation (XJ), years: { from: 1984, to: 2001 } }
+      - { slug: kl, name: 5th generation (KL), years: { from: 2014, to: 2023 } }
+      - { slug: km, name: 6th generation (KM), years: { from: 2026 } }
+  - name: Commander
+    wikipedia: Jeep Commander (XK)
+    generations:
+      - { slug: xk, name: 1st generation (XK), years: { from: 2006, to: 2010 } }
+  - name: Compass
+    epa: [Compass, New Compass]
+    wikipedia: Jeep Compass
+    generations:
+      - { slug: mk49, name: 1st generation (MK49), years: { from: 2007, to: 2017 } }
+      - { slug: mp, name: 2nd generation (MP), years: { from: 2017 } }
+  - name: Gladiator
+    wikipedia: Jeep Gladiator (JT)
+    generations:
+      - { slug: jt, name: 1st generation (JT), years: { from: 2020 } }
+  - name: Grand Cherokee
+    wikipedia: Jeep Grand Cherokee
+    generations:
+      - { slug: zj, name: 1st generation (ZJ), years: { from: 1993, to: 1998 } }
+      - { slug: wj, name: 2nd generation (WJ), years: { from: 1999, to: 2004 } }
+      - { slug: wk, name: 3rd generation (WK), years: { from: 2005, to: 2010 } }
+      - { slug: wk2, name: 4th generation (WK2), years: { from: 2011, to: 2022 }, notes: Sold for 2022 as the Grand Cherokee WK }
+      - { slug: wl, name: 5th generation (WL), years: { from: 2022 } }
+  - name: Grand Cherokee L
+    wikipedia: Jeep Grand Cherokee
+    generations:
+      - { slug: wl, name: 5th generation (WL), years: { from: 2021 } }
+  - name: Grand Wagoneer
+    wikipedia: Jeep Grand Wagoneer (WS)
+    generations:
+      - { slug: ws, name: 1st generation (WS), years: { from: 2022 } }
+  - name: Grand Wagoneer L
+    wikipedia: Jeep Grand Wagoneer (WS)
+    generations:
+      - { slug: ws, name: 1st generation (WS), years: { from: 2023 } }
+  - name: Liberty
+    epa: [Liberty, Liberty/Cherokee]
+    wikipedia: Jeep Liberty
+    generations:
+      - { slug: kj, name: 1st generation (KJ), years: { from: 2002, to: 2007 } }
+      - { slug: kk, name: 2nd generation (KK), years: { from: 2008, to: 2012 } }
+  - name: Patriot
+    wikipedia: Jeep Patriot
+    generations:
+      - { slug: mk74, name: 1st generation (MK74), years: { from: 2007, to: 2017 } }
+  - name: Recon
+    wikipedia: Jeep Recon
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2026 } }
+  - name: Renegade
+    wikipedia: Jeep Renegade
+    generations:
+      - { slug: bu, name: 1st generation (BU), years: { from: 2015, to: 2023 } }
+  - name: Wagoneer
+    wikipedia: Jeep Grand Wagoneer (WS)
+    generations:
+      - { slug: ws, name: 1st generation (WS), years: { from: 2022, to: 2025 } }
+  - name: Wagoneer L
+    wikipedia: Jeep Grand Wagoneer (WS)
+    generations:
+      - { slug: ws, name: 1st generation (WS), years: { from: 2023, to: 2025 } }
+  - name: Wagoneer S
+    wikipedia: Jeep Wagoneer S
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2024 } }
+  - name: Wrangler
+    epa: [Wrangler, Wrangler/TJ, New Wrangler]
+    wikipedia: Jeep Wrangler
+    generations:
+      - { slug: tj, name: 2nd generation (TJ), years: { from: 1997, to: 2006 } }
+      - { slug: jk, name: 3rd generation (JK), years: { from: 2007, to: 2018 }, notes: Includes the 4-door Wrangler Unlimited }
+      - { slug: jl, name: 4th generation (JL), years: { from: 2018 }, notes: Includes the 4-door Wrangler Unlimited }

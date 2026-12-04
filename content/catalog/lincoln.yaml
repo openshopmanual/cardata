@@ -1,0 +1,78 @@
+# Lincoln models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Lincoln
+models:
+  - name: Aviator
+    wikipedia: Lincoln Aviator
+    generations:
+      - { slug: 1st-gen, name: 1st generation (UN152), years: { from: 2003, to: 2005 } }
+      - { slug: 2nd-gen, name: 2nd generation (U611), years: { from: 2020 } }
+  - name: Blackwood
+    wikipedia: Lincoln Blackwood
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2002, to: 2003 } }
+  - name: Continental
+    wikipedia: Lincoln Continental
+    generations:
+      - { slug: 9th-gen, name: 9th generation (FN74), years: { from: 1995, to: 2002 } }
+      - { slug: 10th-gen, name: 10th generation, years: { from: 2017, to: 2020 } }
+  - name: Corsair
+    wikipedia: Lincoln Corsair
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CX483), years: { from: 2020 } }
+  - name: LS
+    wikipedia: Lincoln LS
+    generations:
+      - { slug: 1st-gen, name: 1st generation (DEW98), years: { from: 2000, to: 2006 } }
+  - name: Mark LT
+    wikipedia: Lincoln Mark LT
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2006, to: 2008 } }
+  - name: Mark VIII
+    wikipedia: Lincoln Mark VIII
+    generations:
+      - { slug: 1st-gen, name: 1st generation (FN10), years: { from: 1993, to: 1998 } }
+  - name: MKC
+    wikipedia: Lincoln MKC
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2015, to: 2019 } }
+  - name: MKS
+    wikipedia: Lincoln MKS
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2009, to: 2016 } }
+  - name: MKT
+    wikipedia: Lincoln MKT
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2010, to: 2019 } }
+  - name: MKX
+    wikipedia: Lincoln MKX
+    generations:
+      - { slug: 1st-gen, name: 1st generation (U388), years: { from: 2007, to: 2015 } }
+      - { slug: 2nd-gen, name: 2nd generation (U540), years: { from: 2016, to: 2018 }, see: lincoln/nautilus/1st-gen }
+  - name: MKZ
+    wikipedia: Lincoln MKZ
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2007, to: 2012 }, notes: Sold as the Zephyr for 2006 }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2013, to: 2020 } }
+  - name: Nautilus
+    wikipedia: Lincoln Nautilus
+    generations:
+      - { slug: 1st-gen, name: 1st generation (U540), years: { from: 2019, to: 2023 }, notes: Renamed 2nd-generation MKX }
+      - { slug: 2nd-gen, name: 2nd generation (CDX707), years: { from: 2024 } }
+  - name: Navigator
+    wikipedia: Lincoln Navigator
+    generations:
+      - { slug: 1st-gen, name: 1st generation (UN173), years: { from: 1998, to: 2002 } }
+      - { slug: 2nd-gen, name: 2nd generation (U228), years: { from: 2003, to: 2006 } }
+      - { slug: 3rd-gen, name: 3rd generation (U326), years: { from: 2007, to: 2017 } }
+      - { slug: 4th-gen, name: 4th generation (U554), years: { from: 2018, to: 2024 } }
+      - { slug: 5th-gen, name: 5th generation (U718), years: { from: 2025 } }
+  - name: Town Car
+    wikipedia: Lincoln Town Car
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (FN36/FN116), years: { from: 1990, to: 1997 } }
+      - { slug: 3rd-gen, name: 3rd generation (FN145), years: { from: 1998, to: 2011 } }
+  - name: Zephyr
+    wikipedia: Lincoln MKZ
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2006, to: 2006 }, see: lincoln/mkz/1st-gen }

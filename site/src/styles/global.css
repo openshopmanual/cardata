@@ -404,6 +404,11 @@ a.chip:hover {
   border-color: var(--accent);
   color: var(--accent-ink);
 }
+a.chip[aria-current="page"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
 
 .meter {
   display: inline-flex;
@@ -1061,6 +1066,55 @@ select:disabled {
   gap: 0.6rem;
   flex-wrap: wrap;
   align-items: center;
+}
+
+/* ---------- Every make and model (vehicles index) ---------- */
+
+.make-list {
+  border-top: 1px solid var(--rule);
+}
+.make-list > summary {
+  cursor: pointer;
+  padding: 0.55rem 0.2rem;
+  font: 700 1.15rem/1.2 var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.make-list > summary .small {
+  font: 400 0.85rem/1 var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-3);
+  margin-left: 0.4rem;
+}
+.model-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 0 2rem;
+  margin: 0 0 1rem;
+  padding: 0 0.2rem;
+}
+.model-list > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.75rem;
+  align-items: baseline;
+  padding: 0.25rem 0;
+  border-bottom: 1px dotted var(--rule);
+}
+.model-list dt {
+  font-weight: 600;
+  margin-right: auto;
+}
+.model-list dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.6rem;
+  font-size: 0.9rem;
+}
+.model-list a.has-manual {
+  font-weight: 700;
 }
 
 /* ---------- Code list ---------- */

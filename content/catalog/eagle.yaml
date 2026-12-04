@@ -1,0 +1,17 @@
+# Eagle models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# Chrysler retired the Eagle brand after the 1998 model year.
+make: Eagle
+models:
+  - name: Summit
+    wikipedia: Eagle Summit
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1993, to: 1996 }, notes: Includes the Summit Wagon }
+  - name: Talon
+    wikipedia: Eagle Talon
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1995, to: 1998 } }
+  - name: Vision
+    wikipedia: Eagle Vision
+    generations:
+      - { slug: 1st-gen, name: 1st generation (LH), years: { from: 1993, to: 1997 } }

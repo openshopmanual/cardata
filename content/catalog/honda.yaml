@@ -1,0 +1,124 @@
+# Honda models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Honda
+models:
+  - name: Accord
+    wikipedia: Honda Accord
+    generations:
+      - { slug: 5th-gen, name: 5th generation (CD), years: { from: 1994, to: 1997 } }
+      - { slug: 6th-gen, name: 6th generation (CG), years: { from: 1998, to: 2002 } }
+      - { slug: 7th-gen, name: 7th generation (CM), years: { from: 2003, to: 2007 } }
+      - { slug: 8th-gen, name: 8th generation (CP/CS), years: { from: 2008, to: 2012 } }
+      - { slug: 9th-gen, name: 9th generation (CR/CT), years: { from: 2013, to: 2017 } }
+      - { slug: 10th-gen, name: 10th generation (CV), years: { from: 2018, to: 2022 } }
+      - { slug: 11th-gen, name: 11th generation (CY), years: { from: 2023 }, nhtsa: ACCORD HYBRID }
+  - name: Accord Crosstour
+    wikipedia: Honda Crosstour
+    generations:
+      - { slug: 1st-gen, name: 1st generation (TF1/TF2), years: { from: 2010, to: 2011 }, see: honda/crosstour/1st-gen }
+  - name: Civic
+    wikipedia: Honda Civic
+    generations:
+      - { slug: 6th-gen, name: 6th generation (EJ/EK/EM), years: { from: 1996, to: 2000 } }
+      - { slug: 7th-gen, name: 7th generation (ES/EM/EP), years: { from: 2001, to: 2005 } }
+      - { slug: 8th-gen, name: 8th generation (FA/FG), years: { from: 2006, to: 2011 } }
+      - { slug: 9th-gen, name: 9th generation (FB/FG), years: { from: 2012, to: 2015 } }
+      - { slug: 10th-gen, name: 10th generation (FC/FK), years: { from: 2016, to: 2021 } }
+      - { slug: 11th-gen, name: 11th generation (FE/FL), years: { from: 2022 } }
+  - name: Clarity
+    epa: [Clarity, FCX Clarity]
+    wikipedia: Honda Clarity
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2010, to: 2014 }, nhtsa: FCX CLARITY, notes: Sold as the FCX Clarity }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2017, to: 2021 }, nhtsa: CLARITY FUEL CELL }
+  - name: CR-V
+    wikipedia: Honda CR-V
+    generations:
+      - { slug: 1st-gen, name: 1st generation (RD1–RD3), years: { from: 1997, to: 2001 } }
+      - { slug: 2nd-gen, name: 2nd generation (RD4–RD9), years: { from: 2002, to: 2006 } }
+      - { slug: 3rd-gen, name: 3rd generation (RE), years: { from: 2007, to: 2011 } }
+      - { slug: 4th-gen, name: 4th generation (RM), years: { from: 2012, to: 2016 } }
+      - { slug: 5th-gen, name: 5th generation (RW), years: { from: 2017, to: 2022 } }
+      - { slug: 6th-gen, name: 6th generation (RS), years: { from: 2023 }, nhtsa: CR-V HYBRID }
+  - name: CR-Z
+    wikipedia: Honda CR-Z
+    generations:
+      - { slug: 1st-gen, name: 1st generation (ZF1/ZF2), years: { from: 2011, to: 2016 } }
+  - name: Crosstour
+    wikipedia: Honda Crosstour
+    generations:
+      - { slug: 1st-gen, name: 1st generation (TF1/TF2), years: { from: 2010, to: 2015 }, notes: Sold as the Accord Crosstour for 2010–2011 }
+  - name: del Sol
+    wikipedia: Honda CR-X del Sol
+    generations:
+      - { slug: 1st-gen, name: 1st generation (EG), years: { from: 1993, to: 1997 }, notes: Sold as the Civic del Sol }
+  - name: Element
+    wikipedia: Honda Element
+    generations:
+      - { slug: 1st-gen, name: 1st generation (YH), years: { from: 2003, to: 2011 } }
+  - name: EV Plus
+    wikipedia: Honda EV Plus
+    generations:
+      - { slug: 1st-gen, name: 1st generation (ZA1), years: { from: 1997, to: 1999 } }
+  - name: Fit
+    wikipedia: Honda Fit
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GD), years: { from: 2007, to: 2008 } }
+      - { slug: 2nd-gen, name: 2nd generation (GE), years: { from: 2009, to: 2013 } }
+      - { slug: 3rd-gen, name: 3rd generation (GK), years: { from: 2015, to: 2020 } }
+  - name: Fit EV
+    wikipedia: Honda Fit (second generation)
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2013, to: 2014 } }
+  - name: HR-V
+    wikipedia: Honda HR-V
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (RU), years: { from: 2016, to: 2022 } }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2023 } }
+  - name: Insight
+    wikipedia: Honda Insight
+    generations:
+      - { slug: 1st-gen, name: 1st generation (ZE1), years: { from: 2000, to: 2006 } }
+      - { slug: 2nd-gen, name: 2nd generation (ZE2), years: { from: 2010, to: 2014 } }
+      - { slug: 3rd-gen, name: 3rd generation (ZE4), years: { from: 2019, to: 2022 } }
+  - name: Odyssey
+    wikipedia: Honda Odyssey (North America)
+    generations:
+      - { slug: 1st-gen, name: 1st generation (RA1), years: { from: 1995, to: 1998 } }
+      - { slug: 2nd-gen, name: 2nd generation (RL1), years: { from: 1999, to: 2004 } }
+      - { slug: 3rd-gen, name: 3rd generation (RL3/RL4), years: { from: 2005, to: 2010 } }
+      - { slug: 4th-gen, name: 4th generation (RL5), years: { from: 2011, to: 2017 } }
+      - { slug: 5th-gen, name: 5th generation (RL6), years: { from: 2018 } }
+  - name: Passport
+    wikipedia: Honda Passport
+    generations:
+      - { slug: 1st-gen, name: 1st generation (C58), years: { from: 1994, to: 1997 } }
+      - { slug: 2nd-gen, name: 2nd generation (CK58), years: { from: 1998, to: 2002 } }
+      - { slug: 3rd-gen, name: 3rd generation (YF7/YF8), years: { from: 2019, to: 2025 } }
+      - { slug: 4th-gen, name: 4th generation (YF9), years: { from: 2026 } }
+  - name: Pilot
+    wikipedia: Honda Pilot
+    generations:
+      - { slug: 1st-gen, name: 1st generation (YF1/YF2), years: { from: 2003, to: 2008 } }
+      - { slug: 2nd-gen, name: 2nd generation (YF3/YF4), years: { from: 2009, to: 2015 } }
+      - { slug: 3rd-gen, name: 3rd generation (YF5/YF6), years: { from: 2016, to: 2022 } }
+      - { slug: 4th-gen, name: 4th generation (YG1/YG2), years: { from: 2023 } }
+  - name: Prelude
+    wikipedia: Honda Prelude
+    generations:
+      - { slug: 4th-gen, name: 4th generation (BA8/BB1), years: { from: 1992, to: 1996 } }
+      - { slug: 5th-gen, name: 5th generation (BB5/BB6), years: { from: 1997, to: 2001 } }
+      - { slug: 6th-gen, name: 6th generation (BF1), years: { from: 2026 } }
+  - name: Prologue
+    wikipedia: Honda Prologue
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2024 } }
+  - name: Ridgeline
+    wikipedia: Honda Ridgeline
+    generations:
+      - { slug: 1st-gen, name: 1st generation (YK1), years: { from: 2006, to: 2014 } }
+      - { slug: 2nd-gen, name: 2nd generation (YK2/YK3), years: { from: 2017 } }
+  - name: S2000
+    wikipedia: Honda S2000
+    generations:
+      - { slug: 1st-gen, name: 1st generation (AP1/AP2), years: { from: 2000, to: 2009 } }

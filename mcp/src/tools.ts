@@ -1,6 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
-import { appliesTo, findVehicles, getManual, keyApplies, specsFor, yearsLabel, type DocType, type Manual, type Vehicle } from "./data.js";
+import { appliesTo, findInCatalog, findVehicles, getManual, keyApplies, specsFor, yearsLabel, type DocType, type Manual, type Vehicle } from "./data.js";
 import {
   describeCodeStructure,
   fitToLimit,
@@ -159,11 +159,19 @@ If the user has a VIN, use cardata_decode_vin instead, which also matches the ma
       };
       if (!found.length) {
         const makes = [...new Set(m.vehicles.map((v) => v.make))].join(", ");
+        // Not written yet, but known: say which generation it is and how NHTSA spells it.
+        const known = text ? findInCatalog(m, text, year).slice(0, 10) : [];
+        const catalogLines = known.map(
+          (g) =>
+            `- ${g.make} ${g.model} ${yearsLabel(g.years)}, ${g.name}: no manual yet. ` +
+            `${g.nhtsa ? `For recalls/complaints use make="${g.nhtsa.make}" model="${g.nhtsa.model}". ` : ""}Page: ${g.url}`,
+        );
         return reply(
           response_format,
           `No vehicle in the manual matches "${[year, text].filter(Boolean).join(" ")}". The manual currently covers: ${m.vehicles.map((v) => v.label).join("; ")} (makes: ${makes}).\n` +
+            (catalogLines.length ? `\nKnown vehicles without a manual yet:\n${catalogLines.join("\n")}\n\n` : "") +
             `General procedures and trouble codes still apply to any vehicle — use cardata_search without vehicle_id. For recalls and complaints on any vehicle use cardata_get_recalls / cardata_get_complaints with make, model and year.`,
-          data,
+          { ...data, without_manual: known },
         );
       }
       return reply(response_format, [`# ${found.length} vehicle(s)`, "", ...found.map((v) => `- ${vehicleSummary(v)}`)].join("\n"), data);

@@ -1,0 +1,23 @@
+# VinFast models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: VinFast
+epa_make: Vinfast
+models:
+  - name: VF 6
+    wikipedia: VinFast VF 6
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2025, to: 2025 } }
+  - name: VF 7
+    wikipedia: VinFast VF 7
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2025 } }
+  - name: VF 8
+    wikipedia: VinFast VF 8
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2023, to: 2025 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2027 } }
+  - name: VF 9
+    nhtsa: false
+    wikipedia: VinFast VF 9
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2024 } }

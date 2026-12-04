@@ -1,0 +1,255 @@
+# BMW models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# EPA's "BMW Alpina" models (B6, B7, B8, XB7, Roadster V8) are listed under the BMW models they're based on.
+make: BMW
+models:
+  - name: 1 Series
+    nhtsa: 128I
+    epa: [128i, 128ci, 135i, M1, Active E]
+    wikipedia: BMW 1 Series
+    generations:
+      - { slug: e82, name: 1st generation (E82/E88), years: { from: 2008, to: 2013 }, notes: Coupe and convertible; includes the 1 Series M Coupe and the ActiveE }
+  - name: 2 Series
+    nhtsa: 230I
+    epa: [228i, 230i, M235i, M240i]
+    wikipedia: BMW 2 Series
+    generations:
+      - { slug: f22, name: 1st generation (F22/F23), years: { from: 2014, to: 2021 } }
+      - { slug: g42, name: 2nd generation (G42), years: { from: 2022 } }
+  - name: 2 Series Gran Coupe
+    nhtsa: 228I
+    epa: [228i Gran Coupe, 228i xDrive Gran Coupe, M235i xDrive, 228 Gran Coupe, 228 xDrive Gran Coupe, M235 xDrive Gran Coupe]
+    wikipedia: BMW 2 Series Gran Coupé
+    generations:
+      - { slug: f44, name: 1st generation (F44), years: { from: 2020, to: 2024 } }
+      - { slug: f74, name: 2nd generation (F74), years: { from: 2025 }, nhtsa: 228I GRAN COUPE }
+  - name: 3 Series
+    nhtsa: 328I
+    epa: [318i, 318i/318is, 318ti, 320i, 323ci, 323i, 323is, 325ci, 325i, 325xi, 328ci, 328cxi, 328d, 328i, 328i/328is, 328ic, 328is, 328xi, "330", 330ci, 330e, 330i, 330xi, 335ci, 335cxi, 335d, 335i, 335is, 335xi, 340i, ActiveHybrid 3, M340i]
+    wikipedia: BMW 3 Series
+    generations:
+      - { slug: e36, name: 3rd generation (E36), years: { from: 1992, to: 2000 }, nhtsa: 318I }
+      - { slug: e46, name: 4th generation (E46), years: { from: 1999, to: 2006 }, nhtsa: 325I }
+      - { slug: e90, name: 5th generation (E90/E91/E92/E93), years: { from: 2006, to: 2013 } }
+      - { slug: f30, name: 6th generation (F30/F31), years: { from: 2012, to: 2019 } }
+      - { slug: g20, name: 7th generation (G20), years: { from: 2019 }, nhtsa: 330I }
+  - name: 3 Series Gran Turismo
+    nhtsa: 328I
+    epa: [328i xDrive Gran Turismo, 335i xDrive Gran Turismo, 330i xDrive Gran Turismo, 340i xDrive Gran Turismo]
+    wikipedia: BMW 3 Series Gran Turismo
+    generations:
+      - { slug: f34, name: 1st generation (F34), years: { from: 2014, to: 2019 } }
+  - name: 4 Series
+    nhtsa: 430I
+    epa: [428i, 430i, 435i, 440i, M440i]
+    wikipedia: BMW 4 Series
+    generations:
+      - { slug: f32, name: 1st generation (F32/F33/F36), years: { from: 2014, to: 2020 } }
+      - { slug: g22, name: 2nd generation (G22/G23/G26), years: { from: 2021 } }
+  - name: 5 Series
+    nhtsa: 530I
+    epa: [525i, 525xi, 528i, 528xi, 530e, 530i, 530xi, 535d, 535i, 535xi, 540d, 540i, 545i, 550e, 550i, ActiveHybrid 5, M550i]
+    wikipedia: BMW 5 Series
+    generations:
+      - { slug: e39, name: 4th generation (E39), years: { from: 1997, to: 2003 }, nhtsa: 540I }
+      - { slug: e60, name: 5th generation (E60/E61), years: { from: 2004, to: 2010 }, nhtsa: 5 SERIES }
+      - { slug: f10, name: 6th generation (F10), years: { from: 2011, to: 2016 }, nhtsa: 528I }
+      - { slug: g30, name: 7th generation (G30), years: { from: 2017, to: 2023 } }
+      - { slug: g60, name: 8th generation (G60), years: { from: 2024 } }
+  - name: 5 Series Gran Turismo
+    nhtsa: 535I GRAN TURISMO
+    epa: [535i Gran Turismo, 535i xDrive Gran Turismo, 550i Gran Turismo, 550i xDrive Gran Turismo, 550 GT, 550i xDrive GT]
+    wikipedia: BMW 5 Series Gran Turismo
+    generations:
+      - { slug: f07, name: 1st generation (F07), years: { from: 2010, to: 2017 } }
+  - name: 6 Series
+    nhtsa: 640I
+    epa: [645ci, 650ci, 640i Convertible, 640i Coupe, 640i Gran Coupe, 640i xDrive Convertible, 640i xDrive Coupe, 640i xDrive Gran Coupe, 650i, Alpina B6]
+    wikipedia: BMW 6 Series
+    generations:
+      - { slug: e63, name: 2nd generation (E63/E64), years: { from: 2004, to: 2010 }, nhtsa: 6 SERIES }
+      - { slug: f12, name: 3rd generation (F12/F13/F06), years: { from: 2012, to: 2019 } }
+  - name: 6 Series Gran Turismo
+    nhtsa: 640I
+    epa: [640i xDrive Gran Turismo]
+    wikipedia: BMW 6 Series Gran Turismo
+    generations:
+      - { slug: g32, name: 1st generation (G32), years: { from: 2018, to: 2019 } }
+  - name: 7 Series
+    nhtsa: 740I
+    epa: ["740", 740e, 740i, 740i/740i Sport, 740il, 740il/740il Protection, 740Ld, 740Li, 745e, 745i, 745li, 750e, 750i, 750il, 750il/750il Protection, 750Li, 760i, 760Li, ActiveHybrid 7, ActiveHybrid 7i, ActiveHybrid 7L, ActiveHybrid 7Li, Alpina B7, M760i]
+    wikipedia: BMW 7 Series
+    generations:
+      - { slug: e38, name: 3rd generation (E38), years: { from: 1995, to: 2001 } }
+      - { slug: e65, name: 4th generation (E65/E66), years: { from: 2002, to: 2008 }, nhtsa: 7 SERIES }
+      - { slug: f01, name: 5th generation (F01/F02), years: { from: 2009, to: 2015 }, nhtsa: 750LI }
+      - { slug: g11, name: 6th generation (G11/G12), years: { from: 2016, to: 2022 }, nhtsa: 740LI }
+      - { slug: g70, name: 7th generation (G70), years: { from: 2023 } }
+  - name: 8 Series
+    nhtsa: 840I
+    epa: [840ci, 850ci, 840i, M850i, Alpina B8]
+    wikipedia: BMW 8 Series
+    generations:
+      - { slug: e31, name: 1st generation (E31), years: { from: 1991, to: 1997 }, nhtsa: 840CI }
+      - { slug: g15, name: 2nd generation (G14/G15/G16), years: { from: 2019, to: 2026 } }
+  - name: M2
+    wikipedia: BMW M2
+    generations:
+      - { slug: f87, name: 1st generation (F87), years: { from: 2016, to: 2021 } }
+      - { slug: g87, name: 2nd generation (G87), years: { from: 2023 } }
+  - name: M3
+    wikipedia: BMW M3
+    generations:
+      - { slug: e36, name: 2nd generation (E36), years: { from: 1995, to: 1999 } }
+      - { slug: e46, name: 3rd generation (E46), years: { from: 2001, to: 2006 } }
+      - { slug: e90, name: 4th generation (E90/E92/E93), years: { from: 2008, to: 2013 } }
+      - { slug: f80, name: 5th generation (F80), years: { from: 2015, to: 2018 } }
+      - { slug: g80, name: 6th generation (G80/G81), years: { from: 2021 } }
+  - name: M4
+    wikipedia: BMW M4
+    generations:
+      - { slug: f82, name: 1st generation (F82/F83), years: { from: 2015, to: 2020 } }
+      - { slug: g82, name: 2nd generation (G82/G83), years: { from: 2021 } }
+  - name: M5
+    wikipedia: BMW M5
+    generations:
+      - { slug: e39, name: 3rd generation (E39), years: { from: 2000, to: 2003 } }
+      - { slug: e60, name: 4th generation (E60), years: { from: 2006, to: 2010 } }
+      - { slug: f10, name: 5th generation (F10), years: { from: 2013, to: 2016 } }
+      - { slug: f90, name: 6th generation (F90), years: { from: 2018, to: 2023 } }
+      - { slug: g90, name: 7th generation (G90/G99), years: { from: 2025 } }
+  - name: M6
+    wikipedia: BMW M6
+    generations:
+      - { slug: e63, name: 2nd generation (E63/E64), years: { from: 2006, to: 2010 } }
+      - { slug: f12, name: 3rd generation (F12/F13/F06), years: { from: 2012, to: 2019 } }
+  - name: M8
+    wikipedia: BMW 8 Series (G15)
+    generations:
+      - { slug: f92, name: 1st generation (F91/F92/F93), years: { from: 2020, to: 2025 } }
+  - name: X1
+    wikipedia: BMW X1
+    generations:
+      - { slug: e84, name: 1st generation (E84), years: { from: 2013, to: 2015 } }
+      - { slug: f48, name: 2nd generation (F48), years: { from: 2016, to: 2022 } }
+      - { slug: u11, name: 3rd generation (U11), years: { from: 2023 } }
+  - name: X2
+    wikipedia: BMW X2
+    generations:
+      - { slug: f39, name: 1st generation (F39), years: { from: 2018, to: 2023 } }
+      - { slug: u10, name: 2nd generation (U10), years: { from: 2024 } }
+  - name: X3
+    wikipedia: BMW X3
+    generations:
+      - { slug: e83, name: 1st generation (E83), years: { from: 2004, to: 2010 } }
+      - { slug: f25, name: 2nd generation (F25), years: { from: 2011, to: 2017 } }
+      - { slug: g01, name: 3rd generation (G01), years: { from: 2018, to: 2024 } }
+      - { slug: g45, name: 4th generation (G45), years: { from: 2025 } }
+  - name: X3 M
+    nhtsa: X3
+    wikipedia: BMW X3
+    generations:
+      - { slug: f97, name: 1st generation (F97), years: { from: 2020, to: 2024 } }
+  - name: X4
+    wikipedia: BMW X4
+    generations:
+      - { slug: f26, name: 1st generation (F26), years: { from: 2015, to: 2018 } }
+      - { slug: g02, name: 2nd generation (G02), years: { from: 2019, to: 2025 } }
+  - name: X4 M
+    nhtsa: X4
+    wikipedia: BMW X4
+    generations:
+      - { slug: f98, name: 1st generation (F98), years: { from: 2020, to: 2025 } }
+  - name: X5
+    wikipedia: BMW X5
+    generations:
+      - { slug: e53, name: 1st generation (E53), years: { from: 2000, to: 2006 } }
+      - { slug: e70, name: 2nd generation (E70), years: { from: 2007, to: 2013 } }
+      - { slug: f15, name: 3rd generation (F15), years: { from: 2014, to: 2018 } }
+      - { slug: g05, name: 4th generation (G05), years: { from: 2019, to: 2026 } }
+      - { slug: g65, name: 5th generation (G65), years: { from: 2027 } }
+  - name: X5 M
+    nhtsa: X5
+    epa: [X5 M, X5 xDriveM, X5 M Competition]
+    wikipedia: BMW X5
+    generations:
+      - { slug: e70, name: 1st generation (E70), years: { from: 2010, to: 2013 } }
+      - { slug: f85, name: 2nd generation (F85), years: { from: 2015, to: 2018 } }
+      - { slug: f95, name: 3rd generation (F95), years: { from: 2020 } }
+  - name: X6
+    epa: [X6, ActiveHybrid X6]
+    wikipedia: BMW X6
+    generations:
+      - { slug: e71, name: 1st generation (E71/E72), years: { from: 2008, to: 2014 } }
+      - { slug: f16, name: 2nd generation (F16), years: { from: 2015, to: 2019 } }
+      - { slug: g06, name: 3rd generation (G06), years: { from: 2020 } }
+  - name: X6 M
+    nhtsa: X6
+    epa: [X6 M, X6 xDriveM, X6 M Competition]
+    wikipedia: BMW X6
+    generations:
+      - { slug: e71, name: 1st generation (E71), years: { from: 2010, to: 2014 } }
+      - { slug: f86, name: 2nd generation (F86), years: { from: 2015, to: 2019 }, nhtsa: X6 M }
+      - { slug: f96, name: 3rd generation (F96), years: { from: 2020 } }
+  - name: X7
+    epa: [X7, Alpina XB7]
+    wikipedia: BMW X7
+    generations:
+      - { slug: g07, name: 1st generation (G07), years: { from: 2019 } }
+  - name: XM
+    wikipedia: BMW XM
+    generations:
+      - { slug: g09, name: 1st generation (G09), years: { from: 2023 } }
+  - name: Z3
+    epa: [Z3, M Roadster, M Coupe]
+    wikipedia: BMW Z3
+    generations:
+      - { slug: e36-7, name: 1st generation (E36/7 and E36/8), years: { from: 1996, to: 2002 }, notes: Includes the M Roadster and M Coupe }
+  - name: Z4
+    wikipedia: BMW Z4
+    generations:
+      - { slug: e85, name: 1st generation (E85/E86), years: { from: 2003, to: 2008 } }
+      - { slug: e89, name: 2nd generation (E89), years: { from: 2009, to: 2016 } }
+      - { slug: g29, name: 3rd generation (G29), years: { from: 2019, to: 2026 } }
+  - name: Z8
+    wikipedia: BMW Z8
+    generations:
+      - { slug: e52, name: 1st generation (E52), years: { from: 2000, to: 2003 } }
+  - name: i3
+    wikipedia: BMW i3
+    generations:
+      - { slug: i01, name: 1st generation (I01), years: { from: 2014, to: 2021 } }
+      - { slug: na0, name: 2nd generation (NA0), years: { from: 2027 } }
+  - name: i4
+    wikipedia: BMW i4
+    generations:
+      - { slug: g26, name: 1st generation (G26), years: { from: 2022 } }
+  - name: i5
+    nhtsa: I5 EDRIVE40
+    wikipedia: BMW 5 Series (G60)
+    generations:
+      - { slug: g60, name: 1st generation (G60), years: { from: 2024 } }
+  - name: i7
+    wikipedia: BMW 7 Series (G70)
+    generations:
+      - { slug: g70, name: 1st generation (G70), years: { from: 2023 } }
+  - name: i8
+    wikipedia: BMW i8
+    generations:
+      - { slug: i12, name: 1st generation (I12/I15), years: { from: 2014, to: 2020 } }
+  - name: iX
+    wikipedia: BMW iX
+    generations:
+      - { slug: i20, name: 1st generation (I20), years: { from: 2022 } }
+  - name: iX3
+    wikipedia: BMW iX3
+    generations:
+      - { slug: na5, name: 2nd generation (NA5), years: { from: 2027 } }
+  - name: iX4
+    wikipedia: BMW iX4
+    generations:
+      - { slug: na7, name: 1st generation (NA7), years: { from: 2027 } }
+  - name: iX5
+    wikipedia: BMW X5
+    generations:
+      - { slug: g65, name: 1st generation (G65), years: { from: 2027 } }

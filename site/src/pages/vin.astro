@@ -1,16 +1,18 @@
 ---
 import Base from "../layouts/Base.astro";
-import { getData, issueUrl, links, vehicleLabel } from "../lib/data";
+import { generationLabel, getData, issueUrl, links } from "../lib/data";
 const d = await getData();
-const vehicles = d.vehicles.map((v) => ({
-  make: v.data.make,
-  model: v.data.model,
-  nhtsaMake: v.data.nhtsa?.make ?? v.data.make,
-  nhtsaModel: v.data.nhtsa?.model ?? v.data.model,
-  from: v.data.years.from,
-  to: v.data.years.to ?? 9999,
-  label: vehicleLabel(v),
-  href: links.vehicle(v),
+// Every generation, manual or not, so a decoded VIN can open its page.
+const vehicles = d.generations.map((g) => ({
+  make: g.make,
+  model: g.model,
+  nhtsaMake: g.nhtsa?.make ?? g.make,
+  nhtsaModel: g.nhtsa?.model ?? g.model,
+  from: g.years.from,
+  to: g.years.to ?? 9999,
+  label: generationLabel(g),
+  href: links.generation(g),
+  manual: !!d.generation.get(g.see ?? g.id)?.vehicle,
 }));
 const newVehicle = issueUrl("new-vehicle");
 ---
@@ -38,7 +40,7 @@ const newVehicle = issueUrl("new-vehicle");
 
   <script is:inline type="application/json" id="vin-data" set:html={JSON.stringify({ vehicles, newVehicle })} />
   <script>
-    type V = { make: string; model: string; nhtsaMake: string; nhtsaModel: string; from: number; to: number; label: string; href: string };
+    type V = { make: string; model: string; nhtsaMake: string; nhtsaModel: string; from: number; to: number; label: string; href: string; manual: boolean };
     const { vehicles, newVehicle } = JSON.parse(document.getElementById("vin-data")!.textContent!) as { vehicles: V[]; newVehicle: string };
     const form = document.getElementById("vin-form") as HTMLFormElement;
     const input = document.getElementById("vin") as HTMLInputElement;
@@ -77,20 +79,24 @@ const newVehicle = issueUrl("new-vehicle");
       const table = el("table", { class: "spec-table" }, el("caption", {}, "Decoded vehicle"),
         el("tbody", {}, ...rows.filter(([, v]) => v).map(([k, v]) => el("tr", {}, el("th", { scope: "row" }, k), el("td", { class: "val" }, v)))));
 
-      const match = vehicles.find((v) =>
+      const matches = vehicles.filter((v) =>
         (norm(v.make) === norm(r.Make) || norm(v.nhtsaMake) === norm(r.Make)) &&
         (norm(v.model) === norm(r.Model) || norm(v.nhtsaModel) === norm(r.Model)) &&
         year >= v.from && year <= v.to);
+      const match = matches.find((v) => v.manual) ?? matches[0];
 
       const side = el("div", { class: "panel" });
-      if (match) {
+      if (match?.manual) {
         side.append(el("h3", { class: "panel-title" }, "We have a manual for this vehicle"),
           el("p", {}, match.label), el("a", { class: "btn primary", href: match.href }, "Open the manual →"));
       } else {
         const issue = `${newVehicle}&title=${encodeURIComponent(`[Vehicle] ${r.ModelYear} ${r.Make} ${r.Model}`)}&vin_info=${encodeURIComponent(rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n"))}`;
         side.append(el("h3", { class: "panel-title" }, "No manual for this vehicle yet"),
           el("p", {}, "The general procedures and trouble codes still apply. You can also help start a manual for this vehicle."),
-          el("div", { class: "btn-row" }, el("a", { class: "btn primary", href: issue, rel: "nofollow" }, "Start this vehicle"),
+          ...(match ? [el("p", {}, match.label)] : []),
+          el("div", { class: "btn-row" },
+            ...(match ? [el("a", { class: "btn primary", href: match.href }, "Recalls and procedures →")] : []),
+            el("a", { class: match ? "btn" : "btn primary", href: issue, rel: "nofollow" }, "Start this vehicle"),
             el("a", { class: "btn ghost", href: `https://www.nhtsa.gov/recalls?vin=${vin}` }, "Check recalls on NHTSA")));
       }
       out.replaceChildren(el("div", { class: "two-col" }, el("div", { class: "table-scroll" }, table), side));

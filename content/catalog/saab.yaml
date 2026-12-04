@@ -1,0 +1,34 @@
+# Saab models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Saab
+models:
+  - name: 9-2X
+    wikipedia: Saab 9-2X
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2005, to: 2006 } }
+  - name: 9-3
+    wikipedia: Saab 9-3
+    generations:
+      - { slug: 1st-gen, name: 1st generation (YS3D), years: { from: 1999, to: 2003 } }
+      - { slug: 2nd-gen, name: 2nd generation (YS3F), years: { from: 2003, to: 2012 } }
+  - name: 9-4X
+    wikipedia: Saab 9-4X
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2011, to: 2012 } }
+  - name: 9-5
+    wikipedia: Saab 9-5
+    generations:
+      - { slug: 1st-gen, name: 1st generation (YS3E), years: { from: 1999, to: 2009 } }
+      - { slug: 2nd-gen, name: 2nd generation (YS3G), years: { from: 2010, to: 2012 } }
+  - name: 9-7X
+    wikipedia: Saab 9-7X
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2005, to: 2009 } }
+  - name: "900"
+    wikipedia: Saab 900
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (NG900), years: { from: 1994, to: 1998 } }
+  - name: "9000"
+    wikipedia: Saab 9000
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1986, to: 1998 } }

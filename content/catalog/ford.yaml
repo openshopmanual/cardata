@@ -1,0 +1,241 @@
+# Ford models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# EPA doesn't rate vehicles over 8,500 lb GVWR: the Super Duty pickups, Excursion, E-Series and Transit
+# vans come from Wikipedia. Skipped: the 2000 "Postal Vehicle" and the 2001 Th!nk (fleet oddities).
+make: Ford
+models:
+  - name: Aerostar
+    wikipedia: Ford Aerostar
+    generations:
+      - { slug: 1st-gen, name: 1st generation (VN1), years: { from: 1986, to: 1997 } }
+  - name: Aspire
+    wikipedia: Ford Festiva
+    generations:
+      - { slug: 1st-gen, name: 1st generation (WB), years: { from: 1994, to: 1997 } }
+  - name: Bronco
+    wikipedia: Ford Bronco
+    generations:
+      - { slug: 5th-gen, name: 5th generation, years: { from: 1992, to: 1996 } }
+      - { slug: 6th-gen, name: 6th generation (U725), years: { from: 2021 } }
+  - name: Bronco Sport
+    wikipedia: Ford Bronco Sport
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CX430), years: { from: 2021 } }
+  - name: C-Max
+    wikipedia: Ford C-Max
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (C344), years: { from: 2013, to: 2018 } }
+  - name: Contour
+    wikipedia: Ford Contour
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CDW27), years: { from: 1995, to: 2000 } }
+  - name: Crown Victoria
+    wikipedia: Ford Crown Victoria
+    generations:
+      - { slug: 1st-gen, name: 1st generation (EN53), years: { from: 1992, to: 1997 } }
+      - { slug: 2nd-gen, name: 2nd generation (EN114), years: { from: 1998, to: 2011 } }
+  - name: E-Series
+    nhtsa: E-350
+    epa: [E150, E250, E350]
+    wikipedia: Ford E-Series
+    generations:
+      - { slug: 4th-gen, name: 4th generation, years: { from: 1992 }, notes: "Also sold as the Econoline and Club Wagon; cutaway and stripped chassis only from 2015" }
+  - name: E-Transit
+    wikipedia: Ford Transit
+    generations:
+      - { slug: 1st-gen, name: 1st generation (V363), years: { from: 2022 } }
+  - name: EcoSport
+    wikipedia: Ford EcoSport
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (B515), years: { from: 2018, to: 2022 } }
+  - name: Edge
+    wikipedia: Ford Edge
+    generations:
+      - { slug: 1st-gen, name: 1st generation (U387), years: { from: 2007, to: 2014 } }
+      - { slug: 2nd-gen, name: 2nd generation (CD539), years: { from: 2015, to: 2024 } }
+  - name: Escape
+    wikipedia: Ford Escape
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2001, to: 2007 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2008, to: 2012 } }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2013, to: 2019 } }
+      - { slug: 4th-gen, name: 4th generation, years: { from: 2020, to: 2026 } }
+  - name: Escort
+    wikipedia: Ford Escort (North America)
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (CT120), years: { from: 1991, to: 1996 } }
+      - { slug: 3rd-gen, name: 3rd generation (CT120), years: { from: 1997, to: 2003 }, notes: "Includes the Escort ZX2 coupe (1998–2003); sedan and wagon until 2002" }
+  - name: Excursion
+    wikipedia: Ford Excursion
+    generations:
+      - { slug: 1st-gen, name: 1st generation (UW137), years: { from: 2000, to: 2005 } }
+  - name: Expedition
+    wikipedia: Ford Expedition
+    generations:
+      - { slug: 1st-gen, name: 1st generation (UN93), years: { from: 1997, to: 2002 } }
+      - { slug: 2nd-gen, name: 2nd generation (U222), years: { from: 2003, to: 2006 } }
+      - { slug: 3rd-gen, name: 3rd generation (U324), years: { from: 2007, to: 2017 } }
+      - { slug: 4th-gen, name: 4th generation (U553), years: { from: 2018, to: 2024 } }
+      - { slug: 5th-gen, name: 5th generation (U717), years: { from: 2025 } }
+  - name: Explorer
+    wikipedia: Ford Explorer
+    generations:
+      - { slug: 2nd-gen, name: "2nd generation (UN105/UN150)", years: { from: 1995, to: 2001 }, notes: "The 2001–2003 two-door is listed as the Explorer Sport" }
+      - { slug: 3rd-gen, name: 3rd generation (U152), years: { from: 2002, to: 2005 } }
+      - { slug: 4th-gen, name: 4th generation (U251), years: { from: 2006, to: 2010 } }
+      - { slug: 5th-gen, name: 5th generation (U502), years: { from: 2011, to: 2019 } }
+      - { slug: 6th-gen, name: 6th generation (U625), years: { from: 2020 } }
+  - name: Explorer Sport
+    wikipedia: Ford Explorer
+    generations:
+      - { slug: 1st-gen, name: 1st generation (UN105), years: { from: 2001, to: 2003 }, notes: "Two-door 2nd-generation Explorer, sold alongside the 3rd generation" }
+  - name: Explorer Sport Trac
+    wikipedia: Ford Explorer Sport Trac
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2001, to: 2005 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2007, to: 2010 } }
+  - name: F-150
+    epa: [F150]
+    wikipedia: Ford F-Series
+    generations:
+      - { slug: 9th-gen, name: 9th generation, years: { from: 1992, to: 1996 } }
+      - { slug: 10th-gen, name: 10th generation (PN96), years: { from: 1997, to: 2004 }, notes: "2004: F-150 Heritage, sold alongside the 11th generation" }
+      - { slug: 11th-gen, name: 11th generation (P221), years: { from: 2004, to: 2008 } }
+      - { slug: 12th-gen, name: 12th generation (P415), years: { from: 2009, to: 2014 } }
+      - { slug: 13th-gen, name: 13th generation (P552), years: { from: 2015, to: 2020 } }
+      - { slug: 14th-gen, name: 14th generation (P702), years: { from: 2021 } }
+  - name: F-150 Lightning
+    nhtsa: F-150 LIGHTNING BEV
+    wikipedia: Ford F-150 Lightning
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2022, to: 2025 } }
+  - name: F-250
+    epa: [F250]
+    wikipedia: Ford F-Series
+    generations:
+      - { slug: 9th-gen, name: 9th generation, years: { from: 1992, to: 1997 }, notes: "1997: F-250 HD" }
+      - { slug: 10th-gen, name: 10th generation (PN96), years: { from: 1997, to: 1999 }, notes: "Light-duty F-250, replaced by the F-250 Super Duty" }
+  - name: F-250 Super Duty
+    nhtsa: F-250 SD
+    wikipedia: Ford Super Duty
+    generations:
+      - { slug: 1st-gen, name: 1st generation (PHN131), years: { from: 1999, to: 2007 } }
+      - { slug: 2nd-gen, name: 2nd generation (P356), years: { from: 2008, to: 2010 } }
+      - { slug: 3rd-gen, name: 3rd generation (P473), years: { from: 2011, to: 2016 } }
+      - { slug: 4th-gen, name: 4th generation (P558), years: { from: 2017, to: 2022 } }
+      - { slug: 5th-gen, name: 5th generation (P708), years: { from: 2023 } }
+  - name: F-350
+    wikipedia: Ford F-Series
+    generations:
+      - { slug: 9th-gen, name: 9th generation, years: { from: 1992, to: 1997 } }
+  - name: F-350 Super Duty
+    nhtsa: F-350 SD
+    wikipedia: Ford Super Duty
+    generations:
+      - { slug: 1st-gen, name: 1st generation (PHN131), years: { from: 1999, to: 2007 } }
+      - { slug: 2nd-gen, name: 2nd generation (P356), years: { from: 2008, to: 2010 } }
+      - { slug: 3rd-gen, name: 3rd generation (P473), years: { from: 2011, to: 2016 } }
+      - { slug: 4th-gen, name: 4th generation (P558), years: { from: 2017, to: 2022 } }
+      - { slug: 5th-gen, name: 5th generation (P708), years: { from: 2023 } }
+  - name: F-450 Super Duty
+    nhtsa: F-450 SD
+    wikipedia: Ford Super Duty
+    generations:
+      - { slug: 1st-gen, name: 1st generation (PHN131), years: { from: 1999, to: 2007 }, notes: Chassis cab only }
+      - { slug: 2nd-gen, name: 2nd generation (P356), years: { from: 2008, to: 2010 } }
+      - { slug: 3rd-gen, name: 3rd generation (P473), years: { from: 2011, to: 2016 } }
+      - { slug: 4th-gen, name: 4th generation (P558), years: { from: 2017, to: 2022 } }
+      - { slug: 5th-gen, name: 5th generation (P708), years: { from: 2023 } }
+  - name: Fiesta
+    wikipedia: Ford Fiesta
+    generations:
+      - { slug: 6th-gen, name: 6th generation (B299), years: { from: 2011, to: 2019 } }
+  - name: Five Hundred
+    wikipedia: Ford Five Hundred
+    generations:
+      - { slug: 1st-gen, name: 1st generation (D258), years: { from: 2005, to: 2007 }, see: ford/taurus/5th-gen }
+  - name: Flex
+    wikipedia: Ford Flex
+    generations:
+      - { slug: 1st-gen, name: 1st generation (D471), years: { from: 2009, to: 2019 } }
+  - name: Focus
+    wikipedia: Ford Focus
+    generations:
+      - { slug: 1st-gen, name: 1st generation (C170), years: { from: 2000, to: 2007 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2008, to: 2011 } }
+      - { slug: 3rd-gen, name: 3rd generation (C346), years: { from: 2012, to: 2018 } }
+  - name: Freestar
+    wikipedia: Ford Windstar
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2004, to: 2007 } }
+  - name: Freestyle
+    wikipedia: Ford Freestyle
+    generations:
+      - { slug: 1st-gen, name: 1st generation (D219), years: { from: 2005, to: 2007 }, see: ford/taurus-x/1st-gen }
+  - name: Fusion
+    wikipedia: Ford Fusion (Americas)
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CD338), years: { from: 2006, to: 2012 } }
+      - { slug: 2nd-gen, name: 2nd generation (CD391), years: { from: 2013, to: 2020 } }
+  - name: GT
+    wikipedia: Ford GT
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2005, to: 2006 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2017, to: 2022 } }
+  - name: Maverick
+    wikipedia: Ford Maverick (2022)
+    generations:
+      - { slug: 1st-gen, name: 1st generation (P758), years: { from: 2022 } }
+  - name: Mustang
+    wikipedia: Ford Mustang
+    generations:
+      - { slug: 4th-gen, name: 4th generation (SN95), years: { from: 1994, to: 2004 } }
+      - { slug: 5th-gen, name: 5th generation (S197), years: { from: 2005, to: 2014 } }
+      - { slug: 6th-gen, name: 6th generation (S550), years: { from: 2015, to: 2023 } }
+      - { slug: 7th-gen, name: 7th generation (S650), years: { from: 2024 } }
+  - name: Mustang Mach-E
+    nhtsa: MUSTANG MACH E
+    wikipedia: Ford Mustang Mach-E
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CX727), years: { from: 2021 } }
+  - name: Probe
+    wikipedia: Ford Probe
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1993, to: 1997 } }
+  - name: Ranger
+    wikipedia: Ford Ranger
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1993, to: 1997 } }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 1998, to: 2011 } }
+      - { slug: p375, name: "T6, 1st generation (P375)", years: { from: 2019, to: 2023 } }
+      - { slug: p703, name: "T6, 2nd generation (P703)", years: { from: 2024 } }
+  - name: Taurus
+    wikipedia: Ford Taurus
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 1996, to: 1999 } }
+      - { slug: 4th-gen, name: 4th generation, years: { from: 2000, to: 2007 }, notes: Fleet only for 2006–2007 }
+      - { slug: 5th-gen, name: 5th generation (D258), years: { from: 2008, to: 2009 }, notes: Renamed Five Hundred }
+      - { slug: 6th-gen, name: 6th generation, years: { from: 2010, to: 2019 } }
+  - name: Taurus X
+    wikipedia: Ford Freestyle
+    generations:
+      - { slug: 1st-gen, name: 1st generation (D219), years: { from: 2008, to: 2009 }, notes: Renamed Freestyle }
+  - name: Thunderbird
+    wikipedia: Ford Thunderbird
+    generations:
+      - { slug: 10th-gen, name: 10th generation (MN12), years: { from: 1989, to: 1997 } }
+      - { slug: 11th-gen, name: 11th generation (M205), years: { from: 2002, to: 2005 } }
+  - name: Transit
+    wikipedia: Ford Transit
+    generations:
+      - { slug: 4th-gen, name: 4th generation (V363), years: { from: 2015 } }
+  - name: Transit Connect
+    wikipedia: Ford Transit Connect
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2010, to: 2013 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2014, to: 2023 } }
+  - name: Windstar
+    wikipedia: Ford Windstar
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1995, to: 1998 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1999, to: 2003 } }

@@ -1,0 +1,47 @@
+# Lamborghini models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Lamborghini
+models:
+  - name: Diablo
+    epa: [DB132/144, DB132/Diablo]
+    wikipedia: Lamborghini Diablo
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1990, to: 2001 } }
+  - name: Murciélago
+    nhtsa: MURCIELAGO
+    epa: [Murcielago, L-147, L-147/148]
+    wikipedia: Lamborghini Murciélago
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2002, to: 2010 } }
+  - name: Gallardo
+    epa: [Gallardo, L-140/141, L-140/715]
+    wikipedia: Lamborghini Gallardo
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2004, to: 2014 } }
+  - name: Aventador
+    wikipedia: Lamborghini Aventador
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2012, to: 2022 }, notes: "Includes the Sián and the Countach LPI 800-4" }
+  - name: Veneno
+    nhtsa: false
+    wikipedia: Lamborghini Veneno
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2015, to: 2015 } }
+  - name: Huracán
+    nhtsa: HURACAN
+    epa: [Huracan]
+    wikipedia: Lamborghini Huracán
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2015, to: 2024 } }
+  - name: Urus
+    wikipedia: Lamborghini Urus
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2019 } }
+  - name: Revuelto
+    wikipedia: Lamborghini Revuelto
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2024 } }
+  - name: Temerario
+    wikipedia: Lamborghini Temerario
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2026 } }

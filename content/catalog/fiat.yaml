@@ -1,0 +1,28 @@
+# Fiat models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# Fiat returned to the US for the 2012 model year.
+make: Fiat
+models:
+  - name: 124 Spider
+    wikipedia: Fiat 124 Spider (2016)
+    generations:
+      - { slug: 1st-gen, name: 1st generation (348), years: { from: 2017, to: 2020 } }
+  - name: "500"
+    wikipedia: Fiat 500 (2007)
+    generations:
+      - { slug: 1st-gen, name: 1st generation (312), years: { from: 2012, to: 2019 } }
+  - name: 500e
+    wikipedia: Fiat 500e
+    generations:
+      - { slug: 1st-gen, name: 1st generation (312), years: { from: 2013, to: 2019 } }
+      - { slug: 2nd-gen, name: 2nd generation (332), years: { from: 2024 } }
+  - name: 500L
+    epa: [500 L]
+    wikipedia: Fiat 500L
+    generations:
+      - { slug: 1st-gen, name: 1st generation (330), years: { from: 2014, to: 2020 } }
+  - name: 500X
+    epa: [500 X, 500X]
+    wikipedia: Fiat 500X
+    generations:
+      - { slug: 1st-gen, name: 1st generation (334), years: { from: 2016, to: 2023 } }
