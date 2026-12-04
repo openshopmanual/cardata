@@ -168,6 +168,21 @@ export interface Manifest {
   counts: Record<string, number>;
 }
 
+/** One generation from catalog.json: every model sold in the US since 1996, manual or not. */
+export interface CatalogGeneration {
+  id: string;
+  make: string;
+  model: string;
+  generation: string;
+  name: string;
+  years: YearRange;
+  nhtsa?: { make: string; model: string };
+  /** Id of the generation this one is, sold under another make or model name. */
+  see?: string;
+  has_manual: boolean;
+  url: string;
+}
+
 export type DocType = "procedure" | "code" | "vehicle" | "diagram";
 export interface SearchDoc {
   id: string;
@@ -188,6 +203,8 @@ export interface Manual {
   procedures: Procedure[];
   codes: Code[];
   diagrams: Diagram[];
+  /** Empty when the API predates catalog.json. */
+  catalog: CatalogGeneration[];
   vehicle: Map<string, Vehicle>;
   procedure: Map<string, Procedure>;
   code: Map<string, Code>;
@@ -256,7 +273,7 @@ export async function getManual(signal?: AbortSignal): Promise<Manual> {
 
 async function load(signal?: AbortSignal): Promise<Manual> {
   const src = resolveSource();
-  const [manifest, systems, specKeys, vehicles, procedures, codes, diagrams] = await Promise.all([
+  const [manifest, systems, specKeys, vehicles, procedures, codes, diagrams, catalog] = await Promise.all([
     readJson<Manifest>(src, "manifest", signal),
     readJson<SystemChapter[]>(src, "systems", signal),
     readJson<SpecKey[]>(src, "spec-keys", signal),
@@ -264,6 +281,7 @@ async function load(signal?: AbortSignal): Promise<Manual> {
     readJson<Procedure[]>(src, "procedures", signal),
     readJson<Code[]>(src, "codes", signal),
     readJson<Diagram[]>(src, "diagrams", signal),
+    readJson<CatalogGeneration[]>(src, "catalog", signal).catch(() => []),
   ]);
   const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]));
   return {
@@ -275,6 +293,7 @@ async function load(signal?: AbortSignal): Promise<Manual> {
     procedures,
     codes,
     diagrams,
+    catalog,
     vehicle: byId(vehicles),
     procedure: byId(procedures),
     code: byId(codes),
@@ -392,6 +411,26 @@ export function findVehicles(m: Manual, query: string, year?: number): Vehicle[]
     const hay = norm(
       [v.make, v.model, v.generation, v.generation_name ?? "", ...v.engines.map((e) => `${e.name} ${e.code ?? ""}`)].join(" "),
     );
+    return terms.every((t) => t === "" || hay.includes(t));
+  });
+}
+
+/**
+ * Generations without a manual that match the same free text and year as findVehicles, from the
+ * catalog of everything sold in the US since 1996.
+ */
+export function findInCatalog(m: Manual, query: string, year?: number): CatalogGeneration[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  let y = year;
+  const terms: string[] = [];
+  for (const w of words) {
+    if (/^(19|20)\d{2}$/.test(w) && y === undefined) y = Number(w);
+    else terms.push(norm(w));
+  }
+  return m.catalog.filter((g) => {
+    if (g.has_manual) return false;
+    if (y !== undefined && (y < g.years.from || y > (g.years.to ?? new Date().getFullYear() + 1))) return false;
+    const hay = norm([g.make, g.model, g.generation, g.name, g.nhtsa?.model ?? ""].join(" "));
     return terms.every((t) => t === "" || hay.includes(t));
   });
 }

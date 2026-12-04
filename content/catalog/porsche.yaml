@@ -1,0 +1,59 @@
+# Porsche models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Porsche
+models:
+  - name: "911"
+    nhtsa: 911 CARRERA
+    epa: ["911", Carrera 2, Carrera 4, New 911 Carrera, Targa, Turbo]
+    wikipedia: Porsche 911
+    generations:
+      - { slug: "993", name: 4th generation (993), years: { from: 1995, to: 1998 }, nhtsa: "911" }
+      - { slug: "996", name: 5th generation (996), years: { from: 1999, to: 2005 } }
+      - { slug: "997", name: 6th generation (997), years: { from: 2005, to: 2013 } }
+      - { slug: "991", name: 7th generation (991), years: { from: 2012, to: 2019 } }
+      - { slug: "992", name: 8th generation (992), years: { from: 2020 } }
+  - name: Boxster
+    epa: [Boxster, 718 Boxster, 718 Spyder]
+    wikipedia: Porsche Boxster and Cayman
+    generations:
+      - { slug: "986", name: 1st generation (986), years: { from: 1997, to: 2004 } }
+      - { slug: "987", name: 2nd generation (987), years: { from: 2005, to: 2012 } }
+      - { slug: "981", name: 3rd generation (981), years: { from: 2013, to: 2016 } }
+      - { slug: "718", name: 4th generation (718), years: { from: 2017, to: 2025 }, nhtsa: 718 BOXSTER }
+  - name: Cayman
+    epa: [Cayman, 718 Cayman, 718 GT4 RS]
+    wikipedia: Porsche Boxster and Cayman
+    generations:
+      - { slug: "987", name: 2nd generation (987), years: { from: 2006, to: 2012 } }
+      - { slug: "981", name: 3rd generation (981), years: { from: 2014, to: 2016 } }
+      - { slug: "718", name: 4th generation (718), years: { from: 2017, to: 2025 }, nhtsa: 718 CAYMAN }
+  - name: Carrera GT
+    wikipedia: Porsche Carrera GT
+    generations:
+      - { slug: 1st-gen, name: 1st generation (980), years: { from: 2004, to: 2005 } }
+  - name: 918 Spyder
+    wikipedia: Porsche 918 Spyder
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2015, to: 2015 } }
+  - name: Cayenne
+    wikipedia: Porsche Cayenne
+    generations:
+      - { slug: 1st-gen, name: 1st generation (9PA), years: { from: 2003, to: 2010 } }
+      - { slug: 2nd-gen, name: 2nd generation (92A), years: { from: 2011, to: 2018 } }
+      - { slug: 3rd-gen, name: 3rd generation (9YA/9YB), years: { from: 2019 } }
+      - { slug: 4th-gen, name: 4th generation (Cayenne Electric), years: { from: 2026 }, notes: "All-electric; sold alongside the 3rd generation" }
+  - name: Panamera
+    wikipedia: Porsche Panamera
+    generations:
+      - { slug: "970", name: 1st generation (970), years: { from: 2010, to: 2016 } }
+      - { slug: "971", name: 2nd generation (971), years: { from: 2017, to: 2023 }, nhtsa: false }
+      - { slug: "976", name: 3rd generation (976), years: { from: 2024 }, nhtsa: false }
+  - name: Macan
+    wikipedia: Porsche Macan
+    generations:
+      - { slug: 95b, name: 1st generation (95B), years: { from: 2015, to: 2026 } }
+      - { slug: xab, name: 2nd generation (XAB), years: { from: 2024 }, nhtsa: MACAN ELECTRIC, notes: "All-electric; sold alongside the 1st generation" }
+  - name: Taycan
+    wikipedia: Porsche Taycan
+    generations:
+      - { slug: 1st-gen, name: 1st generation (9J1), years: { from: 2020 } }

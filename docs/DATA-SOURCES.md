@@ -20,6 +20,9 @@ needs no backend.
 | --- | --- | --- | --- |
 | [EPA fueleconomy.gov web services](https://www.fueleconomy.gov/feg/ws/) | `scaffold-vehicle` | Engines, transmissions and drive types by model year | Public domain |
 | NHTSA vPIC `GetModelsForMakeYear` | `scaffold-vehicle` | NHTSA's spelling of make and model | Public domain |
+| [EPA bulk data](https://www.fueleconomy.gov/feg/download.shtml) (`vehicles.csv`) | catalog | The makes and models sold in each model year since 1996 | Public domain |
+| [NHTSA products API](https://api.nhtsa.gov/products/vehicle/models?modelYear=2020&make=toyota&issueType=r) | catalog | The model names the recall database uses, by year | Public domain |
+| Wikipedia model articles | catalog | Where one generation ends and the next begins, in US model years (cited per model as `wikipedia`) | Facts only; no text copied |
 | [Wikimedia Commons API](https://commons.wikimedia.org/w/api.php) | `find-references`, `import-photo` | Openly licensed photos; license read per file from `extmetadata` | Per file: only CC BY, CC BY-SA, CC0 and public domain are imported |
 | [Openverse API](https://api.openverse.org/) | `find-references`, `import-photo` | Openly licensed photos from Flickr and others | Per image, as above |
 

@@ -46,6 +46,7 @@ npm run build          # what CI runs: validates every file
 | Content | File |
 | --- | --- |
 | Vehicle (engines, specs, known issues, references) | `content/vehicles/<make>/<model>/<generation>.yaml` |
+| Every model and generation sold in the US since 1996, manual or not (the vehicle picker) | `content/catalog/<make>.yaml` |
 | Procedure (steps, tools, parts, photos) | `content/procedures/<id>/index.md` with photos in `content/procedures/<id>/images/` |
 | Trouble code | `content/dtc/<CODE>.yaml` |
 | Diagram | `content/diagrams/<id>/index.yaml` + `diagram.svg` |
@@ -57,7 +58,16 @@ so CI catches it before review.
 
 ### A new vehicle
 
-Start from public EPA and NHTSA data rather than a blank file:
+Every generation sold in the US since the 1996 model year is already listed in
+`content/catalog/<make>.yaml`, and has a page with its recalls and the general procedures. Start
+its manual from that entry and public EPA and NHTSA data rather than a blank file:
+
+```sh
+npm run scaffold-vehicle -- --id mazda/cx-5/2nd-gen --write
+```
+
+The id is the one in the vehicle page's address. For a vehicle the catalog doesn't list, add it
+there first, or name everything yourself:
 
 ```sh
 npm run scaffold-vehicle -- --make Mazda --model CX-5 --years 2017-2024 --generation kf --name "2nd generation (KF)" --write

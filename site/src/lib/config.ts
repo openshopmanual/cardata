@@ -13,3 +13,9 @@ export const GITHUB_REPO: string = import.meta.env.PUBLIC_GITHUB_REPO || "opensh
 export const GITHUB_BRANCH: string = import.meta.env.PUBLIC_GITHUB_BRANCH || "main";
 
 export const CONTENT_LICENSE = { name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" };
+
+/**
+ * First model year content/catalog/ covers: every make, model and generation sold in the US from
+ * then on, the start of OBD-II. The picker's year list starts here (or at an older manual).
+ */
+export const CATALOG_FIRST_YEAR = 1996;

@@ -1,0 +1,63 @@
+# Mercury models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# Mercury was discontinued after the 2011 model year.
+make: Mercury
+models:
+  - name: Cougar
+    wikipedia: Mercury Cougar
+    generations:
+      - { slug: 7th-gen, name: 7th generation (MN12), years: { from: 1989, to: 1997 } }
+      - { slug: 8th-gen, name: 8th generation, years: { from: 1999, to: 2002 } }
+  - name: Grand Marquis
+    wikipedia: Mercury Grand Marquis
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (EN53), years: { from: 1992, to: 1997 } }
+      - { slug: 3rd-gen, name: 3rd generation (EN114), years: { from: 1998, to: 2002 } }
+      - { slug: 4th-gen, name: 4th generation, years: { from: 2003, to: 2011 } }
+  - name: Marauder
+    wikipedia: Mercury Marauder
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2003, to: 2004 } }
+  - name: Mariner
+    wikipedia: Mercury Mariner
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2005, to: 2007 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2008, to: 2011 } }
+  - name: Milan
+    wikipedia: Mercury Milan
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CD338), years: { from: 2006, to: 2011 } }
+  - name: Montego
+    wikipedia: Mercury Montego
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (D333), years: { from: 2005, to: 2007 }, see: mercury/sable/5th-gen }
+  - name: Monterey
+    wikipedia: Ford Windstar
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2004, to: 2007 } }
+  - name: Mountaineer
+    wikipedia: Mercury Mountaineer
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1997, to: 2001 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2002, to: 2005 } }
+      - { slug: 3rd-gen, name: 3rd generation (U251), years: { from: 2006, to: 2010 } }
+  - name: Mystique
+    wikipedia: Ford Mondeo (first generation)
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CDW27), years: { from: 1995, to: 2000 } }
+  - name: Sable
+    wikipedia: Mercury Sable
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 1996, to: 1999 } }
+      - { slug: 4th-gen, name: 4th generation, years: { from: 2000, to: 2005 } }
+      - { slug: 5th-gen, name: 5th generation (D333), years: { from: 2008, to: 2009 }, notes: Renamed Montego }
+  - name: Tracer
+    wikipedia: Mercury Tracer
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1991, to: 1996 } }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 1997, to: 1999 } }
+  - name: Villager
+    wikipedia: Mercury Villager
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1993, to: 1998 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1999, to: 2002 } }

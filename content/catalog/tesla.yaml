@@ -1,0 +1,28 @@
+# Tesla models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Tesla
+models:
+  - name: Roadster
+    wikipedia: Tesla Roadster (first generation)
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2008, to: 2012 } }
+  - name: Model S
+    wikipedia: Tesla Model S
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2012, to: 2026 } }
+  - name: Model X
+    wikipedia: Tesla Model X
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2016, to: 2026 } }
+  - name: Model 3
+    wikipedia: Tesla Model 3
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2017 } }
+  - name: Model Y
+    wikipedia: Tesla Model Y
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2020 } }
+  - name: Cybertruck
+    wikipedia: Tesla Cybertruck
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2024 } }

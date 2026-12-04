@@ -1,0 +1,129 @@
+# Mazda models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Mazda
+models:
+  - name: "626"
+    wikipedia: Mazda Capella
+    generations:
+      - { slug: ge, name: 5th generation (GE), years: { from: 1993, to: 1997 } }
+      - { slug: gf, name: 6th generation (GF), years: { from: 1998, to: 2002 } }
+  - name: B-Series
+    nhtsa: B-SERIES TRUCK
+    epa: [B2300, B2500, B3000, B4000]
+    wikipedia: Ford Ranger (Americas)
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1994, to: 1997 }, notes: A twin of the 1993–1997 Ford Ranger }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 1998, to: 2009 }, notes: A twin of the 1998–2011 Ford Ranger }
+  - name: CX-3
+    wikipedia: Mazda CX-3
+    generations:
+      - { slug: 1st-gen, name: 1st generation (DK), years: { from: 2016, to: 2021 } }
+  - name: CX-30
+    wikipedia: Mazda CX-30
+    generations:
+      - { slug: 1st-gen, name: 1st generation (DM), years: { from: 2020 } }
+  - name: CX-5
+    wikipedia: Mazda CX-5
+    generations:
+      - { slug: 1st-gen, name: 1st generation (KE), years: { from: 2013, to: 2016 } }
+      - { slug: 2nd-gen, name: 2nd generation (KF), years: { from: 2017, to: 2025 } }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2026 } }
+  - name: CX-50
+    wikipedia: Mazda CX-50
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2023 } }
+  - name: CX-7
+    wikipedia: Mazda CX-7
+    generations:
+      - { slug: 1st-gen, name: 1st generation (ER), years: { from: 2007, to: 2012 } }
+  - name: CX-70
+    wikipedia: Mazda CX-70
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2025 } }
+  - name: CX-9
+    wikipedia: Mazda CX-9
+    generations:
+      - { slug: 1st-gen, name: 1st generation (TB), years: { from: 2007, to: 2015 } }
+      - { slug: 2nd-gen, name: 2nd generation (TC), years: { from: 2016, to: 2023 } }
+  - name: CX-90
+    wikipedia: Mazda CX-90
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2024 } }
+  - name: Mazda2
+    epa: ["2"]
+    wikipedia: Mazda2
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (DE), years: { from: 2011, to: 2014 } }
+      - { slug: 3rd-gen, name: 3rd generation (DL), years: { from: 2016, to: 2021 }, notes: Sedan sold in Puerto Rico; in the 50 states it was the Scion iA and Toyota Yaris }
+  - name: Mazda3
+    epa: ["3"]
+    wikipedia: Mazda3
+    generations:
+      - { slug: 1st-gen, name: 1st generation (BK), years: { from: 2004, to: 2009 } }
+      - { slug: 2nd-gen, name: 2nd generation (BL), years: { from: 2010, to: 2013 } }
+      - { slug: 3rd-gen, name: 3rd generation (BM), years: { from: 2014, to: 2018 } }
+      - { slug: 4th-gen, name: 4th generation (BP), years: { from: 2019 } }
+  - name: Mazda5
+    epa: ["5"]
+    wikipedia: Mazda Premacy
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (CR), years: { from: 2006, to: 2010 } }
+      - { slug: 3rd-gen, name: 3rd generation (CW), years: { from: 2012, to: 2015 } }
+  - name: Mazda6
+    epa: ["6"]
+    wikipedia: Mazda6
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GG), years: { from: 2003, to: 2008 } }
+      - { slug: 2nd-gen, name: 2nd generation (GH), years: { from: 2009, to: 2013 } }
+      - { slug: 3rd-gen, name: 3rd generation (GJ), years: { from: 2014, to: 2021 } }
+  - name: Mazdaspeed3
+    epa: [Speed 3]
+    wikipedia: Mazda3
+    generations:
+      - { slug: 1st-gen, name: 1st generation (BK), years: { from: 2007, to: 2009 } }
+      - { slug: 2nd-gen, name: 2nd generation (BL), years: { from: 2010, to: 2013 } }
+  - name: Millenia
+    wikipedia: Mazda Millenia
+    generations:
+      - { slug: 1st-gen, name: 1st generation (TA), years: { from: 1995, to: 2002 } }
+  - name: MPV
+    wikipedia: Mazda MPV
+    generations:
+      - { slug: 1st-gen, name: 1st generation (LV), years: { from: 1989, to: 1998 } }
+      - { slug: 2nd-gen, name: 2nd generation (LW), years: { from: 2000, to: 2006 } }
+  - name: MX-3
+    wikipedia: Mazda MX-3
+    generations:
+      - { slug: 1st-gen, name: 1st generation (EC), years: { from: 1992, to: 1996 } }
+  - name: MX-30
+    wikipedia: Mazda MX-30
+    generations:
+      - { slug: 1st-gen, name: 1st generation (DR), years: { from: 2022, to: 2023 }, notes: Sold in California only }
+  - name: MX-5 Miata
+    nhtsa: MX-5
+    epa: [MX-5]
+    wikipedia: Mazda MX-5
+    generations:
+      - { slug: na, name: NA, years: { from: 1990, to: 1997 }, nhtsa: MIATA }
+      - { slug: nb, name: NB, years: { from: 1999, to: 2005 }, nhtsa: MIATA }
+      - { slug: nc, name: NC, years: { from: 2006, to: 2015 } }
+      - { slug: nd, name: ND, years: { from: 2016 } }
+  - name: MX-6
+    wikipedia: Mazda MX-6
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (GE), years: { from: 1993, to: 1997 } }
+  - name: Protege
+    epa: [Protege, Protege/Protege]
+    wikipedia: Mazda Familia
+    generations:
+      - { slug: 8th-gen, name: 8th generation (BH), years: { from: 1995, to: 1998 } }
+      - { slug: 9th-gen, name: 9th generation (BJ), years: { from: 1999, to: 2003 } }
+  - name: RX-8
+    wikipedia: Mazda RX-8
+    generations:
+      - { slug: 1st-gen, name: 1st generation (SE3P), years: { from: 2004, to: 2011 } }
+  - name: Tribute
+    wikipedia: Mazda Tribute
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2001, to: 2006 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2008, to: 2011 } }

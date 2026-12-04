@@ -8,6 +8,9 @@ filled in.
   that apply. Pick "My vehicle" and the specs fill in.
 - **Vehicles**: fluids, capacities, torque specs, wheel and tire data, known issues, links to
   owner write-ups, plus live NHTSA recalls and complaints.
+- **Every vehicle since 1996**: each make, model and generation sold in the US is in the vehicle
+  picker. One without a manual yet has a page with its recalls, owner complaints and the general
+  procedures, and a link to start its manual.
 - **Trouble codes**: what an OBD-II code means, what usually causes it, and how to check before
   buying parts.
 - **Diagrams**: connector pinouts, torque sequences, cutaways (original SVG).

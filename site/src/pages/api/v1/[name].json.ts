@@ -10,6 +10,7 @@ import { CONTENT_LICENSE, SITE_NAME } from "../../../lib/config";
 import { isLinkedPhoto } from "../../../lib/photos";
 import {
   diagramsForVehicle,
+  generationPages,
   getData,
   links,
   missingCoreSpecs,
@@ -19,7 +20,7 @@ import {
   vehicleLabel,
 } from "../../../lib/data";
 
-const NAMES = ["manifest", "systems", "spec-keys", "vehicles", "procedures", "codes", "diagrams"] as const;
+const NAMES = ["manifest", "systems", "spec-keys", "vehicles", "catalog", "procedures", "codes", "diagrams"] as const;
 type Name = (typeof NAMES)[number];
 
 export const getStaticPaths = (() => NAMES.map((name) => ({ params: { name } }))) satisfies GetStaticPaths;
@@ -38,6 +39,7 @@ export const GET: APIRoute = async ({ params, site }) => {
       license: CONTENT_LICENSE,
       counts: {
         vehicles: d.vehicles.length,
+        generations: generationPages(d).length,
         procedures: d.procedures.length,
         codes: d.codes.length,
         diagrams: d.diagrams.length,
@@ -65,6 +67,21 @@ export const GET: APIRoute = async ({ params, site }) => {
         diagrams: diagramsForVehicle(d, v.id).map((g) => g.id),
         source_file: repoPath(v.filePath),
         url: abs(links.vehicle(v)),
+      })),
+
+    /** Every generation sold in the US since 1996, with or without a manual (content/catalog/). */
+    catalog: async () =>
+      d.generations.map((g) => ({
+        id: g.id,
+        make: g.make,
+        model: g.model,
+        generation: g.generation,
+        name: g.name,
+        years: g.years,
+        nhtsa: g.nhtsa,
+        see: g.see,
+        has_manual: !!d.generation.get(g.see ?? g.id)?.vehicle,
+        url: abs(links.generation(g)),
       })),
 
     procedures: async () =>

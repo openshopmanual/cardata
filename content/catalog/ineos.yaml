@@ -1,0 +1,13 @@
+# INEOS models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: INEOS
+epa_make: INEOS Automotive
+models:
+  - name: Grenadier
+    wikipedia: Ineos Grenadier
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2023 } }
+  - name: Grenadier Quartermaster
+    wikipedia: Ineos Grenadier
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2024 } }

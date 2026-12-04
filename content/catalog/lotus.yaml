@@ -1,0 +1,27 @@
+# Lotus models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Lotus
+models:
+  - name: Esprit
+    wikipedia: Lotus Esprit
+    generations:
+      - { slug: 5th-gen, name: 5th generation (Series 4), years: { from: 1997, to: 2004 } }
+  - name: Elise
+    epa: [Elise/Exige]
+    wikipedia: Lotus Elise
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (Series 2), years: { from: 2005, to: 2011 } }
+  - name: Exige
+    epa: [Elise/Exige]
+    wikipedia: Lotus Exige
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (Series 2), years: { from: 2006, to: 2011 } }
+  - name: Evora
+    wikipedia: Lotus Evora
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2010, to: 2021 } }
+  - name: Emira
+    nhtsa: false
+    wikipedia: Lotus Emira
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2024 } }

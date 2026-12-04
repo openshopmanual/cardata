@@ -19,6 +19,32 @@ export type SpecItem = Vehicle["data"]["specs"][number];
 export type Status = SpecItem["status"];
 export type Source = SpecItem["sources"][number];
 export type Reference = Vehicle["data"]["references"][number];
+export type CatalogMake = CollectionEntry<"catalog">;
+
+/**
+ * One generation of a model: from content/catalog/, or from a manual the catalog doesn't list.
+ * Every generation has a page; one with a manual opens the manual.
+ */
+export interface Generation {
+  /** <make>/<model>/<generation>: the id its manual has, or would have, in content/vehicles/. */
+  id: string;
+  make: string;
+  model: string;
+  /** Generation slug, e.g. 10th-gen or xv70. */
+  generation: string;
+  /** e.g. "8th generation (XV70)" */
+  name: string;
+  years: { from: number; to?: number };
+  /** Make and model as NHTSA's recall database files them, for live recalls and complaints. */
+  nhtsa?: { make: string; model: string };
+  /** The manual, once someone has started it. */
+  vehicle?: Vehicle;
+  /** Id of the generation this one is: the same vehicle sold under another make or model name. */
+  see?: string;
+  wikipedia?: string;
+  notes?: string;
+  filePath?: string;
+}
 
 export interface Data {
   systems: System[];
@@ -28,6 +54,8 @@ export interface Data {
   codes: Code[];
   diagrams: Diagram[];
   articles: Article[];
+  /** Every generation in the catalog, plus manuals it doesn't list; by make, model and year. */
+  generations: Generation[];
   system: Map<string, System>;
   specKey: Map<string, SpecKey>;
   vehicle: Map<string, Vehicle>;
@@ -35,6 +63,7 @@ export interface Data {
   code: Map<string, Code>;
   diagram: Map<string, Diagram>;
   article: Map<string, Article>;
+  generation: Map<string, Generation>;
 }
 
 let cached: Promise<Data> | undefined;
@@ -45,7 +74,7 @@ export function getData(): Promise<Data> {
 }
 
 async function load(): Promise<Data> {
-  const [systems, specKeys, vehicles, procedures, codes, diagrams, articles] = await Promise.all([
+  const [systems, specKeys, vehicles, procedures, codes, diagrams, articles, catalog] = await Promise.all([
     getCollection("systems"),
     getCollection("specKeys"),
     getCollection("vehicles"),
@@ -53,6 +82,7 @@ async function load(): Promise<Data> {
     getCollection("codes"),
     getCollection("diagrams"),
     getCollection("learn"),
+    getCollection("catalog"),
   ]);
   systems.sort((a, b) => a.data.number - b.data.number);
   vehicles.sort((a, b) => vehicleLabel(a).localeCompare(vehicleLabel(b)));
@@ -62,6 +92,7 @@ async function load(): Promise<Data> {
   articles.sort((a, b) => a.data.title.localeCompare(b.data.title));
 
   const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((e) => [e.id, e]));
+  const { generations, errors: catalogErrors } = buildGenerations(catalog, vehicles);
   const data: Data = {
     systems,
     specKeys,
@@ -70,6 +101,7 @@ async function load(): Promise<Data> {
     codes,
     diagrams,
     articles,
+    generations,
     system: byId(systems),
     specKey: byId(specKeys),
     vehicle: byId(vehicles),
@@ -77,9 +109,92 @@ async function load(): Promise<Data> {
     code: byId(codes),
     diagram: byId(diagrams),
     article: byId(articles),
+    generation: byId(generations),
   };
-  validate(data);
+  validate(data, catalogErrors);
   return data;
+}
+
+/** "Silverado 1500" -> "silverado-1500", "Mercedes-Benz" -> "mercedes-benz". */
+export const slugify = (s: string) =>
+  s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+type NhtsaName = string | { make: string; model: string } | false | undefined;
+type Years = { from: number; to?: number };
+
+/** The years two ranges cover between them; open-ended if either is. */
+const spanOf = (a: Years, b: Years): Years => ({
+  from: Math.min(a.from, b.from),
+  to: a.to === undefined || b.to === undefined ? undefined : Math.max(a.to, b.to),
+});
+
+/**
+ * Joins the catalog with the manuals. A manual's own make, model, generation name and NHTSA
+ * spelling win over its catalog entry, since they were checked against the owner's manuals; its
+ * years are widened to the whole generation's, so every year of it finds the manual.
+ */
+function buildGenerations(catalog: CatalogMake[], vehicles: Vehicle[]): { generations: Generation[]; errors: string[] } {
+  const errors: string[] = [];
+  const byId = new Map<string, Generation>();
+  for (const c of catalog) {
+    const file = c.filePath ?? c.id;
+    if (slugify(c.data.make) !== c.id) errors.push(`${file}: name the file ${slugify(c.data.make)}.yaml after its make, ${c.data.make}`);
+    const nhtsaMake = c.data.nhtsa_make ?? c.data.make.toUpperCase();
+    const nhtsa = (n: NhtsaName, model: string) =>
+      n === false ? undefined : typeof n === "object" ? n : { make: nhtsaMake, model: n ?? model };
+    const models = new Set<string>();
+    for (const m of c.data.models) {
+      const modelSlug = m.slug ?? slugify(m.name);
+      if (models.has(modelSlug)) errors.push(`${file}: model "${m.name}" is listed twice (slug ${modelSlug})`);
+      models.add(modelSlug);
+      for (const g of m.generations) {
+        const id = `${c.id}/${modelSlug}/${g.slug}`;
+        if (byId.has(id)) errors.push(`${file}: ${id} is listed twice`);
+        if (g.years.to !== undefined && g.years.to < g.years.from) errors.push(`${file}: ${id} ends (${g.years.to}) before it starts (${g.years.from})`);
+        byId.set(id, {
+          id,
+          make: c.data.make,
+          model: m.name,
+          generation: g.slug,
+          name: g.name,
+          years: g.years,
+          nhtsa: nhtsa(g.nhtsa !== undefined ? g.nhtsa : m.nhtsa, m.name),
+          see: g.see,
+          wikipedia: m.wikipedia,
+          notes: g.notes,
+          filePath: c.filePath,
+        });
+      }
+    }
+  }
+  for (const v of vehicles) {
+    const g = byId.get(v.id);
+    if (g?.see) errors.push(`${g.filePath}: ${v.id} has a manual (${v.filePath}), so it can't point to ${g.see} with \`see\``);
+    byId.set(v.id, {
+      ...g,
+      id: v.id,
+      make: v.data.make,
+      model: v.data.model,
+      generation: v.id.split("/").at(-1)!,
+      name: v.data.generation_name ?? v.data.generation,
+      // The whole generation, so the picker finds it for every year: a manual may cover fewer
+      // years than the generation ran (it shows its own on its page).
+      years: g ? spanOf(g.years, v.data.years) : v.data.years,
+      nhtsa: v.data.nhtsa ?? g?.nhtsa,
+      vehicle: v,
+      see: undefined,
+    });
+  }
+  for (const g of byId.values()) {
+    if (!g.see) continue;
+    const target = byId.get(g.see);
+    if (!target) errors.push(`${g.filePath}: ${g.id} has see: ${g.see}, which isn't in the catalog or content/vehicles/`);
+    else if (target.see) errors.push(`${g.filePath}: ${g.id} has see: ${g.see}, which itself points to ${target.see}: point to that`);
+  }
+  const generations = [...byId.values()].sort(
+    (a, b) => a.make.localeCompare(b.make) || a.model.localeCompare(b.model) || a.years.from - b.years.from,
+  );
+  return { generations, errors };
 }
 
 /** Sources that can back a "verified" value: the manufacturer's own documentation. */
@@ -88,8 +203,8 @@ const PRIMARY_SOURCE = new Set<Source["type"]>(["owners-manual", "service-manual
 /** Short name for an inline citation: which manual or TSB matters more than who published it. */
 export const citeName = (s: Source) => (PRIMARY_SOURCE.has(s.type) ? s.title : (s.publisher ?? s.title));
 
-function validate(d: Data) {
-  const errors: string[] = [];
+function validate(d: Data, catalogErrors: string[]) {
+  const errors: string[] = [...catalogErrors];
   const where = (e: { filePath?: string; id: string }) => e.filePath ?? e.id;
 
   const checkApplies = (
@@ -191,6 +306,16 @@ export function vehicleLabel(v: Vehicle): string {
   const gen = v.data.generation_name ?? v.data.generation;
   return `${v.data.make} ${v.data.model} ${yearsLabel(v.data.years)} · ${gen}`;
 }
+
+export function generationLabel(g: Generation): string {
+  return `${g.make} ${g.model} ${yearsLabel(g.years)} · ${g.name}`;
+}
+
+/** The other names a generation was sold under: catalog entries that point to it with `see`. */
+export const alsoSoldAs = (d: Data, id: string) => d.generations.filter((x) => x.see === id);
+
+/** Generations that have their own page: everything but the ones that are another under a new name. */
+export const generationPages = (d: Data) => d.generations.filter((g) => !g.see);
 
 export function vehicleCoversYear(v: Vehicle, year: number): boolean {
   return year >= v.data.years.from && year <= (v.data.years.to ?? new Date().getFullYear() + 1);
@@ -299,6 +424,8 @@ export function url(path = ""): string {
 
 export const links = {
   vehicle: (v: Vehicle | string) => url(`vehicles/${typeof v === "string" ? v : v.id}/`),
+  /** A generation's page: its manual, or the page of the generation it's another name for. */
+  generation: (g: Generation) => url(`vehicles/${g.see ?? g.id}/`),
   procedure: (p: Procedure | string) => url(`procedures/${typeof p === "string" ? p : p.id}/`),
   code: (c: Code | string) => url(`codes/${(typeof c === "string" ? c : c.id).toUpperCase()}/`),
   diagram: (g: Diagram | string) => url(`diagrams/${typeof g === "string" ? g : g.id}/`),

@@ -1,0 +1,12 @@
+# Lucid models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Lucid
+models:
+  - name: Air
+    wikipedia: Lucid Air
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2022 } }
+  - name: Gravity
+    wikipedia: Lucid Gravity
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2025 } }

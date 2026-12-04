@@ -1,0 +1,94 @@
+# Buick models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Buick
+models:
+  - name: Cascada
+    wikipedia: Opel Cascada
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2016, to: 2019 } }
+  - name: Century
+    epa: [Century, Regal/Century]
+    wikipedia: Buick Century
+    generations:
+      - { slug: 5th-gen, name: 5th generation (A-body), years: { from: 1982, to: 1996 } }
+      - { slug: 6th-gen, name: 6th generation (W-body), years: { from: 1997, to: 2005 } }
+  - name: Enclave
+    wikipedia: Buick Enclave
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Lambda), years: { from: 2008, to: 2017 } }
+      - { slug: 2nd-gen, name: 2nd generation (C1XX), years: { from: 2018, to: 2024 } }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2025 } }
+  - name: Encore
+    wikipedia: Buick Encore
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Gamma II), years: { from: 2013, to: 2022 } }
+  - name: Encore GX
+    wikipedia: Buick Encore GX
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2020 } }
+  - name: Envision
+    wikipedia: Buick Envision
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2016, to: 2020 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2021 } }
+  - name: Envista
+    wikipedia: Buick Envista
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2024 } }
+  - name: LaCrosse
+    epa: [LaCrosse, Lacrosse/Allure]
+    wikipedia: Buick LaCrosse
+    generations:
+      - { slug: 1st-gen, name: 1st generation (W-body), years: { from: 2005, to: 2009 } }
+      - { slug: 2nd-gen, name: 2nd generation (Epsilon II), years: { from: 2010, to: 2016 } }
+      - { slug: 3rd-gen, name: 3rd generation (E2XX), years: { from: 2017, to: 2019 } }
+  - name: LeSabre
+    wikipedia: Buick LeSabre
+    generations:
+      - { slug: 7th-gen, name: 7th generation (H-body), years: { from: 1992, to: 1999 } }
+      - { slug: 8th-gen, name: 8th generation (G-body), years: { from: 2000, to: 2005 } }
+  - name: Lucerne
+    wikipedia: Buick Lucerne
+    generations:
+      - { slug: 1st-gen, name: 1st generation (G-body), years: { from: 2006, to: 2011 } }
+  - name: Park Avenue
+    wikipedia: Buick Park Avenue
+    generations:
+      - { slug: 1st-gen, name: 1st generation (C-body), years: { from: 1991, to: 1996 } }
+      - { slug: 2nd-gen, name: 2nd generation (G-body), years: { from: 1997, to: 2005 } }
+  - name: Rainier
+    wikipedia: Buick Rainier
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT360), years: { from: 2004, to: 2007 } }
+  - name: Regal
+    epa: [Regal, Regal/Century]
+    wikipedia: Buick Regal
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (W-body), years: { from: 1988, to: 1996 } }
+      - { slug: 4th-gen, name: 4th generation (W-body), years: { from: 1997, to: 2004 } }
+      - { slug: 5th-gen, name: 5th generation (Epsilon II), years: { from: 2011, to: 2017 } }
+      - { slug: 6th-gen, name: 6th generation (E2XX), years: { from: 2018, to: 2020 }, notes: Sportback and TourX wagon }
+  - name: Rendezvous
+    wikipedia: Buick Rendezvous
+    generations:
+      - { slug: 1st-gen, name: 1st generation (U-body), years: { from: 2002, to: 2007 } }
+  - name: Riviera
+    wikipedia: Buick Riviera
+    generations:
+      - { slug: 8th-gen, name: 8th generation (G-body), years: { from: 1995, to: 1999 } }
+  - name: Roadmaster
+    wikipedia: Buick Roadmaster
+    generations:
+      - { slug: 8th-gen, name: 8th generation (B-body), years: { from: 1991, to: 1996 } }
+  - name: Skylark
+    wikipedia: Buick Skylark
+    generations:
+      - { slug: 7th-gen, name: 7th generation (N-body), years: { from: 1992, to: 1998 } }
+  - name: Terraza
+    wikipedia: Buick Terraza
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT201), years: { from: 2005, to: 2008 } }
+  - name: Verano
+    wikipedia: Buick Verano (North America)
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Delta II), years: { from: 2012, to: 2017 } }

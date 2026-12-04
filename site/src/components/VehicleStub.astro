@@ -1,0 +1,101 @@
+---
+/**
+ * Page for a generation in content/catalog/ that nobody has written a manual for yet: the general
+ * procedures that work on it anyway, live recalls and complaints, and how to start its manual.
+ * Only the header is indexed for search, so these pages don't crowd out real manuals.
+ */
+import Base from "../layouts/Base.astro";
+import Difficulty from "./Difficulty.astro";
+import EditBar from "./EditBar.astro";
+import NhtsaLive from "./NhtsaLive.astro";
+import { alsoSoldAs, generationLabel, genericLabel, getData, issueUrl, links, slugify, url, yearsLabel, type Generation } from "../lib/data";
+
+interface Props { generation: Generation }
+const { generation: g } = Astro.props;
+const d = await getData();
+const label = generationLabel(g);
+const general = d.procedures.filter((p) => p.data.applies_to.generic);
+const siblings = d.generations.filter((x) => x.make === g.make && x.model === g.model && !x.see);
+const aliases = alsoSoldAs(d, g.id);
+const start = issueUrl("new-vehicle", {
+  title: `[Vehicle] ${g.make} ${g.model} ${yearsLabel(g.years)} (${g.name})`,
+  vehicle: `${g.make} ${g.model} ${yearsLabel(g.years)}, ${g.name} (${g.id})`,
+});
+const scaffold = `npm run scaffold-vehicle -- --id ${g.id} --write`;
+const wiki = g.wikipedia && `https://en.wikipedia.org/wiki/${encodeURIComponent(g.wikipedia.replace(/ /g, "_"))}`;
+---
+<Base
+  title={`${g.make} ${g.model} ${yearsLabel(g.years)}`}
+  section="vehicles"
+  description={`${label}: recalls, owner complaints and the general repair procedures. No manual yet; help start one.`}
+>
+  <div class="wrap">
+    <header class="page-head" data-pagefind-body>
+      <div class="crumbs"><a href={url("vehicles/")}>Vehicles</a> / <a href={url(`vehicles/#${slugify(g.make)}`)}>{g.make}</a></div>
+      <div class="fig-label"><span data-pagefind-filter="type">Vehicle</span> · no manual yet</div>
+      <h1 data-pagefind-meta="title">{g.make} {g.model}</h1>
+      <p class="lede"><strong>{yearsLabel(g.years)}</strong> · {g.name}</p>
+      {g.notes && <p class="small muted">{g.notes}</p>}
+      {aliases.length > 0 && <p class="small muted">Also sold as {aliases.map((a) => `${a.make} ${a.model} (${yearsLabel(a.years)})`).join(", ")}.</p>}
+      {siblings.length > 1 && (
+        <nav class="no-print" aria-label={`${g.make} ${g.model} generations`} data-pagefind-ignore>
+          <ul class="chips" style="margin-top:1rem">
+            {siblings.map((s) => (
+              <li>
+                <a class="chip" href={links.generation(s)} aria-current={s.id === g.id ? "page" : undefined} title={s.name}>
+                  {yearsLabel(s.years)}{s.vehicle && " · manual"}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </header>
+
+    <section class="panel no-print">
+      <h2 class="panel-title">Nobody has written this manual yet</h2>
+      <p>
+        The general procedures below work on the {g.make} {g.model} too, and its recalls and owner
+        complaints are listed further down. Own one? Even a single spec from your owner's manual or a
+        photo from a job you did gets its manual started.
+      </p>
+      <div class="btn-row">
+        <a class="btn primary" href={start} rel="nofollow">Start this manual</a>
+        <a class="btn" href={url("contribute/")}>How to contribute</a>
+        <a class="btn ghost" href={url("vin/")}>Decode your VIN</a>
+      </div>
+      <p class="small muted" style="margin-top:.8rem">
+        From a checkout of the repository, <code>{scaffold}</code> starts its file with the engines and
+        transmissions from EPA data.
+      </p>
+    </section>
+
+    <section class="section" id="procedures">
+      <div class="section-head">
+        <h2>Procedures that apply</h2>
+        <a href={url("procedures/")}>All procedures →</a>
+      </div>
+      <ul class="toc-items" style="margin-left:0">
+        {general.map((p) => (
+          <li>
+            <a href={links.procedure(p)}>{p.data.title}</a>
+            <Difficulty level={p.data.difficulty} showLabel={false} />
+            {p.data.applies_to.requires && <span class="small muted">{genericLabel(p.data.applies_to).replace(/ \(general\)$/, "")}</span>}
+          </li>
+        ))}
+      </ul>
+      <p class="small muted">
+        Check engine light on? <a href={url("codes/")}>Look up the trouble code</a>: what it means and
+        what usually causes it.
+      </p>
+    </section>
+
+    <NhtsaLive nhtsa={g.nhtsa} years={g.years} also={aliases.map((a) => ({ label: `${a.make} ${a.model}`, years: a.years, nhtsa: a.nhtsa }))} />
+
+    <p class="small muted">
+      Generations and model years: {wiki ? <a href={wiki}>Wikipedia, “{g.wikipedia}”</a> : "contributors"}, with the
+      years on sale from <a href="https://www.fueleconomy.gov/">EPA fueleconomy.gov</a> data.
+    </p>
+    <EditBar filePath={g.filePath} template="correction" fields={{ title: `[Correction] ${label}`, page: g.id }} what="this vehicle's years and generations" />
+  </div>
+</Base>

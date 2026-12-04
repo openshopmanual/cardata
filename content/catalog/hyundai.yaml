@@ -1,0 +1,154 @@
+# Hyundai models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Hyundai
+models:
+  - name: Accent
+    epa: [Accent, Accent/Brio]
+    wikipedia: Hyundai Accent
+    generations:
+      - { slug: 1st-gen, name: 1st generation (X3), years: { from: 1995, to: 1999 } }
+      - { slug: 2nd-gen, name: 2nd generation (LC), years: { from: 2000, to: 2005 } }
+      - { slug: 3rd-gen, name: 3rd generation (MC), years: { from: 2006, to: 2011 } }
+      - { slug: 4th-gen, name: 4th generation (RB), years: { from: 2012, to: 2017 } }
+      - { slug: 5th-gen, name: 5th generation (HC), years: { from: 2018, to: 2022 } }
+  - name: Azera
+    wikipedia: Hyundai Grandeur
+    generations:
+      - { slug: 4th-gen, name: 4th generation (TG), years: { from: 2006, to: 2011 } }
+      - { slug: 5th-gen, name: 5th generation (HG), years: { from: 2012, to: 2017 } }
+  - name: Elantra
+    wikipedia: Hyundai Elantra
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (J2), years: { from: 1996, to: 2000 } }
+      - { slug: 3rd-gen, name: 3rd generation (XD), years: { from: 2001, to: 2006 } }
+      - { slug: 4th-gen, name: 4th generation (HD), years: { from: 2007, to: 2010 } }
+      - { slug: 5th-gen, name: 5th generation (MD), years: { from: 2011, to: 2016 } }
+      - { slug: 6th-gen, name: 6th generation (AD), years: { from: 2017, to: 2020 } }
+      - { slug: 7th-gen, name: 7th generation (CN7), years: { from: 2021, to: 2026 } }
+      - { slug: 8th-gen, name: 8th generation (CN8), years: { from: 2027 } }
+  - name: Elantra GT
+    wikipedia: Hyundai i30
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (GD), years: { from: 2013, to: 2017 } }
+      - { slug: 3rd-gen, name: 3rd generation (PD), years: { from: 2018, to: 2020 } }
+  - name: Elantra Touring
+    wikipedia: Hyundai i30
+    generations:
+      - { slug: 1st-gen, name: 1st generation (FD), years: { from: 2009, to: 2012 } }
+  - name: Entourage
+    wikipedia: Kia Carnival
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (VQ), years: { from: 2007, to: 2011 } }
+  - name: Equus
+    wikipedia: Hyundai Equus
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (VI), years: { from: 2011, to: 2016 } }
+  - name: Genesis
+    wikipedia: Hyundai Genesis
+    generations:
+      - { slug: 1st-gen, name: 1st generation (BH), years: { from: 2009, to: 2014 } }
+      - { slug: 2nd-gen, name: 2nd generation (DH), years: { from: 2015, to: 2016 }, see: genesis/g80/1st-gen, notes: Renamed Genesis G80 from 2017 }
+  - name: Genesis Coupe
+    wikipedia: Hyundai Genesis Coupe
+    generations:
+      - { slug: 1st-gen, name: 1st generation (BK), years: { from: 2010, to: 2016 } }
+  - name: Ioniq
+    nhtsa: IONIQ HYBRID
+    wikipedia: Hyundai Ioniq
+    generations:
+      - { slug: 1st-gen, name: 1st generation (AE), years: { from: 2017, to: 2022 } }
+  - name: Ioniq 5
+    wikipedia: Hyundai Ioniq 5
+    generations:
+      - { slug: 1st-gen, name: 1st generation (NE), years: { from: 2022 } }
+  - name: Ioniq 6
+    wikipedia: Hyundai Ioniq 6
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CE), years: { from: 2023 } }
+  - name: Ioniq 9
+    wikipedia: Hyundai Ioniq 9
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2026 } }
+  - name: Kona
+    wikipedia: Hyundai Kona
+    generations:
+      - { slug: 1st-gen, name: 1st generation (OS), years: { from: 2018, to: 2023 } }
+      - { slug: 2nd-gen, name: 2nd generation (SX2), years: { from: 2024 } }
+  - name: Kona Electric
+    wikipedia: Hyundai Kona
+    generations:
+      - { slug: 1st-gen, name: 1st generation (OS), years: { from: 2019, to: 2023 } }
+      - { slug: 2nd-gen, name: 2nd generation (SX2), years: { from: 2024, to: 2025 } }
+  - name: Nexo
+    wikipedia: Hyundai Nexo
+    generations:
+      - { slug: 1st-gen, name: 1st generation (FE), years: { from: 2019, to: 2025 } }
+      - { slug: 2nd-gen, name: 2nd generation (NH2), years: { from: 2026 } }
+  - name: Palisade
+    wikipedia: Hyundai Palisade
+    generations:
+      - { slug: 1st-gen, name: 1st generation (LX2), years: { from: 2020, to: 2025 } }
+      - { slug: 2nd-gen, name: 2nd generation (LX3), years: { from: 2026 } }
+  - name: Santa Cruz
+    wikipedia: Hyundai Santa Cruz
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2022 } }
+  - name: Santa Fe
+    wikipedia: Hyundai Santa Fe
+    generations:
+      - { slug: 1st-gen, name: 1st generation (SM), years: { from: 2001, to: 2006 } }
+      - { slug: 2nd-gen, name: 2nd generation (CM), years: { from: 2007, to: 2012 } }
+      - { slug: 3rd-gen, name: 3rd generation (DM/NC), years: { from: 2013, to: 2019 }, notes: Long-wheelbase three-row model; sold as the Santa Fe XL for 2019 }
+      - { slug: 4th-gen, name: 4th generation (TM), years: { from: 2019, to: 2023 } }
+      - { slug: 5th-gen, name: 5th generation (MX5), years: { from: 2024 } }
+  - name: Santa Fe Sport
+    wikipedia: Hyundai Santa Fe
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (DM), years: { from: 2013, to: 2018 } }
+  - name: Sonata
+    wikipedia: Hyundai Sonata
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (Y3), years: { from: 1995, to: 1998 } }
+      - { slug: 4th-gen, name: 4th generation (EF), years: { from: 1999, to: 2005 } }
+      - { slug: 5th-gen, name: 5th generation (NF), years: { from: 2006, to: 2010 } }
+      - { slug: 6th-gen, name: 6th generation (YF), years: { from: 2011, to: 2014 } }
+      - { slug: 7th-gen, name: 7th generation (LF), years: { from: 2015, to: 2019 } }
+      - { slug: 8th-gen, name: 8th generation (DN8), years: { from: 2020 } }
+  - name: Tiburon
+    wikipedia: Hyundai Tiburon
+    generations:
+      - { slug: 1st-gen, name: 1st generation (RD), years: { from: 1997, to: 2001 } }
+      - { slug: 2nd-gen, name: 2nd generation (GK), years: { from: 2002, to: 2008 } }
+  - name: Tucson
+    wikipedia: Hyundai Tucson
+    generations:
+      - { slug: 1st-gen, name: 1st generation (JM), years: { from: 2005, to: 2009 } }
+      - { slug: 2nd-gen, name: 2nd generation (LM), years: { from: 2010, to: 2015 } }
+      - { slug: 3rd-gen, name: 3rd generation (TL), years: { from: 2016, to: 2021 } }
+      - { slug: 4th-gen, name: 4th generation (NX4), years: { from: 2022, to: 2026 } }
+      - { slug: 5th-gen, name: 5th generation (NX5), years: { from: 2027 } }
+  - name: Tucson Fuel Cell
+    wikipedia: Hyundai Tucson
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (LM), years: { from: 2015, to: 2017 } }
+  - name: Veloster
+    wikipedia: Hyundai Veloster
+    generations:
+      - { slug: 1st-gen, name: 1st generation (FS), years: { from: 2012, to: 2017 } }
+      - { slug: 2nd-gen, name: 2nd generation (JS), years: { from: 2019, to: 2022 } }
+  - name: Venue
+    wikipedia: Hyundai Venue
+    generations:
+      - { slug: 1st-gen, name: 1st generation (QX), years: { from: 2020 } }
+  - name: Veracruz
+    wikipedia: Hyundai Veracruz
+    generations:
+      - { slug: 1st-gen, name: 1st generation (EN), years: { from: 2007, to: 2012 } }
+  - name: XG300
+    wikipedia: Hyundai Grandeur
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (XG), years: { from: 2001, to: 2001 }, see: hyundai/xg350/3rd-gen }
+  - name: XG350
+    wikipedia: Hyundai Grandeur
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (XG), years: { from: 2002, to: 2005 } }

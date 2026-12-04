@@ -1,0 +1,10 @@
+# smart models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: smart
+models:
+  - name: fortwo
+    epa: [fortwo, EQ fortwo]
+    wikipedia: Smart Fortwo
+    generations:
+      - { slug: w451, name: 2nd generation (W451), years: { from: 2008, to: 2016 } }
+      - { slug: c453, name: 3rd generation (C453), years: { from: 2016, to: 2019 } }

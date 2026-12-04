@@ -1,0 +1,144 @@
+# Volvo models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Volvo
+models:
+  - name: "850"
+    wikipedia: Volvo 850
+    generations:
+      - { slug: 1st-gen, name: 1st generation (P80), years: { from: 1993, to: 1997 } }
+  - name: "960"
+    epa: ["960", 960/S90]
+    wikipedia: Volvo 900 Series
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1992, to: 1997 } }
+  - name: C30
+    wikipedia: Volvo C30
+    generations:
+      - { slug: 1st-gen, name: 1st generation (P1), years: { from: 2008, to: 2013 } }
+  - name: C40
+    wikipedia: Volvo XC40
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CMA), years: { from: 2022, to: 2024 }, see: volvo/ec40/1st-gen }
+  - name: C70
+    wikipedia: Volvo C70
+    generations:
+      - { slug: 1st-gen, name: 1st generation (P80), years: { from: 1998, to: 2004 } }
+      - { slug: 2nd-gen, name: 2nd generation (P1), years: { from: 2006, to: 2013 } }
+  - name: EC40
+    wikipedia: Volvo XC40
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CMA), years: { from: 2025 }, notes: Sold as the C40 Recharge until 2024 }
+  - name: EX30
+    wikipedia: Volvo EX30
+    generations:
+      - { slug: 1st-gen, name: 1st generation (SEA), years: { from: 2025 } }
+  - name: EX30 Cross Country
+    nhtsa: EX30CC
+    wikipedia: Volvo EX30
+    generations:
+      - { slug: 1st-gen, name: 1st generation (SEA), years: { from: 2026 } }
+  - name: EX40
+    wikipedia: Volvo XC40
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CMA), years: { from: 2025 }, notes: Sold as the XC40 Recharge until 2024 }
+  - name: EX60
+    wikipedia: Volvo EX60
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2027 } }
+  - name: EX90
+    wikipedia: Volvo EX90
+    generations:
+      - { slug: 1st-gen, name: 1st generation (SPA2), years: { from: 2025 } }
+  - name: S40
+    wikipedia: Volvo S40
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2000, to: 2004 } }
+      - { slug: 2nd-gen, name: 2nd generation (P1), years: { from: 2004, to: 2011 } }
+  - name: S60
+    wikipedia: Volvo S60
+    generations:
+      - { slug: 1st-gen, name: 1st generation (P2), years: { from: 2001, to: 2009 } }
+      - { slug: 2nd-gen, name: 2nd generation (P3), years: { from: 2011, to: 2018 } }
+      - { slug: 3rd-gen, name: 3rd generation (SPA), years: { from: 2019, to: 2025 } }
+  - name: S60 Cross Country
+    nhtsa: S60CC
+    epa: [S60 CC]
+    wikipedia: Volvo S60
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (P3), years: { from: 2016, to: 2018 } }
+  - name: S70
+    wikipedia: Volvo S70
+    generations:
+      - { slug: 1st-gen, name: 1st generation (P80), years: { from: 1998, to: 2000 } }
+  - name: S80
+    wikipedia: Volvo S80
+    generations:
+      - { slug: 1st-gen, name: 1st generation (P2), years: { from: 1999, to: 2006 } }
+      - { slug: 2nd-gen, name: 2nd generation (P3), years: { from: 2007, to: 2016 } }
+  - name: S90
+    wikipedia: Volvo S90
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1998, to: 1998 }, see: volvo/960/1st-gen }
+      - { slug: 2nd-gen, name: 2nd generation (SPA), years: { from: 2017 } }
+  - name: V40
+    wikipedia: Volvo V40
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2000, to: 2004 } }
+  - name: V50
+    wikipedia: Volvo V50
+    generations:
+      - { slug: 1st-gen, name: 1st generation (P1), years: { from: 2005, to: 2011 } }
+  - name: V60
+    wikipedia: Volvo V60
+    generations:
+      - { slug: 1st-gen, name: 1st generation (P3), years: { from: 2015, to: 2018 } }
+      - { slug: 2nd-gen, name: 2nd generation (SPA), years: { from: 2019, to: 2025 } }
+  - name: V60 Cross Country
+    nhtsa: V60CC
+    epa: [V60 CC, V60CC]
+    wikipedia: Volvo V60
+    generations:
+      - { slug: 1st-gen, name: 1st generation (P3), years: { from: 2015, to: 2018 } }
+      - { slug: 2nd-gen, name: 2nd generation (SPA), years: { from: 2019 } }
+  - name: V70
+    wikipedia: Volvo V70
+    generations:
+      - { slug: 1st-gen, name: 1st generation (P80), years: { from: 1998, to: 2000 } }
+      - { slug: 2nd-gen, name: 2nd generation (P2), years: { from: 2001, to: 2007 } }
+      - { slug: 3rd-gen, name: 3rd generation (P3), years: { from: 2008, to: 2010 } }
+  - name: V70 XC
+    nhtsa: V70XC
+    wikipedia: Volvo V70
+    generations:
+      - { slug: 1st-gen, name: 1st generation (P80), years: { from: 1998, to: 2000 } }
+      - { slug: 2nd-gen, name: 2nd generation (P2), years: { from: 2001, to: 2002 }, see: volvo/xc70/2nd-gen }
+  - name: V90
+    wikipedia: Volvo V90
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1998, to: 1998 }, see: volvo/960/1st-gen }
+      - { slug: 2nd-gen, name: 2nd generation (SPA), years: { from: 2018, to: 2021 } }
+  - name: V90 Cross Country
+    nhtsa: V90CC
+    epa: [V90 CC, V90CC]
+    wikipedia: Volvo V90
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (SPA), years: { from: 2017 } }
+  - name: XC40
+    wikipedia: Volvo XC40
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CMA), years: { from: 2019 } }
+  - name: XC60
+    wikipedia: Volvo XC60
+    generations:
+      - { slug: 1st-gen, name: 1st generation (P3), years: { from: 2009, to: 2017 } }
+      - { slug: 2nd-gen, name: 2nd generation (SPA), years: { from: 2018 } }
+  - name: XC70
+    wikipedia: Volvo V70
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (P2), years: { from: 2003, to: 2007 }, notes: Sold as the V70 XC for 2001–2002 }
+      - { slug: 3rd-gen, name: 3rd generation (P3), years: { from: 2008, to: 2016 } }
+  - name: XC90
+    wikipedia: Volvo XC90
+    generations:
+      - { slug: 1st-gen, name: 1st generation (P2), years: { from: 2003, to: 2014 } }
+      - { slug: 2nd-gen, name: 2nd generation (SPA), years: { from: 2016 } }

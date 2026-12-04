@@ -1,0 +1,64 @@
+# Aston Martin models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Aston Martin
+models:
+  - name: DB7
+    epa: [DB7, DB-7, DB AR1]
+    wikipedia: Aston Martin DB7
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1996, to: 2003 } }
+  - name: Vanquish
+    epa: [Vanquish, V12 Vanquish]
+    wikipedia: Aston Martin Vanquish
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2002, to: 2006 } }
+      - { slug: 2nd-gen, name: 2nd generation (AM310), years: { from: 2014, to: 2019 } }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2025 } }
+  - name: DB9
+    wikipedia: Aston Martin DB9
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2005, to: 2016 } }
+  - name: Vantage
+    epa: [Vantage, V8 Vantage, V12 Vantage]
+    wikipedia: Aston Martin Vantage (2018)
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2006, to: 2017 }, nhtsa: V8 VANTAGE }
+      - { slug: 4th-gen, name: 4th generation (AM6), years: { from: 2019 } }
+  - name: DBS
+    wikipedia: Aston Martin DBS Superleggera
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2009, to: 2012 } }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2019, to: 2023 }, nhtsa: DBS SUPERLEGGERA }
+  - name: Rapide
+    wikipedia: Aston Martin Rapide
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2010, to: 2019 } }
+  - name: Virage
+    wikipedia: Aston Martin Virage
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 2012, to: 2012 } }
+  - name: DB11
+    wikipedia: Aston Martin DB11
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2017, to: 2023 } }
+  - name: DBX
+    wikipedia: Aston Martin DBX
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2021 } }
+  - name: DB12
+    wikipedia: Aston Martin DB12
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2024 } }
+  - name: Valour
+    nhtsa: false
+    wikipedia: Aston Martin Valour
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2024, to: 2024 } }
+  - name: Valkyrie
+    wikipedia: Aston Martin Valkyrie
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2022, to: 2025 } }
+  - name: Valhalla
+    wikipedia: Aston Martin Valhalla
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2026 } }

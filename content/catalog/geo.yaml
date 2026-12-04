@@ -1,0 +1,17 @@
+# Geo models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# Geo was folded into Chevrolet for 1998: the Metro and Tracker carried on as Chevrolets.
+make: Geo
+models:
+  - name: Metro
+    wikipedia: Geo Metro
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1995, to: 1997 }, see: chevrolet/metro/2nd-gen }
+  - name: Prizm
+    wikipedia: Geo Prizm
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (E100), years: { from: 1993, to: 1997 } }
+  - name: Tracker
+    wikipedia: Chevrolet Tracker (Americas)
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1989, to: 1998 }, notes: Sold as the Chevrolet Tracker for 1998 }

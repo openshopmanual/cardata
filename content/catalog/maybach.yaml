@@ -1,0 +1,17 @@
+# Maybach models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# The 2016+ Mercedes-Maybach models are in mercedes-benz.yaml (S-Class, GLS-Class, EQS SUV, SL-Class).
+make: Maybach
+models:
+  - name: "57"
+    nhtsa: false
+    epa: ["57", 57S]
+    wikipedia: Maybach 57 and 62
+    generations:
+      - { slug: w240, name: 1st generation (W240), years: { from: 2004, to: 2012 } }
+  - name: "62"
+    nhtsa: false
+    epa: ["62", 62S, Landaulet]
+    wikipedia: Maybach 57 and 62
+    generations:
+      - { slug: v240, name: 1st generation (V240), years: { from: 2004, to: 2012 } }

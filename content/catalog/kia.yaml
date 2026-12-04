@@ -1,0 +1,139 @@
+# Kia models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Kia
+models:
+  - name: Amanti
+    wikipedia: Kia Opirus
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GH), years: { from: 2004, to: 2009 } }
+  - name: Borrego
+    wikipedia: Kia Mohave
+    generations:
+      - { slug: 1st-gen, name: 1st generation (HM), years: { from: 2009, to: 2011 } }
+  - name: Cadenza
+    wikipedia: Kia Cadenza
+    generations:
+      - { slug: 1st-gen, name: 1st generation (VG), years: { from: 2014, to: 2016 } }
+      - { slug: 2nd-gen, name: 2nd generation (YG), years: { from: 2017, to: 2020 } }
+  - name: Carnival
+    wikipedia: Kia Carnival
+    generations:
+      - { slug: 4th-gen, name: 4th generation (KA4), years: { from: 2022 } }
+  - name: EV3
+    wikipedia: Kia EV3
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2027 } }
+  - name: EV6
+    wikipedia: Kia EV6
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CV), years: { from: 2022 } }
+  - name: EV9
+    wikipedia: Kia EV9
+    generations:
+      - { slug: 1st-gen, name: 1st generation (MV), years: { from: 2024 } }
+  - name: Forte
+    wikipedia: Kia Cerato
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (TD), years: { from: 2010, to: 2013 } }
+      - { slug: 3rd-gen, name: 3rd generation (YD), years: { from: 2014, to: 2018 } }
+      - { slug: 4th-gen, name: 4th generation (BD), years: { from: 2019, to: 2024 } }
+  - name: K4
+    wikipedia: Kia K4
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CL4), years: { from: 2025 } }
+  - name: K5
+    wikipedia: Kia K5
+    generations:
+      - { slug: 5th-gen, name: 5th generation (DL3), years: { from: 2021 } }
+  - name: K900
+    wikipedia: Kia K9
+    generations:
+      - { slug: 1st-gen, name: 1st generation (KH), years: { from: 2015, to: 2018 } }
+      - { slug: 2nd-gen, name: 2nd generation (RJ), years: { from: 2019, to: 2020 } }
+  - name: Niro
+    wikipedia: Kia Niro
+    generations:
+      - { slug: 1st-gen, name: 1st generation (DE), years: { from: 2017, to: 2022 } }
+      - { slug: 2nd-gen, name: 2nd generation (SG2), years: { from: 2023 } }
+  - name: Niro EV
+    epa: [Niro Electric]
+    wikipedia: Kia Niro
+    generations:
+      - { slug: 1st-gen, name: 1st generation (DE), years: { from: 2019, to: 2022 } }
+      - { slug: 2nd-gen, name: 2nd generation (SG2), years: { from: 2023 } }
+  - name: Optima
+    wikipedia: Kia K5
+    generations:
+      - { slug: 1st-gen, name: 1st generation (MS), years: { from: 2001, to: 2006 } }
+      - { slug: 2nd-gen, name: 2nd generation (MG), years: { from: 2006, to: 2010 } }
+      - { slug: 3rd-gen, name: 3rd generation (TF), years: { from: 2011, to: 2015 } }
+      - { slug: 4th-gen, name: 4th generation (JF), years: { from: 2016, to: 2020 } }
+  - name: Rio
+    wikipedia: Kia Rio
+    generations:
+      - { slug: 1st-gen, name: 1st generation (DC), years: { from: 2001, to: 2005 } }
+      - { slug: 2nd-gen, name: 2nd generation (JB), years: { from: 2006, to: 2011 } }
+      - { slug: 3rd-gen, name: 3rd generation (UB), years: { from: 2012, to: 2017 } }
+      - { slug: 4th-gen, name: 4th generation (YB), years: { from: 2018, to: 2023 } }
+  - name: Rondo
+    wikipedia: Kia Carens
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (UN), years: { from: 2007, to: 2012 } }
+  - name: Sedona
+    wikipedia: Kia Carnival
+    generations:
+      - { slug: 1st-gen, name: 1st generation (KV-II), years: { from: 2002, to: 2005 } }
+      - { slug: 2nd-gen, name: 2nd generation (VQ), years: { from: 2006, to: 2014 } }
+      - { slug: 3rd-gen, name: 3rd generation (YP), years: { from: 2015, to: 2021 } }
+  - name: Seltos
+    wikipedia: Kia Seltos
+    generations:
+      - { slug: 1st-gen, name: 1st generation (SP2), years: { from: 2021, to: 2026 } }
+      - { slug: 2nd-gen, name: 2nd generation (SP3), years: { from: 2027 } }
+  - name: Sephia
+    epa: [Sephia, Sephia/Spectra]
+    wikipedia: Kia Sephia
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1994, to: 1997 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1998, to: 2001 } }
+  - name: Sorento
+    wikipedia: Kia Sorento
+    generations:
+      - { slug: 1st-gen, name: 1st generation (BL), years: { from: 2003, to: 2009 } }
+      - { slug: 2nd-gen, name: 2nd generation (XM), years: { from: 2011, to: 2015 } }
+      - { slug: 3rd-gen, name: 3rd generation (UM), years: { from: 2016, to: 2020 } }
+      - { slug: 4th-gen, name: 4th generation (MQ4), years: { from: 2021 } }
+  - name: Soul
+    wikipedia: Kia Soul
+    generations:
+      - { slug: 1st-gen, name: 1st generation (AM), years: { from: 2010, to: 2013 } }
+      - { slug: 2nd-gen, name: 2nd generation (PS), years: { from: 2014, to: 2019 } }
+      - { slug: 3rd-gen, name: 3rd generation (SK3), years: { from: 2020, to: 2025 } }
+  - name: Soul EV
+    epa: [Soul Electric]
+    wikipedia: Kia Soul
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (PS), years: { from: 2015, to: 2019 } }
+  - name: Spectra
+    epa: [Spectra, Sephia/Spectra]
+    wikipedia: Kia Cerato
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2000, to: 2004 }, see: kia/sephia/2nd-gen, notes: Hatchback and sedan version of the 2nd-generation Sephia }
+      - { slug: 2nd-gen, name: 2nd generation (LD), years: { from: 2004, to: 2009 } }
+  - name: Sportage
+    wikipedia: Kia Sportage
+    generations:
+      - { slug: 1st-gen, name: 1st generation (NB), years: { from: 1995, to: 2002 } }
+      - { slug: 2nd-gen, name: 2nd generation (KM), years: { from: 2005, to: 2010 } }
+      - { slug: 3rd-gen, name: 3rd generation (SL), years: { from: 2011, to: 2016 } }
+      - { slug: 4th-gen, name: 4th generation (QL), years: { from: 2017, to: 2022 } }
+      - { slug: 5th-gen, name: 5th generation (NQ5), years: { from: 2023 } }
+  - name: Stinger
+    wikipedia: Kia Stinger
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CK), years: { from: 2018, to: 2023 } }
+  - name: Telluride
+    wikipedia: Kia Telluride
+    generations:
+      - { slug: 1st-gen, name: 1st generation (ON), years: { from: 2020, to: 2025 } }
+      - { slug: 2nd-gen, name: 2nd generation (LQ2), years: { from: 2027 } }

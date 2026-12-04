@@ -1,0 +1,30 @@
+# Plymouth models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# Chrysler retired the Plymouth brand after the 2001 model year. The minivans are numbered as
+# Chrysler's minivan generations, the same as the Dodge Caravan and Chrysler Town & Country.
+# The Prowler's page covers its Chrysler-badged years too (chrysler/prowler points here).
+make: Plymouth
+models:
+  - name: Breeze
+    wikipedia: Chrysler Cirrus
+    generations:
+      - { slug: 1st-gen, name: 1st generation (JA), years: { from: 1996, to: 2000 } }
+  - name: Grand Voyager
+    epa: [Voyager/Grand Voyager]
+    wikipedia: Plymouth Voyager
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (NS), years: { from: 1996, to: 2000 }, notes: Also sold as the Chrysler Grand Voyager for 2000 }
+  - name: Neon
+    wikipedia: Chrysler Neon
+    generations:
+      - { slug: 1st-gen, name: 1st generation (PL), years: { from: 1995, to: 1999 } }
+      - { slug: 2nd-gen, name: 2nd generation (PL), years: { from: 2000, to: 2001 } }
+  - name: Prowler
+    wikipedia: Plymouth Prowler
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1997, to: 2002 }, notes: No 1998 model; sold as the Chrysler Prowler for 2002 }
+  - name: Voyager
+    epa: [Voyager/Grand Voyager]
+    wikipedia: Plymouth Voyager
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (NS), years: { from: 1996, to: 2000 }, notes: Also sold as the Chrysler Voyager for 2000 }

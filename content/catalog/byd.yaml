@@ -1,0 +1,9 @@
+# BYD models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: BYD
+models:
+  - name: e6
+    nhtsa: false
+    wikipedia: BYD e6
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2012, to: 2020 }, notes: Sold to fleets only }

@@ -1,0 +1,55 @@
+# Jaguar models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Jaguar
+models:
+  - name: XJ
+    epa: [XJ, XJ6, XJ6L, XJ8, XJ8L, XJ12, XJR, XJL, Vanden Plas, Vdp, Super V8]
+    wikipedia: Jaguar XJ
+    generations:
+      - { slug: x300, name: 5th generation (X300), years: { from: 1995, to: 1997 } }
+      - { slug: x308, name: 6th generation (X308), years: { from: 1998, to: 2003 }, nhtsa: XJV8 }
+      - { slug: x350, name: 7th generation (X350), years: { from: 2004, to: 2009 } }
+      - { slug: x351, name: 8th generation (X351), years: { from: 2010, to: 2019 } }
+  - name: XJS
+    wikipedia: Jaguar XJS
+    generations:
+      - { slug: 1st-gen, name: 1st generation (XJ-S), years: { from: 1976, to: 1996 } }
+  - name: XK
+    epa: [XK, XK8, XKR]
+    wikipedia: Jaguar XK
+    generations:
+      - { slug: x100, name: 1st generation (X100), years: { from: 1997, to: 2006 } }
+      - { slug: x150, name: 2nd generation (X150), years: { from: 2007, to: 2015 } }
+  - name: S-Type
+    wikipedia: Jaguar S-Type
+    generations:
+      - { slug: x200, name: 1st generation (X200), years: { from: 2000, to: 2008 } }
+  - name: X-Type
+    wikipedia: Jaguar X-Type
+    generations:
+      - { slug: x400, name: 1st generation (X400), years: { from: 2002, to: 2008 } }
+  - name: XF
+    wikipedia: Jaguar XF
+    generations:
+      - { slug: x250, name: 1st generation (X250), years: { from: 2009, to: 2015 } }
+      - { slug: x260, name: 2nd generation (X260), years: { from: 2016, to: 2024 } }
+  - name: XE
+    wikipedia: Jaguar XE
+    generations:
+      - { slug: x760, name: 1st generation (X760), years: { from: 2017, to: 2021 } }
+  - name: F-Type
+    wikipedia: Jaguar F-Type
+    generations:
+      - { slug: x152, name: 1st generation (X152), years: { from: 2014, to: 2024 } }
+  - name: F-Pace
+    wikipedia: Jaguar F-Pace
+    generations:
+      - { slug: x761, name: 1st generation (X761), years: { from: 2017, to: 2026 } }
+  - name: E-Pace
+    wikipedia: Jaguar E-Pace
+    generations:
+      - { slug: x540, name: 1st generation (X540), years: { from: 2018, to: 2024 } }
+  - name: I-Pace
+    wikipedia: Jaguar I-Pace
+    generations:
+      - { slug: x590, name: 1st generation (X590), years: { from: 2019, to: 2024 } }

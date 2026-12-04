@@ -1,0 +1,241 @@
+# Mercedes-Benz models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# Mercedes-Maybach models are listed under the model they're based on (S-Class, GLS-Class, EQS SUV, SL-Class);
+# the 2004–2012 Maybach 57 and 62 are in maybach.yaml.
+make: Mercedes-Benz
+models:
+  - name: A-Class
+    nhtsa: A 220
+    epa: [A220, AMG A35]
+    wikipedia: Mercedes-Benz A-Class
+    generations:
+      - { slug: w177, name: 4th generation (W177), years: { from: 2019, to: 2022 } }
+  - name: B-Class
+    nhtsa: B 250E
+    epa: [B-Class, B250e]
+    wikipedia: Mercedes-Benz B-Class
+    generations:
+      - { slug: w242, name: 2nd generation (W242), years: { from: 2014, to: 2017 }, notes: Sold in the US only as the B-Class Electric Drive (B 250e) }
+  - name: C-Class
+    nhtsa: "C 300"
+    epa: [C220, C230, C240, C250, C280, C300, C320, C350, C350e, C400, C450 AMG, C32 AMG, C36 AMG, C43, C55 AMG, C63 AMG, AMG C43, AMG C63]
+    wikipedia: Mercedes-Benz C-Class
+    generations:
+      - { slug: w202, name: 1st generation (W202), years: { from: 1994, to: 2000 }, nhtsa: { make: MERCEDES BENZ, model: C CLASS } }
+      - { slug: w203, name: 2nd generation (W203), years: { from: 2001, to: 2007 }, nhtsa: { make: MERCEDES BENZ, model: C230 } }
+      - { slug: w204, name: 3rd generation (W204), years: { from: 2008, to: 2015 }, nhtsa: C300 }
+      - { slug: w205, name: 4th generation (W205), years: { from: 2015, to: 2023 } }
+      - { slug: w206, name: 5th generation (W206), years: { from: 2022 } }
+  - name: CL-Class
+    nhtsa: { make: MERCEDES BENZ, model: CL CLASS }
+    epa: [CL500, CL550, CL600, CL55 AMG, CL63 AMG, CL65 AMG]
+    wikipedia: Mercedes-Benz CL-Class
+    generations:
+      - { slug: c140, name: 1st generation (C140), years: { from: 1998, to: 1999 }, notes: Sold as the S-Class coupe (S500/S600 Coupe) until 1997, nhtsa: false }
+      - { slug: c215, name: 2nd generation (C215), years: { from: 2000, to: 2006 } }
+      - { slug: c216, name: 3rd generation (C216), years: { from: 2007, to: 2014 }, nhtsa: CL550 }
+  - name: CLA-Class
+    nhtsa: AMG CLA45
+    epa: [CLA250, CLA 220, CLA350, CLA45 AMG, AMG CLA35, AMG CLA45]
+    wikipedia: Mercedes-Benz CLA
+    generations:
+      - { slug: c117, name: 1st generation (C117), years: { from: 2014, to: 2019 } }
+      - { slug: c118, name: 2nd generation (C118), years: { from: 2020, to: 2026 } }
+      - { slug: c178, name: 3rd generation (C178/C174), years: { from: 2026 }, nhtsa: "CLA 250+ (EV)" }
+  - name: CLE-Class
+    nhtsa: CLE 300 4MATIC CABRIOLET
+    epa: [CLE300, CLE450, AMG CLE53]
+    wikipedia: Mercedes-Benz CLE
+    generations:
+      - { slug: c236, name: 1st generation (C236/A236), years: { from: 2024 } }
+  - name: CLK-Class
+    nhtsa: { make: MERCEDES BENZ, model: CLK320 }
+    epa: [CLK320, CLK350, CLK430, CLK500, CLK550, CLK55 AMG, CLK63 AMG]
+    wikipedia: Mercedes-Benz CLK-Class
+    generations:
+      - { slug: w208, name: 1st generation (W208), years: { from: 1998, to: 2003 } }
+      - { slug: w209, name: 2nd generation (W209), years: { from: 2003, to: 2009 }, nhtsa: { make: MERCEDES BENZ, model: CLK500 } }
+  - name: CLS-Class
+    nhtsa: CLS550
+    epa: [CLS400, CLS450, CLS500, CLS550, CLS55 AMG, CLS63 AMG, AMG CLS53, AMG CLS63]
+    wikipedia: Mercedes-Benz CLS
+    generations:
+      - { slug: c219, name: 1st generation (C219), years: { from: 2006, to: 2011 }, nhtsa: AMG CLS63 }
+      - { slug: c218, name: 2nd generation (C218), years: { from: 2012, to: 2018 } }
+      - { slug: c257, name: 3rd generation (C257), years: { from: 2019, to: 2023 }, nhtsa: "CLS 450" }
+  - name: E-Class
+    nhtsa: E350
+    epa: [E300, E320, E350, E400, E420, E430, E450, E500, E550, E55 AMG, E63 AMG, AMG E43, AMG E53, AMG E63]
+    wikipedia: Mercedes-Benz E-Class
+    generations:
+      - { slug: w124, name: 1st generation (W124), years: { from: 1994, to: 1997 }, notes: Named E-Class from 1994, nhtsa: { make: MERCEDES BENZ, model: E CLASS } }
+      - { slug: w210, name: 2nd generation (W210), years: { from: 1996, to: 2003 }, nhtsa: { make: MERCEDES BENZ, model: E CLASS } }
+      - { slug: w211, name: 3rd generation (W211), years: { from: 2003, to: 2009 }, nhtsa: { make: MERCEDES BENZ, model: E320 } }
+      - { slug: w212, name: 4th generation (W212), years: { from: 2010, to: 2017 } }
+      - { slug: w213, name: 5th generation (W213), years: { from: 2017, to: 2023 }, nhtsa: "E 450" }
+      - { slug: w214, name: 6th generation (W214), years: { from: 2024 }, nhtsa: "E 350" }
+  - name: EQB
+    nhtsa: EQB 350 4MATIC
+    wikipedia: Mercedes-Benz EQB
+    generations:
+      - { slug: x243, name: 1st generation (X243), years: { from: 2022, to: 2025 } }
+  - name: EQE
+    nhtsa: EQE 350 4MATIC
+    epa: [EQE, AMG EQE]
+    wikipedia: Mercedes-Benz EQE
+    generations:
+      - { slug: v295, name: 1st generation (V295), years: { from: 2023 } }
+  - name: EQE SUV
+    nhtsa: EQE SUV 350 4MATIC
+    epa: [EQE 350 4matic (SUV), EQE 350 Plus (SUV), EQE 500 4matic (SUV), EQE 320 4matic (SUV), EQE 320 Plus (SUV), AMG EQE 4matic Plus (SUV)]
+    wikipedia: Mercedes-Benz EQE SUV
+    generations:
+      - { slug: x294, name: 1st generation (X294), years: { from: 2023 } }
+  - name: EQS
+    nhtsa: EQS 580
+    epa: [EQS, AMG EQS]
+    wikipedia: Mercedes-Benz EQS
+    generations:
+      - { slug: v297, name: 1st generation (V297), years: { from: 2022 } }
+  - name: EQS SUV
+    nhtsa: EQS SUV 580 4MATIC
+    epa: [EQS 450 4matic (SUV), EQS 450 Plus (SUV), EQS 580 4matic (SUV), EQS 680 4matic Maybach (SUV), EQS 400 4matic (SUV), EQS 550 4matic (SUV)]
+    wikipedia: Mercedes-Benz EQS SUV
+    generations:
+      - { slug: x296, name: 1st generation (X296), years: { from: 2023 } }
+  - name: G-Class
+    nhtsa: G550
+    epa: [G500, G550, G55 AMG, G63 AMG, AMG G63, AMG G65, AMG G 63, G 580]
+    wikipedia: Mercedes-Benz G-Class
+    generations:
+      - { slug: 1st-gen, name: 1st generation (W463), years: { from: 2002, to: 2018 } }
+      - { slug: 2nd-gen, name: 2nd generation (W463/W465), years: { from: 2019 }, nhtsa: AMG G63 }
+  - name: GL-Class
+    nhtsa: GL450
+    epa: [GL320 CDI, GL450, GL550, GL63 AMG, AMG GL63]
+    wikipedia: Mercedes-Benz GL-Class
+    generations:
+      - { slug: x164, name: 1st generation (X164), years: { from: 2007, to: 2012 } }
+      - { slug: x166, name: 2nd generation (X166), years: { from: 2013, to: 2016 }, see: mercedes-benz/gls-class/x166 }
+  - name: GLA-Class
+    nhtsa: "GLA 250"
+    epa: [GLA250, GLA45 AMG, AMG GLA35, AMG GLA45]
+    wikipedia: Mercedes-Benz GLA
+    generations:
+      - { slug: x156, name: 1st generation (X156), years: { from: 2015, to: 2020 } }
+      - { slug: h247, name: 2nd generation (H247), years: { from: 2021 } }
+  - name: GLB-Class
+    nhtsa: "GLB 250"
+    epa: [GLB250, GLB 250, GLB 350, AMG GLB35]
+    wikipedia: Mercedes-Benz GLB
+    generations:
+      - { slug: x247, name: 1st generation (X247), years: { from: 2020, to: 2026 } }
+      - { slug: x248, name: 2nd generation (X248/X244), years: { from: 2027 } }
+  - name: GLC-Class
+    nhtsa: "GLC 300"
+    epa: [GLC300, GLC350e, GLC400, AMG GLC43, AMG GLC53, AMG GLC63]
+    wikipedia: Mercedes-Benz GLC
+    generations:
+      - { slug: x253, name: 1st generation (X253), years: { from: 2016, to: 2022 }, nhtsa: AMG GLC43 }
+      - { slug: x254, name: 2nd generation (X254), years: { from: 2023 } }
+  - name: GLE-Class
+    nhtsa: "GLE 450"
+    epa: [GLE300 d, GLE350, GLE400, GLE450, GLE450e, GLE550e, GLE580, AMG GLE43, AMG GLE53, AMG GLE63, ML250, ML350, ML400, ML550, ML63 AMG]
+    wikipedia: Mercedes-Benz GLE
+    generations:
+      - { slug: w166, name: 3rd generation (W166), years: { from: 2012, to: 2019 }, notes: Sold as the M-Class (ML) until 2015, nhtsa: AMG GLE63 }
+      - { slug: w167, name: 4th generation (W167), years: { from: 2020 } }
+  - name: GLK-Class
+    nhtsa: GLK350
+    epa: [GLK250, GLK350]
+    wikipedia: Mercedes-Benz GLK-Class
+    generations:
+      - { slug: x204, name: 1st generation (X204), years: { from: 2010, to: 2015 } }
+  - name: GLS-Class
+    nhtsa: "GLS 580 4MATIC"
+    epa: [GLS450, GLS550, GLS580, GLS600, AMG GLS63, GL450, GL550, GL63 AMG, AMG GL63]
+    wikipedia: Mercedes-Benz GLS
+    generations:
+      - { slug: x166, name: 2nd generation (X166), years: { from: 2013, to: 2019 }, notes: Sold as the GL-Class until 2016, nhtsa: GL450 }
+      - { slug: x167, name: 3rd generation (X167), years: { from: 2020 } }
+  - name: M-Class
+    nhtsa: AMG ML63
+    epa: [ML250, ML320, ML350, ML400, ML430, ML450, ML500, ML55, ML550, ML63 AMG]
+    wikipedia: Mercedes-Benz M-Class
+    generations:
+      - { slug: w163, name: 1st generation (W163), years: { from: 1998, to: 2005 }, nhtsa: { make: MERCEDES BENZ, model: M CLASS } }
+      - { slug: w164, name: 2nd generation (W164), years: { from: 2006, to: 2011 } }
+      - { slug: w166, name: 3rd generation (W166), years: { from: 2012, to: 2015 }, see: mercedes-benz/gle-class/w166 }
+  - name: Metris
+    wikipedia: Mercedes-Benz Vito
+    generations:
+      - { slug: w447, name: 3rd generation (W447), years: { from: 2016, to: 2023 }, notes: Vito outside North America }
+  - name: R-Class
+    nhtsa: R350
+    epa: [R320 CDI, R350, R500, R63 AMG]
+    wikipedia: Mercedes-Benz R-Class
+    generations:
+      - { slug: w251, name: 1st generation (W251), years: { from: 2006, to: 2013 } }
+  - name: S-Class
+    nhtsa: AMG S63
+    epa: [S320, S350, S400, S420, S430, S450, S500, S550, S550e, S560, S560e, S580, S580e, S600, S55 AMG, S63 AMG, S65 AMG, AMG S63, AMG S65, Maybach]
+    wikipedia: Mercedes-Benz S-Class
+    generations:
+      - { slug: w140, name: 4th generation (W140), years: { from: 1992, to: 1999 }, nhtsa: { make: MERCEDES BENZ, model: "140" } }
+      - { slug: w220, name: 5th generation (W220), years: { from: 2000, to: 2006 }, nhtsa: { make: MERCEDES BENZ, model: S CLASS } }
+      - { slug: w221, name: 6th generation (W221), years: { from: 2007, to: 2013 }, nhtsa: S550 }
+      - { slug: w222, name: 7th generation (W222), years: { from: 2014, to: 2021 }, notes: Sedan through 2020; coupe and cabriolet (C217/A217) through 2021 }
+      - { slug: w223, name: 8th generation (W223), years: { from: 2021 }, nhtsa: "S 580 4MATIC" }
+  - name: SL-Class
+    nhtsa: SL550
+    epa: [SL320, SL400, SL450, SL500, SL550, SL600, SL55 AMG, SL63 AMG, SL65 AMG, AMG SL43, AMG SL55, AMG SL63, AMG SL65, SL680 Maybach]
+    wikipedia: Mercedes-Benz SL-Class
+    generations:
+      - { slug: r129, name: 4th generation (R129), years: { from: 1990, to: 2002 }, nhtsa: { make: MERCEDES BENZ, model: SL CLASS } }
+      - { slug: r230, name: 5th generation (R230), years: { from: 2003, to: 2012 }, nhtsa: { make: MERCEDES BENZ, model: SL CLASS } }
+      - { slug: r231, name: 6th generation (R231), years: { from: 2013, to: 2020 } }
+      - { slug: r232, name: 7th generation (R232), years: { from: 2022 }, nhtsa: AMG SL43 }
+  - name: SLC-Class
+    nhtsa: SLK350
+    epa: [SLC300, AMG SLC43, SLK250, SLK300, SLK350, SLK55 AMG, AMG SLK55]
+    wikipedia: Mercedes-Benz SLK-Class
+    generations:
+      - { slug: r172, name: 3rd generation (R172), years: { from: 2012, to: 2020 }, notes: Sold as the SLK-Class until 2016 }
+  - name: SLK-Class
+    nhtsa: { make: MERCEDES BENZ, model: SLK }
+    epa: [SLK230, SLK250, SLK280, SLK300, SLK32 AMG, SLK320, SLK350, SLK55 AMG, AMG SLK55]
+    wikipedia: Mercedes-Benz SLK-Class
+    generations:
+      - { slug: r170, name: 1st generation (R170), years: { from: 1998, to: 2004 } }
+      - { slug: r171, name: 2nd generation (R171), years: { from: 2005, to: 2011 } }
+      - { slug: r172, name: 3rd generation (R172), years: { from: 2012, to: 2016 }, see: mercedes-benz/slc-class/r172 }
+  - name: SLR McLaren
+    nhtsa: { make: MERCEDES BENZ, model: SLR MCLAREN }
+    epa: [SLR]
+    wikipedia: Mercedes-Benz SLR McLaren
+    generations:
+      - { slug: c199, name: 1st generation (C199), years: { from: 2005, to: 2009 } }
+  - name: SLS AMG
+    nhtsa: { make: MERCEDES BENZ, model: SLS }
+    wikipedia: Mercedes-Benz SLS AMG
+    generations:
+      - { slug: c197, name: 1st generation (C197/R197), years: { from: 2011, to: 2015 } }
+  - name: AMG GT
+    epa: [AMG GT S, AMG GT C, AMG GT R, AMG GT Coupe, AMG GT Roadster, AMG GT Black Series, AMG GT 43 (coupe), AMG GT 55 4matic Plus (coupe), AMG GT 63 4matic Plus (coupe), AMG GT 63 PRO 4matic Plus (coupe), AMG GT 63 S E Performance (coupe)]
+    wikipedia: Mercedes-AMG GT
+    generations:
+      - { slug: c190, name: 1st generation (C190/R190), years: { from: 2016, to: 2021 } }
+      - { slug: c192, name: 2nd generation (C192), years: { from: 2024 }, nhtsa: AMG GT43 }
+  - name: AMG GT 4-Door Coupe
+    nhtsa: AMG GT53
+    epa: [AMG GT 43 4matic Plus, AMG GT 53 4matic Plus, AMG GT 63 4matic Plus, AMG GT 63 S 4matic Plus, AMG GT 63 S E Performance, AMG GT 55 4dr Coupe, AMG GT 63 4dr Coupe]
+    wikipedia: Mercedes-AMG GT 4-Door Coupé
+    generations:
+      - { slug: x290, name: 1st generation (X290), years: { from: 2019, to: 2026 } }
+      - { slug: c590, name: 2nd generation (C590), years: { from: 2027 }, notes: Electric }
+  - name: Sprinter
+    nhtsa: SPRINTER 2500
+    wikipedia: Mercedes-Benz Sprinter
+    generations:
+      - { slug: w906, name: 2nd generation (W906), years: { from: 2010, to: 2018 }, notes: Also sold as the Dodge Sprinter (2007–2009) and the Freightliner Sprinter (through 2021) }
+      - { slug: w907, name: 3rd generation (W907/W910), years: { from: 2019 } }

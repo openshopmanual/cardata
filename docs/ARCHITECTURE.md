@@ -133,6 +133,15 @@ learn ──> related_procedures, related_codes, related_articles
   Markdown processor (`site/src/lib/base-links.mjs`) adds the base path when the site is served
   from one, as on GitHub Pages.
 
+- **The catalog** (`content/catalog/<make>.yaml`) lists every model and generation sold in the
+  US since the 1996 model year, with its US model years and the make and model NHTSA's recall
+  database files it under. It feeds the Year → Make → Model picker, the VIN lookup and
+  `/api/v1/catalog.json`, and each generation without a manual gets a page with live recalls,
+  complaints and the general procedures. A generation's id (`toyota/camry/xv40`) is the id its
+  manual takes in `content/vehicles/`, so writing the manual replaces that page; a manual's own
+  names win over its catalog entry, and the picker offers it for every year of the generation
+  even when the manual covers fewer. `see:` lists a vehicle under a name it was also
+  sold as (the 2009–2010 Dodge Ram 1500 opens `ram/1500/4th-gen`).
 - **Generic procedures** (`applies_to.generic: true`) apply to every vehicle. Vehicle-specific
   values reach them through spec keys: a step with `torque: torque.lug-nut` shows each vehicle's
   value, and the "My vehicle" selector filters to one.
@@ -150,7 +159,7 @@ learn ──> related_procedures, related_codes, related_articles
 | Path | What |
 | --- | --- |
 | `site/src/content.config.ts` | Schemas: the contract for `content/` |
-| `site/src/lib/data.ts` | Loads collections, cross-reference validation, URL helpers |
+| `site/src/lib/data.ts` | Loads collections, joins the catalog with the manuals, cross-reference validation, URL helpers |
 | `site/src/pages/api/v1/[name].json.ts` | The JSON API |
 | `site/src/components/interactive/`, `site/src/lib/interactive/` | Learn's interactive animations: components, and their pure, tested scenes |
 | `site/public/favicon.svg` | The mark. `npm run icons` makes every icon and the web manifest from it |

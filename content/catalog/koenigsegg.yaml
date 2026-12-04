@@ -1,0 +1,17 @@
+# Koenigsegg models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Koenigsegg
+models:
+  - name: Agera
+    wikipedia: Koenigsegg Agera
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2013, to: 2018 } }
+  - name: Regera
+    nhtsa: false
+    wikipedia: Koenigsegg Regera
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2019, to: 2020 } }
+  - name: CC850
+    wikipedia: Koenigsegg CC850
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2025 } }

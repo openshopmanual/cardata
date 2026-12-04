@@ -1,0 +1,20 @@
+# Rivian models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Rivian
+models:
+  - name: R1T
+    wikipedia: Rivian R1T
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2022 } }
+  - name: R1S
+    wikipedia: Rivian R1S
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2022 } }
+  - name: R2
+    wikipedia: Rivian R2
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2027 } }
+  - name: EDV
+    wikipedia: Rivian EDV
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2022 }, notes: Electric delivery van sold to fleets }

@@ -1,0 +1,244 @@
+# Audi models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Audi
+models:
+  - name: Cabriolet
+    wikipedia: Audi Coupé
+    generations:
+      - { slug: 1st-gen, name: 1st generation (8G), years: { from: 1994, to: 1998 } }
+  - name: A3
+    wikipedia: Audi A3
+    generations:
+      - { slug: 8p, name: 2nd generation (8P), years: { from: 2006, to: 2013 } }
+      - { slug: 8v, name: 3rd generation (8V), years: { from: 2015, to: 2020 } }
+      - { slug: 8y, name: 4th generation (8Y), years: { from: 2022 } }
+  - name: S3
+    wikipedia: Audi S3
+    generations:
+      - { slug: 8v, name: 3rd generation (8V), years: { from: 2015, to: 2020 } }
+      - { slug: 8y, name: 4th generation (8Y), years: { from: 2022 } }
+  - name: RS 3
+    epa: [RS 3, RS3]
+    wikipedia: Audi A3
+    generations:
+      - { slug: 8v, name: 2nd generation (8V), years: { from: 2017, to: 2020 } }
+      - { slug: 8y, name: 3rd generation (8Y), years: { from: 2022 } }
+  - name: A4
+    wikipedia: Audi A4
+    generations:
+      - { slug: b5, name: 1st generation (B5), years: { from: 1996, to: 2001 } }
+      - { slug: b6, name: 2nd generation (B6), years: { from: 2002, to: 2006 } }
+      - { slug: b7, name: 3rd generation (B7), years: { from: 2005, to: 2009 } }
+      - { slug: b8, name: 4th generation (B8), years: { from: 2009, to: 2016 } }
+      - { slug: b9, name: 5th generation (B9), years: { from: 2017, to: 2025 } }
+  - name: S4
+    wikipedia: Audi S4
+    generations:
+      - { slug: b5, name: 2nd generation (B5), years: { from: 2000, to: 2002 } }
+      - { slug: b6, name: 3rd generation (B6), years: { from: 2004, to: 2006 } }
+      - { slug: b7, name: 4th generation (B7), years: { from: 2006, to: 2009 } }
+      - { slug: b8, name: 5th generation (B8), years: { from: 2010, to: 2016 } }
+      - { slug: b9, name: 6th generation (B9), years: { from: 2018, to: 2025 } }
+  - name: RS 4
+    epa: [RS4]
+    wikipedia: Audi RS 4
+    generations:
+      - { slug: b7, name: 2nd generation (B7), years: { from: 2007, to: 2008 } }
+  - name: Allroad
+    wikipedia: Audi allroad quattro
+    generations:
+      - { slug: c5, name: 1st generation (C5), years: { from: 2001, to: 2005 }, notes: "A6-based allroad quattro" }
+      - { slug: b8, name: 2nd generation (B8), years: { from: 2013, to: 2016 }, notes: "A4-based; sold as the A4 allroad from 2017" }
+      - { slug: b9, name: 3rd generation (B9), years: { from: 2017, to: 2018 }, see: audi/a4/b9, notes: "The A4 allroad, which EPA and NHTSA also list as the allroad" }
+  - name: A5
+    wikipedia: Audi A5
+    generations:
+      - { slug: b8, name: 1st generation (B8), years: { from: 2008, to: 2017 } }
+      - { slug: b9, name: 2nd generation (B9), years: { from: 2018, to: 2025 } }
+      - { slug: b10, name: 3rd generation (B10), years: { from: 2025 } }
+  - name: S5
+    wikipedia: Audi S5
+    generations:
+      - { slug: b8, name: 1st generation (B8), years: { from: 2008, to: 2017 } }
+      - { slug: b9, name: 2nd generation (B9), years: { from: 2018, to: 2025 } }
+      - { slug: b10, name: 3rd generation (B10), years: { from: 2025 } }
+  - name: RS 5
+    wikipedia: Audi A5
+    generations:
+      - { slug: b8, name: 1st generation (B8), years: { from: 2013, to: 2015 } }
+      - { slug: b9, name: 2nd generation (B9), years: { from: 2018, to: 2025 } }
+  - name: A6
+    wikipedia: Audi A6
+    generations:
+      - { slug: c4, name: 1st generation (C4), years: { from: 1995, to: 1998 } }
+      - { slug: c5, name: 2nd generation (C5), years: { from: 1998, to: 2004 } }
+      - { slug: c6, name: 3rd generation (C6), years: { from: 2005, to: 2011 } }
+      - { slug: c7, name: 4th generation (C7), years: { from: 2012, to: 2018 } }
+      - { slug: c8, name: 5th generation (C8), years: { from: 2019, to: 2026 } }
+      - { slug: c9, name: 6th generation (C9), years: { from: 2026 } }
+  - name: S6
+    wikipedia: Audi S6
+    generations:
+      - { slug: c5, name: 2nd generation (C5), years: { from: 2002, to: 2003 } }
+      - { slug: c6, name: 3rd generation (C6), years: { from: 2007, to: 2011 } }
+      - { slug: c7, name: 4th generation (C7), years: { from: 2013, to: 2018 } }
+      - { slug: c8, name: 5th generation (C8), years: { from: 2020, to: 2025 } }
+  - name: RS 6
+    nhtsa: RS6
+    epa: [RS 6, RS6]
+    wikipedia: Audi RS 6
+    generations:
+      - { slug: c5, name: 1st generation (C5), years: { from: 2003, to: 2003 } }
+      - { slug: c8, name: 4th generation (C8), years: { from: 2021, to: 2026 }, nhtsa: RS 6 AVANT }
+  - name: A6 e-tron
+    nhtsa: A6 SPORTBACK E-TRON
+    wikipedia: Audi A6 e-tron
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2025 } }
+  - name: S6 e-tron
+    nhtsa: S6 SPORTBACK E-TRON
+    wikipedia: Audi A6 e-tron
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2025 } }
+  - name: A7
+    wikipedia: Audi A7
+    generations:
+      - { slug: c7, name: 1st generation (C7), years: { from: 2012, to: 2018 } }
+      - { slug: c8, name: 2nd generation (C8), years: { from: 2019, to: 2025 } }
+  - name: S7
+    wikipedia: Audi A7
+    generations:
+      - { slug: c7, name: 1st generation (C7), years: { from: 2013, to: 2018 } }
+      - { slug: c8, name: 2nd generation (C8), years: { from: 2020, to: 2025 } }
+  - name: RS 7
+    wikipedia: Audi A7
+    generations:
+      - { slug: c7, name: 1st generation (C7), years: { from: 2014, to: 2018 } }
+      - { slug: c8, name: 2nd generation (C8), years: { from: 2021, to: 2026 } }
+  - name: A8
+    wikipedia: Audi A8
+    generations:
+      - { slug: d2, name: 1st generation (D2), years: { from: 1997, to: 2003 } }
+      - { slug: d3, name: 2nd generation (D3), years: { from: 2004, to: 2010 } }
+      - { slug: d4, name: 3rd generation (D4), years: { from: 2011, to: 2018 } }
+      - { slug: d5, name: 4th generation (D5), years: { from: 2019 } }
+  - name: S8
+    wikipedia: Audi S8
+    generations:
+      - { slug: d2, name: 1st generation (D2), years: { from: 2001, to: 2003 } }
+      - { slug: d3, name: 2nd generation (D3), years: { from: 2007, to: 2009 } }
+      - { slug: d4, name: 3rd generation (D4), years: { from: 2013, to: 2018 } }
+      - { slug: d5, name: 4th generation (D5), years: { from: 2020 } }
+  - name: TT
+    wikipedia: Audi TT
+    generations:
+      - { slug: 8n, name: 1st generation (8N), years: { from: 2000, to: 2006 } }
+      - { slug: 8j, name: 2nd generation (8J), years: { from: 2008, to: 2015 } }
+      - { slug: 8s, name: 3rd generation (8S), years: { from: 2016, to: 2023 } }
+  - name: TTS
+    nhtsa: false
+    wikipedia: Audi TT
+    generations:
+      - { slug: 8s, name: 3rd generation (8S), years: { from: 2016, to: 2023 } }
+  - name: TT RS
+    nhtsa: false
+    wikipedia: Audi TT
+    generations:
+      - { slug: 8j, name: 2nd generation (8J), years: { from: 2012, to: 2013 } }
+      - { slug: 8s, name: 3rd generation (8S), years: { from: 2018, to: 2022 } }
+  - name: R8
+    wikipedia: Audi R8
+    generations:
+      - { slug: type-42, name: 1st generation (Type 42), years: { from: 2008, to: 2015 } }
+      - { slug: type-4s, name: 2nd generation (Type 4S), years: { from: 2017, to: 2023 } }
+  - name: Q3
+    wikipedia: Audi Q3
+    generations:
+      - { slug: 8u, name: 1st generation (8U), years: { from: 2015, to: 2018 } }
+      - { slug: f3, name: 2nd generation (F3), years: { from: 2019, to: 2025 } }
+      - { slug: fj, name: 3rd generation (FJ), years: { from: 2026 } }
+  - name: Q4 e-tron
+    wikipedia: Audi Q4 e-tron
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2022 } }
+  - name: Q5
+    wikipedia: Audi Q5
+    generations:
+      - { slug: 8r, name: 1st generation (8R), years: { from: 2009, to: 2017 } }
+      - { slug: fy, name: 2nd generation (FY), years: { from: 2018, to: 2025 } }
+      - { slug: gu, name: 3rd generation (GU), years: { from: 2025 } }
+  - name: SQ5
+    wikipedia: Audi Q5
+    generations:
+      - { slug: 8r, name: 1st generation (8R), years: { from: 2014, to: 2017 } }
+      - { slug: fy, name: 2nd generation (FY), years: { from: 2018, to: 2025 } }
+      - { slug: gu, name: 3rd generation (GU), years: { from: 2025 } }
+  - name: Q6 e-tron
+    wikipedia: Audi Q6 e-tron
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2025 } }
+  - name: SQ6 e-tron
+    wikipedia: Audi Q6 e-tron
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2025 } }
+  - name: Q7
+    wikipedia: Audi Q7
+    generations:
+      - { slug: 4l, name: 1st generation (4L), years: { from: 2007, to: 2015 } }
+      - { slug: 4m, name: 2nd generation (4M), years: { from: 2017, to: 2026 } }
+      - { slug: g8, name: 3rd generation (G8), years: { from: 2027 } }
+  - name: SQ7
+    wikipedia: Audi Q7
+    generations:
+      - { slug: 4m, name: 2nd generation (4M), years: { from: 2020 } }
+  - name: Q8
+    wikipedia: Audi Q8
+    generations:
+      - { slug: 1st-gen, name: 1st generation (4M), years: { from: 2019 } }
+  - name: SQ8
+    wikipedia: Audi Q8
+    generations:
+      - { slug: 1st-gen, name: 1st generation (4M), years: { from: 2020 } }
+  - name: RS Q8
+    wikipedia: Audi Q8
+    generations:
+      - { slug: 1st-gen, name: 1st generation (4M), years: { from: 2020 } }
+  - name: Q9
+    wikipedia: Audi Q9
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2027 } }
+  - name: SQ9
+    wikipedia: Audi Q9
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2027 } }
+  - name: e-tron
+    nhtsa: E-TRON
+    wikipedia: Audi Q8 e-tron
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GE), years: { from: 2019, to: 2023 } }
+  - name: e-tron S
+    nhtsa: E-TRON
+    wikipedia: Audi Q8 e-tron
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GE), years: { from: 2022, to: 2023 } }
+  - name: Q8 e-tron
+    wikipedia: Audi Q8 e-tron
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GE), years: { from: 2024, to: 2025 }, see: audi/e-tron/1st-gen }
+  - name: SQ8 e-tron
+    wikipedia: Audi Q8 e-tron
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GE), years: { from: 2024, to: 2025 }, see: audi/e-tron-s/1st-gen }
+  - name: e-tron GT
+    wikipedia: Audi e-tron GT
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2022, to: 2024 } }
+  - name: S e-tron GT
+    nhtsa: E-TRON GT
+    wikipedia: Audi e-tron GT
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2025 } }
+  - name: RS e-tron GT
+    wikipedia: Audi e-tron GT
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2022 } }

@@ -1,0 +1,89 @@
+# Subaru models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# The WRX and WRX STI were Impreza models until 2014. EPA files the 2019 S209 under the make "STI": it's a WRX STI.
+make: Subaru
+models:
+  - name: Ascent
+    wikipedia: Subaru Ascent
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2019 } }
+  - name: Baja
+    wikipedia: Subaru Baja
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2003, to: 2006 } }
+  - name: BRZ
+    wikipedia: Toyota 86
+    generations:
+      - { slug: 1st-gen, name: 1st generation (ZC6), years: { from: 2013, to: 2020 } }
+      - { slug: 2nd-gen, name: 2nd generation (ZD8), years: { from: 2022 } }
+  - name: Crosstrek
+    epa: [Crosstrek, XV Crosstrek]
+    wikipedia: Subaru Crosstrek
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GP), years: { from: 2013, to: 2017 }, nhtsa: XV CROSSTREK, notes: Sold as the XV Crosstrek until 2015 }
+      - { slug: 2nd-gen, name: 2nd generation (GT), years: { from: 2018, to: 2023 } }
+      - { slug: 3rd-gen, name: 3rd generation (GU), years: { from: 2024 } }
+  - name: Forester
+    wikipedia: Subaru Forester
+    generations:
+      - { slug: 1st-gen, name: 1st generation (SF), years: { from: 1998, to: 2002 } }
+      - { slug: 2nd-gen, name: 2nd generation (SG), years: { from: 2003, to: 2008 } }
+      - { slug: 3rd-gen, name: 3rd generation (SH), years: { from: 2009, to: 2013 } }
+      - { slug: 4th-gen, name: 4th generation (SJ), years: { from: 2014, to: 2018 } }
+      - { slug: 5th-gen, name: 5th generation (SK), years: { from: 2019, to: 2024 } }
+      - { slug: 6th-gen, name: 6th generation (SL), years: { from: 2025 } }
+  - name: Impreza
+    wikipedia: Subaru Impreza
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GC/GF), years: { from: 1993, to: 2001 } }
+      - { slug: 2nd-gen, name: 2nd generation (GD/GG), years: { from: 2002, to: 2007 }, notes: Includes the WRX and WRX STI }
+      - { slug: 3rd-gen, name: 3rd generation (GE/GH/GR/GV), years: { from: 2008, to: 2014 }, notes: "WRX and WRX STI only for 2012–2014" }
+      - { slug: 4th-gen, name: 4th generation (GJ/GP), years: { from: 2012, to: 2016 } }
+      - { slug: 5th-gen, name: 5th generation (GK/GT), years: { from: 2017, to: 2023 } }
+      - { slug: 6th-gen, name: 6th generation (GU), years: { from: 2024 } }
+  - name: Legacy
+    wikipedia: Subaru Legacy
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (BD/BG), years: { from: 1995, to: 1999 } }
+      - { slug: 3rd-gen, name: 3rd generation (BE/BH), years: { from: 2000, to: 2004 } }
+      - { slug: 4th-gen, name: 4th generation (BL/BP), years: { from: 2005, to: 2009 } }
+      - { slug: 5th-gen, name: 5th generation (BM/BR), years: { from: 2010, to: 2014 } }
+      - { slug: 6th-gen, name: 6th generation (BN/BS), years: { from: 2015, to: 2019 } }
+      - { slug: 7th-gen, name: 7th generation (BW), years: { from: 2020, to: 2025 } }
+  - name: Outback
+    wikipedia: Subaru Outback
+    generations:
+      - { slug: 1st-gen, name: 1st generation (BD/BG), years: { from: 1995, to: 1999 }, notes: Sold as the Legacy Outback }
+      - { slug: 2nd-gen, name: 2nd generation (BE/BH), years: { from: 2000, to: 2004 } }
+      - { slug: 3rd-gen, name: 3rd generation (BL/BP), years: { from: 2005, to: 2009 } }
+      - { slug: 4th-gen, name: 4th generation (BR), years: { from: 2010, to: 2014 } }
+      - { slug: 5th-gen, name: 5th generation (BS), years: { from: 2015, to: 2019 } }
+      - { slug: 6th-gen, name: 6th generation (BT), years: { from: 2020, to: 2025 } }
+      - { slug: 7th-gen, name: 7th generation (BU), years: { from: 2026 } }
+  - name: Solterra
+    wikipedia: Toyota bZ4X
+    generations:
+      - { slug: 1st-gen, name: 1st generation (EA10), years: { from: 2023 } }
+  - name: SVX
+    wikipedia: Subaru SVX
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1992, to: 1997 } }
+  - name: Trailseeker
+    wikipedia: Toyota bZ4X
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2026 } }
+  - name: Tribeca
+    epa: [Tribeca, B9 Tribeca]
+    wikipedia: Subaru Tribeca
+    generations:
+      - { slug: 1st-gen, name: 1st generation (WX), years: { from: 2006, to: 2014 }, notes: Sold as the B9 Tribeca for 2006–2007 }
+  - name: Uncharted
+    wikipedia: Toyota C-HR+
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2026 } }
+  - name: WRX
+    epa: [WRX, S209]
+    wikipedia: Subaru WRX
+    generations:
+      - { slug: 1st-gen, name: 1st generation (VA), years: { from: 2015, to: 2021 }, notes: Includes the WRX STI }
+      - { slug: 2nd-gen, name: 2nd generation (VB), years: { from: 2022 } }

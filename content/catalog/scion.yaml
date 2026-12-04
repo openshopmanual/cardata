@@ -1,0 +1,40 @@
+# Scion models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# Scion was folded into Toyota after the 2016 model year: the FR-S, iA and iM carried on as Toyotas,
+# so their pages are the Toyota ones.
+make: Scion
+models:
+  - name: FR-S
+    wikipedia: Toyota 86
+    generations:
+      - { slug: zn6, name: 1st generation (ZN6), years: { from: 2013, to: 2016 }, see: toyota/86/zn6 }
+  - name: iA
+    wikipedia: Mazda2
+    generations:
+      - { slug: dj, name: Mazda2-based (DJ/DL), years: { from: 2016, to: 2016 }, see: toyota/yaris/dj }
+  - name: iM
+    wikipedia: Toyota Auris
+    generations:
+      - { slug: e180, name: 1st generation (E180), years: { from: 2016, to: 2016 }, see: toyota/corolla-im/e180 }
+  - name: iQ
+    wikipedia: Toyota iQ
+    generations:
+      - { slug: 1st-gen, name: 1st generation (AJ10), years: { from: 2011, to: 2015 } }
+  - name: tC
+    wikipedia: Scion tC
+    generations:
+      - { slug: 1st-gen, name: 1st generation (AT10), years: { from: 2005, to: 2010 } }
+      - { slug: 2nd-gen, name: 2nd generation (AT20), years: { from: 2011, to: 2016 } }
+  - name: xA
+    wikipedia: Scion xA
+    generations:
+      - { slug: 1st-gen, name: 1st generation (XP60), years: { from: 2004, to: 2006 } }
+  - name: xB
+    wikipedia: Scion xB
+    generations:
+      - { slug: 1st-gen, name: 1st generation (XP30), years: { from: 2004, to: 2006 } }
+      - { slug: 2nd-gen, name: 2nd generation (E150), years: { from: 2008, to: 2015 } }
+  - name: xD
+    wikipedia: Scion xD
+    generations:
+      - { slug: 1st-gen, name: 1st generation (XP110), years: { from: 2008, to: 2014 } }

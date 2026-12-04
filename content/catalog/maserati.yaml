@@ -1,0 +1,48 @@
+# Maserati models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Maserati
+models:
+  - name: Coupe
+    wikipedia: Maserati Coupé
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2002, to: 2006 }, notes: Includes the GranSport }
+  - name: Spyder
+    epa: [Spyder, Spider]
+    wikipedia: Maserati Coupé
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2002, to: 2005 } }
+  - name: Quattroporte
+    wikipedia: Maserati Quattroporte
+    generations:
+      - { slug: 5th-gen, name: 5th generation (M139), years: { from: 2005, to: 2013 } }
+      - { slug: 6th-gen, name: 6th generation (M156), years: { from: 2014, to: 2024 } }
+  - name: GranTurismo
+    epa: [GranTurismo, Grancabrio]
+    wikipedia: Maserati GranTurismo
+    generations:
+      - { slug: 1st-gen, name: 1st generation (M145), years: { from: 2008, to: 2019 }, notes: Includes the GranCabrio convertible }
+      - { slug: 2nd-gen, name: 2nd generation (M189), years: { from: 2024 }, notes: Includes the GranCabrio convertible }
+  - name: Ghibli
+    wikipedia: Maserati Ghibli
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (M157), years: { from: 2014, to: 2024 } }
+  - name: Levante
+    wikipedia: Maserati Levante
+    generations:
+      - { slug: 1st-gen, name: 1st generation (M161), years: { from: 2017, to: 2024 } }
+  - name: Grecale
+    wikipedia: Maserati Grecale
+    generations:
+      - { slug: 1st-gen, name: 1st generation (M182), years: { from: 2023 } }
+  - name: MC20
+    wikipedia: Maserati MC20
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2022 }, notes: Sold as the MCPURA from 2026 }
+  - name: MCPURA
+    wikipedia: Maserati MC20
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2026 }, see: maserati/mc20/1st-gen }
+  - name: GT2 Stradale
+    wikipedia: Maserati MC20
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2025 } }

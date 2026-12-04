@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { getData, issueUrl, links, missingCoreSpecs, proceduresForVehicle, yearsLabel } from "../../lib/data";
+import { generationPages, getData, issueUrl, links, missingCoreSpecs, proceduresForVehicle, slugify, yearsLabel, type Generation } from "../../lib/data";
+import { CATALOG_FIRST_YEAR } from "../../lib/config";
 
 const d = await getData();
 const byMake = new Map<string, typeof d.vehicles>();
@@ -8,6 +9,14 @@ for (const v of d.vehicles) {
   if (!byMake.has(v.data.make)) byMake.set(v.data.make, []);
   byMake.get(v.data.make)!.push(v);
 }
+// Every generation (manual or not), make -> model -> generations, for the full list below.
+const all = new Map<string, Map<string, Generation[]>>();
+for (const g of d.generations) {
+  const models = all.get(g.make) ?? all.set(g.make, new Map()).get(g.make)!;
+  models.set(g.model, [...(models.get(g.model) ?? []), g]);
+}
+const makes = [...all].sort(([a], [b]) => a.localeCompare(b));
+const pages = generationPages(d).length;
 ---
 <Base title="Vehicles" section="vehicles">
   <div class="wrap">
@@ -40,8 +49,47 @@ for (const v of d.vehicles) {
         </div>
       </section>
     ))}
+    <section class="section" id="all">
+      <div class="section-head">
+        <h2>Every vehicle since {CATALOG_FIRST_YEAR}</h2>
+        <span class="small muted">{makes.length} makes · {pages.toLocaleString("en-US")} generations · {d.vehicles.length} with a manual</span>
+      </div>
+      <p class="small muted">
+        Every generation sold in the US since the {CATALOG_FIRST_YEAR} model year. The ones without a
+        manual have a page with their recalls, owner complaints and the general procedures; years
+        in <strong>bold</strong> have a manual.
+      </p>
+      {makes.map(([make, models]) => (
+        <details class="make-list" id={slugify(make)}>
+          <summary>{make} <span class="small">{models.size} models</span></summary>
+          <dl class="model-list">
+            {[...models].sort(([a], [b]) => a.localeCompare(b)).map(([model, gens]) => (
+              <div>
+                <dt>{model}</dt>
+                <dd>
+                  {gens.map((g) => (
+                    <a href={links.generation(g)} title={g.see ? `${g.name}: same vehicle as ${g.see}` : g.name} class={d.generation.get(g.see ?? g.id)?.vehicle ? "has-manual" : undefined}>
+                      {yearsLabel(g.years)}
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      ))}
+    </section>
     <p class="section">
       Don't see your vehicle? <a class="btn" href={issueUrl("new-vehicle")} rel="nofollow">Request or start a vehicle</a>
     </p>
   </div>
+  <script>
+    // Open the make a link points at (#toyota), e.g. from a vehicle page's breadcrumb.
+    const open = () => {
+      const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (el instanceof HTMLDetailsElement) el.open = true;
+    };
+    open();
+    addEventListener("hashchange", open);
+  </script>
 </Base>

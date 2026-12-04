@@ -1,0 +1,133 @@
+# Cadillac models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Cadillac
+models:
+  - name: ATS
+    epa: [ATS, ATS-V]
+    wikipedia: Cadillac ATS
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Alpha), years: { from: 2013, to: 2019 } }
+  - name: Catera
+    wikipedia: Cadillac Catera
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1997, to: 2001 } }
+  - name: Celestiq
+    wikipedia: Cadillac Celestiq
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2025 } }
+  - name: CT4
+    wikipedia: Cadillac CT4
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2020, to: 2026 } }
+  - name: CT5
+    wikipedia: Cadillac CT5
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2020 } }
+  - name: CT6
+    wikipedia: Cadillac CT6
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Omega), years: { from: 2016, to: 2020 } }
+  - name: CTS
+    epa: [CTS, CTS-V]
+    wikipedia: Cadillac CTS
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Sigma), years: { from: 2003, to: 2007 } }
+      - { slug: 2nd-gen, name: 2nd generation (Sigma II), years: { from: 2008, to: 2015 } }
+      - { slug: 3rd-gen, name: 3rd generation (Alpha), years: { from: 2014, to: 2019 } }
+  - name: DeVille
+    wikipedia: Cadillac de Ville series
+    generations:
+      - { slug: 7th-gen, name: 7th generation (K-body), years: { from: 1994, to: 1999 } }
+      - { slug: 8th-gen, name: 8th generation (G-body), years: { from: 2000, to: 2005 } }
+  - name: DTS
+    wikipedia: Cadillac DTS
+    generations:
+      - { slug: 1st-gen, name: 1st generation (G-body), years: { from: 2006, to: 2011 } }
+  - name: Eldorado
+    wikipedia: Cadillac Eldorado
+    generations:
+      - { slug: 12th-gen, name: 12th generation (E-body), years: { from: 1992, to: 2002 } }
+  - name: ELR
+    wikipedia: Cadillac ELR
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2014, to: 2016 } }
+  - name: Escalade
+    wikipedia: Cadillac Escalade
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT400), years: { from: 1999, to: 2000 } }
+      - { slug: 2nd-gen, name: 2nd generation (GMT800), years: { from: 2002, to: 2006 } }
+      - { slug: 3rd-gen, name: 3rd generation (GMT900), years: { from: 2007, to: 2014 } }
+      - { slug: 4th-gen, name: 4th generation (K2XX), years: { from: 2015, to: 2020 } }
+      - { slug: 5th-gen, name: 5th generation (T1XX), years: { from: 2021 } }
+  - name: Escalade ESV
+    wikipedia: Cadillac Escalade
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (GMT800), years: { from: 2003, to: 2006 } }
+      - { slug: 3rd-gen, name: 3rd generation (GMT900), years: { from: 2007, to: 2014 } }
+      - { slug: 4th-gen, name: 4th generation (K2XX), years: { from: 2015, to: 2020 } }
+      - { slug: 5th-gen, name: 5th generation (T1XX), years: { from: 2021 } }
+  - name: Escalade EXT
+    wikipedia: Cadillac Escalade
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT800), years: { from: 2002, to: 2006 } }
+      - { slug: 2nd-gen, name: 2nd generation (GMT900), years: { from: 2007, to: 2013 } }
+  - name: Escalade IQ
+    wikipedia: Cadillac Escalade IQ
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2025 } }
+  - name: Escalade IQL
+    wikipedia: Cadillac Escalade IQ
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2026 } }
+  - name: Fleetwood
+    wikipedia: Cadillac Fleetwood
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (D-body), years: { from: 1993, to: 1996 } }
+  - name: Lyriq
+    wikipedia: Cadillac Lyriq
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2023 } }
+  - name: Optiq
+    wikipedia: Cadillac Optiq
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2026 } }
+  - name: Seville
+    wikipedia: Cadillac Seville
+    generations:
+      - { slug: 4th-gen, name: 4th generation (K-body), years: { from: 1992, to: 1997 } }
+      - { slug: 5th-gen, name: 5th generation (G-body), years: { from: 1998, to: 2004 } }
+  - name: SRX
+    wikipedia: Cadillac SRX
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Sigma), years: { from: 2004, to: 2009 } }
+      - { slug: 2nd-gen, name: 2nd generation (Theta), years: { from: 2010, to: 2016 } }
+  - name: STS
+    epa: [STS, STS-V]
+    wikipedia: Cadillac STS
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Sigma), years: { from: 2005, to: 2011 } }
+  - name: Vistiq
+    wikipedia: Cadillac Vistiq
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2026 } }
+  - name: XLR
+    epa: [XLR, XLR-V]
+    wikipedia: Cadillac XLR
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Y-body), years: { from: 2004, to: 2009 } }
+  - name: XT4
+    wikipedia: Cadillac XT4
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2019, to: 2025 } }
+  - name: XT5
+    wikipedia: Cadillac XT5
+    generations:
+      - { slug: 1st-gen, name: 1st generation (C1XX), years: { from: 2017 } }
+  - name: XT6
+    wikipedia: Cadillac XT6
+    generations:
+      - { slug: 1st-gen, name: 1st generation (C1XX), years: { from: 2020, to: 2025 } }
+  - name: XTS
+    wikipedia: Cadillac XTS
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Epsilon II), years: { from: 2013, to: 2019 } }

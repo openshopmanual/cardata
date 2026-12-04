@@ -1,0 +1,111 @@
+# GMC models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# EPA doesn't rate vehicles over 8,500 lb GVWR (Sierra 2500HD/3500HD, most Savana vans): their years
+# are from Wikipedia. Medium-duty trucks (TopKick, C-series) are left out.
+# Sierra 1500 generation slugs follow the existing manuals (3rd-gen = K2XX), so they run one behind
+# Wikipedia's count of Sierra generations, which starts with the GMT400 (model "Sierra" here).
+make: GMC
+models:
+  - name: Acadia
+    wikipedia: GMC Acadia
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Lambda), years: { from: 2007, to: 2017 }, notes: Sold as the Acadia Limited for 2017 }
+      - { slug: 2nd-gen, name: 2nd generation (C1XX), years: { from: 2017, to: 2023 } }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2024 } }
+  - name: Canyon
+    wikipedia: Chevrolet Colorado
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT355), years: { from: 2004, to: 2012 } }
+      - { slug: 2nd-gen, name: 2nd generation (RG), years: { from: 2015, to: 2022 } }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2023 } }
+  - name: Envoy
+    wikipedia: GMC Envoy
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT330), years: { from: 1998, to: 2000 } }
+      - { slug: 2nd-gen, name: 2nd generation (GMT360), years: { from: 2002, to: 2009 } }
+  - name: Hummer EV
+    nhtsa: HUMMER EV PICKUP
+    wikipedia: GMC Hummer EV
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2022 } }
+  - name: Jimmy
+    wikipedia: Chevrolet S-10 Blazer
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (GMT330), years: { from: 1995, to: 2004 } }
+  - name: Safari
+    wikipedia: Chevrolet Astro
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1995, to: 2005 } }
+  - name: Savana
+    wikipedia: Chevrolet Express
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT600), years: { from: 1996, to: 2002 } }
+      - { slug: 2nd-gen, name: 2nd generation (GMT610), years: { from: 2003 } }
+  - name: Sierra
+    nhtsa: K1500
+    wikipedia: Chevrolet C/K
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT400), years: { from: 1988, to: 2000 }, notes: Sold alongside the Sierra 1500 for 1999–2000 }
+  - name: Sierra 1500
+    epa: [Sierra]
+    wikipedia: Chevrolet Silverado
+    generations:
+      - { slug: 1st-gen, name: 2nd generation (GMT800), years: { from: 1999, to: 2007 }, notes: Sold as the Sierra Classic for 2007 }
+      - { slug: 2nd-gen, name: 3rd generation (GMT900), years: { from: 2007, to: 2013 } }
+      - { slug: 3rd-gen, name: 4th generation (K2XX), years: { from: 2014, to: 2018 } }
+      - { slug: 4th-gen, name: 5th generation (T1XX), years: { from: 2019, to: 2026 } }
+      - { slug: 5th-gen, name: 6th generation, years: { from: 2027 } }
+  - name: Sierra 2500HD
+    nhtsa: SIERRA 2500
+    wikipedia: Chevrolet Silverado
+    generations:
+      - { slug: 1st-gen, name: 2nd generation (GMT800), years: { from: 1999, to: 2007 }, notes: Light-duty Sierra 2500 from 1999; 2500HD from 2001 }
+      - { slug: 2nd-gen, name: 3rd generation (GMT900), years: { from: 2007, to: 2014 } }
+      - { slug: 3rd-gen, name: 4th generation (K2XX), years: { from: 2015, to: 2019 } }
+      - { slug: 4th-gen, name: 5th generation (T1XX), years: { from: 2020 } }
+  - name: Sierra 3500HD
+    nhtsa: SIERRA 3500
+    wikipedia: Chevrolet Silverado
+    generations:
+      - { slug: 1st-gen, name: 2nd generation (GMT800), years: { from: 2001, to: 2007 }, notes: Sold as the Sierra 3500 }
+      - { slug: 2nd-gen, name: 3rd generation (GMT900), years: { from: 2007, to: 2014 } }
+      - { slug: 3rd-gen, name: 4th generation (K2XX), years: { from: 2015, to: 2019 } }
+      - { slug: 4th-gen, name: 5th generation (T1XX), years: { from: 2020 } }
+  - name: Sierra EV
+    wikipedia: Chevrolet Silverado EV
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2024 } }
+  - name: Sonoma
+    wikipedia: Chevrolet S-10
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (GMT325), years: { from: 1994, to: 2004 } }
+  - name: Suburban
+    wikipedia: Chevrolet Suburban
+    generations:
+      - { slug: 8th-gen, name: 8th generation (GMT400), years: { from: 1992, to: 1999 }, notes: Replaced by the Yukon XL for 2000 }
+  - name: Terrain
+    wikipedia: GMC Terrain
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Theta), years: { from: 2010, to: 2017 } }
+      - { slug: 2nd-gen, name: 2nd generation (D2XX), years: { from: 2018, to: 2024 } }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2025 } }
+  - name: Vandura
+    nhtsa: G25
+    wikipedia: Chevrolet van
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (G-series), years: { from: 1971, to: 1996 }, notes: Passenger version sold as the Rally }
+  - name: Yukon
+    wikipedia: Chevrolet Tahoe
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT400), years: { from: 1992, to: 2000 } }
+      - { slug: 2nd-gen, name: 2nd generation (GMT800), years: { from: 2000, to: 2006 } }
+      - { slug: 3rd-gen, name: 3rd generation (GMT900), years: { from: 2007, to: 2014 } }
+      - { slug: 4th-gen, name: 4th generation (K2XX), years: { from: 2015, to: 2020 } }
+      - { slug: 5th-gen, name: 5th generation (T1XX), years: { from: 2021 } }
+  - name: Yukon XL
+    wikipedia: Chevrolet Suburban
+    generations:
+      - { slug: 9th-gen, name: 9th generation (GMT800), years: { from: 2000, to: 2006 } }
+      - { slug: 10th-gen, name: 10th generation (GMT900), years: { from: 2007, to: 2014 } }
+      - { slug: 11th-gen, name: 11th generation (K2XX), years: { from: 2015, to: 2020 } }
+      - { slug: 12th-gen, name: 12th generation (T1XX), years: { from: 2021 } }

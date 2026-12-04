@@ -1,0 +1,82 @@
+# McLaren models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: McLaren
+epa_make: McLaren Automotive
+models:
+  - name: MP4-12C
+    nhtsa: MP4-12C SPIDER
+    wikipedia: McLaren 12C
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2012, to: 2014 }, notes: Also called the 12C }
+  - name: P1
+    wikipedia: McLaren P1
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2014, to: 2015 } }
+  - name: 650S
+    wikipedia: McLaren 650S
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2015, to: 2016 } }
+  - name: 675LT
+    nhtsa: 675 LONGTAIL
+    epa: [675LT, MSO HS]
+    wikipedia: McLaren 675LT
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2016, to: 2016 } }
+  - name: 570S
+    nhtsa: 570 GT
+    epa: [570S, 570GT, 540C, 620R]
+    wikipedia: McLaren 570S
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2016, to: 2020 }, notes: "Includes the 570GT, 540C and 620R" }
+  - name: 720S
+    wikipedia: McLaren 720S
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2018, to: 2022 } }
+  - name: Senna
+    wikipedia: McLaren Senna
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2019, to: 2019 } }
+  - name: 600LT
+    wikipedia: McLaren 600LT
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2019, to: 2020 } }
+  - name: GT
+    wikipedia: McLaren GT
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2020 }, notes: Sold as the GTS from 2024 }
+  - name: Speedtail
+    nhtsa: false
+    wikipedia: McLaren Speedtail
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2020, to: 2020 } }
+  - name: Sabre
+    nhtsa: false
+    wikipedia: McLaren Senna
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2020, to: 2020 } }
+  - name: Elva
+    nhtsa: false
+    wikipedia: McLaren Elva
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2021, to: 2021 } }
+  - name: 765LT
+    wikipedia: McLaren 765LT
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2021, to: 2022 } }
+  - name: Artura
+    wikipedia: McLaren Artura
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2023 } }
+  - name: 750S
+    nhtsa: false
+    wikipedia: McLaren 750S
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2024 } }
+  - name: GTS
+    wikipedia: McLaren GT
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2024 }, see: mclaren/gt/1st-gen }
+  - name: W1
+    wikipedia: McLaren W1
+    generations:
+      - { slug: 1st-gen, name: 1st generation (P18), years: { from: 2026 } }

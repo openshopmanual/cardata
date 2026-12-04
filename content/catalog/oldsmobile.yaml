@@ -1,0 +1,62 @@
+# Oldsmobile models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Oldsmobile
+models:
+  - name: Achieva
+    wikipedia: Oldsmobile Achieva
+    generations:
+      - { slug: 1st-gen, name: 1st generation (N-body), years: { from: 1992, to: 1998 } }
+  - name: Alero
+    wikipedia: Oldsmobile Alero
+    generations:
+      - { slug: 1st-gen, name: 1st generation (N-body), years: { from: 1999, to: 2004 } }
+  - name: Aurora
+    wikipedia: Oldsmobile Aurora
+    generations:
+      - { slug: 1st-gen, name: 1st generation (G-body), years: { from: 1995, to: 1999 } }
+      - { slug: 2nd-gen, name: 2nd generation (G-body), years: { from: 2001, to: 2003 } }
+  - name: Bravada
+    wikipedia: Oldsmobile Bravada
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (GMT330), years: { from: 1996, to: 2001 } }
+      - { slug: 3rd-gen, name: 3rd generation (GMT360), years: { from: 2002, to: 2004 } }
+  - name: Ciera
+    wikipedia: Oldsmobile Cutlass Ciera
+    generations:
+      - { slug: 1st-gen, name: 1st generation (A-body), years: { from: 1982, to: 1996 }, notes: Sold as the Cutlass Ciera before 1996 }
+  - name: Cutlass
+    wikipedia: Oldsmobile Cutlass
+    generations:
+      - { slug: 6th-gen, name: 6th generation (N-body), years: { from: 1997, to: 1999 } }
+  - name: Cutlass Supreme
+    wikipedia: Oldsmobile Cutlass Supreme
+    generations:
+      - { slug: 5th-gen, name: 5th generation (W-body), years: { from: 1988, to: 1997 } }
+  - name: Eighty-Eight
+    nhtsa: "88"
+    epa: [Eighty-Eight, Eighty-Eight/Regency, Eighty-Eight/Regency/LSS]
+    wikipedia: Oldsmobile 88
+    generations:
+      - { slug: 10th-gen, name: 10th generation (H-body), years: { from: 1992, to: 1999 } }
+  - name: Intrigue
+    wikipedia: Oldsmobile Intrigue
+    generations:
+      - { slug: 1st-gen, name: 1st generation (W-body), years: { from: 1998, to: 2002 } }
+  - name: LSS
+    wikipedia: Oldsmobile 88
+    generations:
+      - { slug: 10th-gen, name: 10th generation (H-body), years: { from: 1996, to: 1999 }, see: oldsmobile/eighty-eight/10th-gen }
+  - name: Ninety-Eight
+    nhtsa: "98"
+    wikipedia: Oldsmobile 98
+    generations:
+      - { slug: 12th-gen, name: 12th generation (C-body), years: { from: 1991, to: 1996 } }
+  - name: Regency
+    wikipedia: Oldsmobile 88
+    generations:
+      - { slug: 10th-gen, name: 10th generation (H-body), years: { from: 1997, to: 1998 }, see: oldsmobile/eighty-eight/10th-gen }
+  - name: Silhouette
+    wikipedia: Oldsmobile Silhouette
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GMT199), years: { from: 1990, to: 1996 } }
+      - { slug: 2nd-gen, name: 2nd generation (GMT200), years: { from: 1997, to: 2004 } }

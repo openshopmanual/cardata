@@ -1,0 +1,9 @@
+# Mobility Ventures models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Mobility Ventures
+epa_make: Mobility Ventures LLC
+models:
+  - name: MV-1
+    wikipedia: Vehicle Production Group
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2011, to: 2016 }, notes: Built and sold by VPG (Vehicle Production Group) through 2013 }

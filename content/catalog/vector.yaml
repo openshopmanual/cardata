@@ -1,0 +1,10 @@
+# Vector models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Vector
+models:
+  - name: M12
+    nhtsa: false
+    epa: [Avtech SC / M12]
+    wikipedia: Vector M12
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1996, to: 1997 } }

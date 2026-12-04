@@ -1,0 +1,10 @@
+# Morgan models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Morgan
+models:
+  - name: Plus 8
+    nhtsa: false
+    epa: [Plus Eight]
+    wikipedia: Morgan Plus 8
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2002, to: 2003 } }

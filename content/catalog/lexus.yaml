@@ -1,0 +1,106 @@
+# Lexus models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# NHTSA files Lexus recalls under several spellings per generation (ES350, ES, GS 350, …): each
+# generation's `nhtsa` is the one NHTSA's recallsByVehicle API returns recalls for in the most years.
+make: Lexus
+models:
+  - name: CT
+    nhtsa: CT HYBRID
+    wikipedia: Lexus CT
+    generations:
+      - { slug: 1st-gen, name: 1st generation (A10), years: { from: 2011, to: 2017 } }
+  - name: ES
+    wikipedia: Lexus ES
+    generations:
+      - { slug: xv10, name: 2nd generation (XV10), years: { from: 1992, to: 1996 }, nhtsa: ES300 }
+      - { slug: xv20, name: 3rd generation (XV20), years: { from: 1997, to: 2001 } }
+      - { slug: xv30, name: 4th generation (XV30), years: { from: 2002, to: 2006 }, nhtsa: ES330 }
+      - { slug: xv40, name: 5th generation (XV40), years: { from: 2007, to: 2012 }, nhtsa: ES350 }
+      - { slug: xv60, name: 6th generation (XV60), years: { from: 2013, to: 2018 }, nhtsa: ES350 }
+      - { slug: xz10, name: 7th generation (XZ10), years: { from: 2019, to: 2025 } }
+      - { slug: xz20, name: 8th generation (XZ20), years: { from: 2026 } }
+  - name: GS
+    wikipedia: Lexus GS
+    generations:
+      - { slug: s140, name: 1st generation (S140), years: { from: 1993, to: 1997 }, nhtsa: GS300 }
+      - { slug: s160, name: 2nd generation (S160), years: { from: 1998, to: 2005 } }
+      - { slug: s190, name: 3rd generation (S190), years: { from: 2006, to: 2011 }, nhtsa: GS 350 }
+      - { slug: l10, name: 4th generation (L10), years: { from: 2013, to: 2020 }, nhtsa: GS 350 }
+  - name: GX
+    wikipedia: Lexus GX
+    generations:
+      - { slug: j120, name: 1st generation (J120), years: { from: 2003, to: 2009 }, nhtsa: GX470 }
+      - { slug: j150, name: 2nd generation (J150), years: { from: 2010, to: 2023 }, nhtsa: GX460 }
+      - { slug: j250, name: 3rd generation (J250), years: { from: 2024 } }
+  - name: HS
+    wikipedia: Lexus HS
+    generations:
+      - { slug: 1st-gen, name: 1st generation (ANF10), years: { from: 2010, to: 2012 } }
+  - name: IS
+    wikipedia: Lexus IS
+    generations:
+      - { slug: xe10, name: 1st generation (XE10), years: { from: 2001, to: 2005 } }
+      - { slug: xe20, name: 2nd generation (XE20), years: { from: 2006, to: 2015 }, nhtsa: IS 250, notes: The IS F ran through 2014 and the IS C convertible through 2015 }
+      - { slug: xe30, name: 3rd generation (XE30), years: { from: 2014 }, nhtsa: IS 350 }
+  - name: LC
+    nhtsa: LC500
+    wikipedia: Lexus LC
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Z100), years: { from: 2018, to: 2026 } }
+  - name: LFA
+    wikipedia: Lexus LFA
+    generations:
+      - { slug: 1st-gen, name: 1st generation (LFA10), years: { from: 2012, to: 2012 } }
+  - name: LS
+    wikipedia: Lexus LS
+    generations:
+      - { slug: xf20, name: 2nd generation (XF20), years: { from: 1995, to: 2000 }, nhtsa: LS400 }
+      - { slug: xf30, name: 3rd generation (XF30), years: { from: 2001, to: 2006 } }
+      - { slug: xf40, name: 4th generation (XF40), years: { from: 2007, to: 2017 }, nhtsa: LS460 }
+      - { slug: xf50, name: 5th generation (XF50), years: { from: 2018, to: 2026 } }
+  - name: LX
+    wikipedia: Lexus LX
+    generations:
+      - { slug: j80, name: 1st generation (J80), years: { from: 1996, to: 1997 }, nhtsa: LX450 }
+      - { slug: j100, name: 2nd generation (J100), years: { from: 1998, to: 2007 }, nhtsa: LX470 }
+      - { slug: j200, name: 3rd generation (J200), years: { from: 2008, to: 2021 }, nhtsa: LX570 }
+      - { slug: j310, name: 4th generation (J310), years: { from: 2022 } }
+  - name: NX
+    wikipedia: Lexus NX
+    generations:
+      - { slug: az10, name: 1st generation (AZ10), years: { from: 2015, to: 2021 } }
+      - { slug: az20, name: 2nd generation (AZ20), years: { from: 2022 } }
+  - name: RC
+    wikipedia: Lexus RC
+    generations:
+      - { slug: 1st-gen, name: 1st generation (XC10), years: { from: 2015, to: 2025 } }
+  - name: RX
+    wikipedia: Lexus RX
+    generations:
+      - { slug: xu10, name: 1st generation (XU10), years: { from: 1999, to: 2003 }, nhtsa: RX300 }
+      - { slug: xu30, name: 2nd generation (XU30), years: { from: 2004, to: 2009 }, nhtsa: RX330 }
+      - { slug: al10, name: 3rd generation (AL10), years: { from: 2010, to: 2015 }, nhtsa: RX350 }
+      - { slug: al20, name: 4th generation (AL20), years: { from: 2016, to: 2022 }, nhtsa: RX350 }
+      - { slug: ala10, name: 5th generation (ALA10/ALH10), years: { from: 2023 } }
+  - name: RZ
+    wikipedia: Lexus RZ
+    generations:
+      - { slug: 1st-gen, name: 1st generation (EB10), years: { from: 2023 } }
+  - name: SC
+    wikipedia: Lexus SC
+    generations:
+      - { slug: z30, name: 1st generation (Z30), years: { from: 1992, to: 2000 }, nhtsa: SC400 }
+      - { slug: z40, name: 2nd generation (Z40), years: { from: 2002, to: 2010 } }
+  - name: TX
+    wikipedia: Lexus TX
+    generations:
+      - { slug: 1st-gen, name: 1st generation (AU10), years: { from: 2024 } }
+  - name: TZ
+    wikipedia: Lexus TZ
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2027 } }
+  - name: UX
+    nhtsa: UX200
+    wikipedia: Lexus UX
+    generations:
+      - { slug: 1st-gen, name: 1st generation (ZA10), years: { from: 2019 } }

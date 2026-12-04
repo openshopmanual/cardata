@@ -1,0 +1,39 @@
+# Ram models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+# Ram became a brand of its own for the 2011 model year; earlier trucks are Dodge Rams (dodge.yaml),
+# but a generation's page covers all of its years. EPA doesn't rate the 2500, 3500 or ProMaster (over
+# 8,500 lb GVWR): their years are from Wikipedia. The 4500/5500 chassis cabs are medium-duty: not listed.
+make: Ram
+models:
+  - name: "1500"
+    wikipedia: Ram pickup
+    generations:
+      - { slug: 4th-gen, name: 4th generation (DS), years: { from: 2009, to: 2024 }, notes: Filed under Dodge Ram 1500 through 2012; sold as the Ram 1500 Classic from 2019 }
+      - { slug: 5th-gen, name: 5th generation (DT), years: { from: 2019 } }
+  - name: "2500"
+    wikipedia: Ram pickup
+    generations:
+      - { slug: 4th-gen, name: 4th generation (DJ), years: { from: 2010, to: 2018 }, notes: Dodge Ram 2500 for 2010 }
+      - { slug: 5th-gen, name: 5th generation (DJ), years: { from: 2019 } }
+  - name: "3500"
+    wikipedia: Ram pickup
+    generations:
+      - { slug: 4th-gen, name: 4th generation (D2), years: { from: 2010, to: 2018 }, notes: Dodge Ram 3500 for 2010 }
+      - { slug: 5th-gen, name: 5th generation (D2), years: { from: 2019 } }
+  - name: C/V
+    nhtsa: C/V TRADESMAN
+    wikipedia: Dodge Caravan
+    generations:
+      - { slug: 5th-gen, name: 5th generation (RT), years: { from: 2012, to: 2015 }, notes: Cargo version of the Dodge Grand Caravan }
+  - name: Dakota
+    wikipedia: Dodge Dakota
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (ND), years: { from: 2011, to: 2011 }, see: dodge/dakota/3rd-gen }
+  - name: ProMaster
+    wikipedia: Fiat Ducato
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2014 } }
+  - name: ProMaster City
+    wikipedia: Ram ProMaster City
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2015, to: 2022 } }

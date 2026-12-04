@@ -1,0 +1,96 @@
+# Mitsubishi models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Mitsubishi
+models:
+  - name: 3000GT
+    epa: [3000 GT]
+    wikipedia: Mitsubishi 3000GT
+    generations:
+      - { slug: 1st-gen, name: 1st generation (Z15A/Z16A), years: { from: 1991, to: 1999 } }
+  - name: Diamante
+    wikipedia: Mitsubishi Diamante
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1992, to: 1996 } }
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1997, to: 2005 } }
+  - name: Eclipse
+    wikipedia: Mitsubishi Eclipse
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1995, to: 1999 } }
+      - { slug: 3rd-gen, name: 3rd generation, years: { from: 2000, to: 2005 } }
+      - { slug: 4th-gen, name: 4th generation, years: { from: 2006, to: 2012 } }
+  - name: Eclipse Cross
+    wikipedia: Mitsubishi Eclipse Cross
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GK), years: { from: 2018 }, notes: Not sold for 2021 }
+  - name: Eclipse Sportback
+    wikipedia: Nissan Leaf
+    generations:
+      - { slug: 3rd-gen, name: 3rd generation (ZE2), years: { from: 2027 } }
+  - name: Endeavor
+    wikipedia: Mitsubishi Endeavor
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2004, to: 2011 } }
+  - name: Expo
+    wikipedia: Mitsubishi Chariot
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1992, to: 1996 } }
+  - name: Galant
+    wikipedia: Mitsubishi Galant
+    generations:
+      - { slug: 7th-gen, name: 7th generation (E50), years: { from: 1994, to: 1998 } }
+      - { slug: 8th-gen, name: 8th generation (EA), years: { from: 1999, to: 2003 } }
+      - { slug: 9th-gen, name: 9th generation (DJ), years: { from: 2004, to: 2012 } }
+  - name: i-MiEV
+    wikipedia: Mitsubishi i-MiEV
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2012, to: 2017 }, notes: Not sold for 2015 }
+  - name: Lancer
+    wikipedia: Mitsubishi Lancer
+    generations:
+      - { slug: 8th-gen, name: 8th generation (CS), years: { from: 2002, to: 2007 } }
+      - { slug: 9th-gen, name: 9th generation (CY), years: { from: 2008, to: 2017 } }
+  - name: Lancer Evolution
+    wikipedia: Mitsubishi Lancer Evolution
+    generations:
+      - { slug: 8th-gen, name: 8th generation (Evolution VIII), years: { from: 2003, to: 2005 } }
+      - { slug: 9th-gen, name: 9th generation (Evolution IX), years: { from: 2006, to: 2006 } }
+      - { slug: 10th-gen, name: 10th generation (Evolution X), years: { from: 2008, to: 2015 } }
+  - name: Mighty Max
+    epa: [Truck]
+    wikipedia: Mitsubishi Triton
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation, years: { from: 1987, to: 1996 } }
+  - name: Mirage
+    wikipedia: Mitsubishi Mirage
+    generations:
+      - { slug: 4th-gen, name: 4th generation, years: { from: 1993, to: 1996 } }
+      - { slug: 5th-gen, name: 5th generation, years: { from: 1997, to: 2002 } }
+      - { slug: 6th-gen, name: 6th generation, years: { from: 2014, to: 2024 }, notes: Not sold for 2016 }
+  - name: Montero
+    wikipedia: Mitsubishi Pajero
+    generations:
+      - { slug: 2nd-gen, name: 2nd generation (V20), years: { from: 1992, to: 2000 } }
+      - { slug: 3rd-gen, name: 3rd generation (V60), years: { from: 2001, to: 2006 } }
+  - name: Montero Sport
+    wikipedia: Mitsubishi Pajero Sport
+    generations:
+      - { slug: 1st-gen, name: 1st generation (K80/K90), years: { from: 1997, to: 2004 } }
+  - name: Nativa
+    wikipedia: Mitsubishi Pajero Sport
+    generations:
+      - { slug: 1st-gen, name: 1st generation (K80/K90), years: { from: 1998, to: 2004 }, see: mitsubishi/montero-sport/1st-gen, notes: Sold in Puerto Rico }
+  - name: Outlander
+    wikipedia: Mitsubishi Outlander
+    generations:
+      - { slug: 1st-gen, name: 1st generation (CU), years: { from: 2003, to: 2006 } }
+      - { slug: 2nd-gen, name: 2nd generation (CW), years: { from: 2007, to: 2013 } }
+      - { slug: 3rd-gen, name: 3rd generation (GF/GG), years: { from: 2014, to: 2022 }, notes: "Plug-in hybrid (from 2018) only for 2021–2022" }
+      - { slug: 4th-gen, name: 4th generation (GM/GN), years: { from: 2022 } }
+  - name: Outlander Sport
+    wikipedia: Mitsubishi ASX
+    generations:
+      - { slug: 1st-gen, name: 1st generation (GA), years: { from: 2011 } }
+  - name: Raider
+    wikipedia: Mitsubishi Raider
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2006, to: 2010 } }

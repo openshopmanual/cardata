@@ -1,0 +1,142 @@
+# Ferrari models sold in the US since the 1996 model year, by generation. Years are US model years.
+# Generations from Wikipedia (each model's `wikipedia` article); years on sale from EPA fueleconomy.gov.
+make: Ferrari
+models:
+  - name: F355
+    epa: [F355/355 F1, Ferrari F355, Ferrari F355/355 F1]
+    wikipedia: Ferrari F355
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1995, to: 1999 } }
+  - name: "456"
+    nhtsa: 456GT
+    epa: ["456", Ferrari 456]
+    wikipedia: Ferrari 456
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1995, to: 2003 } }
+  - name: "550"
+    nhtsa: 550 MARANELLO
+    epa: ["550", Ferrari 550]
+    wikipedia: Ferrari 550
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1997, to: 2001 } }
+  - name: "360"
+    nhtsa: 360 MODENA
+    wikipedia: Ferrari 360
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 1999, to: 2005 } }
+  - name: 575M
+    nhtsa: false
+    epa: ["575"]
+    wikipedia: Ferrari 575M Maranello
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2002, to: 2005 } }
+  - name: Enzo
+    nhtsa: false
+    wikipedia: Ferrari Enzo
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2003, to: 2003 } }
+  - name: F430
+    nhtsa: "430"
+    wikipedia: Ferrari F430
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2005, to: 2009 } }
+  - name: 612 Scaglietti
+    wikipedia: Ferrari 612 Scaglietti
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2005, to: 2011 } }
+  - name: "599"
+    nhtsa: false
+    epa: ["599", F141]
+    wikipedia: Ferrari 599
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2006, to: 2011 } }
+  - name: California
+    wikipedia: Ferrari California
+    generations:
+      - { slug: 1st-gen, name: 1st generation (F149), years: { from: 2009, to: 2014 } }
+      - { slug: 2nd-gen, name: 2nd generation (F149M), years: { from: 2015, to: 2018 }, nhtsa: CALIFORNIA T, notes: California T }
+  - name: "458"
+    wikipedia: Ferrari 458
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2010, to: 2015 } }
+  - name: FF
+    wikipedia: Ferrari FF
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2012, to: 2016 } }
+  - name: F12
+    nhtsa: F12 BERLINETTA
+    wikipedia: Ferrari F12berlinetta
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2013, to: 2017 } }
+  - name: LaFerrari
+    wikipedia: LaFerrari
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2014, to: 2017 } }
+  - name: "488"
+    nhtsa: 488 GTB
+    wikipedia: Ferrari 488
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2016, to: 2020 } }
+  - name: F60 America
+    wikipedia: Ferrari F60America
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2016, to: 2016 } }
+  - name: GTC4Lusso
+    wikipedia: Ferrari GTC4Lusso
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2017, to: 2020 } }
+  - name: "812"
+    wikipedia: Ferrari 812 Superfast
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2018, to: 2024 } }
+  - name: Portofino
+    wikipedia: Ferrari Portofino
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2019, to: 2023 } }
+  - name: F8
+    nhtsa: F8 SPIDER
+    wikipedia: Ferrari F8
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2020, to: 2023 } }
+  - name: SF90
+    nhtsa: SF90 STRADALE
+    wikipedia: Ferrari SF90 Stradale
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2021, to: 2025 } }
+  - name: Roma
+    wikipedia: Ferrari Roma
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2021 } }
+  - name: "296"
+    wikipedia: Ferrari 296
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2022 } }
+  - name: Monza SP
+    nhtsa: false
+    epa: [Monza SP1, Monza SP2]
+    wikipedia: Ferrari Monza SP
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2023, to: 2023 } }
+  - name: Daytona SP3
+    nhtsa: false
+    wikipedia: Ferrari Daytona SP3
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2023, to: 2025 } }
+  - name: Purosangue
+    epa: [Purosangue, F175 AHA]
+    wikipedia: Ferrari Purosangue
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2023 } }
+  - name: 12Cilindri
+    epa: [12Cilindri, F167 ABA]
+    wikipedia: Ferrari 12Cilindri
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2025 } }
+  - name: F80
+    wikipedia: Ferrari F80
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2026 } }
+  - name: Amalfi
+    wikipedia: Ferrari Amalfi
+    generations:
+      - { slug: 1st-gen, name: 1st generation, years: { from: 2027 } }
