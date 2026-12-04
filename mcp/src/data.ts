@@ -237,14 +237,22 @@ export function resolveSource(): DataSource {
   );
 }
 
+/** Thrown when a JSON file isn't there at all, as opposed to a timeout or a server error. */
+class MissingFile extends Error {}
+
 async function readJson<T>(src: DataSource, name: string, signal?: AbortSignal): Promise<T> {
   if (src.kind === "dir") {
-    return JSON.parse(await readFile(resolve(src.location, `${name}.json`), "utf8")) as T;
+    const file = resolve(src.location, `${name}.json`);
+    const text = await readFile(file, "utf8").catch((e: NodeJS.ErrnoException) => {
+      throw e.code === "ENOENT" ? new MissingFile(`${file} doesn't exist`) : e;
+    });
+    return JSON.parse(text) as T;
   }
   const res = await fetch(`${src.location}/${name}.json`, {
     headers: { Accept: "application/json", "User-Agent": "cardata-mcp-server" },
     signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(30_000)]) : AbortSignal.timeout(30_000),
   });
+  if (res.status === 404) throw new MissingFile(`${src.location}/${name}.json doesn't exist (HTTP 404)`);
   if (!res.ok) {
     throw new Error(
       `Could not load ${name}.json from ${src.location} (HTTP ${res.status}). Check that CARDATA_API_URL points at the site's api/v1 folder.`,
@@ -283,7 +291,12 @@ async function load(signal?: AbortSignal): Promise<Manual> {
     readJson<Procedure[]>(src, "procedures", signal),
     readJson<Code[]>(src, "codes", signal),
     readJson<Diagram[]>(src, "diagrams", signal),
-    readJson<CatalogGeneration[]>(src, "catalog", signal).catch(() => []),
+    // Sites built before the catalog have no catalog.json. Any other failure fails the load, so an
+    // empty catalog isn't cached in its place.
+    readJson<CatalogGeneration[]>(src, "catalog", signal).catch((e: unknown) => {
+      if (e instanceof MissingFile) return [];
+      throw e;
+    }),
   ]);
   const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]));
   return {
@@ -397,26 +410,55 @@ export function coversYear(v: Vehicle, year: number): boolean {
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-/**
- * Match vehicles from free text such as "2018 honda civic 1.5" or "f150". A 4-digit year
- * filters by production years; every other word must appear in the make, model,
- * generation or engine names.
- */
-export function findVehicles(m: Manual, query: string, year?: number): Vehicle[] {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+/** A free-text query split into a model year (a 4-digit word, or the one given) and the other words. */
+function parseQuery(query: string, year?: number): { year?: number; terms: string[] } {
   let y = year;
   const terms: string[] = [];
-  for (const w of words) {
+  for (const w of query.toLowerCase().split(/\s+/).filter(Boolean)) {
     if (/^(19|20)\d{2}$/.test(w) && y === undefined) y = Number(w);
     else terms.push(norm(w));
   }
-  return m.vehicles.filter((v) => {
-    if (y !== undefined && !coversYear(v, y)) return false;
-    const hay = norm(
-      [v.make, v.model, v.generation, v.generation_name ?? "", ...v.engines.map((e) => `${e.name} ${e.code ?? ""}`)].join(" "),
-    );
-    return terms.every((t) => t === "" || hay.includes(t));
+  return { year: y, terms };
+}
+
+/**
+ * Whether every query term starts at a word of `text`, so "ram" finds "Ram 1500" but not "Duramax",
+ * and "ion" finds the Saturn Ion but not "generation". A term may run on across words:
+ * "grandcherokee", or "silverado1500".
+ */
+function matchesTerms(text: string, terms: string[]): boolean {
+  const words = text.split(/[\s/·,()]+/).map(norm).filter(Boolean);
+  const from = words.map((_, i) => words.slice(i).join(""));
+  return terms.every((t) => t === "" || from.some((w) => w.startsWith(t)));
+}
+
+/** Catalog generations, manual or not, that match a parsed query. */
+function catalogMatches(m: Manual, q: { year?: number; terms: string[] }): CatalogGeneration[] {
+  return m.catalog.filter((g) => {
+    if (q.year !== undefined && (q.year < g.years.from || q.year > (g.years.to ?? new Date().getFullYear() + 1))) return false;
+    return matchesTerms([g.make, g.model, g.generation, g.name, g.nhtsa?.model ?? ""].join(" "), q.terms);
   });
+}
+
+/**
+ * Match vehicles from free text such as "2018 honda civic 1.5" or "f150". A 4-digit year
+ * filters by production years; every other word must start a word of the make, model,
+ * generation or engine names (see matchesTerms). The catalog adds two ways in: another name the vehicle was sold
+ * under ("2010 dodge ram 1500" is the Ram 1500's manual), and years of its generation that the
+ * manual doesn't cover yet, as the site's vehicle picker does.
+ */
+export function findVehicles(m: Manual, query: string, year?: number): Vehicle[] {
+  const q = parseQuery(query, year);
+  const found = m.vehicles.filter((v) => {
+    if (q.year !== undefined && !coversYear(v, q.year)) return false;
+    const text = [v.make, v.model, v.generation, v.generation_name ?? "", ...v.engines.map((e) => `${e.name} ${e.code ?? ""}`)].join(" ");
+    return matchesTerms(text, q.terms);
+  });
+  for (const g of catalogMatches(m, q)) {
+    const v = g.has_manual ? m.vehicle.get(g.see ?? g.id) : undefined;
+    if (v && !found.includes(v)) found.push(v);
+  }
+  return found;
 }
 
 /**
@@ -424,19 +466,7 @@ export function findVehicles(m: Manual, query: string, year?: number): Vehicle[]
  * catalog of everything sold in the US since 1996.
  */
 export function findInCatalog(m: Manual, query: string, year?: number): CatalogGeneration[] {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  let y = year;
-  const terms: string[] = [];
-  for (const w of words) {
-    if (/^(19|20)\d{2}$/.test(w) && y === undefined) y = Number(w);
-    else terms.push(norm(w));
-  }
-  return m.catalog.filter((g) => {
-    if (g.has_manual) return false;
-    if (y !== undefined && (y < g.years.from || y > (g.years.to ?? new Date().getFullYear() + 1))) return false;
-    const hay = norm([g.make, g.model, g.generation, g.name, g.nhtsa?.model ?? ""].join(" "));
-    return terms.every((t) => t === "" || hay.includes(t));
-  });
+  return catalogMatches(m, parseQuery(query, year)).filter((g) => !g.has_manual);
 }
 
 /** Spec values for one vehicle, optionally narrowed to an engine (values without an engine always apply). */

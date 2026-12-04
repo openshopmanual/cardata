@@ -1749,6 +1749,20 @@ html:has(dialog.photo-zoom[open]) {
   gap: 0.5rem 0.75rem;
   margin-top: 0.75rem;
 }
+/* VIN page: a model year that fits more than one generation. */
+.vin-choices {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0;
+}
+.vin-choices li + li {
+  border-top: 1px solid var(--rule);
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+}
+.vin-choices .my-vehicle-set {
+  margin-top: 0.4rem;
+}
 
 /* ---------- Pro tips (ProTips.astro) ---------- */
 

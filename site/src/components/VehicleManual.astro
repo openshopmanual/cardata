@@ -193,7 +193,7 @@ const engineName = (id: string) => v.data.engines.find((e) => e.id === id)?.name
       </section>
     )}
 
-    <NhtsaLive nhtsa={v.data.nhtsa} years={d.generation.get(v.id)?.years ?? v.data.years} also={aliases.map((a) => ({ label: `${a.make} ${a.model}`, years: a.years, nhtsa: a.nhtsa }))} />
+    <NhtsaLive nhtsa={d.generation.get(v.id)?.nhtsa ?? v.data.nhtsa} years={d.generation.get(v.id)?.years ?? v.data.years} also={aliases.map((a) => ({ label: `${a.make} ${a.model}`, years: a.years, nhtsa: a.nhtsa }))} />
 
     <EditBar
       filePath={v.filePath}

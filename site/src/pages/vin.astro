@@ -42,7 +42,7 @@ const newVehicle = issueUrl("new-vehicle");
 
   <script is:inline type="application/json" id="vin-data" set:html={JSON.stringify({ vehicles, newVehicle })} />
   <script>
-    import { getMyVehicle, setMyVehicle } from "../lib/my-vehicle";
+    import { getMyVehicle, onMyVehicleChange, setMyVehicle } from "../lib/my-vehicle";
     type V = { id: string; generation: string; make: string; model: string; nhtsaMake: string; nhtsaModel: string; from: number; to: number; label: string; href: string; manual: boolean };
     const { vehicles, newVehicle } = JSON.parse(document.getElementById("vin-data")!.textContent!) as { vehicles: V[]; newVehicle: string };
     const form = document.getElementById("vin-form") as HTMLFormElement;
@@ -57,7 +57,29 @@ const newVehicle = issueUrl("new-vehicle");
       return n;
     };
 
+    // "Set as my vehicle" buttons on the current result; each refreshes when the vehicle changes.
+    let refresh: (() => void)[] = [];
+    onMyVehicleChange(() => refresh.forEach((f) => f()));
+
+    /** A button to remember this generation, so procedures show its specs. */
+    function setButton(v: V, year: number) {
+      const mine = { id: v.id, make: v.make, model: v.model, generation: v.generation, year: year || undefined };
+      const set = el("button", { type: "button", class: "btn small" }, "Set as my vehicle");
+      const state = el("span", { class: "small muted" });
+      const show = () => {
+        const saved = getMyVehicle();
+        const same = saved?.id === mine.id && saved?.year === mine.year;
+        set.hidden = same;
+        state.textContent = same ? "This is your vehicle: procedures show its specs." : "Procedures will show its specs alongside the steps.";
+      };
+      set.addEventListener("click", () => setMyVehicle(mine));
+      refresh.push(show);
+      show();
+      return el("div", { class: "my-vehicle-set" }, set, state);
+    }
+
     async function decode(vin: string) {
+      refresh = [];
       out.replaceChildren(el("p", { class: "muted" }, "Decoding…"));
       let r: Record<string, string>;
       try {
@@ -86,36 +108,37 @@ const newVehicle = issueUrl("new-vehicle");
         (norm(v.make) === norm(r.Make) || norm(v.nhtsaMake) === norm(r.Make)) &&
         (norm(v.model) === norm(r.Model) || norm(v.nhtsaModel) === norm(r.Model)) &&
         year >= v.from && year <= v.to);
-      const match = matches.find((v) => v.manual) ?? matches[0];
+      // Aliases (a Dodge Ram 1500 is the Ram 1500) open the same page: one entry per page.
+      const pages = matches.filter((v, i) => matches.findIndex((x) => x.id === v.id) === i);
+      const issue = `${newVehicle}&title=${encodeURIComponent(`[Vehicle] ${r.ModelYear} ${r.Make} ${r.Model}`)}&vin_info=${encodeURIComponent(rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n"))}`;
+      const recalls = el("a", { class: "btn ghost", href: `https://www.nhtsa.gov/recalls?vin=${vin}` }, "Check recalls on NHTSA");
 
       const side = el("div", { class: "panel" });
-      if (match?.manual) {
+      if (pages.length > 1) {
+        // A new generation launched while the old one was still sold: the VIN's year fits both, so
+        // the reader chooses rather than getting the wrong one's specs.
+        pages.sort((a, b) => Number(b.manual) - Number(a.manual) || b.from - a.from);
+        side.append(el("h3", { class: "panel-title" }, `${r.ModelYear} fits ${pages.length} generations`),
+          el("p", {}, `${pages.length === 2 ? "Both" : "All"} were sold as ${r.ModelYear} models. Open each page to see which is yours: the body, engine and years help tell them apart.`),
+          el("ul", { class: "vin-choices" }, ...pages.map((v) => el("li", {},
+            el("a", { href: v.href }, v.label),
+            el("span", { class: "small muted" }, v.manual ? " · manual" : " · no manual yet"),
+            setButton(v, year)))),
+          el("div", { class: "btn-row" }, recalls));
+      } else if (pages[0]?.manual) {
+        const match = pages[0];
         side.append(el("h3", { class: "panel-title" }, "We have a manual for this vehicle"),
-          el("p", {}, match.label), el("a", { class: "btn primary", href: match.href }, "Open the manual →"));
+          el("p", {}, match.label), el("a", { class: "btn primary", href: match.href }, "Open the manual →"), setButton(match, year));
       } else {
-        const issue = `${newVehicle}&title=${encodeURIComponent(`[Vehicle] ${r.ModelYear} ${r.Make} ${r.Model}`)}&vin_info=${encodeURIComponent(rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n"))}`;
+        const match = pages[0];
         side.append(el("h3", { class: "panel-title" }, "No manual for this vehicle yet"),
           el("p", {}, "The general procedures and trouble codes still apply. You can also help start a manual for this vehicle."),
           ...(match ? [el("p", {}, match.label)] : []),
           el("div", { class: "btn-row" },
             ...(match ? [el("a", { class: "btn primary", href: match.href }, "Recalls and procedures →")] : []),
             el("a", { class: match ? "btn" : "btn primary", href: issue, rel: "nofollow" }, "Start this vehicle"),
-            el("a", { class: "btn ghost", href: `https://www.nhtsa.gov/recalls?vin=${vin}` }, "Check recalls on NHTSA")));
-      }
-      if (match) {
-        // Remember it, so procedures show this vehicle's specs.
-        const mine = { id: match.id, make: match.make, model: match.model, generation: match.generation, year: year || undefined };
-        const set = el("button", { type: "button", class: "btn small" }, "Set as my vehicle");
-        const state = el("span", { class: "small muted" });
-        const show = () => {
-          const saved = getMyVehicle();
-          const same = saved?.id === mine.id && saved?.year === mine.year;
-          set.hidden = same;
-          state.textContent = same ? "This is your vehicle: procedures show its specs." : "Procedures will show its specs alongside the steps.";
-        };
-        set.addEventListener("click", () => { setMyVehicle(mine); show(); });
-        show();
-        side.append(el("div", { class: "my-vehicle-set" }, set, state));
+            recalls),
+          ...(match ? [setButton(match, year)] : []));
       }
       out.replaceChildren(el("div", { class: "two-col" }, el("div", { class: "table-scroll" }, table), side));
       if (r.ErrorCode && r.ErrorCode !== "0") out.append(el("p", { class: "small muted" }, `Decoder note: ${r.ErrorText}`));
