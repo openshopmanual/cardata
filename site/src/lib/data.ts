@@ -349,16 +349,16 @@ export function vehicleCoversYear(v: Vehicle, year: number): boolean {
 const AUTOMATIC = new Set(["automatic", "cvt", "ecvt", "dct"]);
 const NOT_CONVENTIONAL = new Set(["electric", "hybrid", "plug-in-hybrid"]);
 
-/**
- * Whether a vehicle has what a spec key or a generic procedure needs (see `requires` in
- * content.config.ts). A vehicle whose engines or transmissions aren't listed yet counts.
- */
 /** The in-depth chapters in the manual's chapter order (content/systems.yaml), then by title. */
 export function inDepth(d: Data): Article[] {
   const n = (a: Article) => d.system.get(a.data.system)?.data.number ?? 99;
   return d.articles.filter((a) => a.data.kind === "in-depth").sort((a, b) => n(a) - n(b) || a.data.title.localeCompare(b.data.title));
 }
 
+/**
+ * Whether a vehicle has what a spec key or a generic procedure needs (see `requires` in
+ * content.config.ts). A vehicle whose engines or transmissions aren't listed yet counts.
+ */
 export function vehicleHas(v: Vehicle, requires: "combustion" | "conventional" | "automatic" | "manual" | undefined): boolean {
   const { engines, transmissions } = v.data;
   switch (requires) {

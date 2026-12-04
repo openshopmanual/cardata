@@ -71,8 +71,12 @@ const mapped = options.some((o) => o.nhtsa);
       n.append(...kids);
       return n;
     };
+    // Each load gets a number, so a slow answer for a year the reader has left is dropped.
+    let seq = 0;
     async function load(year: string) {
       if (!root || !yearSel) return;
+      const run = ++seq;
+      const current = () => run === seq;
       const { make, model } = yearSel.selectedOptions[0].dataset;
       const rOut = document.getElementById("recalls-out")!;
       const cOut = document.getElementById("complaints-out")!;
@@ -87,6 +91,7 @@ const mapped = options.some((o) => o.nhtsa);
       fetch(`https://api.nhtsa.gov/recalls/recallsByVehicle?${q}`)
         .then((r) => r.json())
         .then((j: { results?: Record<string, string>[] }) => {
+          if (!current()) return;
           const list = j.results ?? [];
           if (!list.length) return rOut.replaceChildren(el("p", {}, `No recalls on file for ${year}.`));
           rOut.replaceChildren(
@@ -103,17 +108,20 @@ const mapped = options.some((o) => o.nhtsa);
             }),
           );
         })
-        .catch(() => rOut.replaceChildren(el("p", { class: "muted" }, "Couldn't reach NHTSA right now.")));
+        .catch(() => current() && rOut.replaceChildren(el("p", { class: "muted" }, "Couldn't reach NHTSA right now.")));
 
       fetch(`https://api.nhtsa.gov/complaints/complaintsByVehicle?${q}`)
         .then((r) => r.json())
         .then((j: { results?: { components?: string }[] }) => {
+          if (!current()) return;
           const list = j.results ?? [];
           if (!list.length) return cOut.replaceChildren(el("p", {}, `No complaints on file for ${year}.`));
           const counts = new Map<string, number>();
-          for (const c of list)
-            for (const comp of (c.components ?? "UNKNOWN").split(",").map((s) => s.trim()).filter(Boolean))
-              counts.set(comp, (counts.get(comp) ?? 0) + 1);
+          for (const c of list) {
+            // A complaint with no component (missing or blank) still counts, as "unknown".
+            const comps = (c.components ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+            for (const comp of comps.length ? comps : ["UNKNOWN"]) counts.set(comp, (counts.get(comp) ?? 0) + 1);
+          }
           const top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 8);
           const max = top[0][1];
           cOut.replaceChildren(
@@ -125,7 +133,7 @@ const mapped = options.some((o) => o.nhtsa);
             }),
           );
         })
-        .catch(() => cOut.replaceChildren(el("p", { class: "muted" }, "Couldn't reach NHTSA right now.")));
+        .catch(() => current() && cOut.replaceChildren(el("p", { class: "muted" }, "Couldn't reach NHTSA right now.")));
     }
     if (root && yearSel) {
       yearSel.addEventListener("change", () => load(yearSel.value));

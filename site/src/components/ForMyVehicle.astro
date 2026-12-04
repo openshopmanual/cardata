@@ -3,12 +3,13 @@
  * "Your vehicle" on a procedure page. The steps are general. Once the reader has picked their
  * vehicle (here, on the home page, a vehicle page or the VIN decoder), this adds to them:
  * - the vehicle's values for the job's spec keys, and each step's torque line;
- * - a note when the job may not apply (an alternator job on a hybrid);
+ * - a note when the job may not apply (an alternator job on a hybrid), or when the procedure was
+ *   written for other vehicles;
  * - the vehicle's notes for this procedure, and links to write-ups and videos of it.
  * The data comes from /api/v1/vehicle/<id>.json. ?vehicle=<id> shows a vehicle without saving it.
  */
 import { CATALOG_FIRST_YEAR } from "../lib/config";
-import { genericLabel, getData, issueUrl, url, type Procedure } from "../lib/data";
+import { genericLabel, getData, issueUrl, url, vehicleLabel, type Procedure } from "../lib/data";
 interface Props { procedure: Procedure }
 const { procedure: p } = Astro.props;
 const d = await getData();
@@ -16,6 +17,10 @@ const cfg = {
   procedure: p.id,
   requires: p.data.applies_to.generic ? (p.data.applies_to.requires ?? null) : null,
   appliesLabel: genericLabel(p.data.applies_to).replace(/ \(general\)$/, "").replace(/^Vehicles/, "vehicles"),
+  // A procedure written for particular vehicles rather than in general: which ones.
+  only: p.data.applies_to.generic
+    ? null
+    : p.data.applies_to.vehicles.map((a) => ({ id: a.vehicle, label: vehicleLabel(d.vehicle.get(a.vehicle)!) })),
   specs: p.data.specs.map((k) => ({
     key: k,
     label: d.specKey.get(k)!.data.label,
@@ -54,13 +59,18 @@ const cfg = {
   import { mountPicker, type PickerRow } from "../lib/vehicle-picker";
 
   type Spec = { key: string; label: string; torque: boolean; add: string };
-  type Cfg = { procedure: string; requires: string | null; appliesLabel: string; specs: Spec[]; firstYear: number; api: string; picker: string; vin: string };
+  type Cfg = {
+    procedure: string; requires: string | null; appliesLabel: string; only: { id: string; label: string }[] | null;
+    specs: Spec[]; firstYear: number; api: string; picker: string; vin: string;
+  };
   type Value = { value: string; qualifier?: string; status: string };
   type Details = {
     id: string; label: string; make: string; model: string; generation: string; url: string; manual: boolean;
     has: Record<string, boolean> | null; specs: Record<string, Value[]>; notes: Record<string, string>;
     references: { procedure: string; title: string; url: string; publisher?: string; notes?: string }[];
   };
+  /** A vehicle's details; "missing" when it has no page (removed or renamed), "error" when it couldn't be loaded. */
+  type Loaded = Details | "missing" | "error";
 
   const root = document.querySelector<HTMLElement>("[data-for-vehicle]");
   if (root) {
@@ -80,22 +90,55 @@ const cfg = {
       return b;
     };
     const format = (vals: Value[]) => vals.map((x) => x.value + (x.qualifier ? ` (${x.qualifier})` : "")).join("; ");
+    const stub = (id: string): MyVehicle => ({ id, make: "", model: "", generation: "" });
 
     // A vehicle in the address (a link from its page) is shown, not saved, until the reader keeps it.
     const fromUrl = new URLSearchParams(location.search).get("vehicle");
-    let shown: MyVehicle | null = fromUrl ? { id: fromUrl, make: "", model: "", generation: "" } : getMyVehicle();
-    let temporary = !!fromUrl && getMyVehicle()?.id !== fromUrl;
-    const cache = new Map<string, Promise<Details | null>>();
-    const details = (id: string) => {
-      if (!cache.has(id)) cache.set(id, fetch(`${cfg.api}${id}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
-      return cache.get(id)!;
-    };
+    const saved = getMyVehicle();
+    let shown: MyVehicle | null = fromUrl ? (saved?.id === fromUrl ? saved : stub(fromUrl)) : saved;
+    let temporary = !!fromUrl && saved?.id !== fromUrl;
+    // A procedure written for one vehicle shows that vehicle until the reader picks their own.
+    if (!shown && cfg.only?.length === 1) {
+      shown = stub(cfg.only[0].id);
+      temporary = true;
+    }
 
-    let picker: ReturnType<typeof mountPicker> | undefined;
-    async function showPicker() {
+    const cache = new Map<string, Promise<Loaded>>();
+    async function load(id: string): Promise<Loaded> {
+      try {
+        const r = await fetch(`${cfg.api}${id}.json`);
+        if (r.status === 404) return "missing";
+        return r.ok ? ((await r.json()) as Details) : "error";
+      } catch {
+        return "error";
+      }
+    }
+    function details(id: string): Promise<Loaded> {
+      let p = cache.get(id);
+      if (!p) {
+        p = load(id);
+        cache.set(id, p);
+        // Keep only answers: after a failure, the next try fetches again.
+        void p.then((x) => x === "error" && cache.delete(id));
+      }
+      return p;
+    }
+
+    // Set up once, on first use; the promise stops a second call from mounting it again.
+    let pickerReady: Promise<void> | undefined;
+    function showPicker(): Promise<void> {
       form.hidden = false;
-      if (picker) return;
-      const rows = (await fetch(cfg.picker).then((r) => r.json())) as PickerRow[];
+      pickerReady ??= mountOnce().catch(() => {
+        pickerReady = undefined;
+        form.hidden = true;
+        body.append(el("p", { class: "muted small" }, "Couldn't load the list of vehicles. ", button("Try again", () => void showPicker()), "."));
+      });
+      return pickerReady;
+    }
+    async function mountOnce() {
+      const res = await fetch(cfg.picker);
+      if (!res.ok) throw new Error(`picker.json: HTTP ${res.status}`);
+      const rows = (await res.json()) as PickerRow[];
       const els = {
         year: form.querySelector<HTMLSelectElement>("#fv-y")!,
         make: form.querySelector<HTMLSelectElement>("#fv-m")!,
@@ -104,9 +147,9 @@ const cfg = {
       };
       const max = Math.max(...rows.map((r) => r[4]));
       for (let y = max; y >= cfg.firstYear; y--) els.year.add(new Option(String(y), String(y)));
-      picker = mountPicker(els, rows, { initial: shown });
+      const picker = mountPicker(els, rows, { initial: shown });
       els.go.addEventListener("click", () => {
-        const v = picker!.vehicle();
+        const v = picker.vehicle();
         if (!v) return;
         temporary = false;
         setMyVehicle(v); // re-renders through onMyVehicleChange
@@ -121,10 +164,11 @@ const cfg = {
       }
     }
 
-    async function render() {
+    async function render(): Promise<void> {
       form.hidden = true;
       actions.replaceChildren();
-      if (!shown) {
+      const cur = shown;
+      if (!cur) {
         stepValues(null);
         body.replaceChildren(el("p", { class: "muted small" },
           "The steps below are general. Pick your vehicle to add its specs for this job, and any notes and photos we have for it, or ",
@@ -133,24 +177,42 @@ const cfg = {
         return;
       }
       body.replaceChildren(el("p", { class: "muted small" }, "Loading your vehicle…"));
-      const d = await details(shown.id);
-      if (!d) {
-        // Not a page we know (removed or renamed): forget it.
-        if (!temporary) setMyVehicle(null);
-        shown = null;
-        return render();
+      const d = await details(cur.id);
+      // The vehicle changed while this one loaded (Forget, a new choice, another tab): a newer render has it.
+      if (shown !== cur) return;
+      if (d === "error") {
+        stepValues(null);
+        body.replaceChildren(el("p", { class: "muted small" },
+          "Couldn't load your vehicle's details. ", button("Try again", () => void render()), "."));
+        actions.append(button("Change vehicle", () => void showPicker()));
+        return;
       }
-      const name = shortName({ year: shown.year, make: shown.make || d.make, model: shown.model || d.model });
+      if (d === "missing") {
+        if (temporary) {
+          // The linked vehicle is gone: show the reader's own instead, if they have one.
+          temporary = false;
+          shown = getMyVehicle();
+          return render();
+        }
+        setMyVehicle(null); // forgets it on every page, and re-renders through onMyVehicleChange
+        return;
+      }
+      const name = shortName({ year: cur.year, make: cur.make || d.make, model: cur.model || d.model });
       const out: Node[] = [el("p", { class: "for-vehicle-name" }, el("a", { href: d.url }, name), el("span", { class: "muted" }, ` · ${d.generation}`))];
 
-      if (cfg.requires && d.has && !d.has[cfg.requires]) {
+      // Written for other vehicles: their steps and values may not fit this one.
+      const elsewhere = !!cfg.only && !cfg.only.some((v) => v.id === d.id);
+      if (elsewhere) {
+        out.push(el("aside", { class: "callout caution", role: "note" }, el("span", { class: "label" }, "Not written for this vehicle"),
+          `This procedure is for the ${cfg.only!.map((v) => v.label).join("; ")}. Its steps, and the specs that go with them, may not match your ${name}.`));
+      } else if (cfg.requires && d.has && !d.has[cfg.requires]) {
         out.push(el("aside", { class: "callout caution", role: "note" }, el("span", { class: "label" }, "May not apply"),
           `This procedure is for ${cfg.appliesLabel}. The engines and transmissions listed for this vehicle don't include one.`));
       }
       const note = d.notes[cfg.procedure];
       if (note) out.push(el("aside", { class: "callout note", role: "note" }, el("span", { class: "label" }, "For this vehicle"), note));
 
-      if (cfg.specs.length) {
+      if (cfg.specs.length && !elsewhere) {
         if (d.manual) {
           const rows = cfg.specs.map((s) => {
             const vals = d.specs[s.key] ?? [];
@@ -178,7 +240,7 @@ const cfg = {
           el("p", { class: "small muted" }, "Linked, not copied: credit and copyright stay with their authors."));
       }
       body.replaceChildren(...out);
-      stepValues(d);
+      stepValues(elsewhere ? null : d);
 
       if (temporary) {
         actions.append(button("Make this my vehicle", () => {
