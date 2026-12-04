@@ -1,11 +1,11 @@
 ---
-import { getData, issueUrl, licenseInfo, reportPhotoUrl, specValues, vehicleLabel, type Procedure, type Vehicle } from "../lib/data";
+import { getData, issueUrl, licenseInfo, reportPhotoUrl, type Procedure } from "../lib/data";
 import { md } from "../lib/md";
 import { isLinkedPhoto, linkedSrcset, linkedZoom } from "../lib/photos";
 import Callout from "./Callout.astro";
 import { getImage, Image } from "astro:assets";
-interface Props { procedure: Procedure; vehicles: Vehicle[] }
-const { procedure: p, vehicles } = Astro.props;
+interface Props { procedure: Procedure }
+const { procedure: p } = Astro.props;
 const d = await getData();
 const page = new URL(Astro.url.pathname, Astro.site ?? "http://localhost").href;
 // The large version of each photo, opened by the zoom viewer (PhotoZoom script below).
@@ -29,17 +29,10 @@ const camera = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
           {s.title && <h3><span class="visually-hidden">Step {n}: </span>{s.title}</h3>}
           <Fragment set:html={md(s.text)} />
           {key && (
-            <div class="step-torque">
+            // The value for the reader's vehicle, filled in by ForMyVehicle; hidden until there is one.
+            <div class="step-torque" data-step-spec={key.id} hidden>
               <span class="k">{key.data.label}</span>
-              {vehicles.map((v) => {
-                const vals = specValues(v, key.id);
-                return (
-                  <span data-vehicle={v.id} class="mono">
-                    {vals.length ? vals.map((x) => x.value + (x.qualifier ? ` (${x.qualifier})` : "")).join("; ") : "not documented"}
-                    {vehicles.length > 1 && <span class="muted"> — {vehicleLabel(v)}</span>}
-                  </span>
-                );
-              })}
+              <span class="mono" data-v></span>
             </div>
           )}
           {s.callout && <Callout type={s.callout.type} text={s.callout.text} />}

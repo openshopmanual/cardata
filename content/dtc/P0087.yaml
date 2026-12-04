@@ -23,6 +23,7 @@ diagnosis:
 related_codes:
   - P0171
   - P0174
-related_procedures: []
+related_procedures:
+  - fuel-pressure-test
 vehicle_notes: []
 status: draft

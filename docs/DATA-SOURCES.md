@@ -44,7 +44,8 @@ is tracing their diagrams.
 ## Seed content
 
 The first vehicles, procedures, codes and diagrams were written for this project:
-- **Procedures and diagrams** are original, drawn as SVG by hand.
+- **Procedures** are written for this project and **diagrams** drawn as SVG by hand. Step photos
+  are linked from Wikimedia Commons, with credit, license and a link to each file page.
 - **Trouble codes** use the standard SAE J2012 code titles. The descriptions, causes and
   diagnostic steps are our own words.
 - **Vehicle specs** were entered from general knowledge, without a document open. They are all

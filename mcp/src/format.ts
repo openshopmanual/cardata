@@ -127,6 +127,17 @@ export function renderProcedure(m: Manual, p: Procedure, vehicle?: Vehicle, engi
       out.push(`   - Photo: ${s.image_url}${s.image_alt ? ` (${s.image_alt})` : ""}${credit ? ` — ${credit}` : ""}`);
     }
   }
+  const tips = p.tips ?? [];
+  if (tips.length) {
+    out.push("", "## Pro tips (from the trade; the vehicle's service information wins where it differs)");
+    for (const t of tips) {
+      out.push(
+        t.avoid
+          ? `- DON'T: **${t.title}** — Why: ${t.why ?? ""} Instead: ${t.text}${t.caution ? ` Careful: ${t.caution}` : ""}`
+          : `- **${t.title}** — ${t.text}${t.why ? ` How it works: ${t.why}` : ""}${t.caution ? ` Careful: ${t.caution}` : ""}`,
+      );
+    }
+  }
   if (p.diagrams.length) {
     out.push("", "## Diagrams", ...p.diagrams.map((id) => {
       const g = m.diagram.get(id);

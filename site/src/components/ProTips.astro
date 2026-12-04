@@ -1,0 +1,45 @@
+---
+/** A procedure's pro tips (`tips` in its front matter), and the old tricks not to use. */
+import { md, mdInline } from "../lib/md";
+import type { Procedure } from "../lib/data";
+interface Props { procedure: Procedure }
+const { tips } = Astro.props.procedure.data;
+const doThis = tips.filter((t) => !t.avoid);
+const dont = tips.filter((t) => t.avoid);
+---
+{tips.length > 0 && (
+  <section class="section pro-tips" id="pro-tips">
+    <div class="section-head"><h2>Pro tips</h2><span class="small muted">from the trade</span></div>
+    <p class="small muted">
+      How experienced technicians test faster or more surely. They assume you've read the steps and
+      the safety notes above. Where your vehicle's service information says otherwise, follow it.
+    </p>
+    {doThis.length > 0 && (
+      <ul class="tip-list">
+        {doThis.map((t) => (
+          <li>
+            <h3>{t.title}</h3>
+            <Fragment set:html={md(t.text)} />
+            {t.why && <div class="tip-why"><span class="k">How it works</span><Fragment set:html={md(t.why)} /></div>}
+            {t.caution && <p class="tip-caution"><strong>Careful:</strong> <Fragment set:html={mdInline(t.caution)} /></p>}
+          </li>
+        ))}
+      </ul>
+    )}
+    {dont.length > 0 && (
+      <>
+        <h3 class="tip-dont-head">Old tricks to skip</h3>
+        <ul class="tip-list dont">
+          {dont.map((t) => (
+            <li>
+              <h3><span class="dont-label">Don't</span> {t.title}</h3>
+              {t.why && <div class="tip-why"><span class="k">Why it's a bad idea</span><Fragment set:html={md(t.why)} /></div>}
+              <div class="tip-instead"><span class="k">Do this instead</span><Fragment set:html={md(t.text)} /></div>
+              {t.caution && <p class="tip-caution"><strong>Careful:</strong> <Fragment set:html={mdInline(t.caution)} /></p>}
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+)}

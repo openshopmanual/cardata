@@ -22,6 +22,8 @@ diagnosis:
 related_codes:
   - P0117
   - P0118
-related_procedures: []
+related_procedures:
+  - thermostat-replacement
+  - cooling-system-pressure-test
 vehicle_notes: []
 status: draft

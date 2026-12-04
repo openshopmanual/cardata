@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import LearnCards from "../../components/LearnCards.astro";
-import { getData, issueUrl, url } from "../../lib/data";
+import { getData, inDepth, issueUrl, url } from "../../lib/data";
 const d = await getData();
 type Group = { title: string; blurb: string; list: typeof d.articles; sub?: boolean };
 const tutorials = d.articles.filter((a) => a.data.kind === "tutorial");
@@ -15,14 +15,20 @@ const groups: Group[] = [
   { title: "Roadside and emergency essentials", blurb: "A dead battery, a flat tire, and the quick checks that keep you off the shoulder.", list: tutorials.filter((a) => a.data.topic === "roadside"), sub: true },
   { title: "Routine DIY maintenance", blurb: "Small jobs that take minutes at home and save a shop visit.", list: tutorials.filter((a) => a.data.topic === "maintenance"), sub: true },
   { title: "Diagnosis and ownership habits", blurb: "Reading what the car is telling you, before it gets expensive.", list: tutorials.filter((a) => a.data.topic === "checks"), sub: true },
+  {
+    title: "In depth",
+    blurb: "One system at a time, at a technician's level: how it works, how it's tested, and how to reason from a symptom to the cause.",
+    list: inDepth(d),
+  },
 ];
 ---
-<Base title="Learn" section="learn" description="How car systems work, with interactive animations, and beginner tutorials with videos.">
+<Base title="Learn" section="learn" description="How car systems work, with interactive animations, beginner tutorials with videos, and in-depth chapters on diagnosing each system.">
   <div class="wrap">
     <header class="page-head">
       <h1>Learn</h1>
       <p class="lede">
-        How engines, brakes and transmissions work, and the basic skills for looking after a car.
+        How engines, brakes and transmissions work, the basic skills for looking after a car, and
+        in-depth chapters on testing and diagnosing each system.
         For the repair jobs themselves, see the <a href={url("procedures/")}>procedures</a>.
       </p>
     </header>
@@ -37,7 +43,7 @@ const groups: Group[] = [
         <section class="section">
           <div class="section-head"><h2>{g.title}</h2></div>
           <p class="muted" style="margin-top:0">{g.blurb}</p>
-          {g.list.length ? <LearnCards list={g.list} /> : g.title === "How it works" && <p>Nothing here yet.</p>}
+          {g.list.length ? <LearnCards list={g.list} /> : g.title !== "Tutorials" && <p>Nothing here yet.</p>}
         </section>
       )
     ))}

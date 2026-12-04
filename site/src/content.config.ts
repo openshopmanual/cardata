@@ -71,8 +71,9 @@ const reusableLicense = z
  * - `conventional`: a fuel-burning engine without a hybrid system, so a 12 V starter and an
  *   alternator.
  * - `automatic`: an automatic, CVT or dual-clutch transmission.
+ * - `manual`: a manual transmission, so a clutch pedal.
  */
-const requires = z.enum(["combustion", "conventional", "automatic"]);
+const requires = z.enum(["combustion", "conventional", "automatic", "manual"]);
 
 const appliesTo = z
   .object({
@@ -235,11 +236,12 @@ const procedures = defineCollection({
              * Commons and Flickr photos; contributors' own photos are files.
              */
             image: z.union([z.url(), image()]).optional(),
+            /** What the photo shows, for screen readers and when it doesn't load. Required with a photo. */
             image_alt: z.string().optional(),
             /** Size of a linked photo, so the page doesn't jump while it loads. */
             image_width: z.number().int().positive().optional(),
             image_height: z.number().int().positive().optional(),
-            /** Photographer or uploader. Omitted for photos by the contributor of the procedure. */
+            /** Photographer or uploader. Required with a photo: a contributor's own photo is credited to them. */
             image_credit: z.string().optional(),
             /** Defaults to the content license (CC-BY-SA-4.0) for contributors' own photos. */
             image_license: reusableLicense.optional(),
@@ -255,6 +257,26 @@ const procedures = defineCollection({
           }),
         )
         .min(1),
+      /**
+       * Pro tips: how experienced technicians test or diagnose faster or more surely.
+       * - `text`: what to do (for an old trick, what to do instead).
+       * - `why`: how it works: the physics or the electronics behind the reading. For an old trick,
+       *   why it seems to work, why it misleads and what it does to the vehicle. Required with `avoid`.
+       * - `caution`: shown with the tip when it carries a risk of its own.
+       * - `avoid: true`: an old trick that does harm or proves nothing.
+       * Cite them in `sources`.
+       */
+      tips: z
+        .array(
+          z.object({
+            title: z.string(),
+            text: z.string(),
+            why: z.string().optional(),
+            caution: z.string().optional(),
+            avoid: z.boolean().default(false),
+          }),
+        )
+        .default([]),
       status,
       sources,
       contributors: z.array(z.string()).default([]),
@@ -341,7 +363,12 @@ const learn = defineCollection({
   }),
   schema: z.object({
     title: z.string(),
-    kind: z.enum(["how-it-works", "tutorial"]),
+    /**
+     * - how-it-works: an explainer, often with an animation.
+     * - tutorial: a beginner skill, listed under a `topic`.
+     * - in-depth: one system at a technician's level: how it works, how it's tested, how to diagnose it.
+     */
+    kind: z.enum(["how-it-works", "tutorial", "in-depth"]),
     /**
      * Tutorials only: the group it's listed under on the Learn page.
      * - roadside: roadside and emergency essentials (dead battery, flat tire, oil level, tires).

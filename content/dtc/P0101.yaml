@@ -26,5 +26,6 @@ related_codes:
   - P0174
 related_procedures:
   - engine-air-filter-replacement
+  - maf-sensor-cleaning
 vehicle_notes: []
 status: draft

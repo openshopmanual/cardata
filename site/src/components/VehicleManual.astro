@@ -6,6 +6,7 @@ import Difficulty from "./Difficulty.astro";
 import EditBar from "./EditBar.astro";
 import SourceList from "./SourceList.astro";
 import NhtsaLive from "./NhtsaLive.astro";
+import SetMyVehicle from "./SetMyVehicle.astro";
 import {
   alsoSoldAs,
   diagramsForVehicle,
@@ -43,6 +44,7 @@ const engineName = (id: string) => v.data.engines.find((e) => e.id === id)?.name
         {v.data.body_styles.length > 0 && <> · {v.data.body_styles.join(", ")}</>}
       </p>
       {aliases.length > 0 && <p class="small muted">Also sold as {aliases.map((a) => `${a.make} ${a.model} (${yearsLabel(a.years)})`).join(", ")}.</p>}
+      <SetMyVehicle id={v.id} make={v.data.make} model={v.data.model} generation={v.data.generation_name ?? v.data.generation} />
       <ul class="chips no-print" style="margin-top:1rem">
         <li><a class="chip" href="#specs">Specifications</a></li>
         <li><a class="chip" href="#procedures">Procedures ({procs.length})</a></li>

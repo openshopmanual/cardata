@@ -59,6 +59,42 @@ steps:
     callout:
       type: warning
       text: A **flashing** check engine light means a severe misfire that can overheat and destroy the catalytic converter. Reduce speed and get the vehicle checked as soon as possible.
+tips:
+  - title: Read the fuel trims along with the codes
+    text: >-
+      With the engine warm, view short-term and long-term fuel trim in live data. Added together they should
+      normally stay within about ±10%. A large positive total means the computer is adding fuel; a large
+      negative one means it is taking fuel away. That tells you which way to look, often before a lean or
+      rich code sets.
+    why: >-
+      Once warm, the computer adjusts the fuel by the oxygen sensor's reading. Short-term trim is the quick
+      correction it makes from moment to moment. When short-term trim stays off in one direction, the
+      computer learns that as long-term trim and keeps it after the engine is switched off. Positive trim
+      comes from air the engine didn't measure (a vacuum leak), too little fuel, or a sensor error. Negative
+      trim comes from extra fuel, such as a leaking injector or fuel vapor from the crankcase or the EVAP
+      canister. On many vehicles a lean or rich code sets when long-term trim reaches about ±25%.
+  - title: Look at the monitor test results (Mode 6)
+    text: >-
+      Many scan tools and apps can show the on-board monitor test results, often labeled Mode 6 or $06. For
+      each test they list the measured value with its minimum and maximum limits. A value close to a limit
+      shows a part that is nearing failure, or one that only just passed, before any code sets. After a
+      repair, the same numbers show whether it made a difference.
+    why: >-
+      Each self-test measures something and compares it with limits the manufacturer set. A code only sets
+      when the result falls outside the limits, so the code alone says nothing about a result that is
+      getting worse but still passing. The test results show the actual numbers.
+  - title: Disconnecting the battery to clear the light
+    avoid: true
+    why: >-
+      Cutting the power does turn the light off, because it erases the stored codes and freeze frame, just
+      as a scan tool's clear command does. But the fault is still there, so the light comes back once the
+      self-test runs again. Meanwhile you have lost the freeze frame that recorded the conditions when the
+      fault set, and the readiness monitors read incomplete. Newer vehicles also store a permanent code in
+      memory that survives a power cut. It is erased only when the vehicle's own self-test runs and finds the
+      fault gone, so a scan tool can still read it.
+    text: >-
+      Read and write down the codes and freeze frame first, fix the cause, then clear the codes with the
+      scan tool and drive until the readiness monitors complete.
 status: draft
 contributors: [cardata-maintainers]
 last_reviewed: 2026-12-03
@@ -69,6 +105,21 @@ sources:
     type: wiki
     locator: OBD-II diagnostic connector
     accessed: 2026-12-03
+    notes: Mode $06 requests on-board monitoring test results, and each non-continuous monitor typically reports minimum, maximum and current values; Mode $0A reads permanent codes (rechecked 2026-12-04).
+  - title: "Fuel Trim: How It Works and How to Make It Work For You"
+    url: https://www.vehicleservicepros.com/industry-news/article/53089900/fuel-trim-how-it-works-and-how-to-make-it-work-for-you-2015-02-11
+    publisher: Vehicle Service Pros
+    type: article
+    locator: Jacques Gordon, February 11, 2015
+    accessed: 2026-12-04
+    notes: Short-term trim follows the oxygen sensor in closed loop; long-term trim stores a consistent trend and is kept after shutdown; trims and total trim within ±10%; codes at ±25% long-term trim; causes of positive and negative trims.
+  - title: "Cal. Code Regs. Tit. 13, § 1968.2: Malfunction and Diagnostic System Requirements, 2004 and Subsequent Model-Year Passenger Cars, Light-Duty Trucks, and Medium-Duty Vehicles and Engines"
+    url: https://www.law.cornell.edu/regulations/california/13-CCR-1968.2
+    publisher: Legal Information Institute (Cornell Law School)
+    type: other
+    locator: "(c) definitions of permanent fault code and NVRAM; (d)(2.2.5), (d)(2.2.7), (d)(2.5)"
+    accessed: 2026-12-04
+    notes: Confirmed codes that light the MIL are stored as permanent codes in memory that survives loss of power; a permanent code is erased only when the OBD system itself finds the fault no longer present, even after other fault information is cleared by a scan tool or battery disconnect; freeze frame is erased along with codes.
 tags: [check engine light, CEL, MIL, scanner, diagnostics, OBD2, DTC]
 ---
 

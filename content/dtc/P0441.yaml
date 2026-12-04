@@ -16,6 +16,7 @@ diagnosis:
   - Command the purge valve on and off with a scan tool; check for vacuum at the canister side.
 related_codes:
   - P0496
-related_procedures: []
+related_procedures:
+  - evap-system-leak-check
 vehicle_notes: []
 status: draft

@@ -16,6 +16,7 @@ diagnosis:
     of the purge valve.
 related_codes:
   - P0441
-related_procedures: []
+related_procedures:
+  - evap-system-leak-check
 vehicle_notes: []
 status: draft

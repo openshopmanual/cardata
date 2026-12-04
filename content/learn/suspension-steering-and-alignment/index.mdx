@@ -1,0 +1,543 @@
+---
+title: "Steering, suspension and alignment: geometry, wear and diagnosis"
+kind: in-depth
+summary: >-
+  How the steering gear, power assist, suspension and wheel alignment work together to point the
+  tires down the road, and how to diagnose them: pressure tests, ball joint checks, alignment angles
+  and what they do to tire wear and pull, balance, runout and TPMS.
+system: suspension-steering
+related_procedures: [outer-tie-rod-end-replacement, sway-bar-end-link-replacement, wheel-hub-bearing-replacement, tire-rotation, wheel-removal-and-installation]
+related_codes: []
+related_articles: [tire-pressure-and-tread, changing-a-flat-tire, brake-systems, manual-drivetrains-and-axles]
+status: draft
+contributors: [cardata-maintainers]
+last_reviewed: 2026-12-04
+sources:
+  - title: "All the Angles"
+    url: https://www.tirereview.com/all-the-angles/
+    publisher: Tire Review (Babcox Media)
+    type: article
+    notes: >-
+      Lou Calka Jr., May 2003. Pull from cross camber (more than about 0.5°, toward the more
+      positive side) and cross caster (more than about 1°, toward the more negative side); a 4 psi
+      side-to-side difference can pull on low-profile tires; swap front tires to test for tire
+      pull; SAI, included angle, setback and thrust angle as diagnostic angles; turning angle check
+      (about 20° inside, 18° outside); bump steer; worn strut mounts and memory steer.
+    accessed: 2026-12-04
+  - title: "Tire Tread Wear: Causes And Symptoms"
+    url: https://www.brakeandfrontend.com/tire-tread-wear-causes/
+    publisher: Brake & Front End (Babcox Media)
+    type: article
+    notes: Andrew Markel, May 2016. Wear patterns; feathering and toe; toe set last; springs, bushings and loads as causes of inner-edge wear.
+    accessed: 2026-12-04
+  - title: "Wear Problems"
+    url: https://www.michelinman.com/auto/auto-tips-and-advice/tire-damage/tire-inspector-tool-tire
+    publisher: Michelin North America
+    type: parts-maker
+    notes: Center wear, both-edge wear, one-edge wear, cupping, feathering and flat spots, with causes.
+    accessed: 2026-12-04
+  - title: "Camber angle"
+    url: https://en.wikipedia.org/wiki/Camber_angle
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-04
+  - title: "Caster angle"
+    url: https://en.wikipedia.org/wiki/Caster_angle
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-04
+  - title: "Ball Joint Inspection And Service"
+    url: https://www.brakeandfrontend.com/ball-joint-inspection-and-service/
+    publisher: Brake & Front End (Babcox Media)
+    type: article
+    locator: Inspection
+    notes: Andrew Markel, January 2019. Loaded and follower joints, where to support the suspension for each design, wear-indicator joints checked on the ground.
+    accessed: 2026-12-04
+  - title: "Ball Joint, Control Arm, and Tie Rod Inspection Tips"
+    url: https://www.knowyourparts.com/technical-resources/ride-control/ball-joint-control-arm-and-tie-rod-inspection-tips/
+    publisher: KnowYourParts
+    type: article
+    notes: Tie rod checks by hand and by dry-park test; pry bars and pliers give misleading readings; small wear in each tie rod end adds up.
+    accessed: 2026-12-04
+  - title: "Power steering"
+    url: https://en.wikipedia.org/wiki/Power_steering
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-04
+  - title: "The Power of Assessing Power Steering Complaints"
+    url: https://www.tirereview.com/the-power-of-assessing-power-steering-complaints/
+    publisher: Tire Review (Babcox Media)
+    type: article
+    notes: Gary Goms, March 2012. Dry-park test, fluid condition, assist that fades when hot, hiss and belt squeal at full lock.
+    accessed: 2026-12-04
+  - title: "Maintaining power assist"
+    url: https://www.vehicleservicepros.com/service-repair/the-garage/article/21183349/maintaining-power-assist
+    publisher: Motor Age (Vehicle Service Pros)
+    type: article
+    notes: Richard McCuistian, January 2020. Pumps make 1,200 to 2,000 psi; flow control valve; fluid in rack boots means the rack leaks internally; clogged reservoir screens; keep the wheel centered to protect the clockspring.
+    accessed: 2026-12-04
+  - title: "TRW900A Diagnostic Testing Procedures (Rev. 2017)"
+    url: https://www.trwaftermarket.com/globalassets/na/trucksteering---literature/other-manuals/other-manuals-sp/trw900a-diagnostic-testing-procedures-2017.pdf
+    publisher: ZF TRW Commercial Steering
+    type: parts-maker
+    locator: "PSSA Procedures; Table A: Backpressure and Pump Pressure/Flow Test; Table C: Internal Leakage Test"
+    notes: Written for commercial-vehicle gears; the analyzer method is the same. Analyzer in the pressure line, valve open; fluid at 180-200°F; never hold the valve closed more than 5 seconds.
+    accessed: 2026-12-04
+  - title: "Electric Power Steering Diagnostics"
+    url: https://www.brakeandfrontend.com/electric-power-steering-diagnostics-2/
+    publisher: Brake & Front End (Babcox Media)
+    type: article
+    notes: Andrew Markel, February 2025. Motor, module, torque and angle sensors, network inputs, return-to-center, pull compensation, end-stop learning, scan-first diagnosis.
+    accessed: 2026-12-04
+  - title: "When the Alignment is Green, But the Steering Isn't Right"
+    url: https://www.brakeandfrontend.com/when-the-alignment-is-green-but-the-steering-isnt-right/
+    publisher: Brake & Front End (Babcox Media)
+    type: article
+    notes: Lucas Assimos, September 2026. Road test first, rule out tires and brakes, steering-angle data with the wheels straight, relearns after alignment.
+    accessed: 2026-12-04
+  - title: "Tire Balance - Balancing Tires"
+    url: https://www.bfgoodrichtires.com/auto/learn/maintenance/tire-balance
+    publisher: BFGoodrich Tires (Michelin North America)
+    type: parts-maker
+    notes: Static imbalance makes the wheel hop (tramp); dynamic imbalance makes it shimmy; steering wheel shake points to the front, seat or floor to the rear.
+    accessed: 2026-12-04
+  - title: "Road Force Balancing"
+    url: https://motorweek.org/goss_garage/road_force_balancing/
+    publisher: MotorWeek (Maryland Public Television)
+    type: article
+    notes: A loaded roller (1,200 lb) finds stiff or out-of-round assemblies; turning the tire on the rim cut road force from 15 lb to 8 lb.
+    accessed: 2026-12-04
+  - title: "49 CFR § 571.138, Standard No. 138: Tire pressure monitoring systems"
+    url: https://www.law.cornell.edu/cfr/text/49/571.138
+    publisher: Legal Information Institute (Cornell Law School)
+    type: other
+    locator: "S2, S4.2, S4.4, S7.3"
+    notes: Warning at 25% below the placard pressure within 20 minutes; malfunction telltale flashes 60-90 seconds then stays on; all vehicles up to 10,000 lb GVWR built from September 1, 2007.
+    accessed: 2026-12-04
+  - title: "Tire-pressure monitoring system"
+    url: https://en.wikipedia.org/wiki/Tire-pressure_monitoring_system
+    publisher: Wikipedia
+    type: wiki
+    locator: Indirect TPMS; Direct TPMS
+    accessed: 2026-12-04
+tags: [suspension, steering, wheel alignment, camber, caster, toe, thrust angle, steering axis inclination, SAI, included angle, setback, toe-out on turns, power steering, electric power steering, EPS, rack and pinion, tie rod, ball joint, control arm, strut, shock absorber, ride height, pull, wander, memory steer, torque steer, bump steer, tire wear, wheel balance, runout, road force, TPMS]
+---
+
+The steering and suspension have one job that sounds simple: hold each tire at the right angle to
+the road while the wheel moves up and down over bumps and turns for corners. When a part wears,
+bends or sags, the angles change, and the car tells you through a pull, a shake, a clunk, a heavy
+wheel or a tire that wears oddly. This chapter covers the steering system (column, gear, hydraulic
+and electric assist, linkage), the suspension (springs, dampers, arms, ball joints and bearings),
+wheel alignment and what each angle does, and the wheels and tires themselves: wear patterns,
+balance, runout and tire pressure monitoring.
+
+## Steering systems
+
+### From the steering wheel to the road wheels
+
+The steering wheel turns a column shaft, then an intermediate shaft with one or two universal joints
+or a flexible coupling, then the input shaft of the steering gear. Most cars use a rack-and-pinion
+gear, whose rack connects straight to the inner tie rods. Older trucks and some heavy SUVs use a
+recirculating-ball gear box that swings a pitman arm, which drives a parallelogram linkage: a
+center link (also called a relay rod or drag link), an idler arm on the other side, and adjustable
+tie rods out to the steering arms on the knuckles.
+
+The column also carries the airbag, the clockspring that feeds it, and often the steering angle
+sensor. Follow the maker's procedure to disable the airbag before you remove the wheel or column,
+and lock the steering wheel centered whenever the intermediate shaft is apart. A clockspring that
+turns past its stop while the shaft is disconnected breaks, and it is an expensive part.
+
+Steering freeplay adds up from every joint between the wheel and the tire. The quickest check is a
+dry-park test: weight on the wheels, a helper rocks the steering wheel a little each way, and you
+watch each joint from below. Movement on one side of a joint but not the other is your wear point.
+Check outer tie rod ends by hand rather than with a pry bar or pliers, which give false readings,
+and squeeze the rack boot to feel for in-and-out play at the inner tie rod. Small wear in several
+tie rod ends adds up to a large toe change, so one sloppy end is rarely the whole story.
+
+### Hydraulic power steering
+
+A belt-driven vane pump sends fluid to a rotary valve in the steering gear. The valve sits on a
+torsion bar in the input shaft: the harder you turn, the more the bar twists, and the more the valve
+opens to send fluid to one side of the piston on the rack (or on the ball nut in a box gear). A flow
+control valve at the pump outlet sends extra flow back to the pump inlet at high engine speed, and a
+relief valve caps the pressure when the wheels hit the stops. Pumps typically make 1,200 to
+2,000 psi (8,300 to 13,800 kPa) at full demand.
+
+Some sounds are normal and some are not:
+
+| What you notice | What it usually means |
+| --- | --- |
+| A hiss at full lock | The relief valve is bypassing, which is normal if brief |
+| A squeal at full lock | The belt is slipping: worn, glazed or loose |
+| A whine, with fluid foaming | Air in the system, low fluid, or a clogged reservoir screen on a remote reservoir |
+| Assist fine when cold, weak when hot | A worn pump, or internal leakage in the gear |
+| Assist heavier in one direction | The gear's control valve is at fault |
+| A jerky, uneven assist | Low fluid or a slipping belt first; then the pump |
+| Fluid in the rack boots | The rack's inner seals leak; reseal or replace the rack |
+
+Look at the fluid as well as the level. Black fluid points to hoses breaking down inside or a worn
+pump. Thick fluid suggests engine oil was added, and an odd smell can mean brake fluid went in by
+mistake. Either way, flush the system with the specified fluid and replace anything with swollen
+seals. When the steering feels heavy but the hydraulics check out, remember that a binding strut
+bearing or a seized ball joint also makes the steering stiff and slow to return.
+
+### Pressure and flow testing
+
+A power steering analyzer has a pressure gauge, a flow meter and a shutoff (load) valve. It goes in
+the high-pressure line between the pump and the gear, with the valve open. Warm the fluid to about
+180–200°F (82–93°C) first, since a pump can look fine cold and fail hot. Then:
+
+1. With the engine idling and the valve open, note flow and back-pressure. High back-pressure with
+   the wheels straight can point to a restricted hose or a sticking valve in the gear.
+2. Close the valve slowly, for no more than five seconds, and read the highest pressure. That is the
+   pump's relief pressure, the most it can make. Holding the valve closed longer overheats the pump.
+3. Open the valve fully and turn the wheels to each stop. The pressure at each stop shows how much
+   the gear can hold.
+
+| Result | Meaning |
+| --- | --- |
+| Low pressure with the valve closed | The pump (or its relief or flow control valve) can't make pressure |
+| Full pressure with the valve closed, low at the stops | The pump is fine; the gear leaks internally |
+| Low at one stop only | A seal on that side of the gear's piston is leaking |
+| Pressure and flow fine, steering still poor | Look at mechanical binding, the belt under load, or the linkage |
+
+The specification for each reading comes from the vehicle's service information.
+
+### Electric power steering
+
+Electric power steering (EPS) drops the pump. A motor drives the column, the pinion or the rack
+through a reduction gear, and a module decides how much help to give. The key input is a torque
+sensor on a torsion bar in the column or pinion, which does the job the rotary valve does in a
+hydraulic system. The module also uses vehicle speed, steering angle and engine data from the CAN
+bus: it gives more assist when parking and less at speed. If the assist fails, the mechanical
+linkage still steers the car, but the wheel becomes heavy.
+
+Because EPS runs on software, it does more than assist. It can help the wheel return to center
+(which lets engineers use less caster), damp kickback from bumps, cancel torque steer, and learn and
+cancel a small steady pull. That learned pull correction can be cleared with a scan tool, which
+matters after an alignment. When the motor gets hot, as during long parking maneuvers, the module
+cuts current to protect it, and the driver feels heavier steering.
+
+EPS motors can draw more than 60 A at peak assist. A weak battery, a poor ground or a charging
+fault shows up as reduced or intermittent assist, so test the electrical supply before you condemn
+the rack. Diagnose in this order:
+
+- Scan the steering module and the modules that feed it. A missing input, such as vehicle speed or
+  yaw rate, can put the system in a fail-safe mode with reduced assist.
+- Look at the data. With the front wheels straight, the steering wheel, the wheels and the
+  steering-angle value on the scan tool should all agree. Check that torque sensor readings return
+  to zero with your hands off the wheel.
+- After replacing a rack or module, or after changing toe, some systems must relearn their end
+  stops, and the steering angle sensor must be calibrated. Skipping a relearn leaves a car that is
+  mechanically aligned but electronically unfinished: off-center, pulling or with uneven effort.
+
+### Steering linkage geometry
+
+The tie rods should move in arcs that match the arcs of the control arms. When they don't, the toe
+changes as the suspension moves, and the car darts over bumps: bump steer. A bent steering arm, a
+rack mounted crooked on worn bushings, or on a parallelogram linkage an idler arm that holds the
+center link off level, will all do it. Some idler arms have slotted mounts so the center link can be
+set level.
+
+The steering arms are also angled so that the inside wheel turns more sharply than the outside one
+in a turn (the Ackermann principle). That is toe-out on turns, covered with the alignment angles
+below.
+
+## Suspension systems
+
+### Springs, dampers and arms
+
+Springs carry the weight: coil springs, leaf springs, torsion bars or air springs. Shock absorbers
+and struts damp the spring so the wheel doesn't keep bouncing. The arms and links locate the wheel:
+
+- **Short-long arm (SLA)**: an upper and a lower control arm, each with a ball joint. The coil spring
+  usually sits on the lower arm; on some trucks it sits above the upper arm, and torsion bars usually
+  twist against the lower arm.
+- **MacPherson strut**: the strut is part of the structure. Its upper mount, with a bearing, is the
+  top of the steering pivot; a single lower ball joint is the bottom.
+- **Multilink**: several separate links, common at the rear, often with separate camber and toe
+  adjusters.
+- **Solid axle**: located by leaf springs, or by trailing arms and a track bar (Panhard rod) on coil
+  springs.
+
+Rubber bushings at the arm pivots let the arms move quietly. When they wear, the wheel moves under
+load: the toe and camber change when you brake or accelerate, and the car can pull while braking or
+shimmy over bumps. Oil and transmission fluid soften rubber bushings and mounts, so fix the leak
+before replacing a fluid-soaked bushing. Stabilizer (sway) bar links and bushings that wear make a
+clunk over small bumps and let the body roll more.
+
+### Ride height
+
+Every alignment specification assumes the car sits at its designed height. A tired spring lowers
+the corner, and on a strut suspension that alone can change camber a lot. Measure ride height at the
+points the manufacturer gives, side to side and front to rear, before you mount the alignment heads.
+Signs of weak springs: a low corner, bottoming out, the nose diving hard under braking, and camber
+on both wheels of one axle needing large adjustments. Torsion bars can be adjusted for height; coil
+and leaf springs are replaced in pairs.
+
+Worn shocks don't change ride height, but they let the tire bounce, which shows up as cupped tread,
+a floaty ride and more nose dive. A bounce test is only a rough check: push down hard on each
+corner and let go, and a good damper settles almost at once. Look for leaks and broken mounts too.
+
+### Ball joints: which one carries the load
+
+The ball joint that carries the vehicle's weight is the one the spring force passes through. That
+decides how you test it, because a joint under load hides its play. You have to take the load off
+the joint you're checking.
+
+| Design | Load-carrying joint | How to unload it for the check |
+| --- | --- | --- |
+| SLA, spring or torsion bar on the lower arm | Lower | Jack or stand under the lower arm, close to the ball joint, so the arm holds the spring and the wheel hangs free |
+| SLA, spring above the upper arm | Upper | Support the upper arm (a block between the arm and the frame), then lift the vehicle by the frame |
+| MacPherson strut | None: the lower joint is a follower; the strut carries the weight | Support the body or cradle so the suspension hangs, then load the joint by raising a jack under it |
+| Joint with a wear indicator | Either | Check it with the weight on the wheels; the indicator recedes as the joint wears |
+
+With the load off, mount a dial indicator to measure axial (vertical) play while you lever the wheel
+up and down, and radial (side-to-side) play by rocking the top and bottom of the tire. Compare with
+the specification. Load-carrying joints are designed to have little or no axial play when new;
+follower joints are spring-loaded to take up wear, so check those by compressing the internal
+spring. Don't judge by feel with a pry bar alone, since control arm bushings move and fool you. Also
+look at the boot: a torn boot lets water in, and the joint will fail soon even if it measures tight.
+
+### Wheel bearings and hubs
+
+Most cars use sealed hub units. A worn bearing growls, and the growl changes with load: it usually
+gets louder in a turn that puts weight on the bad side. Play in a hub unit also changes the gap
+between the wheel speed sensor and its tone ring, so a worn bearing can set ABS codes before it gets
+noisy. On the other hand, a bearing with play lets the rotor wobble, which shows up in brake
+pulsation (see the chapter "Brake systems: hydraulics, friction and ABS").
+
+### Electronically controlled suspension
+
+Air suspension uses air springs, a compressor, height sensors and a module. Adaptive dampers change
+their valving electrically. After replacing a height sensor, an air spring, or after alignment or
+subframe work, many systems need a height calibration or initialization with a scan tool. Check the
+service information for the steps that belong after the mechanical repair.
+
+## Wheel alignment
+
+### Before you measure
+
+Start with the complaint and a road test. Does the car pull, or is the steering wheel just
+off-center? Does it drift with the road crown? Does it change under braking? Ask about recent
+tires, rotations and curb strikes. Then check tire pressures, ride height and every steering and
+suspension joint. You can't align worn parts: an alignment set on loose joints changes as soon as
+the car moves.
+
+Adjust in order: caster, camber, then toe. Changing caster or camber changes toe, so toe always
+comes last, and you center the steering wheel while setting it.
+
+### Camber
+
+Camber is the tilt of the wheel seen from the front. Positive camber tilts the top out; negative
+tilts it in. Most modern cars run slight negative camber.
+
+- **Wear**: too much negative camber wears the inner shoulder; too much positive wears the outer
+  shoulder.
+- **Pull**: a car pulls toward the side with more positive camber. A side-to-side difference (cross
+  camber) above about 0.5° is usually enough to feel, even with both sides inside their own limits.
+- **Adjusting**: eccentric bolts, slotted strut mounts, shims or adjustable arms. Many struts have no
+  camber adjustment from the factory.
+
+### Caster
+
+Caster is the tilt of the steering axis seen from the side. Positive caster tilts the top of the
+axis rearward. It makes the wheels want to return to center and keeps the car straight at speed;
+more caster means heavier steering.
+
+- **Pull**: a car pulls toward the side with less positive caster. A cross caster above about 1° is
+  usually enough to feel.
+- **Wander**: too little caster on both sides makes the car wander and need constant correction.
+- **Wear**: caster wears tires far less directly than camber or toe. Its effect on wear comes from the
+  camber change it causes as the wheel steers.
+
+Strut suspensions have a large steering axis inclination that helps the wheel return, so they
+tolerate more cross caster than an SLA before pulling. That's one reason makers often leave caster
+fixed on struts.
+
+### Toe
+
+Toe is whether the front of each wheel points in (toe-in, positive) or out (toe-out, negative).
+Total toe is the sum of both sides. It is given in degrees, or in the US often as a distance in
+inches measured across the tire.
+
+Toe is the angle that wears tires fastest. A wheel that isn't pointed straight is dragged sideways
+every mile, which scuffs the tread into a feathered pattern: each rib is sharp on one edge and
+rounded on the other, which you feel by stroking across the tread. Feathering on the inside edge of
+the ribs points to toe-in, on the outside edge to toe-out. Toe on its own rarely causes a pull,
+because the steering balances the two sides; instead, uneven toe left to right puts the steering
+wheel off-center.
+
+### Steering axis inclination, included angle and scrub radius
+
+Steering axis inclination (SAI) is the inward tilt of the steering axis seen from the front: the line
+through both ball joints on an SLA, or from the upper strut mount through the lower ball joint on a
+strut. It can't be adjusted, which is exactly why it's useful. The included angle is SAI plus
+camber. Comparing them points to what's bent:
+
+| Finding | Likely cause |
+| --- | --- |
+| SAI in spec, camber out | Bent spindle or knuckle |
+| Camber in spec, SAI off on one side | Look for an adjustment run to its limit to hide a bent part |
+| Camber and SAI both out by similar amounts, one side positive and the other negative | The cradle or subframe has shifted sideways, toward the side with less camber |
+
+The steering axis, extended to the road, meets the ground a short distance from the center of the
+tire's contact patch. That distance is the scrub radius. The alignment machine doesn't display it,
+but wheels with a different offset from the original change it, and on a powerful front-wheel-drive
+car that can cause severe torque steer.
+
+### Setback
+
+Setback is when one front wheel sits farther back than the other. Think of it as the caster
+diagnostic angle, the way SAI is for camber. If one side's caster is low and that wheel is also set
+back, the lower control arm or the cradle on that side has probably moved rearward, often from a
+collision or a curb.
+
+### Thrust angle
+
+The rear wheels steer the car too. The thrust line is the direction they point, and the thrust angle
+is how far that line is off the vehicle's centerline. A car with a thrust angle crabs down the road
+("dog tracking"), and if you set the front toe to the centerline, the steering wheel ends up crooked
+when the car goes straight.
+
+Measure all four wheels. Where rear toe is adjustable, set it to bring the thrust angle to zero. On a
+solid axle that can't be adjusted, set the front toe to the thrust line so at least the steering
+wheel comes out centered.
+
+### Toe-out on turns
+
+In a turn, the inside wheel follows a tighter circle than the outside wheel, so it must turn more.
+To check it, zero the turnplates, steer one wheel to the angle the specification gives (often 20°)
+and read the other plate; a typical result is a couple of degrees less on the outside wheel. Repeat
+the other way. A wrong reading on one side, with toe correct, points to a bent steering arm: a bent
+tie rod would show as a toe error you could adjust out, but the arm's angle can't be adjusted.
+
+### Pulls, wander and other handling complaints
+
+| Complaint | Likely causes |
+| --- | --- |
+| Pull to one side on a level road | Cross camber (toward the more positive side), cross caster (toward the less positive side), a tire (conicity), a pressure difference, a dragging brake |
+| Pull only when braking | A brake problem on one side, or worn control arm or strut rod bushings that let a wheel move |
+| Steering wheel off-center | Toe set to the wrong reference, a thrust angle, an uncalibrated steering angle sensor |
+| Wander and constant correction | Worn steering joints or gear, low caster on both sides, loose gear mounting |
+| Memory steer (pulls the way it last turned) | A binding upper strut mount or bearing, a binding ball joint, a sticky steering gear valve |
+| Torque steer (pulls under power) | Unequal drive axle angles from worn engine mounts, non-original wheel offset, a tire pull made worse by power |
+| Bump steer | Steering linkage out of parallel: a bent steering arm, a crooked rack, a mis-set idler arm |
+
+Tires cause more pulls than people think. Even 4 psi (28 kPa) difference side to side can pull a car
+on low-profile tires, and two different tire brands of the same size can too. The test is to swap
+the front tires side to side: if the pull changes sides, it's the tires; if it stays, look at the
+alignment, the brakes and the suspension.
+
+### Reading an alignment printout: a worked example
+
+A front-wheel-drive car with MacPherson struts pulls to the right, and the right front tire is
+wearing on the outer shoulder. The owner hit a curb a month ago. Ride height is even side to side,
+and the joints are tight. The front readings:
+
+| Front angle | Specification | Left | Right |
+| --- | --- | --- | --- |
+| Camber | −0.5° ± 0.5° | −0.4° | +0.6° |
+| Caster | +4.0° ± 0.75° | +4.1° | +3.9° |
+| SAI (not adjustable) | 13.0° ± 0.75° | 13.1° | 13.0° |
+| Included angle (SAI + camber) | — | 12.7° | 13.6° |
+| Toe, each side | +0.05° ± 0.05° | +0.05° | −0.15° |
+| Rear thrust angle (one value) | 0.00° ± 0.10° | +0.02° | — |
+
+Work through it one angle at a time:
+
+- **Camber** is out on the right: +0.6° against a range of −1.0° to 0.0°. Cross camber is
+  +0.6 − (−0.4) = 1.0°, more positive on the right, which explains the pull to the right and the
+  outer-shoulder wear.
+- **Caster** is in spec and within 0.2° side to side, so it isn't the pull.
+- **SAI** is normal on both sides, but the right included angle is 0.9° larger than the left. SAI in
+  spec with camber out means the knuckle (or the spindle) is bent; the strut and its upper mount are
+  where they should be.
+- **Toe** on the right has gone to toe-out, which a bent knuckle with its steering arm would also do.
+  It is feathering the front tires.
+- **Thrust angle** is fine, so the rear isn't steering the car.
+
+The repair is a new right knuckle, not a camber bolt to pull the angle back. Adjusting a bent part
+into spec leaves the wrong SAI and turning angle behind. After the knuckle, measure again, set camber
+if needed, set toe last with the steering wheel centered, recalibrate the steering angle sensor if
+the car requires it, and road test.
+
+## Wheels and tires
+
+### Reading tire wear
+
+| Wear pattern | Usual cause |
+| --- | --- |
+| Center of the tread | Overinflation |
+| Both shoulders | Underinflation |
+| One shoulder only | Camber, sometimes with toe; inner-edge wear is by far the most common |
+| Feathered ribs | Toe |
+| Cupping or scalloping | Worn shocks or struts, imbalance, loose or worn parts, too few rotations |
+| A flat spot | A wheel locked under hard braking, or long storage |
+
+Inner-edge wear on modern cars often traces to parts rather than settings: rear bushings that let
+the wheel toe out and camber in, springs that have sagged, or loads carried in the rear. Before
+blaming the alignment, find out how long the tire has been on that corner. A right front tire that
+was the left rear two weeks ago is carrying someone else's wear pattern.
+
+### Vibration, balance and runout
+
+Vibration usually shows up in a speed range. A shake in the steering wheel points to the front; in
+the seat or floor, to the rear. Two kinds of imbalance feel different:
+
+- **Static imbalance**: a heavy spot makes the wheel hop up and down (tramp).
+- **Dynamic imbalance**: unequal weight on the inner and outer halves of the wheel makes it wobble
+  side to side (shimmy). A spin balancer measures both and places weights on both rim flanges.
+
+A perfectly balanced assembly can still shake if it isn't round. Radial runout is how much the
+distance from the axle to the tread varies as it turns; lateral runout is side-to-side wobble. Check
+the tire's tread and sidewall with a dial indicator, then the wheel's bead seats with the tire off,
+to tell which one is out. Then check the hub flange, since a hub with runout makes every wheel on it
+look bad. A road-force balancer presses a roller against the tire, about 1,200 lb (5.3 kN) in one
+machine, to find stiff spots that runout alone misses. Rotating the tire on the rim to put its high
+spot at the wheel's low spot (match mounting) often brings the reading into spec without new
+parts.
+
+If the vibration comes only when braking, look at the brakes, not the tires: rotor thickness
+variation makes a pulsation you feel in the pedal and often the steering wheel.
+
+### Tire pressure monitoring
+
+Every car and light truck rated at 10,000 lb (4,536 kg) gross vehicle weight or less and built
+since September 1, 2007 must warn the driver, within 20 minutes of driving, when a tire is 25% or
+more below the pressure on the door placard. A fault in the system itself is shown either by the same lamp flashing for 60 to
+90 seconds and then staying on, or by a separate TPMS lamp.
+
+- **Indirect systems** have no pressure sensors. They use the ABS wheel speed sensors: an
+  underinflated tire has a smaller rolling radius and turns faster. They can't read actual pressure
+  and must be reset after you set the pressures or rotate the tires.
+- **Direct systems** have a battery-powered sensor in each wheel, usually on the valve stem, that
+  radios its pressure and an identification code. After a rotation or a new sensor, the system may
+  need to relearn which code is at which corner. The batteries limit sensor life, and corroded stems
+  break, so service the stem when you replace the tire.
+
+Tighten lug nuts with a torque wrench in a star pattern. Impact-gun torque distorts rotors and hubs.
+
+## Putting it together
+
+**A clunk and a vague feel on a pickup.** A rear-wheel-drive pickup with SLA front suspension clunks
+over bumps and needs constant correction on the highway. The dry-park test shows the outer tie rods
+and idler arm are tight. The coil springs sit on the lower arms, so the lower ball joints carry the
+load. With a jack under the left lower arm close to the joint, a dial indicator shows vertical play
+well over the specification, and you can see the stud move in the socket. The right joint is within
+limits. Replace the worn joint (most technicians do both sides), then align the truck, since a
+ball joint change on many SLA designs moves camber and caster.
+
+**A crooked wheel and a pull after an alignment.** A car with electric power steering comes back the
+day after an alignment: the steering wheel sits a few degrees off and the car tugs slightly left. The
+printout is all green. On the road the pull is real. A scan shows a steering angle value of several
+degrees with the wheels straight, and the EPS module had learned a pull correction from before the
+alignment. Calibrating the steering angle sensor and clearing the learned correction, as the service
+information calls for after toe changes, fixes both complaints. Nothing mechanical was wrong.
+
+**A shake at 65 mph on new tires.** A sedan shakes through the steering wheel from about 60 to
+70 mph (97 to 113 km/h) after four new tires, though all four balance to zero. On a road-force
+balancer the left front reads high. Marking and measuring shows the tire's stiff spot sits at the
+wheel's high spot. Rotating the tire half a turn on the rim brings the reading down into the normal
+range, and the shake is gone. If it hadn't, the next steps would be to check the wheel's own runout
+and then the hub flange.

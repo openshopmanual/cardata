@@ -1,0 +1,582 @@
+---
+title: "Engine performance diagnosis: ignition, fuel, emissions and engine controls"
+kind: in-depth
+summary: >-
+  How to track down misfires, poor running, failed emissions monitors and check engine lights.
+  Prove the engine is mechanically sound first, then test the ignition, fuel and air delivery,
+  emission controls and the engine computer, and learn what each reading means.
+system: engine-management
+related_procedures: [reading-obd2-trouble-codes, engine-compression-test, fuel-pressure-test, evap-system-leak-check, spark-plug-replacement, ignition-coil-replacement, oxygen-sensor-replacement, maf-sensor-cleaning, throttle-body-cleaning, thermostat-replacement, exhaust-leak-inspection, battery-and-charging-system-test, parasitic-battery-drain-test, cooling-system-pressure-test, serpentine-belt-replacement, starter-replacement, alternator-replacement]
+related_codes: [P0300, P0301, P0171, P0174, P0172, P0101, P0128, P0133, P0335, P0340, P0011, P0016, P0087, P0299, P0401, P0420, P0442, P0455, P0496, U0100]
+related_articles: [reading-check-engine-codes, engine-mechanical-diagnosis, automotive-electrical-systems]
+status: draft
+contributors: [cardata-maintainers]
+last_reviewed: 2026-12-04
+sources:
+  - title: "Cal. Code Regs. Tit. 13, § 1968.2: Malfunction and Diagnostic System Requirements, 2004 and Subsequent Model-Year Passenger Cars, Light-Duty Trucks, and Medium-Duty Vehicles and Engines"
+    url: https://www.law.cornell.edu/regulations/california/13-CCR-1968.2
+    publisher: Legal Information Institute (Cornell Law School)
+    type: other
+    locator: "(d)(2.2)-(2.5); (e)(1), (e)(3), (e)(4.2), (e)(5), (e)(9), (e)(10), (e)(13); (g)(4.4.6)"
+    accessed: 2026-12-04
+  - title: On-board diagnostics
+    url: https://en.wikipedia.org/wiki/On-board_diagnostics
+    publisher: Wikipedia
+    type: wiki
+    locator: "OBD-II diagnostic connector; Modes of operation/OBD services; OBD-II diagnostic trouble codes"
+    accessed: 2026-12-04
+  - title: Oxygen sensor
+    url: https://en.wikipedia.org/wiki/Oxygen_sensor
+    publisher: Wikipedia
+    type: wiki
+    locator: "Automotive applications: The probe; Zirconia sensor; Wideband zirconia sensor; Location of the probe in a system; Sensor failures"
+    accessed: 2026-12-04
+  - title: Catalytic converter
+    url: https://en.wikipedia.org/wiki/Catalytic_converter
+    publisher: Wikipedia
+    type: wiki
+    locator: "Three-way; Installation; Damage; Diagnostics"
+    accessed: 2026-12-04
+  - title: Exhaust gas recirculation
+    url: https://en.wikipedia.org/wiki/Exhaust_gas_recirculation
+    publisher: Wikipedia
+    type: wiki
+    locator: "Introduction; EGR"
+    accessed: 2026-12-04
+  - title: CAN bus
+    url: https://en.wikipedia.org/wiki/CAN_bus
+    publisher: Wikipedia
+    type: wiki
+    locator: "Physical organization; Electrical properties"
+    accessed: 2026-12-04
+  - title: "Mastering the Basics: Reading a Vacuum Gauge"
+    url: https://www.motor.com/magazine-summary/mastering-the-basics-reading-a-vacuum-gauge/
+    publisher: MOTOR
+    type: article
+    accessed: 2026-12-04
+  - title: "Diagnostic Dilemmas: Internal Engine Diagnostics"
+    url: https://www.brakeandfrontend.com/diagnostic-dilemmas-internal-engine-diagnostics/
+    publisher: Brake & Front End (Gary Goms, July 1, 2006)
+    type: article
+    accessed: 2026-12-04
+  - title: Cylinder-leakage tests reveal clues about compression loss
+    url: https://www.vehicleservicepros.com/service-repair/diagnostics-and-drivability/article/10329740/cylinder-leakage-tests-reveal-clues-about-compression-loss
+    publisher: Vehicle Service Pros (Dave Cappert, May 10, 2009)
+    type: article
+    accessed: 2026-12-04
+  - title: "Fuel Trim: How It Works and How to Make It Work For You"
+    url: https://www.vehicleservicepros.com/industry-news/article/53089900/fuel-trim-how-it-works-and-how-to-make-it-work-for-you-2015-02-11
+    publisher: Vehicle Service Pros (Jacques Gordon, Feb. 11, 2015)
+    type: article
+    accessed: 2026-12-04
+  - title: "Tech Feature: Detecting Misfires in OBD II Engines"
+    url: https://www.brakeandfrontend.com/tech-feature-detecting-misfires-in-obd-ii-engines/
+    publisher: Brake & Front End (Larry Carley, Mar. 19, 2010)
+    type: article
+    accessed: 2026-12-04
+  - title: "RepairCare: Evap (excerpt of \"Vapor Trails: Finding & Fixing Evaporative System Faults\", MOTOR, Feb. 2006)"
+    url: https://mde.maryland.gov/programs/air/MobileSources/Documents/RepairCare_Evap.pdf
+    publisher: Maryland Department of the Environment, Vehicle Emissions Inspection Program
+    type: other
+    accessed: 2026-12-04
+  - title: Spark Plug Condition Identification
+    url: https://www.boschautoparts.com/documents/647135/1488073/Spark%20Plug%20Condition%20Identification.pdf
+    publisher: Robert Bosch LLC
+    type: parts-maker
+    accessed: 2026-12-04
+  - title: High-pressure pump HDP
+    url: https://www.bosch-mobility.com/en/solutions/pumps/high-pressure-pump/
+    publisher: Bosch Mobility
+    type: parts-maker
+    notes: Demand-controlled gasoline direct injection pumps for system pressures up to 250 bar (HDP 5.25) and 350 bar (HDP 6.35).
+    accessed: 2026-12-04
+  - title: How to Check Starter Circuit Voltage Drop with a Multimeter
+    url: https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-check-starter-circuit-voltage-drop-with-a-multimeter
+    publisher: Fluke
+    type: article
+    notes: "Acceptable total drop while cranking 0.2-0.5 V: about 0.3 V on the positive side, 0.2 V or less on the ground side."
+    accessed: 2026-12-04
+tags: [engine performance, driveability, diagnosis, misfire, vacuum gauge, compression test, running compression, leak-down test, power balance, ignition, coil-on-plug, waste spark, spark plugs, crankshaft position sensor, spark knock, fuel trim, fuel pressure, direct injection, GDI, MAF, MAP, oxygen sensor, air-fuel ratio sensor, PCV, EGR, secondary air injection, catalytic converter, EVAP, OBD-II, readiness monitors, freeze frame, permanent codes, voltage drop, CAN bus]
+---
+
+Engine performance work means finding out why an engine doesn't run as well or as cleanly as it
+should: a misfire, a hesitation, a rough idle, poor economy, a hard start, a failed emissions test, a
+check engine light. The same symptom can come from the engine's mechanical condition, its ignition,
+its fuel and air supply, its emission controls or the computer that runs them all. This chapter takes
+them in the order a good diagnosis does: first prove the engine itself is healthy, because no amount of
+fuel or spark fixes a burned valve, then the ignition, fuel, air and exhaust, the emission controls,
+and finally the engine computer, its codes, its circuits and its network.
+
+## Start with the engine itself
+
+### Verify the complaint, then research it
+
+Drive the car under the conditions the customer describes: cold or hot, at idle, under load. If you
+can't make the fault happen, you can't prove you've fixed it. Read the codes and the freeze frame
+(the engine conditions stored with a code) before clearing anything, because clearing erases them.
+Check for service bulletins, recalls and software updates, since some faults are only cured by
+reprogramming. Then look the engine over: vacuum hoses, air ducts, connectors, oil and coolant.
+
+### Manifold vacuum
+
+An engine is an air pump. At idle the throttle is nearly closed and the pistons pull against it, so
+manifold vacuum shows how well the cylinders pump and seal. Connect the gauge to a manifold port on a
+fully warm engine, and plug the EVAP purge line so it can't affect the reading. A steady but wrong
+reading points to something that affects every cylinder; a needle that bounces points to one or two.
+
+| Reading (warm engine, near sea level) | What it suggests |
+| --- | --- |
+| Steady 18–22 in.Hg (61–75 kPa) at idle; some engines 15–17 in.Hg (51–58 kPa) | Normal |
+| Steady but low | Retarded ignition or valve timing, an intake leak, low compression, tight valves |
+| Steady but higher than normal | Over-advanced ignition timing |
+| Drops now and then | A valve sticking open or dragging |
+| Bounces within the normal range | Uneven compression in one or two cylinders, a misfire, a leak near one cylinder |
+| Sinks while held at 2,500 rpm for 15 seconds, and doesn't jump when the throttle closes | Restricted exhaust |
+| Rises less than a couple of inches when the throttle snaps shut from 2,500 rpm | Worn rings, cylinders or valves |
+
+Vacuum falls about 1 in.Hg (3.4 kPa) for every 1,000 ft (305 m) of altitude. The gauge also works
+while cranking with the ignition disabled. A steady cranking speed of about 200 rpm with a steady
+vacuum of about 5 in.Hg (17 kPa) suggests a sound engine. Normal or fast cranking with low, slightly
+uneven vacuum suggests low compression or retarded valve timing, often a jumped timing belt or chain.
+Pinch the PCV hose closed and crank again: if the PCV system is clear, vacuum should rise.
+
+### Power balance and compression
+
+A power balance test switches off each cylinder in turn. A healthy cylinder pulls the rpm down when it
+stops firing; a weak one barely changes it. Many scan tools do this by cutting injectors, and the
+computer's per-cylinder misfire counters (Mode $06) give similar clues without disabling anything.
+
+A cranking compression test is only as good as its conditions. Warm the engine, disable ignition and
+fuel, hold the throttle open, and use a fully charged battery and a healthy starter, because slow
+cranking makes the last cylinders read low. Compare cylinders with each other and with the
+specification. If one reads low, squirt a little oil in and test again. Oil seals the rings for a
+moment, so a big rise points to rings or the cylinder wall, and little change points to a valve or the
+head gasket. Oil pools on the low side of a slanted cylinder, and too much raises any reading, so treat
+the wet test as a clue, not proof.
+
+| Cylinder | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| Dry, psi (kPa) | 180 (1241) | 178 (1227) | 110 (758) | 176 (1213) |
+| Wet, psi (kPa) | 184 (1269) | 181 (1248) | 158 (1089) | 179 (1234) |
+
+Here cylinder 3 is far below the rest and oil brings it most of the way back: its rings are the likely
+leak. Had it stayed near 110 psi wet, the valves or head gasket would be the suspects. Two neighbouring
+cylinders that are both low, with no gain wet, suggest a head gasket leaking between them.
+
+A running compression test shows how well each cylinder breathes, which a cranking test can't. Results
+are comparative. One rule of thumb: on a snap of the throttle, a cylinder well under about 80% of its
+cranking reading suggests an intake-side fault such as a worn cam lobe or broken valve spring, while
+every cylinder well above 80% suggests a restricted exhaust. Where plugs are hard to reach, a relative
+compression test helps: a current probe on the battery cable and a scope show starter current peaking
+on each compression stroke, and a low peak marks a weak cylinder.
+
+### Cylinder leakage
+
+A leakage (leak-down) test shows how well a cylinder holds pressure. Warm the engine, bring the piston
+to top dead center on compression, and feed regulated shop air in through the plug hole. Hold the
+crankshaft with a wrench, because the air will turn the engine if the piston is off center. Remove the
+oil filler cap, and once the cooling system is safely depressurized, the radiator cap too.
+
+A new engine may show about 5–6% leakage, and most good engines stay under 20%, though some run fine
+at 25–30%. Where the air escapes tells you what's leaking:
+
+| Air heard or seen at | Leaking past |
+| --- | --- |
+| Throttle body or intake | An intake valve |
+| Tailpipe | An exhaust valve |
+| Oil filler or PCV opening | Rings, piston or cylinder wall |
+| Bubbles in the radiator or reservoir | Head gasket, or a cracked head or cylinder |
+
+If compression and leakage are both fine but the cylinder still won't pull its weight, look at the
+valvetrain: a worn cam lobe, bent pushrod or damaged rocker lets a valve seal but not open fully.
+
+### Valve timing, oil and exhaust signs
+
+A jumped timing belt or chain shows as low, even compression, low cranking vacuum and often a
+crankshaft-to-camshaft correlation code such as P0016. Variable valve timing (VVT) phasers are usually
+moved by engine oil routed by a computer-controlled solenoid, so low oil, sludge, a blocked screen or
+the wrong viscosity can set cam timing codes such as P0011: check the oil before replacing parts. Since
+2009 (some from 2006), OBD II must detect a VVT system that misses its target or responds too slowly.
+Valves adjusted too tight don't close fully, which lowers vacuum and compression and can burn them.
+
+| Exhaust sign | Usual meaning |
+| --- | --- |
+| Blue-gray smoke | Oil burning: rings, valve guides or seals, or a PCV system pulling oil |
+| Black smoke, fuel smell | A rich mixture |
+| White smoke that lasts after warm-up, sweet smell | Coolant burning: head gasket or a cracked head |
+
+### Cooling and electrical supply
+
+The computer bases fueling and spark on coolant temperature. A thermostat stuck open keeps the engine
+cold and rich, which OBD II's thermostat monitor reports as P0128. A coolant sensor reading colder than
+the engine really is does the same, and can keep it out of closed loop and rich enough to foul plugs.
+Overheating from a failed fan, fan control, active grille shutter or low coolant causes knock and power
+loss that no adjustment can cure.
+
+Low or unstable voltage slows the starter, weakens the coils, changes how injectors open, and can make
+modules reset or log odd codes. Test connections by voltage drop with current flowing, not with an
+ohmmeter. By Ohm's law, a joint of only 0.01 ohm loses 3 V when the starter draws 300 A. While
+cranking:
+
+| Measured while cranking | Reading | Verdict |
+| --- | --- | --- |
+| Battery positive post to starter battery stud | 0.25 V | Fine (about 0.3 V or less) |
+| Starter housing to battery negative post | 0.90 V | Too high (about 0.2 V or less) |
+
+The total should be about 0.2–0.5 V. Here the ground side alone loses nearly a volt, so the fix is the
+engine ground strap, not the starter. High starter current with slow cranking points to mechanical drag
+or a failing starter; low current with slow cranking points to resistance in the circuit. Check
+alternator output and the belt and tensioner too, comparing with the specification, because many newer
+cars vary charging voltage on purpose. A module that won't go to sleep can drain the battery overnight.
+In every case, read the wiring diagram first so you know where power, switching and ground should be.
+
+## Ignition systems
+
+### How the spark is made, and when
+
+An ignition coil is a transformer. The computer or an ignition module switches the ground side of the
+primary winding; while current flows (the dwell), a magnetic field builds. When the current is
+switched off, the field collapses through the many-turn secondary winding and induces the high
+voltage that jumps the plug gap. The voltage needed rises with a wider gap, higher compression and a
+leaner mixture. A distributor system has one coil; a waste-spark system has one coil per pair of
+cylinders and fires both at once, one on its compression stroke and one on exhaust; coil-on-plug
+systems have a coil for every cylinder.
+
+The computer times spark and injection from the crankshaft position sensor, which gives engine speed
+and piston position; the camshaft sensor tells it which stroke each cylinder is on. A magnetic
+(inductive) sensor makes its own AC signal that grows with speed. Hall-effect and magnetoresistive
+sensors need a power supply and make a square wave. That makes a classic no-start easy to reason
+through: no spark and no injector pulse on any cylinder points to what they share, which is the
+crankshaft signal, the computer's power and grounds, or a theft-deterrent system. A scan tool showing
+zero rpm while cranking is a strong clue that the crankshaft signal is missing.
+
+### Finding a misfire
+
+Most OBD II systems detect misfires from crankshaft speed. Each firing should speed the crankshaft up,
+and a cylinder that doesn't fire lets it slow. The computer counts misfires in blocks of 200
+revolutions and sets P0301, P0302 and so on for one cylinder, or P0300 when the misfire is random or
+spread around. Rough roads can fool it, so some systems use the ABS wheel speed sensors to pause
+detection. A misfire bad enough to damage the catalytic converter makes the check engine light flash.
+
+A misfire has three kinds of cause: ignition, fuel (too lean, too rich or none) and compression.
+
+- **Read the plug.** It's quick and often decisive (table below).
+- **Swap the coil.** On coil-on-plug, move it to another cylinder. If the misfire follows the coil,
+  the coil is bad; if it stays, look at the plug, injector and compression.
+- **Shared coils.** On waste spark, misfires on both cylinders of a pair point to their coil.
+- **Read the pattern.** Lean misfires usually hit several cylinders and set P0300. Two neighbouring
+  cylinders suggest an intake leak near them; the cylinders nearest the EGR port suggest a leaking EGR
+  valve.
+
+| Plug appearance | What it suggests |
+| --- | --- |
+| Grayish-white or grayish-yellow to brown | Normal: right heat range, mixture and timing |
+| Dull, velvety black soot | Too rich, very dirty air filter, mostly short trips, plug too cold |
+| Shiny, wet-looking soot or carbon | Oil in the chamber: rings, cylinders or valve guides worn, or oil level too high |
+| Melted deposits, blistered insulator, melted electrodes | Overheating from auto-ignition: timing too far advanced, combustion deposits, poor fuel, wrong heat range |
+| Badly worn electrodes | Overdue: needs more voltage than the coil can give, misfires under acceleration |
+
+An ignition scope shows what the coil and plug are doing. In a parade of all cylinders, firing
+voltages at idle typically fall between 5 and 15 kV, and no cylinder should differ from the rest by
+more than about 3 kV. A high firing line means high resistance: a worn or wide gap, a bad plug wire, a
+lean mixture. A low one means low resistance: a fouled or shorted plug, a rich mixture or low
+compression. A burn line that slopes upward suggests a lean or compression problem; one that slopes
+down suggests an ignition fault. Many coil faults only show under load, when cylinder pressure is
+high, so snap the throttle or road-test while watching.
+
+### Spark knock
+
+Spark knock, or detonation, is a ping under load: after the spark, the last of the mixture ignites on
+its own instead of burning smoothly. Common causes are over-advanced timing, carbon deposits that raise
+compression and make hot spots, low-octane fuel, a lean mixture, an engine running hot, and EGR that
+isn't flowing (EGR keeps combustion temperatures down). A knock sensor on the block listens for it and
+the computer retards the timing, which costs power and economy. A knock complaint means finding why the
+engine knocks, not just testing the sensor.
+
+## Fuel, air induction and exhaust
+
+### How the computer meters fuel
+
+The computer measures airflow with a mass airflow (MAF) sensor, or calculates it from manifold absolute
+pressure (MAP), speed and temperature (speed density), and picks an injector pulse width to match.
+The target for gasoline is about 14.64 parts air to 1 part fuel by mass, the ratio the catalytic
+converter needs. Once warm, the engine runs in closed loop on feedback from the oxygen sensor ahead of
+the converter. A zirconia sensor works once it's about 600 °F (316 °C), which is why it has a heater; it
+reads around 0.2 V lean and 0.8 V rich (up to about 0.9 V) and switches across about 0.45 V. A
+wideband air-fuel ratio sensor uses a small oxygen pump, and the pump current tells the computer not
+only rich or lean, but by how much.
+
+The correction is fuel trim. Short-term trim (STFT) reacts at once; long-term trim (LTFT) learns the
+average correction. A positive number means the computer is adding fuel because it sees lean exhaust;
+negative means it's removing fuel because it sees rich.
+
+### Reading fuel trim
+
+Add short and long-term trim for each bank:
+
+| Total fuel trim | What it means |
+| --- | --- |
+| Within about ±10% | Normal control |
+| Well above +10% | Making up for lean: extra air, too little fuel, or a sensor misreporting |
+| Well below −10% | Making up for rich: too little air, extra fuel, or a sensor misreporting |
+| Long-term trim near ±25% | Many systems set P0171 or P0174 (lean), P0172 or P0175 (rich) |
+
+When the trim is off matters more than how much. Compare idle with 2,500 rpm and one bank with the
+other:
+
+| Bank 1 | Idle | 2,500 rpm |
+| --- | --- | --- |
+| Short-term | +6% | +1% |
+| Long-term | +18% | +3% |
+| Total | +24% | +4% |
+
+On a MAF engine this is the signature of a vacuum leak. Air entering after the MAF isn't measured; at
+idle it's a large share of the total, and at 2,500 rpm a small one, so the trim recovers. If both banks
+look alike, the leak is in something they share, such as the duct after the MAF or a PCV or brake
+booster hose; the PCV and EVAP purge paths are deliberate air leaks that can go wrong too. Trim that is
+high at every speed and load points to fuel delivery (pump, filter, pressure, injectors) or a dirty MAF
+that under-reports airflow. On a speed-density engine a vacuum leak doesn't shift trim, because the MAP
+sensor sees the extra air; find it with a gauge or smoke. Negative trim points to a leaking injector
+(worst at idle), fuel pressure too high, vapor from a saturated EVAP canister or fuel-diluted oil, or a
+restricted exhaust starving the engine of air.
+
+### Fuel delivery and injectors
+
+In a return system, a regulator on the rail, usually referenced to manifold vacuum, holds pressure and
+sends the excess back to the tank. In a returnless system the regulator is in the tank module, or the
+computer controls pump speed from a pressure sensor. Then test:
+
+- **Pressure:** key-on prime and running pressure against the specification. On a vacuum-referenced
+  regulator, pressure should rise when you pull its vacuum hose; fuel in the hose means a ruptured
+  diaphragm.
+- **Hold:** after shutdown, pressure should hold. A quick fall points to the pump's check valve, a
+  leaking injector or the regulator. Leaking injectors cause rich running and hard hot starts.
+- **Volume:** a weak pump can make normal pressure at idle and still fall behind under load, so measure
+  volume or watch pressure on a road test.
+- **Supply:** check the pump relay or control module, feed and ground (a poor ground slows the pump),
+  and the fuel itself for water, contamination or the wrong fuel.
+
+Gasoline direct injection adds a mechanical high-pressure pump on the engine, fed by the in-tank pump.
+Current Bosch pumps are rated for up to 250 or 350 bar (about 3,600 or 5,100 psi). The pump is
+demand-controlled: the computer meters its output to hold the rail pressure a sensor reports, so a
+low-pressure code such as P0087 can start in either stage, and the low side should be tested first.
+Relieve pressure as the service information directs before opening any line. Because fuel never washes
+the intake valves, direct-injected engines can build carbon on them that causes misfires.
+
+An injector is a solenoid the computer switches. A noid light or scope shows whether it gets a pulse,
+and a balance test, firing each injector for the same time and comparing pressure drops, finds one that
+is clogged (a lean cylinder) or flows too much.
+
+### Air induction and exhaust
+
+Any air the MAF doesn't see makes the engine lean: look at vacuum hoses, throttle body and intake
+gaskets, PCV and EGR connections, and injector O-rings. A contaminated MAF element under-reports
+airflow, so the engine runs lean, especially under load. On an electronic throttle, the pedal and
+throttle each have two position signals that cross-check; if they disagree, the computer drops into a
+reduced-power mode; OBD II lights the check engine light for limp-home modes that can affect emissions.
+Carbon in the throttle bore changes idle airflow, and many engines need a relearn after cleaning.
+Turbocharged engines add boost leaks (underboost codes such as P0299), stuck wastegates and worn turbo
+seals.
+
+A restricted exhaust shows as vacuum that sinks at a steady 2,500 rpm, running compression high on
+every cylinder, and fuel trim going negative at higher speeds. A converter melted by misfire is the
+classic cause. An exhaust leak ahead of an oxygen sensor can draw in outside air, so the sensor reads
+lean and the computer adds fuel the engine doesn't need. Oxygen sensors also die from contamination:
+silicon compounds from contaminated fuel or a coolant leak, and oil from an engine that burns it.
+
+## Emission controls
+
+### PCV
+
+Some combustion gas always leaks past the rings. The PCV system uses manifold vacuum to draw these
+blow-by gases through a metering valve or orifice into the intake to be burned, while filtered air
+replaces them. A disconnected, cracked or stuck-open system lets in unmetered air: a lean, high or rough
+idle and lean codes on a MAF engine. OBD II on most 2004 and later vehicles must detect a disconnected
+PCV system. A plugged system lets pressure build in the crankcase, pushing oil past seals and into the
+intake and speeding up sludge. Use the cranking vacuum pinch test, and inspect the hoses, which harden
+and crack with heat and oil.
+
+### EGR
+
+EGR meters a little exhaust into the intake. Exhaust is mostly carbon dioxide and water vapor, which
+don't burn, so it dilutes the mixture and lowers peak combustion temperature, and oxides of nitrogen
+(NOx) form mainly at high temperature. EGR is shut off at idle, where it would make combustion
+unstable, and at full load, where it would cost power. Some engines get the same effect from valve
+timing.
+
+| EGR fault | Typical result |
+| --- | --- |
+| Valve stuck open or leaking | Rough idle or stalling, stumble off idle, misfire in the cylinders nearest the EGR port |
+| No or low flow: clogged passages, valve stuck shut, failed control or wiring | Spark knock under load, high NOx, a flow code such as P0401 |
+
+Engines judge EGR flow by the change in manifold pressure when it opens, a position sensor on the
+valve, or a pressure or temperature sensor in the EGR path. Command the valve open at idle with a scan
+tool: the engine should stumble. If the valve moves but nothing changes, the passages are probably
+clogged with carbon, and a new valve won't fix it.
+
+### Secondary air and the catalytic converter
+
+After a cold start, an air pump blows fresh air into the exhaust. The extra oxygen burns the rich
+cold-start exhaust and heats the converter sooner. A check valve keeps exhaust out of the pump, and a
+switching valve opens only when the pump runs. While it runs, the upstream oxygen sensor should read
+lean, which confirms flow. Failures are the pump, its relay or fuse, a stuck valve, and a failed check
+valve that lets hot, wet exhaust reach the pump.
+
+A three-way converter reduces NOx to nitrogen and oxidizes carbon monoxide and hydrocarbons to carbon
+dioxide and water. It does all three only in a narrow band around the ideal ratio, so the computer
+keeps the mixture swinging slightly rich and lean, and the converter stores oxygen on the lean swings
+and releases it on the rich ones. It needs about 750 °F (400 °C) to work well, so most emissions come
+in the first minutes after a cold start. OBD II checks it with a second oxygen sensor behind it:
+
+| Converter | Upstream sensor | Downstream sensor |
+| --- | --- | --- |
+| Working | Switching between about 0.2 and 0.8 V | Fairly steady, near mid-range |
+| Worn out | Switching | Switching nearly as fast as upstream: P0420 or P0430 |
+
+Find out why a converter failed before replacing it, or the new one will fail too. Misfires and rich
+running send unburned fuel into it, where it burns and can melt the substrate. Oil and coolant poison
+it: silicon from coolant, phosphorus and zinc from oil. Rule out an exhaust leak near the downstream
+sensor and a slow sensor, and fix any misfire or fuel trim problem first.
+
+### EVAP
+
+The EVAP system stores fuel vapor from the tank in a charcoal canister. When the engine is warm, the
+computer opens the purge valve so manifold vacuum draws the vapor in to be burned, while the vent valve
+admits fresh air. To test for leaks, many systems close the vent, open the purge valve to pull a slight
+vacuum, expect the tank pressure sensor reading to fall, and then watch whether the vacuum holds; some
+pressurize the system with a small pump instead. OBD II must detect a leak the size of a 0.040 in
+(1.0 mm) hole and, on later vehicles, a 0.020 in (0.5 mm) one.
+
+EVAP codes come in three kinds, each with its own path:
+
+- **Component and circuit** (a vent control code such as P0446): command the valve with a scan tool and
+  listen for the click, which tests the computer, wiring and valve at once.
+- **Purge flow** (none, or too much, as in P0496): when purge opens, the upstream sensor usually goes
+  rich and short-term trim negative. A purge valve stuck open can cause a rough idle or a hard start
+  after refueling.
+- **Leaks** (P0442 small, P0455 large, P0456 very small): find them with a smoke machine, checking the
+  filler neck, cap seal, hoses, canister and vent valve.
+
+Don't touch the fuel cap until you've tested. If you tighten it first and then find nothing, you won't
+know whether it was the cap or an intermittent leak. Note the coolant temperature and speed in the
+freeze frame: was the engine cold, and could vibration be opening the leak?
+
+## The engine computer and its self-tests
+
+### What OBD II monitors
+
+OBD II tests the emission-related systems while the car is driven: the catalyst, misfire, EVAP,
+secondary air, the fuel system, the oxygen and air-fuel sensors, EGR, PCV, the thermostat, VVT, and
+every other input and output that can affect emissions, for circuit faults and for readings that make
+no sense. Misfire and fuel system monitors run almost all the time. Others run once per trip, and only
+when their enable criteria (temperature, speed, load, fuel level, time since start) are met. Readiness
+status shows which have run since codes were last cleared.
+
+### How codes set, light the MIL and clear
+
+These are California's rules for 2004 and later vehicles; misfire, EVAP and fuel system faults have
+some exceptions.
+
+| Event | What happens |
+| --- | --- |
+| A monitor detects a fault | A pending code is stored |
+| The fault is found again before the end of the next driving cycle in which the monitor runs | The malfunction indicator lamp (MIL) comes on and a confirmed code is stored; if not, the pending code is erased |
+| Misfire bad enough to damage the catalyst | The MIL blinks while it's happening |
+| The engine goes into a limp-home mode that can affect emissions | The MIL comes on |
+| Three driving cycles in a row in which the monitor runs and the fault is gone | The MIL goes off |
+| 40 warm-up cycles without the fault | The confirmed code is erased |
+| A confirmed code is keeping the MIL on | A permanent code is stored |
+
+A permanent code can't be erased by a scan tool or by disconnecting the battery. It clears only when the
+computer's own monitor runs and finds the fault gone, so clearing codes doesn't hide a fault. A scan
+tool reaches all this through standard services: $01 live data, $02 freeze frame, $03 confirmed codes,
+$04 clear codes (which also resets readiness), $06 monitor test results with their limits, including
+misfire counts, $07 pending codes and $0A permanent codes.
+
+### Diagnosing with and without a code
+
+A code names the test that failed, not the part. P0171 means bank 1 is lean, not "replace the oxygen
+sensor"; P0420 means the converter tested poorly, not why. Read all the codes and the freeze frame, and
+fix circuit codes first, because a bad signal can make other tests fail. Circuit codes (high, low,
+open) point to wiring, connectors or the component. Performance codes mean a signal is in range but
+doesn't agree with what the engine is doing.
+
+Plenty of faults set no code. A coolant sensor reading 30 °F (17 °C) too cold is still in range, but
+the engine runs rich. Compare data with what it should be: after an overnight cold soak, the coolant and
+intake air temperatures should read nearly the same, and with the key on and engine off, MAP should
+match barometric pressure. A restricted exhaust, low fuel volume or slightly late cam timing may set
+nothing at all. Mode $06 shows tests that passed, but only just.
+
+### Testing sensors and circuits
+
+A thermistor (coolant or intake air temperature) is a two-wire sensor whose resistance changes with
+temperature; the computer feeds it 5 V through a resistor and reads what's left. A three-wire sensor
+(throttle and pedal position, MAP) gets a 5 V reference and a ground and returns a signal between them.
+With the key on:
+
+| Measurement | Normal | If it's wrong |
+| --- | --- | --- |
+| Reference to ground | About 5 V | 0 V: open reference or a computer fault; low: something else on the reference is pulling it down |
+| Sensor ground to battery negative | Near 0 V | A few tenths of a volt or more: poor ground, and the sensor reads high |
+| Signal | Changes smoothly with the input | Stuck near 0 V: shorted to ground or no reference; stuck near 5 V: open ground or shorted to reference |
+
+Measure voltage drop with the circuit working: an ohmmeter tests with almost no current, so a wire
+hanging by one strand can pass. Use the scan tool to command actuators, and use a scope for fast signals
+(crankshaft and camshaft patterns, oxygen sensor switching, injector and coil signals) that a meter
+averages away.
+
+The computer itself needs a battery feed, an ignition feed and good grounds. A bad ground can cause a
+cluster of unrelated codes and erratic data, and a low-voltage code such as P0562 is a clue. Test them
+before suspecting the computer. A replacement or update needs the right software and VIN, often key and
+immobilizer setup and relearns (idle, throttle, and a crankshaft variation relearn so the misfire
+monitor can tell normal crankshaft wobble from a misfire), and the drive cycles run again.
+
+### Faults that start in other systems
+
+An immobilizer that doesn't recognize the key lets the engine crank but not start, or start and die,
+usually with a security light. The computer raises idle when the A/C compressor engages, so a dragging
+compressor can cause stalling. Traction control and torque management cut engine torque at the request
+of the ABS or transmission module, so a wheel speed sensor fault can feel like a power loss. Remote
+starters, alarms and audio equipment wired into the car can cause drains, electrical noise and network
+faults.
+
+### Network faults
+
+Modules share data on a network, and on most vehicles built in the last twenty years the powertrain
+network is a CAN bus: a twisted pair, CAN high and CAN low, carrying a differential signal. When a
+module transmits, CAN high is driven toward about 3.5 V and CAN low toward about 1.5 V; at rest they sit
+at the same voltage. A 120-ohm resistor terminates each end. On many vehicles the pair reaches the
+diagnostic connector at pins 6 and 14, so with the battery disconnected:
+
+| Resistance, pin 6 to pin 14 | Meaning |
+| --- | --- |
+| About 60 ohms | Normal: two 120-ohm terminators in parallel |
+| About 120 ohms | One terminator, or one end of the bus, is open |
+| Near 0 ohms | CAN high and CAN low shorted together |
+
+Network faults set U codes, such as U0100 for lost communication with the engine computer. Find which
+modules aren't talking, check their power and grounds, then look for damaged wiring or a module dragging
+the bus down; unplugging modules one at a time while watching the bus finds it.
+
+### Verifying the repair
+
+Clearing codes sets readiness back to incomplete, so drive the car through the conditions its monitors
+need. Confirm readiness is complete, no pending code has returned, the permanent code has cleared, and
+the Mode $06 results sit well inside their limits. After a fuel or air repair, total trim should come
+back within about 10% on the test drive.
+
+## Putting it together
+
+**A lean idle.** A car with a MAF sensor has P0171 and P0174 and idles roughly. The freeze frame shows
+the codes set at idle, warm. Total trim is about +24% on both banks at idle and about +4% at 2,500 rpm.
+Both banks are affected, so the cause is something they share, and the trim recovers as airflow rises,
+so it's air the MAF isn't measuring, not a fuel shortage. Vacuum is steady but a little low. A smoke
+test finds a split PCV hose under the intake. After the repair the trims fall back within a few percent.
+New oxygen sensors, which were only reporting the lean exhaust, would have fixed nothing.
+
+**A single-cylinder misfire.** A coil-on-plug engine flashes its check engine light under load and sets
+P0302. Moving coil 2 to cylinder 3 leaves the misfire on cylinder 2, so it isn't the coil, and the plug
+looks normal. Cranking compression is 120 psi (827 kPa) on cylinder 2 against about 175 psi (1207 kPa)
+on the others, and oil barely changes it, so the rings aren't to blame. A leakage test on cylinder 2
+reads 45%, with air hissing at the tailpipe: a leaking exhaust valve. The head needs work, and because
+the flashing light means the converter has been overheating, check it once the misfire is fixed.

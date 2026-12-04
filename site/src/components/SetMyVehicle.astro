@@ -1,0 +1,28 @@
+---
+/** "Set as my vehicle" on a vehicle's page, so procedures show its specs (lib/my-vehicle.ts). */
+interface Props { id: string; make: string; model: string; generation: string }
+const { id, make, model, generation } = Astro.props;
+---
+<div class="my-vehicle-set no-print" data-set-my-vehicle data-v={JSON.stringify({ id, make, model, generation })} hidden>
+  <button type="button" class="btn small" data-sv-set>Set as my vehicle</button>
+  <span class="small muted" data-sv-state></span>
+</div>
+<script>
+  import { getMyVehicle, onMyVehicleChange, setMyVehicle, type MyVehicle } from "../lib/my-vehicle";
+  for (const box of document.querySelectorAll<HTMLElement>("[data-set-my-vehicle]")) {
+    const v = JSON.parse(box.dataset.v!) as MyVehicle;
+    const set = box.querySelector<HTMLButtonElement>("[data-sv-set]")!;
+    const state = box.querySelector<HTMLElement>("[data-sv-state]")!;
+    const show = () => {
+      const mine = getMyVehicle()?.id === v.id;
+      set.hidden = mine;
+      state.textContent = mine
+        ? "This is your vehicle: procedures show its specs."
+        : "Procedures will show this vehicle's specs alongside the steps.";
+    };
+    set.addEventListener("click", () => setMyVehicle(v));
+    onMyVehicleChange(show);
+    box.hidden = false;
+    show();
+  }
+</script>

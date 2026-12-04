@@ -1,0 +1,645 @@
+---
+title: "Engine mechanical diagnosis: compression, noises, oil pressure and cooling"
+kind: in-depth
+summary: >-
+  How to tell whether a problem is inside the engine, and then pin it down: vacuum, compression,
+  leak-down and crankcase tests; noises, smoke and leaks; the cylinder head, block and bearings; oil
+  pressure and the cooling system; and the fuel, air, ignition and exhaust faults that pass for wear.
+system: engine
+related_procedures: [engine-compression-test, cooling-system-pressure-test, coolant-drain-and-fill, thermostat-replacement, serpentine-belt-replacement, valve-cover-gasket-replacement, engine-oil-and-filter-change, exhaust-leak-inspection, engine-mount-inspection-and-replacement, fuel-pressure-test, reading-obd2-trouble-codes]
+related_codes: [P0300, P0301, P0016, P0011, P0128, P0171, P0299, P0335]
+related_articles: [light-duty-diesel-engines, checking-engine-oil, reading-check-engine-codes, engine-performance-diagnosis]
+status: draft
+contributors: [cardata-maintainers]
+last_reviewed: 2026-12-04
+sources:
+  - title: "Mastering the Basics: Reading A Vacuum Gauge"
+    url: https://www.motor.com/magazine-summary/mastering-the-basics-reading-a-vacuum-gauge/
+    publisher: MOTOR Magazine
+    type: article
+    notes: >-
+      Normal idle 18-22 inHg (some engines 15-17), about 1 inHg less per 1,000 ft; meaning of steady
+      low, steady high, irregular and fluctuating readings; 2,500 rpm exhaust restriction test; snap
+      test; cranking vacuum about 5 inHg at about 200 rpm.
+    accessed: 2026-12-04
+  - title: Compression testing
+    url: https://picoauto.com/library/training/compression-testing
+    publisher: Pico Technology
+    type: article
+    notes: >-
+      Relative compression from starter current (not to be used on its own for a diagnosis);
+      in-cylinder pressure transducer, cranking and idle; blocked exhaust port example (2.056 bar on
+      the exhaust stroke).
+    accessed: 2026-12-04
+  - title: Leak-down tester
+    url: https://en.wikipedia.org/wiki/Leak-down_tester
+    publisher: Wikipedia
+    type: wiki
+    locator: "Operation; Interpretation of results"
+    accessed: 2026-12-04
+  - title: Positive crankcase ventilation
+    url: https://en.wikipedia.org/wiki/Positive_crankcase_ventilation
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-04
+  - title: "Living in a vacuum: Crankcase ventilation system testing"
+    url: https://vehicleservicepros.com/service-repair/underhood/article/21198914/living-in-a-vacuum-crankcase-ventilation-system-testing
+    publisher: Vehicle Service Pros (Scot Manna)
+    type: article
+    notes: Crankcase normally under slight vacuum; manometer test; BMW N52 target of -30 mbar plus or minus 5.
+    accessed: 2026-12-04
+  - title: Head gasket
+    url: https://en.wikipedia.org/wiki/Head_gasket
+    publisher: Wikipedia
+    type: wiki
+    locator: "Failure; Multi-layer steel (MLS)"
+    accessed: 2026-12-04
+  - title: "Engine Components and Filters: Damage Profiles, Probable Causes and Prevention"
+    url: https://mahle-aftermarket.com/media/local-media-north-america/pdfs-&-thumbnails/mahle-engine-component-&-filters-failure-guide.pdf
+    publisher: MAHLE Aftermarket
+    type: parts-maker
+    locator: "2.2 Fuel flooding; 2.3 Hydraulic lock; 2.4 Increased oil consumption; 8.1 Valve stem scuffing; 8.5-8.7 Valves"
+    accessed: 2026-12-04
+  - title: "Engine Bearing: Failure Analysis and Correction"
+    url: https://mahle-aftermarket.com/media/local-media-north-america/pdfs-&-thumbnails/catalogs-and-literature/engine-bearings/ceb-2-1114-engine-bearing-failures-brochure.pdf
+    publisher: MAHLE Aftermarket (Clevite)
+    type: parts-maker
+    locator: "1 Preface; 2 Recommended installation tolerances; 3 Installation guidelines; 4-21 failure types; 23 Premature thrust bearing failure"
+    accessed: 2026-12-04
+  - title: "Valve guides: Practical tips – Replacement and Repair"
+    url: https://www.ms-motorservice.com/en/technipedia/post/valve-guides/
+    publisher: MS Motorservice International (Rheinmetall)
+    type: parts-maker
+    notes: Reference stem-to-guide clearances by stem diameter; consequential damage from worn guides; reaming after installation.
+    accessed: 2026-12-04
+  - title: Hydraulic tappet
+    url: https://en.wikipedia.org/wiki/Hydraulic_tappet
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-04
+  - title: Timing belt (camshaft)
+    url: https://en.wikipedia.org/wiki/Timing_belt_(camshaft)
+    publisher: Wikipedia
+    type: wiki
+    locator: "Interference engines; Timing chains; Failure"
+    accessed: 2026-12-04
+  - title: Variable valve timing
+    url: https://en.wikipedia.org/wiki/Variable_valve_timing
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-04
+  - title: Variable displacement
+    url: https://en.wikipedia.org/wiki/Variable_displacement
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-04
+  - title: "What to Do When the Oil Light Glows"
+    url: https://www.motor.com/magazine-summary/what-to-do-when-the-oil-light-glow-july-2003/
+    publisher: MOTOR Magazine
+    type: article
+    accessed: 2026-12-04
+  - title: Motor oil
+    url: https://en.wikipedia.org/wiki/Motor_oil
+    publisher: Wikipedia
+    type: wiki
+    locator: "Grades; API service categories; ILSAC; Other additives"
+    accessed: 2026-12-04
+  - title: Cooling System Diagnosis
+    url: https://www.motor.com/magazine-summary/cooling-system-diagnosis/
+    publisher: MOTOR Magazine
+    type: article
+    notes: >-
+      Pressure and cap testing; about 3 degrees F of boiling point per psi, systems 5-15 psi; block
+      test; idle versus highway overheating; heater-hose flow check of 10-15 psi at 2,500 rpm; air
+      pockets; coolant concentration; thermostat faults.
+    accessed: 2026-12-04
+  - title: Gasoline direct injection
+    url: https://en.wikipedia.org/wiki/Gasoline_direct_injection
+    publisher: Wikipedia
+    type: wiki
+    locator: "Intake valve deposits; Dual injection"
+    accessed: 2026-12-04
+  - title: "Turbocharger System Diagnostics Guide: How to Diagnose your Turbo"
+    url: https://www.garrettmotion.com/turbo-replacement/turbo-diagnostics
+    publisher: Garrett Motion
+    type: parts-maker
+    accessed: 2026-12-04
+tags: [engine, engine mechanical, diagnosis, compression test, wet compression test, relative compression, leak-down test, cylinder leakage, vacuum gauge, power balance, PCV, crankcase pressure, blow-by, engine noise, rod knock, lifter tick, piston slap, timing chain, exhaust smoke, oil consumption, cylinder head, head gasket, valve guide, valve seat, valve spring, valve lash, camshaft, variable valve timing, cylinder deactivation, engine block, crankshaft, end play, bearings, plastigage, oil pressure, oil pump, cooling system, thermostat, water pump, radiator cap, combustion leak test, overheating]
+---
+
+An engine is an air pump that burns fuel inside itself. To make power, every cylinder has to seal,
+its valves have to open and close at the right moments, and it needs its share of fuel and a spark,
+all while oil keeps the metal parts apart and coolant carries heat away. Most running complaints
+turn out to be fuel, ignition or sensor faults, so the first question in mechanical diagnosis is
+whether the engine itself is at fault, and it should be answered before anything comes apart. This
+chapter covers the tests that answer it and how to read them; what to look for in the cylinder
+head, block and bearings once the engine is open; the lubrication and cooling systems; and the
+faults around the engine that are easily mistaken for wear. Diesels have their own chapter,
+Light-duty diesel engines.
+
+## Start with the complaint
+
+### Verify it, then research it
+
+Drive the vehicle, or run the engine, until you have experienced the complaint yourself, and write
+down the conditions: cold or hot, engine speed, load, gear. A noise or vibration that follows
+engine speed comes from the engine or something it drives. One that follows road speed belongs to
+the driveline, wheels or tires. Read the trouble codes and freeze-frame data, then look at the
+vehicle's service history, technical service bulletins and recalls: many common engine problems
+have a known cause and a published repair. Ask what was done last. A noise that started after a
+timing belt job or an oil change points straight at that work.
+
+### No crank, no start or hard start
+
+Before blaming the engine for a starting problem, prove that the systems that start it work. Most
+complaints fit one of these patterns:
+
+| What happens | Check first | Mechanical causes |
+| --- | --- | --- |
+| Won't crank, or only clicks | Battery charge, cable connections, starter, start inhibitors | A seized or hydraulically locked engine. Try turning the crankshaft by hand with a breaker bar on the crank bolt. |
+| Cranks evenly but faster than normal, with no attempt to start | Cam and crank sensor signals | No compression in any cylinder: a broken timing belt or chain, or a sheared cam drive |
+| Cranks slowly or unevenly | Battery voltage while cranking, cable voltage drop, starter current | A tight engine, damaged flywheel teeth, or one cylinder much higher or lower in compression than the others |
+| Cranks normally but won't start | Spark, fuel pressure, injector pulse | Valve timing that has jumped, which also shows as low, even compression and low cranking vacuum |
+
+MOTOR's guide to the vacuum gauge gives a quick way to sort out uneven cranking: steady cranking
+vacuum with uneven cranking speed points to the flywheel ring gear or the starter, while uneven
+cranking vacuum points to leakage past valves, rings or a head gasket.
+
+Hydraulic lock happens when liquid, which can't be compressed, fills a cylinder: water drawn in
+through the air intake, coolant through a failed gasket, or fuel from a leaking injector. MAHLE
+describes the result: the piston stops abruptly, and the force can break the piston, bend or break
+the connecting rod and damage the bearings and crankshaft. If an engine stopped suddenly and won't
+turn over, take the spark plugs out before forcing it and look for liquid.
+
+### Smoke, odor and fluid consumption
+
+The color of the smoke says what is burning:
+
+| Smoke | What is burning | Common causes |
+| --- | --- | --- |
+| Blue-gray, smells of oil | Engine oil | Worn rings or cylinders; worn valve guides or stem seals; a turbocharger with worn bearings or a blocked oil drain; crankcase pressure pushing oil mist through the ventilation system; an overfilled sump |
+| White, sweet-smelling, still there when hot | Coolant | Head gasket, cracked head or block, a leaking intake gasket on engines with coolant passages in the manifold |
+| Black | Unburned fuel | A rich mixture: leaking injectors, high fuel pressure, a restricted air intake. Rarely mechanical on a gasoline engine. |
+
+Thin white vapor on a cold morning that clears once the exhaust is warm is condensation, not a
+fault. When the smoke appears is a clue too. A puff of blue at start-up after the car has sat (oil
+has seeped past worn guides and stem seals while it was parked), or when the engine slows on a
+closed throttle (manifold vacuum is highest then and draws oil down the guides), points to the
+valve guides and seals. Steady blue smoke under load points more toward rings.
+
+Some oil consumption is normal: the limit is the manufacturer's. MAHLE separates consumption (oil
+burned) from oil loss (oil leaked), and its list of causes for high consumption goes well beyond
+worn rings: worn turbocharger bearings or a clogged turbo oil return, bent connecting rods,
+cylinders distorted by head bolts tightened wrongly, badly honed bores, worn parts raising blow-by
+until crankcase pressure forces oil mist into the intake, and too much oil in the sump, which the
+crankshaft whips into mist.
+
+Coolant that disappears with no outside leak is going into the oil, the combustion chambers or the
+exhaust. Milky residue under the oil filler cap suggests coolant in the oil, but it isn't proof of
+a failed head gasket: short trips leave condensation there too.
+
+### Leaks
+
+Clean the engine, then find the highest wet point. Oil runs down and is blown backward by the
+airflow, so the lowest drip is rarely the source. Fluorescent dye added to the oil or coolant shows
+slow leaks under an ultraviolet lamp. Fix the cause as well as the seal: a clogged PCV system lets
+crankcase pressure build until it pushes oil past seals and gaskets.
+
+### Noises and vibration
+
+A mechanical stethoscope finds where a noise is loudest. Then count its rhythm: the camshafts turn
+at half crankshaft speed, so a tick at half the rate of a crankshaft knock belongs to the valve
+train.
+
+| Noise | When | Likely source |
+| --- | --- | --- |
+| Deep knock that rises with rpm and load | Warm, under load; often quieter when that cylinder's injector or spark is cut | Connecting rod bearing |
+| Heavier, duller thump | Under load at lower speed | Main bearing |
+| Sharp knock when the clutch is released or the throttle is opened and closed | Load changes | Excessive crankshaft end play |
+| Hollow rap that fades as the engine warms | Cold | Piston slap: too much piston-to-cylinder clearance |
+| Light, steady tick at camshaft speed | All the time | Too much valve lash, a worn or sticking lifter, a worn cam lobe |
+| Valve-train clatter that dies away soon after start-up | First start after sitting | Hydraulic lifters that drained while parked: normal if it stops within a couple of minutes |
+| Rattle from the front of the engine | Start-up, idle | Worn timing chain, guides or tensioner |
+| Knock that changes with load in gear but not in neutral | Driving | Loose torque converter bolts or a cracked flexplate |
+| Ping or rattle under hard acceleration | Load at low rpm | Detonation: an ignition, fuel or carbon-deposit problem, not worn parts |
+| Tick near the exhaust manifold, loudest when cold | Cold start | Exhaust manifold leak |
+
+A vibration that belongs to one cylinder (a misfire, low compression) changes when that cylinder is
+disabled. One that comes from a worn engine mount, a damaged crankshaft damper or an out-of-balance
+flexplate or flywheel doesn't, and usually peaks at a particular engine speed.
+
+## Measuring the engine's health
+
+### Manifold vacuum
+
+A vacuum gauge on a manifold port shows how well the cylinders pump together. MOTOR puts a healthy
+idle at about 18 to 22 inHg (61 to 74 kPa) at sea level, with some engines normal at 15 to
+17 inHg (51 to 58 kPa). The reading drops by about 1 inHg (3.4 kPa) for every 1,000 ft (305 m) of
+altitude. The pattern tells you more than the number:
+
+| Gauge at a warm idle | Meaning |
+| --- | --- |
+| Steady and in range | Sealing and timing are normal |
+| Steady but low | A fault shared by every cylinder: late ignition or valve timing, an intake leak, low compression throughout, or valves adjusted too tight |
+| Steady but high | Ignition timing too far advanced |
+| Intermittent, irregular drops | A valve that sticks open now and then |
+| Needle bouncing within a range | Uneven compression in one or two cylinders (a leaking valve, broken rings, a head gasket), a misfire, an uneven mixture or a manifold leak |
+| Drops during a steady 2,500 rpm hold, and doesn't rise when the throttle snaps shut | Restricted exhaust |
+
+Two more checks use the same gauge. Snap the throttle closed from 2,500 rpm: vacuum should jump
+as the throttle closes, and if it doesn't rise by at least a couple of inches, suspect worn rings,
+cylinders or valves. While cranking with the engine disabled and the throttle closed, a
+steady reading of about 5 inHg (17 kPa) at a steady cranking speed of about 200 rpm suggests the
+engine is mechanically sound.
+
+The gauge says less on engines that run with little manifold vacuum: direct-injection engines,
+turbocharged engines, and engines that control load with variable valve lift. A BMW with Valvetronic
+idles with only about 50 mbar (5 kPa, 1.5 inHg) of intake vacuum.
+
+### Power balance
+
+Disable one cylinder at a time and watch the engine speed fall. Most scan tools can switch
+injectors off; disabling the injector rather than the spark keeps raw fuel out of the catalytic
+converter. Hold the idle control steady if the tool allows it, so the computer doesn't mask the
+drop. Healthy cylinders each pull the speed down by about the same amount. A cylinder that barely
+changes it wasn't contributing. Power balance says which cylinder is weak, not why, so follow it
+with spark and injector checks and a compression test on that cylinder. The misfire counters in
+scan data do the same job while driving.
+
+### Compression tests
+
+For a cranking compression test, the engine should be warm, every spark plug out, the throttle held
+open, fuel and ignition disabled, and the battery fully charged. Give each cylinder the same number
+of compression strokes, usually four to six, and write the readings down in order. What matters
+most is the spread between cylinders and how they compare with the manufacturer's figure. Then do a
+wet test on any low cylinder: squirt about a teaspoon (5 mL) of engine oil through the plug hole
+and test it again. The oil seals the rings for a moment, so:
+
+| Result | Meaning |
+| --- | --- |
+| The low cylinder comes up a lot with oil | Worn or stuck rings, or a worn cylinder wall |
+| The low cylinder stays about the same | A valve not seating, or a head gasket leak |
+| Two neighboring cylinders both low | A head gasket failed between them, or a crack |
+| Every cylinder low by about the same amount | Late valve timing (a jumped belt or chain), or general wear |
+| Zero, or close to it | A holed piston, a broken or bent valve, or a valve held open by a sticking lifter or tight lash |
+
+A relative compression test gets a quicker answer without removing the plugs. The starter has to
+work harder to push each piston through its compression stroke, so the starter current, captured
+with a high-current clamp on a scope while the disabled engine cranks, shows a peak for every
+cylinder. Pico Technology's software scales the strongest cylinder to 100% and the rest against it,
+but Pico says the quick test is not a basis for a diagnosis on its own: confirm a weak cylinder with
+a gauge.
+
+A pressure transducer in place of a spark plug, read on a scope, shows the whole pressure trace
+through two crankshaft turns, cranking or idling. That running view shows what a cranking test
+misses: whether the valves open and close on time, and whether the cylinder can empty itself. In one
+of Pico's examples, slag almost blocking an exhaust port made the pressure rise to 2.056 bar
+(about 30 psi) on the exhaust stroke, which should stay near zero. A cylinder with good cranking
+compression that still runs weak usually has a breathing problem: a worn cam lobe, a collapsed
+lifter or a restricted port.
+
+### Cylinder leakage (leak-down) test
+
+A leak-down test finds where a cylinder leaks. Bring the piston to top dead center on its
+compression stroke, so both valves are closed, connect regulated shop air through the plug hole
+(most testers use 100 psi or 690 kPa) and read the percentage that escapes through the tester's
+calibrated orifice. Hold the crankshaft: the air will try to turn the engine. The readings are
+relative. Up to about 20% is usually acceptable and more than 20% generally means a repair, but
+compare with the engine's other cylinders and the manufacturer's limit. Then listen and look:
+
+| Air escapes at | Leak path |
+| --- | --- |
+| The tailpipe | Exhaust valve |
+| The throttle body or air intake | Intake valve |
+| The oil filler or crankcase breather | Rings, piston or cylinder wall |
+| The radiator neck or reservoir, as bubbles | Head gasket or a crack into the water jacket |
+| A neighboring cylinder's plug hole | Head gasket between the two cylinders |
+
+The leak-down test checks sealing with the engine still. It doesn't show whether the valves open at
+the right time, so it complements a compression test rather than replacing it.
+
+### Crankcase ventilation and pressure
+
+Blow-by, the combustion gas that leaks past the rings, has to leave the crankcase. The PCV system
+draws it into the intake through a metered valve or orifice. At idle, when manifold vacuum is high,
+the PCV valve restricts the flow so it doesn't lean out the mixture. At higher load it opens
+further, and it closes as a check valve when the intake is under boost or backfires. If the system
+clogs, crankcase pressure rises and pushes oil out past seals and gaskets, and the unvented gases
+condense in the oil and form sludge.
+
+A working system holds the crankcase at a slight vacuum. Measure it with a manometer at the
+dipstick tube or oil filler, with the fresh-air inlet blocked: the target for one BMW six-cylinder
+is −30 mbar (−3 kPa, about −12 inH2O), within 5 mbar. Less vacuum than specified, or pressure,
+means gas is getting into the crankcase faster than the system removes it: worn rings and cylinders,
+or a restricted PCV path. Too much vacuum (the wrong PCV valve, a failed regulator diaphragm) draws
+oil into the intake and upsets the idle. A scope and pressure transducer on the crankcase also show
+pulses from a cylinder leaking past its rings.
+
+### Scan tool, meter and scope
+
+The scan tool shows things that point to mechanical faults. Large positive fuel trims at idle that
+shrink as engine speed rises point to an air leak after the airflow sensor (codes such as P0171).
+A cam and crank correlation code (P0016) or a cam timing error (P0011) can mean a stretched chain,
+a jumped tooth or a variable valve timing fault rather than a bad sensor. Misfire counters name the
+weak cylinder. A multimeter checks sensor circuits and voltage drops, and a scope shows relative
+compression, crank and cam signals and their alignment.
+
+## Cylinder head and valve train
+
+### The head itself
+
+Look for cracks between valve seats and around spark plug and injector bores, using dye penetrant
+on aluminum or iron, magnetic particle inspection on iron, or a pressure test with the passages
+blocked off. Check the deck for flatness with a precision straightedge and feeler gauge, lengthwise,
+across and diagonally, and compare with the manufacturer's warpage and resurfacing limits. An
+aluminum head that has overheated may also have its camshaft bores out of line, so check cam bore
+alignment and journal clearance on overhead-cam heads before reusing them. Inspect the coolant and
+oil passages and the core plugs for corrosion.
+
+### Valves, seats and guides
+
+A valve sheds most of its heat through its seat. If it can't seal, it can't cool, and MAHLE traces
+burned-through valve heads to exactly that: a badly machined seat, valve clearance set too tight, a
+small crack, or a valve that can't rotate because worn keepers were reused. MAHLE lists the causes
+of heavy seat wear as a guide and seat that aren't concentric, excessive temperature (an incorrect
+mixture, abnormal combustion, too little valve clearance, knock) and excessive spring loads.
+
+The valve stem slides in the guide on a thin film of oil. Stem-to-guide clearance is the guide's
+bore minus the stem's diameter, measured with a small-hole gauge and micrometer, or estimated by
+rocking the valve against a dial indicator. Where the engine maker gives no figure, MS Motorservice
+gives these reference clearances:
+
+| Valve stem diameter | Intake | Exhaust |
+| --- | --- | --- |
+| 5–7 mm | 10–40 µm (0.0004–0.0016 in) | 25–55 µm (0.0010–0.0022 in) |
+| 7–9 mm | 20–50 µm (0.0008–0.0020 in) | 35–65 µm (0.0014–0.0026 in) |
+| 9–12 mm | 40–70 µm (0.0016–0.0028 in) | 55–85 µm (0.0022–0.0033 in) |
+
+Exhaust valves get more clearance because they run hotter and their stems expand more. A worn guide
+lets the valve rock, so it seats off-center: MS Motorservice lists burned valve heads, broken stems
+at the keeper grooves and worn seat inserts as consequences, and worn guides also wear out the stem
+seals and raise oil consumption. Too little clearance is just as bad: MAHLE lists it among the
+causes of a scuffed, seizing stem. New guides are pressed in, which slightly shrinks their bore, so
+they are reamed to size and checked before the valves go in. Stem seals are replaced whenever the
+valves come out. The seats are cut after the guides, so they are concentric with them.
+
+### Springs, retainers and keepers
+
+Check each spring's free length, its squareness (stand it on a flat plate against a square), its
+installed height (from the spring seat to the underside of the retainer with the valve closed) and
+its load at installed and open height on a spring tester. A weak spring lets the valve float off
+its cam at high engine speed. Inspect retainers and keepers for wear and their grooves on the
+stem for damage, and use new keepers.
+
+### Lifters, lash, pushrods and rockers
+
+A hydraulic lifter keeps the valve train at zero clearance. Oil fills it through a check valve
+while the valve is closed, and the trapped oil makes it act as a solid part while the cam lifts it.
+Sludge and carbon can lock lifters or block their oil feed, which is why oil quality and change
+intervals matter. A tick that doesn't go away points to a blocked feed or a worn lifter.
+
+Engines with mechanical lifters, shims or adjustable rockers need their lash set to specification.
+Too little lash holds the valve off its seat when the engine is hot, so it leaks, overheats and
+burns; MAHLE lists insufficient valve clearance as a cause of both burned and deformed valve heads.
+Too much lash makes noise and shortens the time the valve is open. Roll pushrods on a flat surface
+to check they are straight, and make sure their oil passages are clear. Check rocker arms, pivots
+and shafts for wear where they touch.
+
+### Camshafts, timing drives and variable valve systems
+
+Measure cam lobe lift, either with a dial indicator on the lifter or pushrod while turning the
+engine, or by measuring the lobe heel-to-toe and subtracting the base circle. A worn lobe lets its
+cylinder breathe less. Check the cam journals and bearings or bores for wear and scoring.
+
+The timing drive keeps the camshafts in step with the crankshaft. In an interference engine, the
+valves and pistons share space at different times, so if a belt breaks or slips, the valves hit the
+pistons. Chains don't need scheduled replacement, but poor lubrication or a failed tensioner or
+guide wears them, and a worn chain warns with a rattle at the front of the engine or, on engines
+with variable valve timing, with a cam timing code. When timing a camshaft to the crankshaft, line
+up the marks the service information shows, turn the engine two full turns by hand and check the
+marks again before starting it.
+
+Cam phasing turns the camshaft relative to its sprocket to advance or retard valve timing. Most
+phasers are hydraulic: the engine computer pulses an oil control solenoid that sends oil to one
+side or the other of the phaser's vanes. Low oil level, the wrong oil, sludge or a clogged solenoid
+screen makes the phaser slow or stuck. Variable valve lift switches cam profiles or changes the lift
+itself: Honda's VTEC uses oil pressure to push a pin that locks a low-lift rocker to a high-lift one,
+and BMW's Valvetronic varies intake lift continuously. Cylinder deactivation on pushrod V8s (GM's
+Active Fuel Management, Chrysler's MDS) also runs on oil: solenoids route oil pressure to lock pins
+in special lifters, which then collapse and leave that cylinder's valves closed. All of these
+systems depend on clean oil of the right grade at the right level, so check the oil first.
+
+### Reassembly
+
+Most modern engines use multi-layer steel (MLS) head gaskets, which need flat, clean surfaces with
+the right finish. Clean every bolt hole: oil or coolant at the bottom of a blind hole gives a false
+torque reading and can crack the block. Many modern head bolts are torque-to-yield: tightened to a
+torque and then a further angle that stretches them, and not reusable. Follow the manufacturer's
+sequence, steps and angles exactly, time the camshafts, and check the parts the camshaft drives,
+such as a vacuum pump or a direct-injection high-pressure fuel pump.
+
+## Engine block, crankshaft and bearings
+
+### Block and cylinders
+
+Check the block deck for flatness and the block for cracks, and inspect the core and gallery plugs.
+Measure each cylinder with a bore gauge at the top of ring travel, the middle and the bottom, both
+across the engine and along it. Taper is the difference between top and bottom; out-of-round is the
+difference between the two directions. Wear is greatest at the top of ring travel. The honed
+crosshatch holds oil for the rings: MAHLE notes that a poorly honed bore, with smeared metal over
+its surface, holds too little oil and raises wear and oil consumption. Check that piston cooling
+jets are undamaged, clear and aimed correctly. A bent or missing jet lets the piston crown overheat.
+
+### Crankshaft and end play
+
+Measure each journal's diameter at several points with a micrometer. MAHLE's recommended limits
+include out-of-round of no more than 0.0005 in (0.013 mm) on journals up to 5 in (125 mm), taper of
+no more than 0.0005 in (0.013 mm) on journals 2 in (50 mm) or more in length, and a surface finish of 15
+microinches Ra or better. Check end play with a dial indicator or feeler gauge at the thrust
+bearing. As a guide, MAHLE recommends 0.003 to 0.007 in (0.075 to 0.175 mm) for a shaft of 2.000 to
+2.750 in (50 to 70 mm), and 0.005 to 0.009 in (0.125 to 0.225 mm) for 2.813 to 3.500 in (71 to
+88 mm). Check the reluctor ring that the crankshaft position sensor reads: damage to it sets
+crankshaft sensor codes such as P0335 that look like sensor failures.
+
+Thrust bearings often fail because of something outside the engine. MAHLE lists torque converter
+expansion, a worn converter, the wrong flexplate or its bolts, high transmission pump pressure,
+misalignment of the transmission and riding the clutch pedal.
+
+### Bearings
+
+Check oil clearance with Plastigage on assembly. Bearing shells are slightly larger than their bore
+so that tightening the cap crushes them into place. Never file a cap to reduce clearance, and mark
+each cap's position and direction before removing it. A failed bearing tells you why it failed,
+and MAHLE warns that replacing it without finding the cause sets the new one up to fail the same
+way. Dirt alone causes 45.4% of premature bearing failures in MAHLE's figures.
+
+| What the bearing shows | Cause |
+| --- | --- |
+| Even wear over about two-thirds of the surface, fading toward the parting lines | Normal |
+| Particles embedded in the lining, scratches | Dirt: poor cleaning at assembly, a leaking air intake, neglected filters, debris from other worn parts |
+| A local worn spot, with a mark on the back of the shell behind it | A particle or burr trapped between shell and housing |
+| Heavy wear at the parting lines on opposite sides of the upper and lower shells | A shifted cap: wrong socket size, cap reversed, poor torque |
+| Wear along the parting lines (the shell bulges inward) | Excessive crush: a filed cap or over-tightened bolts |
+| Polished or fretted patches on the back of the shell | Insufficient crush: the shell moved in its bore |
+| Wear on opposite edges of upper and lower rod shells | A bent or twisted connecting rod |
+| A wear pattern across the whole set of mains, worst in the middle | A bent crankshaft or distorted block |
+| Shiny, wiped surface turning dark blue to black | Oil starvation: too little clearance, blocked passages, a clogged pickup screen or filter, a failing pump or relief valve, no priming after assembly |
+| Cracked lining with pieces flaked out | Fatigue from overloading: lugging, detonation |
+| Dark, spongy, etched surface | Corrosion: coolant or fuel in the oil, excessive blow-by, overextended oil changes |
+
+### Damper, flywheel and final assembly
+
+The crankshaft damper's outer ring is bonded to its hub with rubber. If the ring slips, the timing
+marks on it are wrong, and if the rubber cracks, the damper no longer controls crankshaft vibration.
+Check the flywheel or flexplate for cracks around the bolt holes, damaged ring gear teeth and
+runout, and a dual-mass flywheel for play and noise. On assembly, use the gaskets, seals and sealers
+the manufacturer specifies, and prime the lubrication system before the first start, as MAHLE
+recommends, so the bearings have oil from the first turn.
+
+## Lubrication system
+
+### How oil pressure is made
+
+The oil pump makes flow, not pressure. Pressure is the result of pushing that flow through the
+engine's restrictions, and the bearing clearances are the largest of them: in MOTOR's description,
+they are calibrated leaks. A pump that wears or turns too slowly, clearances that grow, or oil that
+gets too thin all lower the pressure. Pump output rises with engine speed until the pressure relief
+valve opens and limits it. Pressure falls a little as the oil warms and thins, but should stay
+within the maker's specification at a hot idle and reach the relief pressure as the engine speeds
+up.
+
+### Testing oil pressure
+
+Check the oil level and condition first, and don't run an engine that has no oil pressure. Then
+connect a mechanical gauge in place of, or teed into, the oil pressure sender, because the dash
+gauge or its circuit may be the fault. Compare readings at a hot idle and at a higher speed with the
+specification.
+
+| Reading | Likely causes |
+| --- | --- |
+| Low at idle and at speed | Low oil level, worn bearings (too much clearance), a worn pump, a clogged pickup screen, oil too thin or diluted with fuel |
+| Low or fluctuating, and worse when hot | An air leak at the pickup tube or its O-ring, a loose pump cover, thin oil |
+| Normal cold, low hot | Worn bearings or pump showing up as the oil thins, oil diluted with fuel |
+| Never rises above a low value with speed | Relief valve stuck open or weak spring |
+| Too high | Relief valve stuck closed, oil too thick, very cold oil |
+
+### Oil, filters and coolers
+
+Use the oil the manufacturer specifies: its SAE viscosity grade (the number before the W rates it
+cold, the second number hot) and its specification, which may be an API service category (S for
+gasoline engines, C for diesels), an ILSAC grade or the carmaker's own standard. The wrong oil has
+been known to clog PCV, variable valve timing and sealing systems. The filter has a bypass valve
+that opens if the element is clogged or the oil is very cold, and many have an anti-drainback valve
+that keeps the filter full while the engine is off. An oil cooler that leaks inside can put oil into
+the coolant or coolant into the oil, and coolant in the oil attacks the bearings.
+
+## Cooling system
+
+### How it works
+
+The water pump circulates coolant through the block and head. The thermostat keeps it in the engine
+until it is warm, then sends it to the radiator, and the fans pull air through the radiator at low
+speed. The cap pressurizes the system so the coolant boils at a higher temperature: MOTOR puts
+typical system pressure at 5 to 15 psi (34 to 103 kPa), with each psi raising the boiling point by
+about 3 °F (1.7 °C). Coolant is a mix of antifreeze and water, and a stronger mix isn't better:
+ethylene glycol carries heat less well than water, so pure antifreeze cools worse than a 50/50 mix.
+Many newer engines use electric water pumps and electronically controlled thermostats, which the
+engine computer can test and command.
+
+### Tests
+
+- **Pressure test.** With the engine cold, pump the system to the pressure on the cap and watch the
+  gauge. It shouldn't drop. If it takes a lot of pumping to build pressure, there is air in the
+  system.
+- **Cap test.** A cap must open at its rated pressure, seal on the filler neck, and let coolant back
+  in from the reservoir as the system cools. A tester checks only the opening pressure, so check the
+  seal and the return valve too.
+- **Combustion leak test.** A chemical block tester at the filler neck changes color when exhaust
+  gas is in the coolant; an exhaust gas analyzer sniffing above the coolant does the same job.
+- **Coolant condition.** Test the concentration with a refractometer or test strips, and top up with
+  distilled water and the specified coolant.
+- **Flow.** Squeeze the upper hose for pulses, compare inlet and outlet temperatures, or, as MOTOR
+  suggests, block one heater hose and measure the pressure in the other at 2,500 rpm: about 10 to
+  15 psi (69 to 103 kPa) shows the pump is moving coolant.
+
+### Overheating and other symptoms
+
+| Symptom | Likely causes |
+| --- | --- |
+| Overheats at idle or in slow traffic, fine on the highway | Airflow: a fan that doesn't run at one or both speeds, a slipping fan clutch, debris packed between the A/C condenser and the radiator |
+| Overheats at highway speed or under load | Coolant flow or heat transfer: a restricted radiator, a worn or slipping pump impeller, a thermostat that doesn't open fully, a slipping belt |
+| Slow to warm up, weak heater, a thermostat code such as P0128 | Thermostat stuck open, or the wrong one fitted |
+| Temperature reading swings after a coolant service | Trapped air: bleed the system as the service information says |
+| Overheats right after a thermostat replacement | Thermostat installed backward or upside down, or a wrong part that leaves the bypass open |
+| Bubbles in the reservoir, coolant pushed out, white smoke, overheating | Combustion gas in the coolant: a head gasket or a cracked head |
+
+A worn water pump impeller is almost impossible to see without removing the pump, so prove the flow
+problem first. Air trapped in the head can also keep a thermostat from opening, because the pellet
+sits in steam rather than coolant.
+
+## Faults outside the engine that look like wear
+
+### Prove a misfire is mechanical
+
+Most misfires are ignition or fuel problems. Swap the coil, and the spark plug, to another cylinder:
+if the misfire moves with them, it's ignition. Check the injector's pulse and resistance, or swap
+it. Only when spark and fuel are proven good does a compression or leak-down test earn its time.
+Gasoline direct-injection engines add a trap: fuel no longer washes over the intake valves, so
+carbon builds up on them. The deposits can cause rough running and misfires while compression is
+normal. Some makers added port injectors alongside the direct injectors partly to keep the valves
+clean.
+
+### Fuel and air
+
+Test fuel pressure and volume against specification. An air leak after the airflow sensor makes the
+engine run lean and shows as high positive fuel trims at idle, while a restricted air filter or
+intake starves the engine at high load. On a turbocharged engine, low boost (P0299) is often a
+leak in the charge piping or intercooler, a wastegate stuck open, or a restricted exhaust rather
+than a failed turbocharger. Garrett's checklist for a turbo complaint starts with the air filter and
+hoses, the fuel injection and the exhaust, including the catalytic converter and particulate
+filter. A turbocharger that leaks oil is often a symptom: Garrett also asks for checks of the oil
+drain line, the crankcase pressure and the breather system, and of the oil specification.
+
+### Exhaust
+
+A restricted exhaust makes an engine feel worn out: weak at high speed and slow to rev. The
+2,500 rpm vacuum test above finds it, and so does a back-pressure gauge in place of the upstream
+oxygen sensor. A misfire left unrepaired can melt the catalytic converter and create the
+restriction. Exhaust leaks ahead of the oxygen sensor let air in and make the computer think the
+engine is lean.
+
+### Starting and charging
+
+A slow-cranking engine isn't necessarily tight. Check the battery voltage while cranking, then
+measure the voltage drop along the positive cable and along the ground path with the starter
+working: each should lose only a small fraction of a volt, and the service information gives the
+limit. A high reading means a corroded terminal, a bad cable or a poor engine ground. Measure the
+starter's current draw. Uneven cranking speed means either uneven compression or a starter or ring
+gear problem, which the cranking vacuum test separates.
+
+## Putting it together
+
+**A loss of power and a single-cylinder misfire.** A four-cylinder engine idles roughly and sets a
+cylinder 2 misfire code. The coil, swapped to cylinder 3, doesn't take the misfire with it, and the
+injector is pulsing and balanced. At idle the vacuum gauge bounces within a range rather than
+holding steady. The cranking compression test, with the engine warm, shows:
+
+| Cylinder | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| Dry, psi (kPa) | 178 (1,227) | 118 (814) | 176 (1,213) | 180 (1,241) |
+| Wet, psi (kPa) | | 121 (834) | | |
+
+Cylinder 2 is far below the other three, and oil barely raises it, which rules out the rings and
+points to a valve or the head gasket. Cylinders 1 and 3 are normal, so a gasket leak into a
+neighbor is unlikely. A leak-down test on cylinder 2 loses about 45%, and the air hisses out of the
+throttle body: the intake valve isn't seating. With the head off, the reason for the leak matters
+as much as the leak. Check that valve's lash (if it is adjustable), its guide clearance, the seat's
+concentricity and the face for carbon or a bend, so the repair isn't just a valve that burns again.
+
+**Overheating in town.** A car runs hot in traffic but normal on the highway, and the owner has
+added no coolant. The system holds pressure, the cap is good, and a block test shows no combustion
+gas. Because it cools normally at speed, there is enough coolant flow and the thermostat opens; the
+problem is airflow at low speed. With the engine hot, the scan tool shows the fan commanded on, but
+the fan isn't turning. The motor runs when it is fed straight from the battery, yet there is no
+voltage at its connector when it is commanded, so the fault is in the fan relay or its circuit, not
+in the engine.

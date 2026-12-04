@@ -19,6 +19,8 @@ diagnosis:
   - Compare engine and turbine speeds when lockup is commanded.
 related_codes:
   - P0700
-related_procedures: []
+related_procedures:
+  - automatic-transmission-fluid-level-check
+  - automatic-transmission-fluid-drain-and-fill
 vehicle_notes: []
 status: draft

@@ -115,7 +115,7 @@ unnecessary if the project ever wants one.
 ```
 systems ──< procedures >── applies_to ──> vehicles ──< specs >── spec-keys
    │            │                             │
-   │            ├── steps (photo, torque → spec key)
+   │            ├── steps (photo, torque → spec key), tips
    │            └── diagrams                  ├── known_issues ──> codes
    └──────────< diagrams                      └── references (→ procedure)
 codes ──> related_procedures, vehicle_notes ──> vehicles
@@ -142,13 +142,23 @@ learn ──> related_procedures, related_codes, related_articles
   names win over its catalog entry, and the picker offers it for every year of the generation
   even when the manual covers fewer. `see:` lists a vehicle under a name it was also
   sold as (the 2009–2010 Dodge Ram 1500 opens `ram/1500/4th-gen`).
-- **Generic procedures** (`applies_to.generic: true`) apply to every vehicle. Vehicle-specific
-  values reach them through spec keys: a step with `torque: torque.lug-nut` shows each vehicle's
-  value, and the "My vehicle" selector filters to one.
+- **Generic procedures** (`applies_to.generic: true`) apply to every vehicle, so their text
+  carries no vehicle's values. Those reach them through spec keys (`specs:`, and `torque:` on a
+  step) once the reader has chosen a vehicle.
+- **My vehicle.** The reader chooses a vehicle in the home page's picker, with "Set as my
+  vehicle" on its page or from the VIN decoder; it is kept in the browser's localStorage
+  (`site/src/lib/my-vehicle.ts`), and a bar under the masthead names it. On a procedure,
+  `ForMyVehicle.astro` fetches `/api/v1/vehicle/<id>.json` (one file per generation page: its spec
+  values, its `applies_to.vehicles` notes and its `references`) and adds to the general steps
+  that vehicle's specs for the job, the value at each step with a `torque:` key, a note when the
+  job may not apply to its drivetrain, and links to write-ups and videos of the job on it. A link
+  from a vehicle page adds `?vehicle=<id>`, which shows that vehicle without saving it. The
+  pickers read `picker.json` (`pickerRows` in `data.ts`).
 - **Drivetrains matter.** `requires` on a spec key or a generic procedure limits it to vehicles
-  with a fuel-burning engine (`combustion`), one without a hybrid system (`conventional`), or an
-  automatic transmission (`automatic`), judged from the vehicle's engines and transmissions. So an
-  electric car isn't asked for its oil capacity, and a hybrid doesn't list the alternator test.
+  with a fuel-burning engine (`combustion`), one without a hybrid system (`conventional`), an
+  automatic transmission (`automatic`) or a manual one (`manual`), judged from the vehicle's
+  engines and transmissions. So an electric car isn't asked for its oil capacity, and a hybrid
+  doesn't list the alternator test.
 - **Gaps are visible by design.** Missing core specs, steps without photos and codes without
   entries render as "add it" links into pre-filled issue forms.
 - **Trust is explicit.** Every value carries `status`, and the MCP server passes it through so an
@@ -160,7 +170,8 @@ learn ──> related_procedures, related_codes, related_articles
 | --- | --- |
 | `site/src/content.config.ts` | Schemas: the contract for `content/` |
 | `site/src/lib/data.ts` | Loads collections, joins the catalog with the manuals, cross-reference validation, URL helpers |
-| `site/src/pages/api/v1/[name].json.ts` | The JSON API |
+| `site/src/pages/api/v1/[name].json.ts` | The JSON API; `api/v1/vehicle/[...id].json.ts` is one file per generation for "My vehicle" |
+| `site/src/lib/my-vehicle.ts`, `site/src/lib/vehicle-picker.ts` | The reader's vehicle (browser-only) and the Year → Make → Model picker |
 | `site/src/components/interactive/`, `site/src/lib/interactive/` | Learn's interactive animations: components, and their pure, tested scenes |
 | `site/public/favicon.svg` | The mark. `npm run icons` makes every icon and the web manifest from it |
 | `site/ntfs-ads-guard.mjs` | Local build workaround, see [DEVELOPMENT.md](DEVELOPMENT.md) |

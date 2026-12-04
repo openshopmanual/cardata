@@ -11,7 +11,7 @@ export type Vehicle = CollectionEntry<"vehicles">;
 export type Procedure = CollectionEntry<"procedures">;
 export type Code = CollectionEntry<"codes">;
 export type Diagram = CollectionEntry<"diagrams">;
-/** A Learn article: a "how it works" explainer or a tutorial. */
+/** A Learn article: a "how it works" explainer, a tutorial or an in-depth chapter on one system. */
 export type Article = CollectionEntry<"learn">;
 export type System = CollectionEntry<"systems">;
 export type SpecKey = CollectionEntry<"specKeys">;
@@ -247,6 +247,8 @@ function validate(d: Data, catalogErrors: string[]) {
     for (const r of v.data.references) {
       if (r.procedure && !d.procedure.has(r.procedure)) errors.push(`${where(v)}: reference "${r.title}" names unknown procedure "${r.procedure}"`);
       if (!r.url) errors.push(`${where(v)}: reference "${r.title}" needs a url`);
+      // Linked, not copied: the reader sees whose work it is (the site, forum member or channel).
+      if (!r.publisher) errors.push(`${where(v)}: reference "${r.title}" needs a publisher: the site, author or YouTube channel`);
     }
   }
   for (const p of d.procedures) {
@@ -256,6 +258,10 @@ function validate(d: Data, catalogErrors: string[]) {
       const step = `${where(p)}: step ${i + 1}`;
       if (s.torque && !d.specKey.has(s.torque)) errors.push(`${step} torque names unknown spec key "${s.torque}"`);
       if ((s.image_source || s.image_license || s.image_credit) && !s.image) errors.push(`${step} has image credit/license/source but no image`);
+      // Every photo says what it shows, for screen readers and when it doesn't load.
+      if (s.image && !s.image_alt?.trim()) errors.push(`${step} has a photo without image_alt: say what it shows, e.g. "Socket on the caliper's lower guide pin bolt"`);
+      // ...and who took it. A contributor's own photo is credited to them (the issue importer does this).
+      if (s.image && !isLinkedPhoto(s.image) && !s.image_credit) errors.push(`${step} has a photo without image_credit: who took it`);
       // Imported photos must carry their license and attribution (CC BY requires credit).
       if (s.image_source && (!s.image_license || !s.image_credit)) errors.push(`${step} imports a photo from ${s.image_source}: set image_license and image_credit`);
       if (isLinkedPhoto(s.image)) {
@@ -264,6 +270,10 @@ function validate(d: Data, catalogErrors: string[]) {
         if (!s.image_source || !s.image_license || !s.image_credit) errors.push(`${step} links a photo: set image_source, image_license and image_credit`);
       }
     });
+    for (const t of p.data.tips) {
+      if (t.avoid && !t.why) errors.push(`${where(p)}: tip "${t.title}" is an old trick to avoid: say why in \`why\` (why it seems to work, and what it does)`);
+    }
+    if (p.data.tips.length && !p.data.sources.length) errors.push(`${where(p)}: pro tips need sources`);
     for (const g of p.data.diagrams) if (!d.diagram.has(g)) errors.push(`${where(p)}: unknown diagram "${g}"`);
     checkApplies(p, p.data.applies_to);
   }
@@ -317,6 +327,19 @@ export const alsoSoldAs = (d: Data, id: string) => d.generations.filter((x) => x
 /** Generations that have their own page: everything but the ones that are another under a new name. */
 export const generationPages = (d: Data) => d.generations.filter((g) => !g.see);
 
+/**
+ * One row per catalog entry for the Year/Make/Model picker (lib/vehicle-picker.ts):
+ * [make, model, generation name, first year, last year, page id, has a manual (1/0)].
+ * A renamed vehicle keeps its own make and model but opens the page it points to.
+ */
+export function pickerRows(d: Data): [string, string, string, number, number, string, 0 | 1][] {
+  const nextYear = new Date().getFullYear() + 1;
+  return d.generations.map((g) => {
+    const page = g.see ?? g.id;
+    return [g.make, g.model, g.name, g.years.from, g.years.to ?? nextYear, page, d.generation.get(page)?.vehicle ? 1 : 0];
+  });
+}
+
 export function vehicleCoversYear(v: Vehicle, year: number): boolean {
   return year >= v.data.years.from && year <= (v.data.years.to ?? new Date().getFullYear() + 1);
 }
@@ -330,7 +353,13 @@ const NOT_CONVENTIONAL = new Set(["electric", "hybrid", "plug-in-hybrid"]);
  * Whether a vehicle has what a spec key or a generic procedure needs (see `requires` in
  * content.config.ts). A vehicle whose engines or transmissions aren't listed yet counts.
  */
-export function vehicleHas(v: Vehicle, requires: "combustion" | "conventional" | "automatic" | undefined): boolean {
+/** The in-depth chapters in the manual's chapter order (content/systems.yaml), then by title. */
+export function inDepth(d: Data): Article[] {
+  const n = (a: Article) => d.system.get(a.data.system)?.data.number ?? 99;
+  return d.articles.filter((a) => a.data.kind === "in-depth").sort((a, b) => n(a) - n(b) || a.data.title.localeCompare(b.data.title));
+}
+
+export function vehicleHas(v: Vehicle, requires: "combustion" | "conventional" | "automatic" | "manual" | undefined): boolean {
   const { engines, transmissions } = v.data;
   switch (requires) {
     case "combustion":
@@ -339,6 +368,8 @@ export function vehicleHas(v: Vehicle, requires: "combustion" | "conventional" |
       return !engines.length || engines.some((e) => !NOT_CONVENTIONAL.has(e.fuel ?? ""));
     case "automatic":
       return !transmissions.length || transmissions.some((t) => AUTOMATIC.has(t.type));
+    case "manual":
+      return !transmissions.length || transmissions.some((t) => t.type === "manual");
     default:
       return true;
   }
@@ -353,6 +384,8 @@ export function genericLabel(applies: Procedure["data"]["applies_to"]): string {
       return "Vehicles with a 12 V starter and alternator: not hybrids or electric (general)";
     case "automatic":
       return "Vehicles with an automatic, CVT or dual-clutch transmission (general)";
+    case "manual":
+      return "Vehicles with a manual transmission (general)";
     default:
       return "Most vehicles (general)";
   }
@@ -504,13 +537,6 @@ export function licenseInfo(id = "CC-BY-SA-4.0"): { name: string; url?: string }
   if (id === "CC0-1.0") return { name: "CC0", url: "https://creativecommons.org/publicdomain/zero/1.0/" };
   if (id === "PD-US-GOV") return { name: "Public domain (US government work)" };
   return { name: id === "PD" ? "Public domain" : id };
-}
-
-/** Vehicle references that point at a procedure, for "photos and video elsewhere". */
-export function referencesForProcedure(d: Data, procedureId: string, vehicles: Vehicle[]) {
-  return vehicles.flatMap((v) =>
-    v.data.references.filter((r) => r.procedure === procedureId).map((r) => ({ ...r, vehicleId: v.id, vehicleLabel: vehicleLabel(v) })),
-  );
 }
 
 export const DIFFICULTY_LABEL = ["", "Beginner", "Easy", "Intermediate", "Advanced", "Expert"];

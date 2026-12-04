@@ -1,0 +1,629 @@
+---
+title: "Automatic transmissions in depth: apply charts, pressures, converters and controls"
+kind: in-depth
+summary: >-
+  How a technician diagnoses an automatic transmission or transaxle: reading a clutch and band
+  apply chart, testing line and circuit pressures, finding torque converter and lock-up faults,
+  testing the electronic controls, and the measurements that matter in service and overhaul.
+system: transmission
+related_procedures: [automatic-transmission-fluid-level-check, automatic-transmission-fluid-drain-and-fill, reading-obd2-trouble-codes, battery-and-charging-system-test, engine-mount-inspection-and-replacement]
+related_codes: [P0700, P0715, P0741, U0100]
+related_articles: [transmissions, manual-drivetrains-and-axles, reading-check-engine-codes]
+status: draft
+contributors: [cardata-maintainers]
+last_reviewed: 2026-12-04
+sources:
+  - title: Torque converter
+    url: https://en.wikipedia.org/wiki/Torque_converter
+    publisher: Wikipedia
+    type: wiki
+    locator: "Operational phases; Lock-up torque converters; Efficiency and torque multiplication; Hazards and failure modes"
+    notes: "Stall multiplication 1.8 to 2.5:1; a broken stator clutch leaves the car barely moving, a seized one overheats at coupling speed."
+    accessed: 2026-12-04
+  - title: Automatic transmission
+    url: https://en.wikipedia.org/wiki/Automatic_transmission
+    publisher: Wikipedia
+    type: wiki
+    locator: "Hydraulic automatic transmissions: design; Electronic controls; Continuously variable transmission; Dual-clutch transmission"
+    notes: The pump is driven by the converter housing, so it makes pressure only while the engine runs.
+    accessed: 2026-12-04
+  - title: "Transmission Pressure Gauge: A Diagnostic Tool"
+    url: https://sonnax.com/tech_resources/125-transmission-pressure-gauge-a-diagnostic-tool
+    publisher: Sonnax (Jeff Parlee)
+    type: parts-maker
+    notes: "Line vs circuit taps; a circuit over 10% below line is leaking; command vs gauge; unplug EPC for maximum line."
+    accessed: 2026-12-04
+  - title: Troubleshooting Lockup Issues
+    url: https://sonnax.com/tech_resources/97-troubleshooting-lockup-issues
+    publisher: Sonnax (Ed Lee)
+    type: parts-maker
+    notes: "Release oil flow through the converter; under 0.45 gpm the TCC piston drags; loop the cooler lines."
+    accessed: 2026-12-04
+  - title: Shudder Diagnosis
+    url: https://gearsmagazine.com/magazine/shudder-diagnosis/
+    publisher: GEARS Magazine (Aaron Golas, April 2023)
+    type: article
+    notes: TCC commanded vs actual slip; most lock-up clutches slip under 60 rpm; separating misfire, mounts and AFM from TCC shudder.
+    accessed: 2026-12-04
+  - title: Diagnosing Pressure Trouble Codes
+    url: https://gearsmagazine.com/magazine/diagnosing-pressure-trouble-codes/
+    publisher: GEARS Magazine (David Chalker, August 2017)
+    type: article
+    notes: "RFE line pressure solenoid: 5% duty gives maximum pressure, 65% minimum; sensor 0.35 to 4.75 V; P0868 at 10 psi below desired."
+    accessed: 2026-12-04
+  - title: Solenoid Test Methods
+    url: https://gearsmagazine.com/magazine/solenoid-test-methods/
+    publisher: GEARS Magazine (Garrett Herning, August 2020)
+    type: article
+    notes: On/off solenoids usually above 10 ohms and 0.4 to 0.7 A; regulating solenoids below 10 ohms and 0 to about 1 A; current-sweep bench test.
+    accessed: 2026-12-04
+  - title: "Is It Really Necessary? 8L90 Clutch Clearance Measurement Procedures"
+    url: https://gearsmagazine.com/magazine/is-it-really-necessary-8l90-clutch-clearance-measurement-procedures/
+    publisher: GEARS Magazine (Sean Boyle, November 2022)
+    type: article
+    notes: Clutch clearance sets the fill volume the TCM expects; 50 psi air to stroke the piston; selective snap rings in about 0.013 in steps.
+    accessed: 2026-12-04
+  - title: "Transmission Strategies That Save Fuel! Start/Stop and Neutral-Idle Powertrain Management"
+    url: https://gearsmagazine.com/magazine/transmission-strategies-that-save-fuel-start-stop-and-neutral-idle-powertrain-management/
+    publisher: GEARS Magazine (Keith Clark, October 2021)
+    type: article
+    notes: Ford 10R80 electric auxiliary pump, ZF 8-speed hydraulic impulse storage, Toyota EMOP; enable and disable conditions; neutral idle.
+    accessed: 2026-12-04
+  - title: Automatic Transmission Servicing
+    url: https://www.vehicleservicepros.com/service-repair/the-garage/article/21182881/automatic-transmission-servicing
+    publisher: Motor Age (John Kelly)
+    type: article
+    notes: >-
+      Fluid level checks without a dipstick: temperature windows (68 to 130 °F typical; GM 4T45-E not
+      above 104 °F; Toyota AB60 115 to 133 °F), scan-tool fluid temperature, check plug vs line pressure plug.
+    accessed: 2026-12-04
+  - title: Torque Converters
+    url: https://www.aa1car.com/library/torque_converters.htm
+    publisher: AA1Car.com
+    type: article
+    notes: Stall test method and interpretation; stator clutch locked vs freewheeling; lock-up that won't apply or won't release; shudder.
+    accessed: 2026-12-04
+tags: [automatic transmission, transaxle, apply chart, clutch and band chart, planetary gearset, holding element, one-way clutch, sprag, band, servo, accumulator, valve body, line pressure, pressure test, stall test, torque converter, stator, tcc, lock-up clutch, shudder, epc, pressure control solenoid, shift solenoid, tcm, adaptive learning, relearn, start-stop, auxiliary pump, clutch clearance, air check, atf, fluid level, cooler]
+---
+
+An automatic transmission is a hydraulic computer wrapped around a few planetary gearsets. Clutches
+and brakes hold or drive the gearset members, the valve body decides which ones get oil, and on
+anything built in the last thirty years a control module decides when. "How transmissions work"
+explains what the torque converter and the planetary gears do. This chapter picks up from there, at
+the level of a technician with a pressure gauge, a scan tool and a meter. It covers how to turn a
+symptom into a short list of suspect parts, how to prove which one it is, and what to measure when
+the unit is on the bench. Most of it is about diagnosis in the car, because that's where most
+transmission work is.
+
+## Start every diagnosis the same way
+
+### Know what you are working on
+
+"Automatic" now covers four machines, each with its own fluid, tests and failure patterns:
+a **planetary automatic with a torque converter** (most of this chapter); a **dual-clutch
+transmission**, close to two manual gearboxes in one case with one clutch for the odd gears and one
+for the even; a **CVT**, with two variable pulleys and a belt or chain; and a **hybrid drive**, with
+motor-generators in the case and high-voltage circuits that must be disabled by the maker's procedure
+before any work. The case tag and service information tell you which unit it is. Two transmissions in
+the same model year can take different fluids and need different relearn procedures.
+
+### Verify the complaint, then look at the fluid
+
+Drive the car with the customer if you can, and pin down exactly when the problem happens: cold or
+hot, which gear or shift, how much throttle, and at what road speed. A "slip" to a driver can be a
+flare between gears, a late engagement, a converter that won't lock, or an engine misfire.
+
+Then check the fluid level and condition, the right way for that unit (see "Fluid and filter
+service" below). Low fluid causes slipping, delayed engagement and aeration that no other repair
+will fix. Overfilling causes foaming, and the foamed oil also behaves like low pressure. Burnt,
+dark fluid with a scorched smell means friction material has overheated. Varnish on the dipstick
+or pan points to long-term heat. What's in the pan tells you what's wearing. Fine grey paste on the
+magnet is normal. Flakes of friction material come from clutches or bands, bronze from bushings
+and thrust washers, and steel chips or pieces of snap ring mean serious internal damage.
+
+### History, bulletins and codes
+
+Look for service bulletins and recalls before you test anything: some shift-quality complaints are
+fixed by a software update or a revised valve body part. Read codes from the transmission module
+itself. A generic reader may only show P0700, which says only that the transmission module has
+stored a fault and asked for the check engine light. After a repair, clear codes with the scan tool,
+not by disconnecting the battery: that also wipes adaptive values and readiness monitors. Then drive
+the car through the conditions that set the code and confirm it doesn't return.
+
+## Gearsets and the apply chart
+
+### Driving, holding and reacting
+
+Every planetary gearset has three members: sun, carrier and ring. It only transmits power when one
+member is driven and another is held, or when two are driven together for direct drive. With one
+member driven and nothing held, the set just freewheels, and that is neutral. Real transmissions
+combine two to four gearsets so that a handful of holding elements give anywhere from three to ten
+ratios:
+
+- A **Simpson** gear train has two simple sets that share one sun gear.
+- A **Ravigneaux** set has two sun gears, long and short planet pinions on one carrier, and a
+  single ring gear.
+- Modern eight- and ten-speed units chain three or four sets together with members joined
+  permanently between them.
+
+You rarely need to work out the ratios. You do need to know which element is doing what in each
+gear, because that is what the apply chart tells you.
+
+### The holding elements
+
+- **Multi-plate clutches** join two rotating parts, for example the input shaft to a ring gear. A
+  piston, fed through sealing rings on a rotating shaft, squeezes alternating steel and friction
+  plates together, and return springs push it back. Rotating clutch drums have a check ball or a
+  balance chamber so that centrifugal force on the oil left in the drum can't partly apply the
+  clutch when it should be off.
+- **Brakes** are clutches that clamp a member to the case. Their pistons are in the case, so they
+  need no rotating seals.
+- **Bands** wrap around a drum and are tightened by a hydraulic **servo**. The servo has its own
+  piston, seals and cover, and they leak like any other.
+- **One-way clutches** (sprag or roller types) hold a member in one direction of rotation and let
+  it freewheel in the other. They need no oil to apply, and they let one gear hand over to the next
+  without timing two clutches against each other. That makes 1–2 shifts very smooth. The price is
+  that a one-way clutch freewheels when the car coasts. With only a one-way clutch holding, you get
+  no engine braking when you lift off. That's why the manual low range applies a brake or band too.
+- **Accumulators** are spring-loaded pistons in a clutch or servo feed. They soak up the first
+  rush of oil so the element applies progressively. A broken accumulator spring or a leaking
+  accumulator piston changes how a shift feels without changing when it happens.
+
+Many current transmissions are **clutch-to-clutch**. Each shift releases one clutch while it
+applies another, and each clutch has its own pressure-control solenoid. Shift quality then depends
+on the module timing the handover, which is why clutch clearances and adaptive learning matter so
+much on these units.
+
+### Reading an apply chart
+
+The apply chart (also called a clutch and band application chart) is the most useful diagnostic page
+for any automatic. It lists every range and gear down the side and every holding element across the
+top, and it marks which elements are applied in each gear. The chart below is for a made-up
+four-speed rear-wheel-drive transmission. Every real transmission has its own, and you should use
+that chart, not this one.
+
+| Range and gear | C1 forward clutch | C2 direct clutch | C3 reverse clutch | B1 2–4 band | B2 low/reverse brake | F1 low one-way clutch |
+| --- | --- | --- | --- | --- | --- | --- |
+| Park, Neutral | | | | | | |
+| Reverse | | | A | | A | |
+| D, 1st | A | | | | | H |
+| D, 2nd | A | | | A | | |
+| D, 3rd | A | A | | | | |
+| D, 4th | | A | | A | | |
+| Manual 2 | A | | | A | | |
+| Manual 1 | A | | | | A | H |
+
+A = applied. H = holding on drive, overrunning on coast.
+
+Three rules turn the chart into a diagnosis:
+
+1. **A failed element causes trouble in every gear that uses it, and only in those.** Find the
+   element that is applied in all the bad gears and in none of the good ones.
+2. **If no single element is common to all the bad gears, look at what all of them share.** Fluid
+   level, filter, pump, pressure regulation, the converter and the input shaft's sealing rings
+   serve every range.
+3. **Use the manual ranges to split shared elements.** In this transmission, 1st in D holds with F1
+   alone. Manual 1 adds B2, which holds the same member. So the manual range gives you a second
+   opinion on that member.
+
+Remember too that some behavior is normal. In D, 1st gives no engine braking, because F1 overruns
+on the coast. Don't condemn the one-way clutch for doing its job.
+
+### Worked example: symptoms through the chart
+
+| Complaint | Elements in the bad gears | Elements in the good gears | Suspect |
+| --- | --- | --- | --- |
+| Slips pulling away in D; pulls cleanly in Manual 1 | D1: C1, F1 | Manual 1: C1, B2, F1 | F1 one-way clutch |
+| Slips in 2nd and 4th; 1st and 3rd are firm | D2: C1, B1. D4: C2, B1 | D1: C1, F1. D3: C1, C2 | B1 band, its servo or its feed |
+| Flares on the 2–3 shift and slips in 3rd and 4th | D3: C1, C2. D4: C2, B1 | D1, D2 | C2 direct clutch or its circuit |
+| No reverse; no engine braking in Manual 1; all forward gears fine | R: C3, B2. Manual 1 coast: B2 | Forward drive gears | B2 low/reverse brake |
+| No reverse; Manual 1 engine braking is normal | R: C3, B2 | Manual 1 coast proves B2 holds | C3 reverse clutch |
+| No drive in D or Manual 1; reverse fine | D1, Manual 1: both use C1 | R uses no C1 | C1 forward clutch or its feed |
+| Slips in every gear, reverse too | No element is common | None | Supply: fluid, filter, pump, regulator, pressure control, converter |
+
+The chart narrows it to an element and its circuit, not to a part. "B1 band, its servo or its feed"
+could be a worn band, a leaking servo piston seal, a cracked servo cover, a leak in the valve body
+or case passage, or a misadjusted band on units that still have an adjuster. The pressure gauge and
+an air check separate those (both are covered below).
+
+## Hydraulics and pressure testing
+
+### How line pressure is made and controlled
+
+The pump is driven by the torque converter hub, so it makes pressure only while the engine runs.
+That's why you can't push-start a modern automatic. Pumps are gear, gerotor or vane types. The
+**pressure regulator valve** balances spring force and a control signal against line pressure and
+sends the excess to the converter feed and back to the pump intake. Oil from the converter goes to
+the cooler and then to the lubrication circuit.
+
+On an electronic unit, a **pressure control solenoid** (often called EPC, PCS or line pressure
+solenoid) sends a signal pressure to the regulator. The module raises line pressure with throttle,
+engine torque and gear, so that elements hold under load and apply gently when the load is light.
+Older units did the same job with a throttle cable or a vacuum modulator, and used a governor on the
+output shaft to sense road speed.
+
+The **manual valve**, moved by the shift lever, routes line pressure into the circuits for each
+range. **Shift valves**, now usually moved by shift solenoids, route oil to the elements for each
+gear. Check balls and orifices in the valve body and its spacer plate set apply rates and direct oil
+between circuits. A missing check ball or a wrong spacer plate is a classic cause of harsh or
+missing shifts after a valve body has been apart.
+
+### Connecting a gauge
+
+A line pressure tap connects straight to the pump output or regulator, with no restriction in
+between. It shows line pressure even when a clutch circuit is leaking badly. Taps on individual
+clutch or servo circuits sit downstream of the orifice that feeds that circuit, so they show only
+what actually reaches the element. Some transmissions have a tap for every circuit, some have one
+line tap, and some have none at all.
+
+Use a gauge that reads well beyond maximum line pressure, route the hose where you can see it from
+the driver's seat, and record readings at the conditions the service information lists. On electronic
+units, compare the gauge with the scan tool's commanded pressure at the same moment. Sonnax's
+advice: if the command and the gauge agree, the solenoid, the regulator and the pump are doing their
+job. That doesn't prove every circuit downstream is sealed.
+
+### What the readings mean
+
+| Reading | What it usually means |
+| --- | --- |
+| Low in every range | A supply problem: low fluid, a restricted or leaking filter, a worn pump, a sticking regulator valve, a pressure-control fault, or wear in the valve body bores |
+| Low in one range only, at the line tap | A leak big enough to pull down line pressure, in a circuit used only in that range, such as a reverse piston seal or a case passage |
+| Line normal, one circuit tap more than about 10% below it | A leak in that circuit: piston seals, sealing rings, a servo cover, a case passage or the valve body. Sonnax treats 0 to 10% as normal seal leakage |
+| High in every range | Pressure control commanded high, an open pressure-control circuit on a design that fails to high pressure, or a stuck regulator. The module may also raise pressure on purpose because it sees shifts taking too long |
+| Doesn't follow the commanded pressure | The pressure-control solenoid, its circuit or the regulator valve |
+| Can't reach maximum line pressure | A weak pump, a leak, or a regulator that won't close fully |
+
+To check the pump, create maximum-pressure conditions and read line pressure at a fast idle. Sonnax
+describes disconnecting the EPC solenoid on electronic units to force maximum pressure. That works
+only on designs whose solenoid fails to high pressure, so check which kind you have first (see
+"Pressure control and line pressure sensors" below).
+
+### Worked example: a leaking circuit
+
+The made-up transmission above slips in 2nd and 4th. It has taps for line pressure and for each
+element. Readings during a steady 2nd-gear road test at the same light throttle:
+
+| Tap | Reading | Below line pressure |
+| --- | --- | --- |
+| Line pressure | 150 psi (1,034 kPa) | n/a |
+| C1 forward clutch | 144 psi (993 kPa) | 4% |
+| B1 2–4 band servo | 126 psi (869 kPa) | 16% |
+
+Line pressure is normal and C1 is within the 10% that seal leakage allows. The B1 circuit is
+losing 24 psi (165 kPa), 16% of line pressure, between the valve body and the servo. The band itself
+may be fine: the fault is in the servo's piston seal, its cover O-ring, the case passage, or the
+valve body. With the pan and valve body off, an air check of the servo passage will find it (see
+"Clutch packs, bands and one-way clutches" below).
+
+### The stall test
+
+A stall test checks that the converter's stator holds and that the holding elements hold at full
+engine torque. With the wheels chocked, the parking brake on and the brake pedal firmly applied,
+you hold full throttle in D (and separately in R) and note the highest engine speed. Hold it for no
+more than about five seconds, and let the fluid cool at idle in neutral between tests. Converter
+fluid heats very quickly at stall. Many manufacturers no longer list a stall speed, and some forbid
+the test. If there is no specification, don't do it.
+
+| Result | Meaning |
+| --- | --- |
+| Within specification in D and R | The stator holds, the elements in use hold at full torque, and the engine is making power |
+| High in D only | An element used only in drive is slipping. In the example chart, C1 or F1. Repeat in Manual 1: if the reading is now normal, F1 is slipping |
+| High in R only | A reverse element is slipping. In the example, C3 or B2. Engine braking in Manual 1 tells you whether B2 holds |
+| High in both | Something they share: low line pressure or a low fluid level |
+| Well below specification in both | The engine is down on power, or the stator's one-way clutch is freewheeling |
+
+### The road test
+
+On the road, note the speed and throttle at every shift, and look for these:
+
+- **Delayed engagement** into drive or reverse: the circuit takes too long to fill. Low pressure, a
+  leaking circuit, excessive clutch clearance or a faulty accumulator.
+- **Flare**: engine speed jumps during a shift. The oncoming element is late or slipping, or the
+  off-going element let go early.
+- **Tie-up or bind**: the car slows sharply and engine speed drops during a shift. Two elements are
+  holding at once, because the off-going one released late.
+- **Harsh shifts**: high line pressure, a wrong engine torque signal, a stuck or missing accumulator
+  piston, or a missing check ball.
+- **Shifts too early or too late**: the module is getting the wrong input, most often a throttle or
+  torque signal, a speed sensor, or a wrong tire size programmed in.
+
+### Leaks, overheating and the cooler
+
+Clean the case and find leaks from the top down: pan gasket, output and converter seals, cooler
+fittings, shaft and connector seals, and the vent. An overfilled unit spits fluid from its vent, and a
+blocked vent pushes fluid out past seals.
+
+Overheating with normal shifts points to the cooling circuit: a restricted cooler, kinked lines, a
+stuck thermal bypass valve, a blocked radiator or fan problem, or a converter that never locks.
+Sonnax recommends measuring pressure and cooler flow together: normal pressure with low flow means a
+restriction, and looping the cooler lines together at the transmission tells you whether it's inside
+the unit or in the cooler. Low cooler flow also starves the lubrication circuit downstream.
+
+## The torque converter and lock-up clutch
+
+### When the stator's one-way clutch fails
+
+The stator only multiplies torque if its one-way clutch holds it against the returning oil.
+
+- **A freewheeling stator** gives no torque multiplication. The car pulls away slowly, as if
+  starting in second gear, but behaves normally at cruising speed, where the stator freewheels
+  anyway. Stall speed is low. In extreme cases the car barely moves under its own power.
+- **A seized stator** multiplies torque fine from a stop but can't freewheel at coupling speed.
+  The converter then works inefficiently at cruise. The car is short of power at highway speed and
+  uses more fuel, and the fluid runs dangerously hot. A seized stator passes a stall test, since at
+  stall the stator is meant to be held anyway.
+
+Neither can be repaired in the car. Replace or rebuild the converter, and flush or replace the
+cooler, because a failing converter sends debris downstream.
+
+### How lock-up is controlled
+
+In the most common design, release oil flows into the converter between the lock-up piston and the
+front cover, pushing the piston away from the cover. It then flows through the converter and out to
+the cooler. To apply, the TCC control valve reverses the flow, so oil pressure pushes the piston
+against the cover. Two things follow:
+
+- Release oil flow keeps the clutch off. Sonnax found that the lock-up piston starts to drag on the
+  cover when release flow falls below about 0.45 US gallons a minute (1.7 L/min). A converter that
+  partly applies on its own, and shudders, can be a flow problem, not a converter problem.
+- Lock-up also changes cooler flow. Low cooler flow, a stuck TCC valve and a worn pump or valve
+  body bore all appear as lock-up complaints.
+
+Modern units don't simply lock or unlock the converter clutch. They control it to a target slip
+speed with a regulating solenoid, so a small slip is intended. GEARS Magazine notes that most
+lock-up clutches slip a little when applied, usually under 60 rpm, and that you should check the
+manufacturer's figure before calling it a fault.
+
+### No lock-up, stuck lock-up and shudder
+
+| Symptom | Likely causes |
+| --- | --- |
+| Never locks: higher rpm at cruise, poor fuel economy, hot fluid (often P0741) | The module isn't commanding it: engine not warm, brake switch stuck on, a speed or throttle signal wrong. Or it's commanded but fails: solenoid or circuit, a leaking apply circuit, worn converter clutch, worn valve body bore |
+| Engine stalls when the car comes to a stop | Lock-up not releasing: a sticking TCC valve, a control wire shorted to ground on a ground-switched solenoid, a blocked solenoid screen |
+| Shudder at light throttle as lock-up applies, often between 35 and 45 mph (56 and 72 km/h) | Worn or degraded fluid, the wrong fluid, glazed converter clutch, low release flow. But also engine misfire, worn mounts, driveline angle or CV joint faults |
+| Flare in rpm at cruise with no gear change | Lock-up slipping or briefly releasing: look at commanded and actual slip together |
+
+Shudder is the classic misdiagnosis. GEARS Magazine's approach: record commanded and actual TCC slip,
+TCC solenoid current, vehicle speed, throttle and engine load while the shudder happens. If actual
+slip oscillates while the command is steady, the lock-up clutch is the suspect. If the shudder is
+there with lock-up off, it isn't the converter. Check misfire counts in Mode 6 too, since a misfire
+under light load feels very like a shudder even without a check engine light. Engines with cylinder
+deactivation and cam phasing add more possible causes. Fluid comes before a converter: old fluid
+that has lost its additives, or the wrong fluid, causes shudder. GEARS Magazine cites a GM bulletin
+for one six-speed that fixes shudder by changing to a different fluid.
+
+## Electronic controls
+
+### What the module reads and drives
+
+The transmission control module (TCM, or the PCM on many vehicles) reads input and output shaft
+speeds, fluid temperature, the range sensor, pressure switches or a line pressure sensor, and engine
+torque, throttle, rpm, brake switch and wheel speeds over the network. Input speed divided by output
+speed is the actual gear ratio, which is how it detects a slipping element (P0715 is the input or
+turbine speed sensor circuit). It drives shift solenoids, pressure-control solenoids (one per clutch
+on clutch-to-clutch units) and the TCC solenoid. A TCM that loses the engine's data (U0100 is lost
+communication with the engine module) falls back to a default strategy, typically firm shifts or a
+single limp-mode gear.
+
+### Testing solenoids
+
+GEARS Magazine describes the main types:
+
+- **On/off solenoids** typically measure more than 10 ohms and draw about 0.4 to 0.7 A. They are
+  either open or closed, and they used to do the shifting and lock-up on older units.
+- **Regulating solenoids** (EPC, linear, variable force or trim) usually measure under 10 ohms.
+  They are driven with a varying current from zero to just over 1 A, and their output pressure
+  follows the current.
+- Many modules **pulse-width modulate** the supply. The duty cycle, the share of each cycle the
+  solenoid is on, sets the average current.
+
+A resistance check finds an open or shorted coil, and comparing hot and cold readings helps, because
+coil resistance changes with temperature. It can't find a sticking valve, a worn bore, or a regulating
+solenoid that no longer follows its current. Those show up as pressure that doesn't match the
+command, or on a bench test. The bench test feeds pressure to the inlet and sweeps the current up
+and down while watching the outlet. A good solenoid gives a smooth, repeatable curve. Flat spots,
+steps or a growing gap between the rising and falling curves mean it's worn or sticking.
+
+In the car, check the circuit before condemning the part: measure voltage drop on the supply and
+ground sides with the circuit working. A corroded terminal can pass an ohmmeter test and still drop
+volts under load.
+
+### Pressure control and line pressure sensors
+
+Which way the pressure-control solenoid works matters for diagnosis:
+
+- On some designs pressure falls as current or duty cycle rises. GEARS Magazine gives the Chrysler
+  RFE family as an example: about 5% duty cycle (solenoid off) gives maximum pressure and about 65%
+  gives minimum. On these units an open circuit or an unplugged solenoid gives maximum pressure and
+  harsh shifts, and it fails safe: the elements still hold.
+- On others pressure rises with current, and an open circuit gives low pressure and slipping.
+
+Some units also measure the result with a line pressure sensor. In the RFE example, the TCM sends
+the sensor 5 V and a ground and expects a signal between 0.35 and 4.75 V. It sets P0868 (line
+pressure low) when actual pressure is more than 10 psi (69 kPa) below desired in a forward gear.
+Compare desired and actual pressure on the scan tool before you look inside. In GEARS Magazine's
+case, the most common cause of these codes was a bad crimp or solder joint at the sensor
+connector, not anything hydraulic.
+
+### Power, grounds and the network
+
+A weak battery, a charging fault or a poor ground causes erratic shifts and can set codes for
+several solenoids at once. When unrelated codes appear together, test the battery and charging system
+and the module's power, ground and network wiring under load before replacing anything.
+
+The transmission also isn't always the cause of a transmission-feeling complaint. Before opening a
+unit, rule out engine misfire, mounts, an AWD system binding on mismatched tires, an ABS or traction
+system cutting engine torque, and driver-assistance features braking the car. "Manual drivetrains and
+axles" has a case where mismatched tires felt like a transmission fault.
+
+### Adaptive learning, software and relearns
+
+The module learns how long each clutch takes to fill and how much pressure it needs, and adjusts for
+wear. After an overhaul, a valve body or solenoid replacement, or a new TCM, those learned values are
+wrong: reset them and run the maker's relearn drive. Some solenoid bodies come with calibration data
+that must be loaded into the module, new TCMs usually need programming, and some vehicles need an
+initialization after a battery disconnect before features such as start-stop work again.
+
+Adaptation can only correct within limits. GEARS Magazine points out that on a clutch-to-clutch
+unit like GM's 8L90, the module expects each clutch to take a specific volume of oil. A clutch pack
+with too much clearance needs more oil and time than the module allows, and no relearn will make
+those shifts right.
+
+### Start-stop transmissions
+
+When the engine stops at a light, the main pump stops too. To stop the car lurching while the first-
+gear clutch refills on restart, designs keep it filled in different ways:
+
+- An **electric auxiliary pump**, as on Ford's 10R80. GEARS Magazine notes that its failure causes
+  a bump after restarts, slipping on takeoff, or slipping in all ranges.
+- A **spring-loaded accumulator** that charges while driving and discharges on restart, as on ZF's
+  8-speed (hydraulic impulse storage). Burnt clutches in that unit can point to a weak accumulator
+  spring.
+- An **electromagnetic oil pump**, as on Toyota's U880E/F, which holds a lower pressure than the
+  main pump, so pressure checks need Toyota's own procedure.
+
+Start-stop needs a warm engine and transmission, the car stopped in D with the brake on, no stored
+codes and a healthy battery. "Start-stop doesn't work" is often a battery complaint.
+
+### Shift selectors and range sensors
+
+The range sensor (neutral safety or inhibitor switch) reports the selected range, enables the starter
+only in park and neutral and turns on the reversing lamps. A misadjusted cable can leave the manual
+valve between ranges, partly feeding two circuits: slipping, a no-start in park, or reversing lamps
+in drive. On shift-by-wire vehicles the selector is a network module that often needs setting up
+with a scan tool after replacement.
+
+## In-car service and repair
+
+### Fluid and filter service
+
+Use exactly the fluid the maker specifies. Then fill to the level for that unit, by its own procedure.
+On units without a dipstick, the level is checked at a fill or check plug at a specified fluid
+temperature, and temperature is everything. John Kelly's Motor Age survey of these procedures found:
+
+- Most are checked between about 68 and 130 °F (20 and 54 °C).
+- GM's 4T45-E can't be checked properly above 104 °F (40 °C), because the expanded fluid spills
+  out of the check hole and leaves the unit underfilled.
+- Toyota's AB60 is checked at 115 to 133 °F (46 to 56 °C). On trucks with a towing package, the
+  cooler's thermostatic valve must be pinned open so the cooler and lines are full during the check.
+- Read the fluid temperature on the scan tool. Engine temperature tells you nothing about it: on
+  one front-wheel-drive car, Kelly measured about 40 minutes of idling to bring the fluid to 180 °F
+  (82 °C).
+- Don't mistake the line pressure plug for the check plug.
+
+The vehicle must be level, the engine usually running in park, and the lever often cycled through
+the ranges first. Kelly warns that some units are so sensitive that the slightest underfill or
+overfill causes problems, or damage.
+
+### Linkage and range sensor
+
+When adjusting the shift cable, put the manual valve in its detent first (usually park or neutral, as
+the procedure says). Then attach the cable with no load on it. Next, set the range sensor so the
+module's displayed range matches the lever in every position. Check that the engine starts only in
+park and neutral, and that the reversing lamps work.
+
+### Valve body, servos and accumulators in the car
+
+Many valve bodies can be removed with the transmission in the car. When you do:
+
+- Keep the spacer plate, gaskets and check balls exactly as they came out. Note each ball's
+  location before lifting the plate.
+- Check that each valve slides freely in its bore under its own weight when clean and oiled. Bore
+  wear around the pressure regulator, TCC and pressure-control valves is a common cause of low
+  pressure and lock-up faults in high-mileage units.
+- Torque the bolts to specification in the specified sequence, usually from the center outward in
+  stages. An uneven or overtightened valve body warps and leaks between circuits.
+
+Servo and accumulator pistons, seals, springs and bores can be inspected through their covers on
+many units. A swollen or cut seal, a scored bore or a wrong spring changes how a band applies or a
+shift feels.
+
+### Seals, mounts and coolers
+
+Fix the cause along with the seal: a worn bushing behind an output seal makes the new seal leak. Worn
+powertrain mounts cause clunks on engagement and can pull a shift cable out of adjustment. A cooler
+inside the radiator tank depends on the engine cooling system, so check both.
+
+## Removal, overhaul and installation
+
+### Before and during removal
+
+Before you pull the unit, check what has to come out with it. Look at the flexplate for cracks
+around the crankshaft and converter bolts, and at its starter ring gear. Look at the engine's rear
+main seal and rear core plugs, which are easier to replace with the transmission out, and at the
+dowel pins and their holes in the block and the case. Measure crankshaft end play, especially after a
+converter failure: a converter that balloons under pressure pushes the crankshaft forward and wears
+its thrust bearing. Check the converter pilot and the crankshaft's pilot bore for wear.
+
+### Measurements on the bench
+
+- **End play** of the input shaft, and of other shafts where specified, measured with a dial
+  indicator before teardown and again on assembly. It tells you about thrust washer and bearing
+  wear, and selective thrust washers correct it.
+- **The pump**: gear and rotor clearances to the pocket and side clearance to the face, by feeler
+  gauge and straightedge; the converter hub bushing; and the stator support.
+- **Bushings and shafts**: bushing wear, shaft journals, splines and the lubrication holes. A worn
+  bushing leaks pressure from the circuit that runs through it.
+- **Planetary sets**: pinion gear end play, pinion bearings and teeth, and carriers. A planetary
+  that has run short of lube shows blue, scored pinion shafts.
+- **Case and valve body**: bores, passages, vents, mating surfaces and dowels; valves and
+  springs; and screens and check balls.
+- **Transaxle final drive**: differential bearing preload and gear wear.
+
+### Clutch packs, bands and one-way clutches
+
+**Clutch pack clearance** is the gap between the pressure plate and the snap ring with the pack
+released. Measured with a dial indicator, it's the distance the pack moves when the piston applies
+it, with air or by hand. Selective snap rings or pressure plates correct it. In Sean Boyle's tests
+on the 8L90, lifting the pack by hand and stroking the piston with 50 psi (345 kPa) of air gave
+consistent results. The rings come in steps of about 0.013 in (0.33 mm), and he aims for the middle
+or the lower end of the specification. Too little clearance makes a clutch drag and burn; too much
+gives slow, soft or flared shifts.
+
+**Air checks** apply regulated shop air to each circuit's feed passage, with the valve body off or
+the unit apart. A healthy clutch or servo applies with a firm thud and holds without much hissing,
+and releases cleanly when the air is removed. A loud hiss means a leaking seal, sealing ring or
+passage. Air checks find the leak that the pressure gauge only proved was there.
+
+**Bands and drums**: check the band lining for wear, glazing or burning, and the drum surface for
+scoring, heat marks or a polished, glazed band path. A new band on a damaged drum won't hold for long.
+
+**One-way clutches** should turn freely in one direction and lock solidly in the other. Check
+which way each one should freewheel against the service information before assembly. A one-way
+clutch installed backwards holds when it should freewheel and freewheels when it should hold, so the
+unit loses a gear or locks up on a shift.
+
+### Installing the converter and the transmission
+
+Install the converter on the transmission, not on the engine. It must drop into full engagement with
+the input shaft, the stator support and the pump drive. On most units you feel it drop in stages as
+you turn it. Then measure from the bellhousing face to the converter's mounting pads and compare
+with the specification. A converter that hasn't fully engaged the pump will break the pump when the
+bolts pull it forward.
+
+The bellhousing must sit flush on its dowels before any bolt is tightened, with a small gap between
+converter and flexplate; never use bolts to pull either into place. After a failure, flush and flow-
+test or replace the cooler and lines, since debris in them goes straight into the new unit. Then fill
+by the maker's procedure, update software if a bulletin says so, reset adaptives and run the relearn.
+
+## Putting it together
+
+**A shudder at 40 mph.** A pickup with about 110,000 miles (177,000 km) shudders lightly at 38 to
+45 mph (61 to 72 km/h) on a light throttle and nowhere else. The fluid level is correct, the fluid is
+dark and smells only slightly burnt, and there are no codes. A data log on the road shows lock-up
+commanded at 37 mph (60 km/h). The commanded slip is a steady 30 rpm, but the actual slip swings
+between about 10 and 120 rpm in time with the shudder. Mode 6 shows no misfires, and with lock-up
+inhibited through the scan tool the shudder disappears. That points to the lock-up clutch rather than
+the engine or the mounts. A bulletin for this transmission calls for a fluid exchange with a revised
+fluid. After the exchange and the TCC relearn, actual slip tracks the command and the shudder has
+gone. Had it stayed, the converter would have been next.
+
+**Slipping in two gears.** A car with the four-speed in this chapter's apply chart slips in 2nd and
+4th, while 1st, 3rd and reverse are firm. The chart points to B1: it is the only element applied in
+both bad gears and in neither good gear. The pressure taps (the worked example above) show normal
+line pressure, but the B1 servo circuit is 16% low, so the fault is a leak, not a worn band. With
+the pan and valve body off, an air check at the servo apply passage hisses loudly at the servo.
+Removing the servo cover shows a hardened, flattened piston seal. A new seal kit, a check of the
+servo bore, the valve body reinstalled to the correct torque sequence, fresh fluid and a relearn of
+the shift adaptives fix it. The chart said where to look, and the gauge said what kind of fault to
+look for.

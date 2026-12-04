@@ -31,6 +31,7 @@
 - id: mtf.type
   group: Fluids & capacities
   label: Manual transmission fluid
+  requires: manual
 - id: brake-fluid.type
   group: Fluids & capacities
   label: Brake fluid
@@ -46,6 +47,61 @@
 - id: ac.refrigerant
   group: Fluids & capacities
   label: A/C refrigerant type
+- id: fuel.pressure
+  group: Fluids & capacities
+  label: Fuel pressure (low-pressure supply)
+  requires: combustion
+  description: >-
+    Specified pressure at the fuel rail test port or in the supply line, in psi and kPa. Note
+    whether the system is return-style (give idle with the regulator vacuum hose on and off) or
+    returnless (one value), and the minimum residual pressure after shut-off if published. On
+    direct-injection and diesel engines this is the low-pressure (lift pump) side only, never the
+    high-pressure rail.
+- id: coolant.cap-pressure
+  group: Fluids & capacities
+  label: Cooling system pressure cap rating
+  description: >-
+    Opening pressure of the radiator or coolant reservoir cap, e.g. 16 psi (110 kPa). Usually
+    stamped on the cap. It is the pressure to use for a cooling system pressure test.
+- id: atf.capacity
+  group: Fluids & capacities
+  label: Automatic / CVT fluid, drain and refill
+  requires: automatic
+  description: >-
+    How much fluid goes back in after a routine drain (drain plug, or pan removal with a filter
+    change where the source gives that figure), not the larger total or dry-fill capacity. Note the
+    total in `notes` where the source lists it, and set `transmission:` where the vehicle offers
+    more than one automatic or CVT.
+- id: atf.check-temperature
+  group: Fluids & capacities
+  label: Automatic / CVT fluid level-check temperature
+  requires: automatic
+  description: >-
+    The fluid temperature at which the manufacturer says to read the level, e.g. "95–113 °F (35–45
+    °C)", with the method in `notes`: the dipstick's HOT or COLD band, or the check (overflow) plug
+    with the engine idling, and whether the engine runs or is switched off.
+- id: mtf.capacity
+  group: Fluids & capacities
+  label: Manual transmission fluid capacity (drain and refill)
+  requires: manual
+  description: >-
+    Fluid needed after draining the gearbox or transaxle through its drain plug. On a transaxle with
+    a separate front differential or a transfer case, those are not included.
+- id: differential-fluid.type
+  group: Fluids & capacities
+  label: Differential (axle) gear oil
+  description: >-
+    The gear oil grade and specification for each separate differential: rear axle, front axle on
+    4WD, and the rear drive unit and power transfer unit on AWD models (e.g. "SAE 75W-85, API
+    GL-5"). Note any limited-slip friction modifier that must be added, and proprietary fluids. On
+    most front-wheel-drive cars the differential shares the transmission's fluid, so write that
+    instead.
+- id: differential-fluid.capacity
+  group: Fluids & capacities
+  label: Differential fluid capacity
+  description: >-
+    Refill capacity of each differential (front, rear, AWD rear drive unit) where the source gives
+    one.
 - id: torque.lug-nut
   group: Torque specifications
   label: Wheel lug nuts
@@ -67,6 +123,151 @@
   group: Torque specifications
   label: Front caliper bracket bolts
   core: true
+- id: torque.drive-belt-tensioner
+  group: Torque specifications
+  label: Drive belt tensioner mounting bolt
+  requires: combustion
+  description: >-
+    The bolt or bolts holding the automatic accessory drive belt tensioner to the engine. Note the
+    engine where a vehicle has more than one.
+- id: torque.sway-bar-link-front
+  group: Torque specifications
+  label: Front sway bar (stabilizer) end link nuts
+  description: >-
+    The nuts at both ends of the front end link. Note it where the bar end and the control arm or
+    strut end have different values.
+- id: torque.sway-bar-link-rear
+  group: Torque specifications
+  label: Rear sway bar (stabilizer) end link nuts
+  description: >-
+    The nuts at both ends of the rear end link, where the vehicle has a rear bar. Note it where the
+    two ends have different values.
+- id: torque.tie-rod-end-nut
+  group: Torque specifications
+  label: Outer tie rod end stud nut (at the steering knuckle)
+  description: >-
+    Note it where the value is a torque plus an angle, or where the nut is a castle nut that is
+    turned further to line up the cotter pin hole.
+- id: torque.tie-rod-jam-nut
+  group: Torque specifications
+  label: Tie rod jam nut (outer end to inner tie rod)
+  description: >-
+    The lock nut that holds the outer tie rod end's position on the inner tie rod after the toe is
+    set. On trucks with adjusting sleeves, the sleeve clamp bolts.
+- id: torque.valve-cover
+  group: Torque specifications
+  label: Valve (cylinder head) cover bolts
+  requires: combustion
+  description: >-
+    Often given in inch-pounds. Note the tightening sequence and any two-stage tightening, and
+    whether the sealant at the timing cover or cam cap joints has a time limit before assembly.
+- id: torque.engine-mount
+  group: Torque specifications
+  label: Engine and transmission mount fasteners
+  requires: combustion
+  description: >-
+    One value per mount and fastener where they differ (mount to body or subframe, mount to engine
+    bracket, torque strut). Note any bolts that must be replaced (torque-to-yield) and any
+    tightening order or alignment check the manufacturer gives.
+- id: torque.alternator-mount
+  group: Torque specifications
+  label: Alternator mounting bolts
+  requires: conventional
+  description: >-
+    Include the output (B+) terminal nut where the source gives it.
+- id: torque.starter-mount
+  group: Torque specifications
+  label: Starter mounting bolts
+  requires: conventional
+  description: >-
+    Include the battery cable terminal nut on the solenoid where the source gives it.
+- id: torque.ignition-coil
+  group: Torque specifications
+  label: Ignition coil mounting bolts
+  requires: combustion
+  description: >-
+    Coil-on-plug hold-down bolts, or the coil pack mounting bolts. Usually given in inch-pounds.
+- id: torque.thermostat-housing
+  group: Torque specifications
+  label: Thermostat housing bolts
+  requires: combustion
+- id: torque.throttle-body
+  group: Torque specifications
+  label: Throttle body mounting bolts
+  requires: combustion
+- id: torque.oxygen-sensor
+  group: Torque specifications
+  label: Oxygen (O2 / air-fuel ratio) sensors
+  requires: combustion
+  description: >-
+    Tightening torque for the threaded exhaust oxygen sensors. Most share one value; where the
+    upstream and downstream sensors (or an M12 and an M18 sensor) differ, give each value with the
+    sensor position it applies to.
+- id: torque.atf-drain-plug
+  group: Torque specifications
+  label: Automatic / CVT drain plug
+  requires: automatic
+- id: torque.atf-fill-plug
+  group: Torque specifications
+  label: Automatic / CVT fill and check plugs
+  requires: automatic
+  description: >-
+    For transmissions without a dipstick: the fill plug and the level check (overflow) plug. Give
+    both, each labeled, where they differ.
+- id: torque.mtf-drain-plug
+  group: Torque specifications
+  label: Manual transmission drain plug
+  requires: manual
+- id: torque.mtf-fill-plug
+  group: Torque specifications
+  label: Manual transmission fill (check) plug
+  requires: manual
+- id: torque.caliper-guide-pin-rear
+  group: Torque specifications
+  label: Rear caliper guide pin bolts
+  description: >-
+    The bolts that hold a floating rear caliper to its guide pins. Note it where the vehicle has
+    rear drum brakes and so no rear caliper.
+- id: torque.caliper-bracket-rear
+  group: Torque specifications
+  label: Rear caliper bracket bolts
+  description: >-
+    The bolts that hold the rear caliper bracket (anchor) to the knuckle or axle. Note any that must
+    be replaced or need threadlocker.
+- id: torque.axle-nut
+  group: Torque specifications
+  label: Axle (hub) nut
+  description: >-
+    The large nut that clamps a CV axle into a driven wheel's hub, or holds the hub bearing on a
+    non-driven spindle. Give front and rear values where both exist and differ. Note whether the nut
+    is single-use (prevailing torque or staked) and how it is locked (stake, cotter pin, retainer
+    cap).
+- id: torque.hub-bearing-bolts
+  group: Torque specifications
+  label: Wheel hub bearing assembly mounting bolts
+  description: >-
+    The bolts that hold a bolt-on hub bearing assembly to the steering knuckle or rear knuckle. Give
+    front and rear values where they differ, and note any that are torque-to-yield and must be
+    replaced.
+- id: torque.ball-joint-nut
+  group: Torque specifications
+  label: Lower ball joint stud nut or pinch bolt (at the knuckle)
+  description: >-
+    The fastener that holds the lower ball joint to the steering knuckle: a castle nut, a lock nut
+    or a pinch bolt. Note where it is a torque plus an angle, or a castle nut turned further to line
+    up the cotter pin hole.
+- id: torque.differential-drain-plug
+  group: Torque specifications
+  label: Differential drain plug (or cover bolts)
+  description: >-
+    Drain plug torque for each differential (front, rear, AWD rear drive unit). On axles with no
+    drain plug, give the cover bolt torque instead. Note whether the plug takes a new gasket or
+    sealant.
+- id: torque.differential-fill-plug
+  group: Torque specifications
+  label: Differential fill plug
+  description: >-
+    Fill (level) plug torque for each differential. Note whether it takes a new gasket or sealant.
 - id: wheel.bolt-pattern
   group: Wheels & tires
   label: Wheel bolt pattern
@@ -83,3 +284,46 @@
 - id: spark-plug.gap
   group: Electrical
   label: Spark plug gap
+- id: spark-plug.type
+  group: Electrical
+  label: Spark plug type
+  requires: combustion
+  description: >-
+    The plug the manufacturer specifies: maker and part number, and the electrode material
+    (copper/nickel, platinum, iridium). Can differ by engine. Not for diesel engines, which have
+    glow plugs.
+- id: battery.type
+  group: Electrical
+  label: 12 V battery type
+  description: >-
+    The technology of the factory 12 V battery: flooded (wet cell), EFB (enhanced flooded) or AGM;
+    on some electric cars a lithium-ion low-voltage battery. Note whether a new battery has to be
+    registered or coded with a scan tool.
+- id: bulb.headlight-low
+  group: Electrical
+  label: Headlight bulb, low beam
+  description: >-
+    Bulb type for the low beam, e.g. H11, 9006, H4/9003 or D3S (HID). Write "LED unit, not
+    replaceable" where the light source is part of the headlamp. Can differ by trim level.
+- id: bulb.headlight-high
+  group: Electrical
+  label: Headlight bulb, high beam
+  description: >-
+    Bulb type for the high beam, e.g. 9005 or H1. On a dual-filament bulb (H4/9003, 9007, 9008) it
+    is the same bulb as the low beam. Write "LED unit, not replaceable" where the light source is
+    part of the headlamp.
+- id: battery.parasitic-draw-max
+  group: Electrical
+  label: Maximum key-off battery draw (parasitic draw)
+  description: >-
+    The most current the vehicle should draw from the 12 V battery once it is locked and every
+    module has gone to sleep, from the manufacturer's service information, e.g. "50 mA". Note the
+    time the modules take to go to sleep where the source gives it.
+- id: engine.compression
+  group: Engine
+  label: Cylinder compression pressure
+  requires: combustion
+  description: >-
+    Cranking compression from the manufacturer's service information: the standard and minimum
+    pressure in psi and kPa, the largest allowed difference between cylinders, and the cranking
+    speed and engine temperature it assumes.

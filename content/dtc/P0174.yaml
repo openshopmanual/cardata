@@ -19,6 +19,9 @@ diagnosis:
     or a central vacuum leak.
 related_codes:
   - P0171
-related_procedures: []
+related_procedures:
+  - maf-sensor-cleaning
+  - fuel-pressure-test
+  - exhaust-leak-inspection
 vehicle_notes: []
 status: draft

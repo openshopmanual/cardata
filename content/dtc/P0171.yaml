@@ -25,6 +25,9 @@ related_codes:
   - P0174
   - P0101
   - P0300
-related_procedures: []
+related_procedures:
+  - maf-sensor-cleaning
+  - fuel-pressure-test
+  - exhaust-leak-inspection
 vehicle_notes: []
 status: draft

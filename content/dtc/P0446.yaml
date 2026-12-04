@@ -16,6 +16,7 @@ diagnosis:
   - Command the vent valve with a scan tool and listen for it clicking.
   - Inspect the vent filter near the canister.
 related_codes: []
-related_procedures: []
+related_procedures:
+  - evap-system-leak-check
 vehicle_notes: []
 status: draft

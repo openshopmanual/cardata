@@ -1,0 +1,617 @@
+---
+title: "Light-duty diesel engines: injection, turbocharging and aftertreatment"
+kind: in-depth
+summary: >-
+  How a modern pickup or SUV diesel works and how to diagnose it: compression ignition and cold
+  starting, the mechanical differences from a gasoline engine, common-rail and HEUI injection and how
+  to work on them safely, turbocharging and EGR, and the DOC, DPF and SCR/DEF exhaust aftertreatment.
+system: engine
+related_procedures: [engine-oil-and-filter-change, engine-air-filter-replacement, cooling-system-pressure-test, coolant-drain-and-fill, battery-and-charging-system-test, exhaust-leak-inspection, reading-obd2-trouble-codes]
+related_codes: [P0087, P0299, P0234, P0401, P0101, P0562]
+related_articles: [engine-mechanical-diagnosis, reading-check-engine-codes, checking-engine-oil]
+status: draft
+contributors: [cardata-maintainers]
+last_reviewed: 2026-12-04
+sources:
+  - title: Common rail
+    url: https://en.wikipedia.org/wiki/Common_rail
+    publisher: Wikipedia
+    type: wiki
+    notes: Rail pressures over 2,000 bar (29,000 psi), up to 2,500 bar on third-generation piezo systems; pilot injection.
+    accessed: 2026-12-04
+  - title: Common Rail Diesel Comes Into Its Own
+    url: https://www.motor.com/magazine-summary/common-rail-diesel-comes-into-its-own/
+    publisher: MOTOR Magazine
+    type: article
+    notes: >-
+      Bosch second-generation layout: supply pump pressures, M-PROP inlet metering, pressure
+      limiter, rail pressure sensor; pilot, main and post injection; injector quantity adjustment
+      codes; start with the module calibration; pressures can exceed 28,000 psi.
+    accessed: 2026-12-04
+  - title: Diagnosing diesel no-start problems
+    url: https://www.vehicleservicepros.com/service-repair/the-garage/article/21184000/diagnosing-diesel-no-start-problems
+    publisher: Motor Age / Vehicle Service Pros (Albin Moore, 2014)
+    type: article
+    notes: Minimum cranking speed of about 150 rpm; HEUI injectors not pulsed below 0.8 V of ICP signal; use ICP volts, not the pressure PID.
+    accessed: 2026-12-04
+  - title: Unit injector
+    url: https://en.wikipedia.org/wiki/Unit_injector
+    publisher: Wikipedia
+    type: wiki
+    locator: "Hydraulically actuated electronic unit injection (HEUI); Electronic unit injector"
+    accessed: 2026-12-04
+  - title: "Injectors Warranty Pre-Check Sheet (version 2.0)"
+    url: https://assets.denso-am.eu/production/attachments/Warranty-Check-Forms_Injector_January-2026.pdf
+    publisher: DENSO Aftermarket Europe
+    type: parts-maker
+    notes: Compensation (ID) code must be registered in the ECU; small injection quantity learning; carbon on the injector body from under-torqued injectors.
+    accessed: 2026-12-04
+  - title: How to program and replace a common rail injector
+    url: https://www.delphiautoparts.com/apac/mom/how-to/article/how-to-program-and-replace-a-common-rail-injector
+    publisher: Delphi Technologies (PHINIA)
+    type: parts-maker
+    accessed: 2026-12-04
+  - title: Diagnosing common rail injector failure symptoms
+    url: https://www.delphiautoparts.com/apac/mom/how-to/article/diagnosing-common-rail-injector-failure-symptoms
+    publisher: Delphi Technologies (PHINIA)
+    type: parts-maker
+    accessed: 2026-12-04
+  - title: "Fuel lines, fuel hoses and connections (owner's manual, diesel warning)"
+    url: https://ownersmanual.kia.com/full_webhelp/BDm/2024/en_US/topics/t00610.html
+    publisher: Kia Corporation
+    type: owners-manual
+    locator: "Explanation of scheduled maintenance items: Diesel only warning"
+    accessed: 2026-12-04
+  - title: Injection injury
+    url: https://en.wikipedia.org/wiki/Injection_injury
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-04
+  - title: Diesel fuel
+    url: https://en.wikipedia.org/wiki/Diesel_fuel
+    publisher: Wikipedia
+    type: wiki
+    locator: "Cetane number; Low-temperature properties; Microbial contamination"
+    accessed: 2026-12-04
+  - title: "Glow plugs: Duraterm, Duraterm HighSpeed and DuraSpeed from Bosch"
+    url: https://www.boschaftermarket.com/xrm/media/images/country_specific/dk/services_4/downloads_2/xx_pdfs_25/glow_plugs_brochure_en.pdf
+    publisher: Robert Bosch GmbH, Automotive Aftermarket (2022)
+    type: parts-maker
+    locator: "Function; Regular checking; Simple replacement"
+    accessed: 2026-12-04
+  - title: "Engine Components and Filters: Damage Profiles, Probable Causes and Prevention"
+    url: https://mahle-aftermarket.com/media/local-media-north-america/pdfs-&-thumbnails/mahle-engine-component-&-filters-failure-guide.pdf
+    publisher: MAHLE Aftermarket
+    type: parts-maker
+    locator: "2.2 Fuel flooding; 2.4 Increased oil consumption; 3.3 Melting of a diesel piston; 7.1 Cavitation of cylinder liners"
+    accessed: 2026-12-04
+  - title: Variable-geometry turbocharger
+    url: https://en.wikipedia.org/wiki/Variable-geometry_turbocharger
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-04
+  - title: "Turbocharger System Diagnostics Guide: How to Diagnose your Turbo"
+    url: https://www.garrettmotion.com/turbo-replacement/turbo-diagnostics
+    publisher: Garrett Motion
+    type: parts-maker
+    accessed: 2026-12-04
+  - title: Exhaust gas recirculation
+    url: https://en.wikipedia.org/wiki/Exhaust_gas_recirculation
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-04
+  - title: "Thermal damage to EGR coolers: Causes, symptoms and prevention"
+    url: https://www.ms-motorservice.com/sg/en/technipedia/thermal-damage-to-egr-coolers
+    publisher: MS Motorservice (Pierburg)
+    type: parts-maker
+    accessed: 2026-12-04
+  - title: Catalytic converter
+    url: https://en.wikipedia.org/wiki/Catalytic_converter
+    publisher: Wikipedia
+    type: wiki
+    locator: "Diesel engines"
+    accessed: 2026-12-04
+  - title: Diesel particulate filter
+    url: https://en.wikipedia.org/wiki/Diesel_particulate_filter
+    publisher: Wikipedia
+    type: wiki
+    locator: "Regeneration; Safety and maintenance"
+    accessed: 2026-12-04
+  - title: "Technical Bulletin: Diesel Particulate Filter Operation and Maintenance (EPA-420-F-10-027)"
+    url: https://www.epa.gov/sites/default/files/2016-03/documents/420f10027.pdf
+    publisher: U.S. Environmental Protection Agency, National Clean Diesel Campaign (May 2010)
+    type: other
+    accessed: 2026-12-04
+  - title: Diesel exhaust fluid
+    url: https://en.wikipedia.org/wiki/Diesel_exhaust_fluid
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-04
+  - title: "Tool review: OTC DEF refractometer"
+    url: https://www.vehicleservicepros.com/industry-news/service-repair/article/53089861/tool-review-otc-def-refractometer-checking-a-customers-diesel-exhaust-fluid-concentration-2013-08-06
+    publisher: Vehicle Service Pros (Mike Mavrigian, 2013)
+    type: article
+    accessed: 2026-12-04
+  - title: US EPA issues revised DEF guidance for diesel vehicles with SCR systems
+    url: https://dieselnet.com/news/2025/08epa.php
+    publisher: DieselNet (August 2025)
+    type: article
+    accessed: 2026-12-04
+tags: [diesel, light-duty diesel, compression ignition, cetane, glow plugs, intake air heater, common rail, HPCR, rail pressure, fuel metering valve, injector coding, injector trim code, IQA, back leakage, HEUI, ICP, IPR, EUI, high-pressure fuel safety, injection injury, lift pump, water separator, fuel gelling, turbocharger, VGT, wastegate, charge air cooler, EGR, EGR cooler, DOC, DPF, regeneration, soot, ash, SCR, DEF, AdBlue, NOx, inducement, derate, crankcase pressure, cavitation, piston protrusion, injector sleeve]
+---
+
+A diesel has no spark plugs. It squeezes air until it is hot enough to ignite fuel sprayed into
+it, so it runs on high compression and very high fuel pressure, and it controls its power by how
+much fuel it injects rather than by throttling the air. Nearly every light-duty diesel sold today
+is turbocharged, and it makes two pollutants a gasoline engine mostly avoids: soot and large
+amounts of nitrogen oxides (NOx). Cleaning them up takes a chain of exhaust parts that interact
+with everything upstream. This chapter covers diagnosing a diesel as a whole; what is different
+about its head, block, lubrication and cooling; its air, turbocharger and exhaust aftertreatment
+systems; and its fuel systems, including how to work on high-pressure fuel safely. The mechanical
+tests diesels share with gasoline engines (compression, leak-down, bearings, oil pressure) are in
+Engine mechanical diagnosis.
+
+## How a diesel differs
+
+Fuel injected into the hot air doesn't burn at once: there is a short ignition delay, and the
+fuel's cetane number measures how readily it ignites. A higher cetane number means a shorter delay,
+and the European road diesel standard sets a minimum of 51. A long delay lets too much fuel collect
+before it lights, which shows up as a knock, rough running and white smoke, especially cold.
+
+Because the heat for ignition comes from compression, anything that steals that heat makes starting
+hard: low compression, slow cranking, cold weather. That is why diesels have glow plugs or intake
+air heaters. Because the air isn't throttled, a diesel's intake runs at close to atmospheric
+pressure at idle, so a vacuum gauge tells you little, and most diesels need a separate vacuum pump
+for the brake booster and actuators.
+
+The engine computer controls far more than fuel quantity: the timing and number of injections,
+rail pressure, turbocharger vane position, EGR rate and the regeneration of the particulate
+filter. Most diesel diagnosis therefore starts at the scan tool, comparing what the computer is
+asking for with what it is getting.
+
+## Diagnosing the engine as a whole
+
+### Verify, identify and look
+
+Confirm the complaint on a road test, under the load the customer describes. Record the VIN and
+the engine model, calibration and serial numbers, because service information, bulletins and
+software updates are specific to them. MOTOR's advice is that every driveability diagnosis on a
+common-rail diesel should start by confirming that the engine module has the latest calibration.
+Then read codes, freeze frame and data, and look the engine over: leaks, chafed harnesses, loose
+charge-air hoses, and parts that have been modified, removed or tampered with. Non-original
+engine tuning and removed emissions parts change how the engine behaves, and removing or defeating
+emissions equipment on a road vehicle is against the law in the US.
+
+### Smoke
+
+| Smoke | Meaning | Common causes |
+| --- | --- | --- |
+| Black | More fuel than the air can burn | A restricted air filter, a charge-air leak, low boost, an EGR valve stuck open, a leaking or over-fueling injector, a restricted exhaust. On an engine with a working particulate filter, black smoke at the tailpipe means the filter is cracked or missing. |
+| White or gray, smelling of fuel, worst cold | Fuel not burning | A failed glow plug or controller, low compression, poor fuel (low cetane, water, gasoline in the diesel), a dribbling injector |
+| White, sweet-smelling, also hot | Coolant | Head gasket, a leaking injector sleeve, a cracked head, a leaking EGR cooler |
+| Blue | Oil | Rings and liners, valve guides, turbocharger seals or a blocked turbo oil drain, crankcase pressure pushing oil into the intake, an overfilled sump |
+
+MAHLE's damage guide gives the same causes for rich combustion that melts piston crowns: reduced
+air supply, wrong fuel delivery or timing, a stiff nozzle needle, a clogged exhaust. For ignition
+delay it adds low-cetane fuel, gasoline in the diesel, leaky valves, too little piston protrusion
+and a faulty cold-start preheating system.
+
+### Fuel quality
+
+Diesel fuel problems are common enough to check early. Take a sample from the filter or tank in a
+clear container and look for water, sediment and cloudiness. Water damages injection pumps, and
+microbes grow at the boundary between fuel and water in a tank, then break off and clog filters
+and lines. Cold weather thickens diesel, and ordinary fuel can gel at around −19 to −15 °C (−2 to
+5 °F), stopping it from flowing; winter blends and cold-flow additives prevent this by keeping wax
+crystals from forming. A customer who reports trouble after filling up may have the wrong fuel:
+gasoline in diesel delays ignition and can damage pistons.
+
+### Crankcase pressure
+
+Blow-by is a good measure of a diesel's ring and liner condition. Measure crankcase pressure at the
+oil filler or breather with a manometer or a pressure transducer, following the procedure in the
+service information, and compare with the specification. High pressure with good compression can
+also come from a turbocharger that leaks boost into its oil drain, or from a restricted crankcase
+ventilation filter. Garrett includes crankcase pressure and the breather system in its checks
+before condemning a turbo for oil leaks.
+
+### No start, hard start and stalling
+
+Motor Age's approach to a diesel no-start rests on two things the engine needs: enough heat in the
+cylinder and fuel injected at the right time. Work through them in order:
+
+1. **Cranking speed.** Most diesels need at least about 150 rpm to start. If it cranks slower, test
+   the batteries (many pickups have two), the voltage drop on both sides of the starter circuit and
+   the starter's current draw.
+2. **Compression.** A relative compression test on the starter current finds a weak cylinder
+   without removing glow plugs or injectors.
+3. **Sensors.** The engine computer needs both crankshaft and camshaft position signals to start
+   the engine on most diesels: watch for them, or a sync indicator, on the scan tool while cranking.
+4. **Fuel pressure.** Check rail pressure while cranking on a common-rail engine, or injection
+   control pressure on a HEUI engine (below).
+5. **Heat.** Check glow plug or intake heater operation, especially when it's cold.
+6. **Fuel.** Check fuel quality and supply, and for air in the system.
+
+Starting fluid is not a shortcut. Motor Age's author reports engine damage from it, and it can
+ignite on a hot glow plug or intake heater.
+
+### Electrical problems that look like engine problems
+
+Low system voltage (P0562) weakens glow plugs and can upset injector drivers and modules. Charging
+faults, a weak battery, a parasitic drain or a high-resistance connection all show up first as
+starting complaints. Check the charging system and the voltage drop across power and ground
+connections before replacing engine parts.
+
+## Cylinder head and valve train
+
+Diesel heads are checked the way gasoline heads are: cracks, flatness, valves, seats, guides,
+springs and lash. A few parts are particular to diesels.
+
+- **Injector sleeves and seals.** In many heads the injector sits in a thin sleeve (cup) with
+  coolant around it. A leaking sleeve lets coolant into the cylinder, or combustion gas into the
+  cooling system. The injector also seals to the head with a washer: DENSO notes that carbon caked
+  on an injector body shows that combustion gas has been leaking past it, usually because the
+  injector wasn't tightened to its torque. Pressure-test the head after replacing sleeves, and
+  measure injector tip protrusion where the manufacturer specifies it, because it sets where the
+  spray lands in the piston bowl.
+- **Valve bridges.** Four-valve heads with pushrods open two valves from one rocker through a
+  bridge (crosshead). The bridge has to be adjusted so both valves open together before the lash is
+  set.
+- **Head gasket selection.** Many diesels come with head gaskets in several thicknesses. You
+  measure how far each piston rises above the block deck at top dead center and choose the gasket
+  the table specifies. MAHLE shows why it matters: too much protrusion and the piston hammers the
+  head, too little and compression is low.
+- **Glow plugs.** Bosch warns that glow plugs can corrode or seize in the head and break when
+  someone tries to remove them, leaving a job that needs the head off. Its advice is to loosen
+  and retighten them at services, and to tighten new ones to the specified torque.
+
+## Engine block
+
+- **Cylinder liners.** Some diesels use wet liners, with coolant against their outside. MAHLE
+  explains cavitation: the piston rocking at the top and bottom of its stroke makes the liner
+  vibrate, the vibration forms vapor bubbles in the coolant, and the bubbles collapse against the
+  liner and eat pits into it. Too little antifreeze and corrosion protection, a leaking pressure
+  cap, the wrong coolant, a loose liner fit and an engine that runs too cold all make it worse.
+  Measure liner height above the deck where specified.
+- **Pistons.** MAHLE separates two reasons a diesel piston crown melts. If the bowl rim is eroded
+  and the injector spray is poor, combustion was at fault: injectors, timing or a rich mixture. If
+  the bowl is intact and the spray good, the crown overheated, typically because a piston cooling
+  jet was bent, missing or blocked, or the oil was overdue. Check each jet's position and that it
+  is clear.
+- **Fuel in the oil.** Fuel dilution thins the oil film. MAHLE describes wide, shiny scoring on the
+  piston skirts and worn-through honing, and traces it to faulty injection, a clogged fuel filter
+  upsetting the nozzles, and weak compression. Oil that rises on the dipstick between changes means
+  fuel or coolant is getting into it.
+- **Select-fit parts.** Bearings and pistons may be graded in sizes coded on the block, crankshaft
+  or parts. Use the codes, and check clearances, end play and piston protrusion as you assemble.
+- **Crankshaft, damper and flywheel.** As for any engine. Manual-transmission diesels often use a
+  dual-mass flywheel, which can rattle or knock at idle when worn.
+
+## Lubrication and cooling
+
+### Oil
+
+Diesel oil carries soot from the combustion chamber, lubricates the turbocharger's bearings and,
+on HEUI engines, is the hydraulic fluid that drives the injectors. Use the specification the
+manufacturer lists, which for diesels is usually an API C category or the engine maker's own
+standard. An oil analysis can show fuel dilution, coolant, soot and wear metals before they cause
+damage. Verify oil pressure with a mechanical gauge and check the pressure and temperature sensors
+against it.
+
+### Turbocharger lubrication
+
+The turbocharger's shaft turns at very high speed on oil from the engine, and the oil drains back
+by gravity. Garrett lists lack of lubrication and carbon-contaminated oil among the main causes of
+turbo damage, and treats a damaged turbo as a symptom of something else. Before fitting a new one,
+check the oil specification, the oil supply line and the drain line for restriction, and the
+crankcase pressure. A drain that can't empty lets oil back up past the shaft seals into the intake
+and exhaust.
+
+### Cooling
+
+Diesel coolant does more than carry heat: its additives protect wet liners from cavitation and
+everything else from corrosion. Use the specified coolant at the specified mix, and test the
+cooling system's pressure and the cap. A viscous fan clutch that won't engage causes overheating
+under load and when towing; one that stays engaged keeps the engine too cool, which MAHLE lists
+among the causes of liner cavitation.
+
+Two heat exchangers put coolant next to other fluids. An oil cooler can leak oil into the coolant
+or coolant into the oil. An EGR cooler can leak coolant into the exhaust. MS Motorservice lists
+coolant loss, a higher engine temperature and even head gasket damage as the results, and traces
+cooler failures to faults in the cooling system: too little flow, trapped air, the wrong coolant.
+Fix the cooling system fault, and bleed the system, before fitting a new cooler.
+
+## Air induction, turbocharging and exhaust aftertreatment
+
+### Intake and charge air
+
+A diesel needs all the air it can get. Check the air filter's restriction, and every joint between
+the filter and the engine: dust drawn in through a cracked duct wears rings and liners quickly. A
+leak in the charge-air cooler or its hoses lowers boost, so the engine computer limits fuel and the
+engine feels flat. Garrett's turbo checks start with the filter, hoses, intercooler and injection
+before the turbo itself. To find a charge-air leak, plug the system and pressurize it with
+regulated air, then listen and spray soapy water on the joints. With the key on and the engine
+off, the boost pressure sensor should read the same as the barometric pressure sensor, and on a
+cold engine the intake air temperature should be close to the outside temperature. With the
+engine running, compare boost and airflow with the values the computer is asking for.
+
+### Turbochargers: VGT and wastegate
+
+A turbocharger with fixed geometry uses a wastegate to bypass exhaust around the turbine and limit
+boost. Many diesels use a variable-geometry turbocharger (VGT) instead: movable vanes around the
+turbine change how wide the passage is that the exhaust flows through. At low engine speed the
+vanes close down the passage, so the small exhaust flow hits the turbine fast and builds boost; at
+high speed they open it, so the turbine doesn't choke the engine. The same vanes can raise
+exhaust manifold pressure above boost pressure to drive EGR flow, act as an exhaust brake, and
+raise exhaust temperature for particulate filter regeneration.
+
+Soot can make VGT vanes stick. Vanes stuck open give slow spool and low boost (P0299). Vanes stuck
+closed give overboost (P0234) at higher speed, high exhaust pressure and power loss. Compare
+commanded and actual vane position and boost on the scan tool, and use the tool's actuator test to
+sweep the vanes through their travel.
+
+### Glow plugs and intake air heaters
+
+Glow plugs heat the combustion chamber for a cold start. Bosch says a reliable cold start needs a
+glow plug temperature of at least 850 °C (1,560 °F). Modern engines also keep the plugs on after
+starting (post-glow), because their lower compression ratios won't ignite reliably when cold,
+and some heat them to help particulate filter regeneration. Larger engines often warm the intake
+air with an electric grid heater instead.
+
+Bosch lists the signs of failed glow plugs: more smoke on a cold start, loud combustion noise
+until the engine warms, a warm engine that runs unevenly, and loss of power. An indirect-injection
+engine with one failed plug is likely to have starting trouble below 5 °C (41 °F), while a
+direct-injection engine can often start without glow plugs above −5 °C (23 °F), so a failed plug
+may go unnoticed until winter.
+
+Test glow plugs with an ohmmeter, never with battery voltage: many modern plugs are designed for
+4.4 to 7 V and are fed by a controller that pulses them. Bosch's method is to measure the meter's
+own lead resistance first, then measure from the plug's terminal to the engine and subtract the
+lead resistance. A reading of infinity (open) or under 0.2 Ω means a defective plug, and 0.2 to
+5 Ω is good. Then check that the controller sends power to each plug and that the plugs draw
+current. Bosch suggests replacing the whole set, because plugs tend to fail one after another.
+
+### Exhaust back pressure and temperature
+
+Diesel exhaust systems carry pressure and temperature sensors that the computer uses to run the
+aftertreatment. With the engine cold and the key on, exhaust temperature sensors should all read
+close to the air temperature, and pressure sensors close to atmospheric. A back-pressure reading
+that is high at idle and climbs fast under load points to a restriction: a loaded particulate
+filter, a collapsed pipe or a plugged catalyst.
+
+### Diesel oxidation catalyst (DOC)
+
+The DOC is the first catalyst in the exhaust. It oxidizes carbon monoxide and hydrocarbons, and
+some of the particulate matter, to carbon dioxide and water; it does nothing for NOx. It also
+heats the particulate filter for regeneration: fuel injected late in the cycle, or into the
+exhaust, burns in the DOC and raises the exhaust temperature downstream.
+
+### Diesel particulate filter (DPF)
+
+The DPF is a ceramic honeycomb whose channels are plugged at alternate ends, so the exhaust has to
+pass through the porous walls, which trap the soot. The EPA puts the reduction in particulate
+matter at more than 85%. As soot collects, exhaust back pressure rises, so a DPF always comes with
+back-pressure monitoring: on a modern vehicle, usually a differential pressure sensor across the
+filter that tells the computer how loaded it is.
+
+The filter cleans itself by burning the soot, which is called regeneration:
+
+| Type | How it happens |
+| --- | --- |
+| Passive | The exhaust is hot enough during normal driving to burn soot without help. |
+| Active | The computer adds fuel that burns in the DOC, raising the filter's temperature enough to burn the soot. |
+| Forced or parked | When the filter is too loaded for the other two, a dash switch or a scan tool starts a regeneration with the vehicle stationary, subject to interlocks such as parking brake, neutral and coolant temperature. |
+
+Soot burns above about 600 °C (1,110 °F). Short trips are the classic cause of a blocked DPF:
+the exhaust never gets hot enough for long enough. A regeneration typically needs steady driving
+at 50 to 60 mph (80 to 100 km/h) for 30 to 45 minutes. A filter that clogs anyway puts the engine
+into reduced power to protect it.
+
+Regeneration removes soot but not ash, the unburnable residue from oil and fuel additives, which
+builds up over the filter's life and eventually needs cleaning or a new filter. The EPA bulletin
+makes a point worth remembering in diagnosis: a DPF can hide a faulty injector or rising oil
+consumption, and an engine that makes too much soot will load its filter too often. A DPF that
+needs frequent regeneration is a symptom, so look upstream for the cause: injectors, EGR, the air
+supply, oil consumption. Check the differential pressure sensor's hoses too: a cracked or plugged
+hose gives a false soot reading.
+
+### Selective catalytic reduction (SCR) and DEF
+
+SCR removes NOx. Diesel exhaust fluid (DEF, sold in Europe as AdBlue) is 32.5% urea in deionized
+water. It is sprayed into the exhaust ahead of the SCR catalyst, where the water evaporates and the
+urea breaks down into ammonia, and the ammonia reacts with NOx over the catalyst to form nitrogen
+and water. The computer doses it from NOx sensor readings and temperatures, at typically 2 to 6% of
+the diesel used. DEF freezes at −11 °C (12 °F), so the tank, pump and lines are heated, and it
+starts to break down at about 60 °C (140 °F). Urea corrodes aluminum, so DEF is handled in plastic
+or stainless steel containers.
+
+Check DEF quality with a refractometer made for it: zero it with distilled water at the same
+temperature as the sample, and read the concentration. The target is 32.5%. A low reading means
+diluted fluid, often from water added to the tank; a high one means it is too concentrated. Either
+way, the remedy is to drain the tank and refill it with known-good DEF. A NOx efficiency code with
+good fluid points to the doser (clogged with urea crystals or not spraying), a NOx sensor, an
+exhaust leak ahead of a sensor, or a catalyst that is contaminated or too cold to work.
+
+When the computer sees no DEF, poor-quality DEF, or a fault in the SCR system, it applies an
+inducement: warnings first, then limits on speed or torque to make the driver fix it. Earlier EPA
+guidance let manufacturers cut speed to 5 mph (8 km/h) within four hours. In August 2025 the EPA
+revised its guidance to a staged, gentler approach, and a 2021 fault in SCR sensors had shown how
+disruptive the old limits could be. The steps differ by vehicle class, so check the service
+information for the vehicle in front of you.
+
+### EGR
+
+Exhaust gas recirculation sends some exhaust back into the intake. The exhaust displaces oxygen, so
+combustion is cooler, and less NOx forms. Diesel EGR gas is usually cooled first in an EGR cooler,
+and a bypass valve lets it skip the cooler when the engine is cold. Diesels use a lot of EGR at
+light load and little or none at full load, where it would cost power. EGR also adds soot to the
+engine and the oil.
+
+| Fault | Symptoms |
+| --- | --- |
+| Valve stuck open or leaking | Too little fresh air: black smoke, low power, rough idle, a low airflow reading (often P0101 or a boost or air-mass code) |
+| Valve stuck closed, cooler or passages clogged | Too little EGR flow (P0401): higher NOx, more combustion noise; the SCR has to work harder |
+| Cooler leaking | Coolant loss, white smoke, a pressurized cooling system |
+
+Carbon clogs EGR valves and passages over time. On a diesel the airflow sensor reading drops when
+the EGR valve opens, because exhaust replaces fresh air, so commanding the valve open with the scan
+tool and watching the airflow reading is a quick check of EGR flow.
+
+### Throttle valve and crankcase ventilation
+
+A diesel doesn't need a throttle to control power, but many have an electronic intake throttle
+that helps pull EGR in, raises exhaust temperature for regeneration and stops the engine smoothly
+at shutdown. Check its commanded and actual position. Most diesels also route crankcase gases
+through an oil separator or filter: when it restricts, crankcase pressure rises and oil leaks from
+seals, including the turbocharger's.
+
+## Fuel systems
+
+### Supply: tank, lift pump and filters
+
+The low-pressure side feeds the injection pump clean, water-free, bubble-free fuel. It includes the
+tank and its vent, a lift or transfer pump (electric in the tank, or a gear pump on the injection
+pump), a filter with a water separator and water-in-fuel sensor, often a fuel heater, and return
+lines. MOTOR gives typical figures for one Bosch system: about 65 to 90 psi (450 to 620 kPa) at a
+gear supply pump's outlet, 55 to 65 psi (380 to 450 kPa) from an electric pump, and 2 to 10 inHg
+(7 to 34 kPa) of suction on the inlet side. High suction means a restriction ahead of the gauge: a
+clogged filter, gelled fuel, a pinched line. An air leak on the suction side lets the pump draw
+air, which causes hard starting, stalling and low rail pressure, and won't drip fuel because that
+part of the system is under vacuum. Drain water from the separator when the warning comes on, and
+prime and bleed the system after opening it, using the hand primer or the electric pump as the
+service information says.
+
+### High-pressure common rail (HPCR)
+
+In a common-rail system a high-pressure pump, driven by the engine, fills a rail that stores fuel
+at very high pressure and feeds every injector. The injectors are opened electrically by the engine
+computer, using solenoid or piezoelectric valves, so injection timing and quantity don't depend on
+engine speed. Current systems run at over 2,000 bar (200 MPa, 29,000 psi), and third-generation
+piezo systems up to 2,500 bar (250 MPa, 36,000 psi). Each combustion can have several injections:
+small pilot injections to soften the combustion noise, the main injection, and post injections
+that help burn soot and heat the aftertreatment.
+
+The computer controls rail pressure by metering how much fuel enters the pump. On the Bosch system
+MOTOR describes, an inlet metering valve (M-PROP) is pulse-width modulated using the rail pressure
+sensor's signal, and a mechanical pressure limiter on the rail protects it. Other systems also
+have an electrically controlled pressure control valve that spills fuel back to the tank.
+
+Diagnosis starts with desired versus actual rail pressure on the scan tool, cranking and under
+load. Low rail pressure (P0087) has a list of possible causes, and the order of testing matters:
+
+1. **The supply.** A weak lift pump, a restricted filter or air in the fuel starves the
+   high-pressure pump. Measure supply pressure and suction first.
+2. **Leakage.** Fuel leaking away from the rail, through an injector's return path, the pressure
+   limiter or control valve, or an external leak, keeps the pump from building pressure. A
+   back-leakage (return flow) test collects each injector's return in a separate container while
+   cranking or idling. Delphi's kit does exactly this and shows which injector may be faulty: one
+   that returns far more than the others is leaking inside.
+3. **The pump and its control.** With leakage and supply ruled out, check the metering or control
+   valve circuit and command, then the pump. Delphi uses a sealed-rail test to check the pump's
+   pressure directly and a substitute actuator to tell a pump fault from a valve fault.
+4. **The sensor.** A rail pressure sensor that reads wrong makes the computer control to the wrong
+   pressure. Compare it with a gauge where the service information allows.
+
+Delphi lists the symptoms of failing common-rail injectors as engine speed that hunts at idle,
+misfires, white or black smoke, knocking, poor acceleration and high fuel consumption. Most scan
+tools also show each injector's correction or contribution, which is how much the computer is
+adjusting that cylinder to keep the engine running smoothly. One cylinder needing a large
+correction points to that injector or that cylinder's compression.
+
+### Replacing a common-rail injector
+
+Every injector is slightly different from the next, and its compensation code (called a trim, IQA,
+IMA or C2I code depending on the maker) describes how. DENSO says the code, printed on the injector,
+must be registered in the engine computer when the injector is replaced, and that some vehicles also
+need a small-injection-quantity learning procedure afterward. MOTOR notes that without the right
+codes, injectors deliver the wrong amount, costing power and torque, and that stored codes are only
+as good as the person who entered them: DENSO lists typing errors as a common cause of coding
+problems, and scanning the injector's QR code avoids them.
+
+Delphi's procedure: note the new injector's code before fitting it, cap every open port so dirt
+can't get in, replace the sealing washers, use a new high-pressure pipe where possible (an old one
+can shed swarf into the new injector), tighten everything to the specified torque, enter the code
+with a diagnostic tool, then start the engine, check for codes and road test. Diesel injection
+parts tolerate almost no dirt, so work clean.
+
+### Working safely on high-pressure fuel
+
+Common-rail fuel at working pressure can pierce skin, and the danger doesn't end when the engine
+stops.
+
+- **Never open the system with the engine running.** A Kia owner's manual warns not to work on the
+  injection system with the engine running or within 30 seconds of switching it off, because the
+  pump, rail, injectors and pipes stay under high pressure after the engine stops. Follow the wait
+  in the service information, and check on the scan tool that rail pressure has dropped before
+  loosening a fitting.
+- **Never feel for a leak.** Fuel escaping from a pinhole leak can injure anyone it touches. Move a
+  piece of cardboard along the lines instead, and wear eye protection.
+- **Treat any injection injury as an emergency.** Skin can be penetrated by fluid at as little as
+  100 psi (690 kPa). The wound can look like a pinprick and hurt very little at first, but fuel
+  forced into tissue spreads and destroys it, and delay in surgical treatment often leads to
+  amputation. Go to an emergency department at once and tell them it is a high-pressure injection
+  injury.
+
+### HEUI injection
+
+Hydraulically actuated electronic unit injection, used on Ford's 7.3 L and 6.0 L Power Stroke
+engines and on International and Caterpillar engines, uses engine oil pressure to drive injection.
+A high-pressure oil pump feeds oil to the injectors; an injection pressure regulator (IPR) valve
+sets that pressure, and an injection control pressure (ICP) sensor reports it. In each injector,
+the oil pushes a larger piston that pressurizes fuel with a smaller one, and a solenoid controls
+when it happens.
+
+The oil is the hydraulic fluid, so oil level, condition and leaks in the high-pressure oil circuit
+all affect starting and power. In Motor Age's case study on a Power Stroke, the computer won't
+pulse the injectors until the ICP signal reaches 0.8 V. The author advises watching ICP volts rather
+than the pressure reading the scan tool calculates, and his no-start turned out to be an IPR valve
+connector that wasn't seated, found with a borescope.
+
+### Unit injectors and pump-line-nozzle systems
+
+Electronic unit injectors (EUI) build pressure with a plunger in each injector, pushed by a lobe on
+the overhead camshaft. A solenoid valve in the injector sets when injection starts and how long it
+lasts. Pump-line-nozzle systems use an electronically controlled pump element for each cylinder,
+connected to its nozzle by a high-pressure line. Both are more common on heavy-duty engines, and
+they are tested the same way: power balance, the solenoid circuits, and the supply and timing the
+service information specifies.
+
+### Electronics, wiring and software
+
+Injector circuits carry high currents, and on some systems high voltages, so connector terminals,
+pins, seals and harness routing all matter: check them for fretting, corrosion and chafing, and
+measure voltage drop rather than relying on a continuity beep. Keep the engine software up to date
+and run the relearns the service information calls for after repairs: injector codes, DPF
+differential pressure and ash resets after a filter replacement, and others. Remember that faults
+in other systems can limit the engine: an aftertreatment fault, a transmission problem or an
+aftermarket accessory can all set the engine into reduced power.
+
+## Putting it together
+
+**A hard start on cold mornings.** A diesel pickup cranks for several seconds on cold mornings,
+then runs roughly and smokes white for a minute before smoothing out. It starts easily when warm.
+Cranking speed and battery voltage are normal, and there are no fuel-pressure codes. That pattern,
+worst cold and cured by heat, points to the glow plugs. The meter's leads read 0.2 Ω on their own,
+and with the plugs disconnected the readings to ground are:
+
+| Cylinder | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Reading, Ω | 1.0 | 1.1 | open | 1.0 | 0.3 | 1.1 |
+| Plug resistance, Ω | 0.8 | 0.9 | open | 0.8 | 0.1 | 0.9 |
+
+Cylinder 3's plug is open, and cylinder 5's, at 0.1 Ω after the lead offset is taken off, is below
+Bosch's 0.2 Ω minimum, so both are defective. The rest are within 0.2 to 5 Ω. Before replacing the
+set, check that the controller powers all six circuits, because a shorted plug draws too much
+current through its circuit and can damage the controller. The cylinders with dead plugs also explain the rough, smoky start: fuel in those
+cylinders doesn't light until the engine warms up.
+
+**Low power under load with a rail pressure code.** A common-rail diesel feels flat when towing and
+has set P0087. At idle, actual rail pressure follows the desired value; under load, the actual
+pressure falls well short while the computer commands the metering valve to let in as much fuel as
+it can. The computer is asking for all the fuel the pump can take and still not getting pressure,
+so the problem is supply, leakage or the pump. A vacuum gauge on the supply pump's inlet reads far more suction than
+specified, and the fuel filter is plugged with dark, slimy debris. The filter and the fuel sample
+point to microbial growth in the tank. Drain and clean the tank, replace the filter, bleed the
+system and confirm on a loaded road test that rail pressure now follows the desired value. If it
+still falls short with good supply pressure and suction, move on to the back-leakage test and then
+the pump.

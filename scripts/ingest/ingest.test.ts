@@ -276,10 +276,11 @@ test("procedure: a write-up becomes a draft page", async () => {
       source: "Done it on my own car three times",
       license: "x",
     },
-    { title: "[Procedure] Cabin air filter replacement" },
+    { title: "[Procedure] Glovebox cabin filter swap" },
   );
   asChange(outcome);
-  const file = "content/procedures/cabin-air-filter-replacement/index.md";
+  // A title no procedure has yet (cabin-air-filter-replacement exists).
+  const file = "content/procedures/glovebox-cabin-filter-swap/index.md";
   const fm = getIn(splitFrontMatter(changes.read(file)).yaml) as Record<string, unknown> & { steps: { text: string; image?: string }[] };
   assert.equal(fm.system, "cooling-hvac");
   assert.deepEqual(fm.applies_to, { generic: true });

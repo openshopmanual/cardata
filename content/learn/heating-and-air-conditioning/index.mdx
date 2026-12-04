@@ -1,0 +1,469 @@
+---
+title: "Heating and air conditioning: the refrigerant cycle, diagnosis and service"
+kind: in-depth
+summary: >-
+  How a car's A/C moves heat and how its heater and controls work, and how to diagnose them: reading
+  gauge pressures against the pressure-temperature chart, orifice tube and expansion valve systems,
+  R-134a and R-1234yf and the EPA's rules, oils, compressors and clutches, heater cores, blend doors
+  and automatic climate control.
+system: cooling-hvac
+related_procedures: [cooling-system-pressure-test, coolant-drain-and-fill, thermostat-replacement, cabin-air-filter-replacement, serpentine-belt-replacement]
+related_codes: [P0128, P0117, P0118]
+related_articles: [automotive-electrical-systems, topping-up-washer-fluid-and-coolant, replacing-air-filters, engine-mechanical-diagnosis]
+status: draft
+contributors: [cardata-maintainers]
+last_reviewed: 2026-12-04
+tags: [air conditioning, a/c, hvac, heater, climate control, refrigerant, r-134a, r-1234yf, hfo-1234yf, section 609, epa, refrigerant recovery, evacuation, gauge pressures, pressure-temperature chart, orifice tube, expansion valve, txv, accumulator, receiver-drier, compressor, compressor clutch, variable displacement compressor, electric compressor, pag oil, poe oil, heater core, blend door, actuator, blower motor, window fogging]
+sources:
+  - title: "Section 609 of the Clean Air Act: Motor Vehicle Air Conditioning (EPA 430-F-13-004)"
+    url: https://www.epa.gov/sites/default/files/2015-08/documents/section_609_of_the_clean_air_act_motor_vehicle_air_conditioning.pdf
+    publisher: U.S. Environmental Protection Agency
+    type: other
+    notes: Fact sheet. GWP of CFC-12 10,900, HFC-134a 1,430, HFO-1234yf 4, CO2 1; venting of refrigerants other than CO2 prohibited; technicians servicing MVACs must be certified and use EPA-approved recovery equipment; shops certify their equipment to EPA; CFC-12 in containers under 20 lb sold only to certified technicians.
+    accessed: 2026-12-04
+  - title: EPA Regulatory Requirements for MVAC System Servicing
+    url: https://www.epa.gov/mvac/epa-regulatory-requirements-mvac-system-servicing
+    publisher: U.S. Environmental Protection Agency
+    type: other
+    notes: Certification for anyone servicing MVACs for payment or bartering; certified equipment; refrigerant must be recycled or reclaimed before reuse even into the same vehicle; venting prohibited, CO2 (R-744) exempt; certification records kept 3 years.
+    accessed: 2026-12-04
+  - title: Handling Contaminated Automotive Refrigerants
+    url: https://www.epa.gov/mvac/handling-contaminated-automotive-refrigerants
+    publisher: U.S. Environmental Protection Agency
+    type: other
+    notes: Identifiers strongly recommended but not required; contaminated or unfamiliar refrigerant must be recovered before repair, ideally with a dedicated recover-only unit; contaminated tanks go for reclamation or destruction.
+    accessed: 2026-12-04
+  - title: Acceptable Refrigerants and their Impacts
+    url: https://www.epa.gov/mvac/acceptable-refrigerants-and-their-impacts
+    publisher: U.S. Environmental Protection Agency
+    type: other
+    notes: HFO-1234yf is mildly flammable (ASHRAE A2L) and must meet SAE J639 (flammable-refrigerant label, high-pressure compressor cutoff, pressure relief, unique fittings); GWP limit of 150 for new light-duty vehicles from model year 2025.
+    accessed: 2026-12-04
+  - title: Unique Fittings and Label Colors
+    url: https://www.epa.gov/mvac/unique-fittings-and-label-colors
+    publisher: U.S. Environmental Protection Agency
+    type: other
+    notes: Unique fittings prevent mixing refrigerants; HFO-1234yf quick connects 17 mm (high side) and 14 mm (low side); an adapter may not be used to convert a fitting.
+    accessed: 2026-12-04
+  - title: Section 609 Certified Equipment
+    url: https://www.epa.gov/mvac/section-609-certified-equipment
+    publisher: U.S. Environmental Protection Agency
+    type: other
+    notes: Equipment standards SAE J2788 (HFC-134a recover/recycle/recharge), J2843 (HFO-1234yf), J2851 (recover-only for either) and J3030 (both refrigerants).
+    accessed: 2026-12-04
+  - title: Automobile air conditioning
+    url: https://en.wikipedia.org/wiki/Automobile_air_conditioning
+    publisher: Wikipedia
+    type: wiki
+    notes: The cycle and components; receiver-drier, and the accumulator between evaporator and compressor in orifice-tube systems, which keeps liquid out of the compressor; clutch and clutchless variable-displacement compressors; evaporator icing control by temperature or suction-pressure sensing; evaporator drainage.
+    accessed: 2026-12-04
+  - title: Forane 134a Saturation Pressure-Temperature Data
+    url: https://www.arkema.com/files/live/sites/shared_arkema/files/downloads/products/fluorochemicals/forane-134a-pressure-temperature-chart.pdf
+    publisher: Arkema
+    type: parts-maker
+    notes: R-134a saturation pressure (psig) by temperature, generated from NIST REFPROP.
+    accessed: 2026-12-04
+  - title: Failure diagnostics on the A/C system using the A/C service unit (technical poster TK-2.6)
+    url: https://www.mahle-aftermarket.com/media/media-global-&-europe/thermal-management/download/en/2023/2-6-technisches-poster-druckdiagnose-klimaanlage-en-221026-screen.pdf
+    publisher: MAHLE Aftermarket
+    type: parts-maker
+    notes: At 20°C ambient, about 5 bar on both sides with the A/C off; working system 12–15 bar high, 1.5–2.1 bar low, 2–8°C at the center vents; patterns for undercharge, empty system, failed compressor, poor condenser heat transfer and a clogged filter-drier.
+    accessed: 2026-12-04
+  - title: "Technical Information: Fault diagnosis, cooling performance check"
+    url: https://www.techtips.ie/Hella-Ireland/cooling-performance-check-fault-diagnosis.pdf
+    publisher: Behr Hella Service (hosted by techtips.ie)
+    type: parts-maker
+    notes: 2005. Check at 2,000–2,500 rpm; low side 0.5–3.0 bar and high side 6–25 bar, about 2 bar constant on the low side with load-controlled compressors; 3–8°C at the center vent; tables of pressure patterns and causes for expansion-valve and orifice-tube systems.
+    accessed: 2026-12-04
+  - title: Sanden SD Compressor Service Manual
+    url: https://sanden.com/objects/Sanden%20SD%20Service%20Manual.pdf
+    publisher: Sanden International
+    type: parts-maker
+    locator: "4.1 PAG oil handling; 6.7 Clutch; 6.8 Oil charge; 7.2 Clutch inspection; 8.2.6 Air gap; 10.2 Evacuation"
+    notes: PAG absorbs moisture; oil collects in cool low-pressure parts and excess oil insulates heat exchangers; clutch needs at least 11.5 V, air gap 0.4–0.8 mm, over 1.3 mm may not engage, 12 V coil 2.8–4.4 Ω; evacuate 30 minutes near 30 in. Hg, a loss of 2 in. Hg in 10 minutes suggests a leak.
+    accessed: 2026-12-04
+  - title: Compressor Oil Quality and Quantity
+    url: https://www.delphiautoparts.com/resource-center/article/compressor-oil-quality-and-quantity
+    publisher: Delphi Technologies (Phinia)
+    type: parts-maker
+    notes: PAG grades PAG46, PAG100 and PAG150; PAG is hygroscopic and forms acid with moisture; POE for electrically driven compressors because it insulates the windings; PAG never in hybrids; oil balancing when replacing a compressor, from a full charge (236 ml) to none.
+    accessed: 2026-12-04
+  - title: Heater core
+    url: https://en.wikipedia.org/wiki/Heater_core
+    publisher: Wikipedia
+    type: wiki
+    notes: Coolant-fed heat exchanger; blend (damper) door and heater control valve set the temperature; a leak gives a sweet smell, a greasy film on the windshield and wet carpet; cores clog when coolant isn't changed.
+    accessed: 2026-12-04
+---
+
+A car's air conditioner doesn't make cold. It moves heat out of the cabin and dumps it outside,
+using a refrigerant that boils at low pressure in the evaporator and condenses at high pressure in
+the condenser. The heater does the opposite job with engine coolant, and the climate controls blend
+the two and send the air where it's wanted. This chapter covers how the refrigerant cycle works and
+how to read it on gauges, the refrigerants and the EPA's rules for handling them, service and oils,
+compressors and clutches, the heater and engine cooling, and the controls. It ends with two worked
+diagnoses.
+
+## How the refrigerant cycle works
+
+### Pressure sets the boiling point
+
+Everything in A/C diagnosis rests on one fact: a refrigerant that is part liquid and part vapor sits
+at a pressure fixed by its temperature. That relation is the pressure-temperature (PT) chart. A few
+points from Arkema's chart for R-134a:
+
+| Temperature | Saturation pressure |
+| --- | --- |
+| 30°F (−1°C) | 26 psi (180 kPa) |
+| 35°F (2°C) | 30 psi (210 kPa) |
+| 70°F (21°C) | 71 psi (490 kPa) |
+| 100°F (38°C) | 124 psi (856 kPa) |
+| 120°F (49°C) | 171 psi (1,180 kPa) |
+| 140°F (60°C) | 229 psi (1,580 kPa) |
+
+Pressures here and below are gauge pressures. So a low-side gauge is really a thermometer for the
+refrigerant boiling in the evaporator, and a high-side gauge is a thermometer for the refrigerant
+condensing in the condenser. Low pressure means a cold evaporator, and high pressure means a hot
+condenser.
+
+### Four steps around the loop
+
+1. **Compressor.** It draws in low-pressure vapor from the evaporator and squeezes it into hot,
+   high-pressure vapor. This is where the high side begins.
+2. **Condenser.** In front of the radiator, it sheds heat to the outside air. Because the
+   refrigerant is hotter than the air, it condenses into a high-pressure liquid. Airflow from road
+   speed or the cooling fan is essential: without it, condensing temperature and pressure climb.
+3. **Expansion device.** A small restriction, either an orifice tube or an expansion valve, drops
+   the pressure. This is where the low side begins. The liquid comes out cold.
+4. **Evaporator.** In the dash, the cold refrigerant boils as the blower pushes cabin air across the
+   fins, taking the air's heat with it. Moisture in the air condenses on the cold fins and drains
+   out under the car, which is why the A/C also dries the air.
+
+Two terms come up in diagnosis. **Superheat** is how far the vapor leaving the evaporator is above
+its boiling point: a little means the evaporator is fully used without flooding the compressor with
+liquid. **Subcooling** is how far the liquid leaving the condenser is below its condensing point: it
+shows the condenser is full of liquid, as it should be.
+
+### Orifice tube and accumulator, or expansion valve and receiver-drier
+
+| | Orifice tube system | Expansion valve (TXV) system |
+| --- | --- | --- |
+| Expansion device | A fixed tube with a calibrated hole and a screen, usually in the liquid line at the evaporator inlet | A valve that opens and closes to meter refrigerant, sensing temperature at the evaporator outlet |
+| How flow is controlled | It can't regulate; the compressor (cycling clutch or variable displacement) does | The valve adjusts flow to keep the evaporator outlet just superheated |
+| Storage and drying | Accumulator on the low side, between evaporator and compressor | Receiver-drier (filter-drier) on the high side, between condenser and valve |
+| Protection | The accumulator catches liquid so it can't reach the compressor | The valve keeps liquid out of the compressor by holding superheat |
+
+Both stores hold desiccant that absorbs moisture and must be replaced when the system has been
+opened for a repair or left open. MAHLE's diagnosis poster lists a filter-drier that wasn't replaced
+after a repair as a cause of a clogged drier and no cooling.
+
+## Refrigerants and the rules for handling them
+
+### R-134a and R-1234yf
+
+R-134a (HFC-134a) replaced R-12 in the 1990s. It doesn't harm the ozone layer, but the EPA gives
+its global warming potential as 1,430 times that of carbon dioxide. R-1234yf (HFO-1234yf) has a GWP
+of 4, and the EPA says it is now used in the majority of light-duty vehicles. Its table sets a GWP limit of
+150 for new light-duty vehicles from model year 2025, which rules out R-134a in new cars.
+
+R-1234yf is mildly flammable (ASHRAE class A2L). That's why systems using it must meet SAE J639: a
+flammable-refrigerant warning label, a high-pressure compressor cutoff, pressure relief devices and
+unique service fittings (17 mm on the high side and 14 mm on the low side, per the EPA). Each
+refrigerant has its own fittings so they can't be mixed, and the EPA does not allow an adapter to
+convert a fitting. R-1234yf also has its own recovery and charging equipment (SAE J2843) separate
+from R-134a equipment (SAE J2788), though some machines (SAE J3030) handle both. Never top off one
+refrigerant with another, and never mix them in a machine or a cylinder.
+
+### What the EPA requires
+
+- **Certification.** Anyone who services a motor vehicle A/C system for payment or barter must be
+  trained and certified under Section 609 of the Clean Air Act, whatever the refrigerant.
+- **Certified equipment.** Refrigerant must be recovered with equipment certified for that
+  refrigerant, and shops must certify to the EPA that they own and properly use it.
+- **No venting.** Releasing refrigerant on purpose during service, repair or disposal is
+  prohibited. Carbon dioxide (R-744) is the only exemption.
+- **Recycle before reuse.** Recovered refrigerant has to be recycled or reclaimed before it goes back
+  into a car, even the car it came out of.
+- **Records.** Shops keep records showing each person using the equipment is certified, for three
+  years.
+- **Sales.** R-12 in containers under 20 lb (9 kg) may only be sold to certified technicians.
+
+### Unknown or contaminated refrigerant
+
+A car may arrive with the wrong refrigerant, a blend, air, or sealant in it. Recovering it into
+your machine contaminates the machine and everything you charge afterward. The EPA strongly
+recommends (but doesn't require) a refrigerant identifier, and requires that contaminated or
+unfamiliar refrigerant be recovered before the system is repaired. Use a recover-only unit set
+aside for it, into a separate cylinder, and send that cylinder for reclamation or destruction. Never
+vent it, and never recycle it as if it were pure.
+
+## Performance testing and reading gauges
+
+### Static pressure
+
+With the engine off for a while, both sides equalize and the refrigerant sits at the saturation
+pressure for the ambient temperature. MAHLE gives about 5 bar (73 psi, 500 kPa) on both gauges at
+68°F (20°C). Points from Arkema's chart for R-134a:
+
+| Ambient | Static pressure, R-134a |
+| --- | --- |
+| 60°F (16°C) | 57 psi (396 kPa) |
+| 70°F (21°C) | 71 psi (490 kPa) |
+| 80°F (27°C) | 87 psi (598 kPa) |
+| 90°F (32°C) | 104 psi (719 kPa) |
+| 100°F (38°C) | 124 psi (856 kPa) |
+
+Static pressure proves there is some refrigerant, and that it's probably the refrigerant you think
+it is. It does not tell you how much: as long as some liquid remains, the pressure is the same
+whether the system holds a full charge or a fraction of one. A low static pressure means the system
+is nearly empty. A static pressure well above the chart value can mean air or another gas in the
+system. Use the chart for the refrigerant actually in the car.
+
+### Running test
+
+Run the test the way the vehicle maker describes. Behr Hella's check, for example, holds the engine
+at 2,000–2,500 rpm with the A/C on maximum cooling and the blower on a middle speed for a few
+minutes. Measure the center-vent temperature and read both gauges. MAHLE's figures for a healthy
+system at 68°F (20°C) ambient:
+
+| Reading | Working system at 68°F (20°C) |
+| --- | --- |
+| High side | 174–218 psi (12–15 bar, 1,200–1,500 kPa) |
+| Low side | 22–30 psi (1.5–2.1 bar, 150–210 kPa) |
+| Center-vent temperature | 36–46°F (2–8°C) |
+
+Read those against the PT chart. A low side of 22–30 psi means the refrigerant is boiling at about
+25–35°F (−4 to 2°C). A high side of 174–218 psi means it's condensing at about 121–137°F (49–58°C),
+far enough above the outside air for the condenser to reject heat. Hotter days raise both sides.
+Higher humidity loads the evaporator and also pushes pressures and vent temperature up. Systems with
+a variable-displacement compressor hold the low side nearly constant (Behr Hella gives about 2 bar,
+29 psi) and change displacement instead, so on those a steady low side tells you less than on a
+cycling-clutch system.
+
+### Reading the patterns
+
+| Low side | High side | Vent air | Likely causes |
+| --- | --- | --- | --- |
+| Low | Low | Warm | Undercharge: a leak. MAHLE's example: low side about 0, high side 102–174 psi (7–12 bar) |
+| Zero | Zero | Warm, clutch won't engage | Empty system: holed condenser, broken line, failed seals |
+| Equal, near static | Equal, near static | Ambient | Compressor not pumping: failed compressor, clutch not engaging, control valve stuck or its circuit open |
+| High | High | Warm | Condenser can't shed heat (dirty or blocked fins, fan not running, air dam missing), overcharge, or an overheating engine |
+| High | Low | Warm | Expansion valve stuck open, or an internally worn compressor |
+| Very low, may go into vacuum | Depends on where the restriction is | Warm, frost at the restriction | Restriction: clogged orifice tube screen, expansion valve stuck closed, clogged filter-drier (MAHLE: line after the drier ices up) |
+| Swinging up and down | Swinging | Cold then warm | Moisture freezing at the expansion device, or an expansion valve hunting |
+| Normal | Normal | Cool, not cold | Too much oil, blend door letting heat in, heater valve open, low airflow over a dirty evaporator or cabin filter |
+
+The last row is a reminder that good pressures with poor vent temperature are often not a
+refrigerant problem at all. Check where the air goes before recovering a charge.
+
+### Worked example: high on both sides
+
+A car with an expansion-valve system cools poorly at idle and better on the highway. At 68°F (20°C)
+the readings are:
+
+| Reading | Measured | Working value from MAHLE |
+| --- | --- | --- |
+| Low side | 45 psi (3.1 bar) | 22–30 psi |
+| High side | 265 psi (18.3 bar) | 174–218 psi |
+| Center vent | 60°F (16°C) | 36–46°F |
+
+Both sides are high, and the problem fades with road speed. That points at heat leaving the
+condenser, not at the amount of refrigerant. Road airflow is doing the job a fan should be doing at
+idle. The first checks are the condenser fan (does it run when the A/C is on?), the condenser face
+(leaves, bugs, bent fins) and the air seals around it. Only if airflow is good should you recover
+and weigh the charge for an overcharge. Adding or removing refrigerant by gauge reading would have
+covered up the fault.
+
+## Service: recovery, evacuation, charging and oil
+
+### Evacuation
+
+After a repair, the system must be pulled into a deep vacuum to remove air and moisture. Air doesn't
+condense, so it raises high-side pressure and steals condenser space. Moisture freezes at the
+expansion device and, with PAG oil, forms acids. A vacuum works because water boils at low
+temperature when the pressure is low enough: in Sanden's table, at 28.89 in. Hg of vacuum it boils
+at 80°F (27°C). Sanden's procedure runs the pump for 30 minutes, drawing close to 30 in. Hg, then
+closes the valves and watches the gauge for 10 minutes. A loss of 2 in. Hg (7 kPa) or more probably
+means a leak. Evacuation removes air and moisture. It does not remove dirt or debris: that takes
+flushing or component replacement.
+
+### Charging
+
+Charge by weight, to the amount on the under-hood label, from a machine certified for that
+refrigerant. Machines usually charge the high side with the engine off. If refrigerant has to be
+added with the engine running, it goes in as vapor through the low side, because liquid drawn into a
+running compressor can damage it. Charging "by the gauges" is a guess: the pressures depend on
+ambient temperature, humidity and airflow as much as on charge.
+
+### Leak testing
+
+Look first: oil residue at a fitting, the compressor shaft seal or a condenser stone chip marks a
+leak, because oil travels with the refrigerant. An electronic leak detector, moved slowly below each
+joint (refrigerant is heavier than air), finds small leaks. UV dye added to the system glows under a
+UV lamp at the leak. The evaporator is hidden, so check its drain outlet or the center vent.
+
+### Oils
+
+| Oil | Used in | Notes |
+| --- | --- | --- |
+| PAG (in grades such as PAG46, PAG100 and PAG150) | Belt-driven compressors with R-134a or R-1234yf | Hygroscopic: it absorbs water from the air, and water and PAG form acid. Keep containers sealed and systems capped |
+| POE | Electrically driven compressors in hybrids and EVs | Insulates the motor windings, which sit in the refrigerant and oil. Delphi says PAG must never go into these systems because it conducts |
+
+Use the oil type and viscosity the compressor maker specifies. Oil circulates with the refrigerant
+and, as Sanden explains, collects in cool low-pressure parts such as the evaporator, accumulator and
+suction hose. That matters when parts are replaced: a new evaporator or accumulator removes the oil
+that was sitting in the old one, and the maker's service information says how much to add back.
+When replacing a compressor, oil is balanced by draining and measuring, and Delphi notes the new
+compressor may need anything from a full charge to none. Too little oil starves the compressor. Too
+much coats the inside of the condenser and evaporator and cuts cooling. On hybrid and electric
+cars, keep PAG out completely: use equipment and oil injectors that can't carry it over.
+
+## Compressors, clutches and protection devices
+
+### The clutch
+
+On a clutch-driven compressor, the pulley spins all the time and an electromagnetic coil pulls the
+armature plate against it to drive the shaft. Sanden's checks for its SD compressors:
+
+| Check | Sanden specification |
+| --- | --- |
+| Voltage at the coil, engaged | At least 11.5 V on a 12 V system |
+| Air gap, armature to pulley | 0.016–0.031 in (0.4–0.8 mm), set with shims |
+| Gap that may fail to engage | Over 0.051 in (1.3 mm), often only once hot |
+| 12 V coil resistance | 2.8–4.4 Ω at room temperature |
+
+A coil with full voltage and a good ground that won't pull in is open or the gap is too wide. A
+coil reading far under specification is shorted and draws too much current, which can blow the
+fuse or overload the relay. A diode across the coil absorbs the spike when the coil switches off. A
+shorted diode blows the fuse, and an open one lets the spike reach the switching relay or module.
+A clutch that engages and then drops out when hot points at a wide gap or a weak coil.
+
+### Variable displacement
+
+A swash-plate compressor's output depends on the angle of its plate. A control valve sets that angle
+by controlling pressure in the crankcase, matching output to demand instead of cycling on and off.
+Some valves are purely mechanical. Others are solenoids the engine or HVAC module drives with a
+varying duty cycle, which lets the car run the compressor without a clutch at all. On a clutchless
+compressor the shaft always turns, so "compressor not working" means the control valve is commanding
+minimum stroke. Scan data shows the commanded duty cycle. A valve that is stuck, or a circuit that is
+open or corroded, leaves the gauges near static pressure with the A/C on, which looks just like a
+failed compressor. MAHLE lists a jammed control valve and corroded connections at the valve among
+the causes.
+
+### Electric compressors
+
+Hybrids and EVs drive the compressor with a high-voltage motor, so the A/C can run with the engine
+off. The same refrigerant cycle applies, but the compressor
+uses POE oil (above) and is powered from the high-voltage system. Follow the maker's procedure for
+disabling high voltage before working on it, and use insulated tools and test equipment rated for
+it.
+
+### Protection devices
+
+Pressure switches or a pressure transducer keep the compressor off when the system is nearly empty
+(so it isn't run without oil flow) and shut it down if the high side gets too high. R-1234yf systems
+must have a high-pressure cutoff. A temperature sensor or switch at the evaporator, or a suction
+pressure switch, keeps the evaporator from icing over. On cycling-clutch systems this is what turns
+the clutch on and off. A relief valve vents refrigerant if pressure becomes dangerous. When any of
+these stop the compressor, the gauges and scan data usually tell you which one and why, so read
+them before bypassing anything.
+
+## Heating and engine cooling
+
+### The heater core
+
+The heater core is a small radiator in the dash with hot engine coolant flowing through it. A blend
+door decides how much air passes through it and how much bypasses it, and some cars also have a
+heater control valve that limits coolant flow to the core. Heat output depends on coolant
+temperature, coolant flow through the core, and the blend door.
+
+| Symptom | Likely causes |
+| --- | --- |
+| No heat or weak heat, and the temperature gauge stays low | Thermostat stuck open (often with code P0128) |
+| Weak heat at idle, better with revs; gurgling behind the dash | Low coolant or air trapped in the core |
+| Inlet heater hose hot, outlet hose much cooler | Restricted heater core, or a heater valve stuck partly closed |
+| Both heater hoses hot but air from vents cool | Blend door or its actuator, or a door broken off its shaft |
+| Heat on one side of a dual-zone system only | That side's blend door actuator or door |
+| Sweet smell, greasy film on the windshield, damp carpet | Leaking heater core |
+
+A heater core clogs over time if the coolant isn't changed, so a restricted core often turns up on
+a car with old or mixed coolant. Air in the cooling system collects at high points, and the heater
+core is often one, so a cooling system that has been drained must be bled the way the maker says.
+
+### Cooling system tests
+
+The heater and the engine share one cooling system, so heater complaints often start there.
+Pressure-test the system and the cap to the pressure stamped on the cap: a cap that won't hold
+pressure lowers the boiling point and lets coolant escape. Check the coolant's freeze protection with
+a refractometer or test strips, and its condition. Check that the cooling fans run when the coolant
+is hot and when the A/C is on, because on most cars the same fans cool the condenser. A voltmeter
+lead in the coolant and the other on the battery negative post shows stray current in the coolant
+(electrolysis), which eats aluminum and heater cores. Follow the maker's limit for that reading.
+
+## Controls and air delivery
+
+### Doors, actuators and air distribution
+
+Air comes in through the fresh-air or recirculation door, passes through the cabin filter, the
+blower and the evaporator, and then the blend door mixes cold air with air reheated by the heater
+core. Mode doors send it to the panel, floor or defrost outlets. The doors may be moved by cables,
+by vacuum diaphragms (with a vacuum reservoir and check valve so they hold position under load), or,
+on most current cars, by small electric actuators.
+
+Electric actuators come in a few types. Some are a simple reversing motor that drives until it hits
+a stop. Many have a position sensor (a potentiometer) that tells the module where the door is, and
+many newer ones are "smart" actuators on a shared data line. A module that drives a door and doesn't
+see the position change sets a code. Typical failures are stripped gears, which make a clicking
+noise behind the dash as the motor turns and the door doesn't, and doors that have lost their
+calibration. After replacing an actuator, a module or a battery, many systems need a calibration
+routine, run automatically on startup or with a scan tool, so the module relearns each door's end
+stops.
+
+### The blower
+
+Blower speed is set either by a resistor pack and relay or by a power module that varies the motor's
+voltage. A classic resistor-pack fault is a blower that works only on high, because the high setting
+bypasses the resistors through a relay. A blower motor that draws too much current from worn
+bearings can burn out the resistor or the module, so check the motor's current before replacing
+either one a second time.
+
+### Automatic climate control
+
+An automatic system holds a set cabin temperature by choosing blower speed, blend door position,
+mode, recirculation and compressor operation on its own. It reads sensors for cabin temperature
+(often in a small housing with an aspirator fan or tube that draws cabin air across it), outside
+temperature, sunlight (a sun-load sensor on the dash), evaporator temperature and engine coolant
+temperature, and it may receive some of them over the network from other modules. A sensor that
+reads wrong makes the system do the wrong thing confidently: an in-car sensor that reads colder than
+the cabin, for instance, makes the system heat when it should cool.
+
+Diagnose it like any computer system. Read codes in the HVAC module, compare each sensor's scan data
+to a thermometer, and use the scan tool to command doors and the blower. Network codes in the HVAC
+module, or an HVAC module that doesn't communicate, are a network problem first; the Automotive
+electrical systems chapter covers how to diagnose the network.
+
+### Window fogging
+
+Fogged glass is moisture condensing on cold glass. Defrost mode normally runs the A/C to dry the air
+before the heater warms it. Persistent fogging comes from extra moisture or a system that can't dry
+the air: the A/C not running in defrost, recirculation stuck on, a blocked evaporator drain leaving
+water in the case, water leaks into the cabin, or a greasy film from a leaking heater core.
+
+## Putting it together
+
+**A/C blows warm, gauges equal.** A car with a clutchless variable-displacement compressor blows warm
+air. At 68°F (20°C) both gauges read about 73 psi (5 bar) with the engine running and the A/C on,
+the same as with it off, so the compressor isn't moving refrigerant. Scan data shows the engine
+computer commanding the control valve to a high duty cycle, so the request is there. With the valve
+commanded, a voltage drop test from the module's output pin to the valve's terminal shows several
+volts lost, and the valve connector's pins are green with corrosion. After the connector is repaired, the low side drops to 26 psi
+(1.8 bar), the high side climbs to 190 psi (13 bar), and the vents blow 41°F (5°C). Replacing the
+compressor would have cost far more and fixed nothing.
+
+**No heat on the passenger side.** In a dual-zone car, the driver's side blows hot and the
+passenger's side blows cool, with both set to 80°F (27°C). The engine is at normal temperature and
+both heater hoses are hot, so coolant and the core are fine, which rules out the thermostat and a
+clogged core. With the scan tool commanding the passenger blend door from full cold to full hot,
+the module's position reading doesn't change and a clicking comes from behind the glove box. The
+actuator's gears are stripped. After a new actuator is fitted, the technician runs the HVAC
+calibration so the module learns the door's end stops, and both sides then follow their settings.

@@ -17,6 +17,7 @@ diagnosis:
 related_codes:
   - P0442
   - P0455
-related_procedures: []
+related_procedures:
+  - evap-system-leak-check
 vehicle_notes: []
 status: draft

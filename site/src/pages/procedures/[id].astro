@@ -4,12 +4,12 @@ import Base from "../../layouts/Base.astro";
 import Callout from "../../components/Callout.astro";
 import Difficulty from "../../components/Difficulty.astro";
 import EditBar from "../../components/EditBar.astro";
-import SpecMatrix from "../../components/SpecMatrix.astro";
 import StatusBadge from "../../components/StatusBadge.astro";
 import SourceList from "../../components/SourceList.astro";
 import StepList from "../../components/StepList.astro";
-import VehicleFilter from "../../components/VehicleFilter.astro";
-import { codesForProcedure, genericLabel, getData, links, referencesForProcedure, url, vehicleLabel, vehiclesFor, type Procedure } from "../../lib/data";
+import ForMyVehicle from "../../components/ForMyVehicle.astro";
+import ProTips from "../../components/ProTips.astro";
+import { codesForProcedure, genericLabel, getData, links, url, vehicleLabel, vehiclesFor, type Procedure } from "../../lib/data";
 
 export async function getStaticPaths() {
   const d = await getData();
@@ -23,7 +23,6 @@ const vehicles = vehiclesFor(d, p.data.applies_to);
 const diagrams = p.data.diagrams.map((id) => d.diagram.get(id)!);
 const codes = codesForProcedure(d, p.id);
 const photos = p.data.steps.filter((s) => s.image).length;
-const elsewhere = referencesForProcedure(d, p.id, vehicles);
 ---
 <Base title={p.data.title} section="procedures" description={p.data.summary}>
   <div class="wrap" data-pagefind-body>
@@ -52,17 +51,14 @@ const elsewhere = referencesForProcedure(d, p.id, vehicles);
           </Callout>
         )}
 
-        {p.data.specs.length > 0 && (
-          <section class="section" style="margin-top:1.5rem">
-            <VehicleFilter vehicles={vehicles} />
-            <SpecMatrix keys={p.data.specs} vehicles={vehicles} />
-          </section>
-        )}
+        <ForMyVehicle procedure={p} />
 
         <section class="section" id="steps">
           <div class="section-head"><h2>Procedure</h2><span class="small muted">{p.data.steps.length} steps</span></div>
-          <StepList procedure={p} vehicles={vehicles} />
+          <StepList procedure={p} />
         </section>
+
+        <ProTips procedure={p} />
 
         <section class="section prose">
           <Content />
@@ -77,14 +73,6 @@ const elsewhere = referencesForProcedure(d, p.id, vehicles);
                 <figcaption class="small" style="margin-top:.4rem"><span class="fig-label">Diagram {i + 1}</span> · <a href={links.diagram(g)}>{g.data.title}</a></figcaption>
               </figure>
             ))}
-          </section>
-        )}
-
-        {elsewhere.length > 0 && (
-          <section class="section" id="elsewhere">
-            <div class="section-head"><h2>Photos &amp; video elsewhere</h2><span class="small muted">vehicle-specific</span></div>
-            <p class="small muted">Write-ups and videos by owners on other sites, for the vehicles this procedure covers. They are linked, not copied: credit and copyright stay with their authors.</p>
-            <SourceList sources={elsewhere} />
           </section>
         )}
 

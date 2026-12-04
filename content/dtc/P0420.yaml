@@ -24,6 +24,8 @@ related_codes:
   - P0430
   - P0133
   - P0300
-related_procedures: []
+related_procedures:
+  - exhaust-leak-inspection
+  - oxygen-sensor-replacement
 vehicle_notes: []
 status: draft

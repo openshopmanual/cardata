@@ -1,0 +1,577 @@
+---
+title: "Brake systems: hydraulics, friction and ABS"
+kind: in-depth
+summary: >-
+  How a light vehicle's brakes turn a push on the pedal into clamping force, and how to diagnose
+  them: the master cylinder, valves and fluid, vacuum and hydraulic boosters, parking brakes, drum
+  and disc brakes, rotor runout and thickness variation, and ABS, traction control and stability
+  control.
+system: brakes
+related_procedures: [front-brake-pad-replacement, rear-disc-brake-pad-replacement, drum-brake-shoe-replacement, brake-fluid-bleeding, wheel-hub-bearing-replacement, wheel-removal-and-installation]
+related_codes: [U0121, P0500]
+related_articles: [checking-brake-pads, regenerative-braking, suspension-steering-and-alignment]
+status: draft
+contributors: [cardata-maintainers]
+last_reviewed: 2026-12-04
+sources:
+  - title: "Hydraulic brake"
+    url: https://en.wikipedia.org/wiki/Hydraulic_brake
+    publisher: Wikipedia
+    type: wiki
+    notes: Force multiplication by piston area; tandem master cylinders (FMVSS 105) and front/rear or diagonal splits; proportioning valve; pressure differential (brake failure) switch.
+    accessed: 2026-12-04
+  - title: "Master Cylinders: Reliable, Hard-Working Components Still Need Periodic Inspections"
+    url: https://www.brakeandfrontend.com/master-cylinders/
+    publisher: Brake & Front End (Babcox Media)
+    type: article
+    notes: >-
+      Gary Goms, March 2009. Compensation and breather ports, residual check valves, combination
+      valve, warning switch, sinking pedal, plugging the outlets to isolate the master cylinder,
+      leaks into the booster, petroleum contamination, bench bleeding, the parking-brake test for a
+      low pedal.
+    accessed: 2026-12-04
+  - title: "49 CFR § 571.116, Standard No. 116: Motor vehicle brake fluids"
+    url: https://www.law.cornell.edu/cfr/text/49/571.116
+    publisher: Legal Information Institute (Cornell Law School)
+    type: other
+    locator: "S5.1.1, S5.1.2, S5.1.14, S5.2.2"
+    notes: Minimum dry and wet boiling points by grade; DOT 5 silicone fluid is purple; container warnings.
+    accessed: 2026-12-04
+  - title: "Brake fluid"
+    url: https://en.wikipedia.org/wiki/Brake_fluid
+    publisher: Wikipedia
+    type: wiki
+    notes: Glycol fluids are hygroscopic and can be mixed; DOT 5 silicone does not mix with them and is not for ABS; mineral oil needs different seals.
+    accessed: 2026-12-04
+  - title: "Vacuum servo"
+    url: https://en.wikipedia.org/wiki/Vacuum_servo
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-04
+  - title: "Vacuum Brake Booster Diagnostics"
+    url: https://www.brakeandfrontend.com/vacuum-brake-booster-diagnostics/
+    publisher: Brake & Front End (Babcox Media)
+    type: article
+    notes: Andrew Markel, April 2025. Vacuum pumps on downsized, turbocharged and diesel engines; the engine-start booster test; booster force math; pedal ratios of 3.2:1 to 4:1.
+    accessed: 2026-12-04
+  - title: "Hydro-Boost Systems: The Non-Vacuum Brake Booster"
+    url: https://www.brakeandfrontend.com/hydroboost/
+    publisher: Brake & Front End (Babcox Media)
+    type: article
+    notes: Andrew Markel, May 2016. Function test, normal noises, flushing, leaks, self-bleeding, rod adjustment, belt condition.
+    accessed: 2026-12-04
+  - title: "Electronic Parking Brake Diagnostics"
+    url: https://www.brakeandfrontend.com/electronic-parking-brake-diagnostics/
+    publisher: Brake & Front End (Babcox Media)
+    type: article
+    accessed: 2026-12-04
+  - title: "Drum brake"
+    url: https://en.wikipedia.org/wiki/Drum_brake
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-04
+  - title: "Drum Brakes, Understanding The Hydraulic Side"
+    url: https://www.brakeandfrontend.com/drum-brakes/
+    publisher: Brake & Front End (Babcox Media)
+    type: article
+    notes: Larry Carley, June 2005. Wheel cylinder leaks and seized pistons, and the pull, drag and pedal symptoms they cause.
+    accessed: 2026-12-04
+  - title: "Disc brake"
+    url: https://en.wikipedia.org/wiki/Disc_brake
+    publisher: Wikipedia
+    type: wiki
+    notes: Fixed and floating calipers; piston seal retraction; uneven pad transfer and disc thickness variation behind most "warped rotor" complaints.
+    accessed: 2026-12-04
+  - title: "Measuring Once Prevents Brake Comebacks"
+    url: https://www.brakeandfrontend.com/measuring-once-prevents-brake-comebacks/
+    publisher: Brake & Front End (Babcox Media)
+    type: article
+    notes: Andrew Markel, January 2021. Total indicated runout limits of 0.001 to 0.003 in.; a floating caliper follows runout; runout wears into thickness variation, which causes pulsation.
+    accessed: 2026-12-04
+  - title: "Brake Rotor Runout"
+    url: https://vehicleservicepros.com/service-repair/article/53082990/brake-rotor-runout
+    publisher: Motor Age (Vehicle Service Pros)
+    type: article
+    notes: >-
+      Mike Mavrigian, February 2024. Measuring runout with all lug nuts torqued; indexing the rotor;
+      thickness variation of 0.0005 in. or less, measured at six to eight points about 10 mm from
+      the edge; pyrometer comparison; bedding in; false ABS activation after replacing one hub.
+    accessed: 2026-12-04
+  - title: "Anti-lock braking system"
+    url: https://en.wikipedia.org/wiki/Anti-lock_braking_system
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-04
+  - title: "Check and change ABS and wheel speed sensors"
+    url: https://www.hella.com/techworld/sg/technical/sensors-and-actuators/check-and-change-abs-and-wheel-speed-sensors/
+    publisher: HELLA
+    type: parts-maker
+    notes: Passive (inductive) and active sensors, their signals and how to test each.
+    accessed: 2026-12-04
+  - title: "Diagnosing Hub Units and Wheel Speed Sensor Air Gap Issues"
+    url: https://www.brakeandfrontend.com/diagnosing-hub-units-and-wheel-speed-sensor-air-gap-issues/
+    publisher: Brake & Front End (Babcox Media)
+    type: article
+    notes: Andrew Markel, August 2026. Air gap, hub bearing play, debris on sensors and encoders, and the codes they set.
+    accessed: 2026-12-04
+  - title: "How Brake-Based Traction Control Helps AWD"
+    url: https://www.brakeandfrontend.com/how-brake-based-traction-control-helps-awd/
+    publisher: Brake & Front End (Babcox Media)
+    type: article
+    accessed: 2026-12-04
+  - title: "ABS Bleeding"
+    url: https://www.brakeandfrontend.com/abs-bleeding/
+    publisher: Brake & Front End (Babcox Media)
+    type: article
+    notes: Andrew Markel, May 2005. Integral ABS accumulators at 3,625 to 5,075 psi; scan-tool and manual bleeding procedures; bleeding sequences differ by system.
+    accessed: 2026-12-04
+  - title: "49 CFR § 571.126, Standard No. 126: Electronic stability control systems for light vehicles"
+    url: https://www.law.cornell.edu/cfr/text/49/571.126
+    publisher: Legal Information Institute (Cornell Law School)
+    type: other
+    locator: "S3, S4, S5.3, S8"
+    accessed: 2026-12-04
+  - title: "Electronic stability control"
+    url: https://en.wikipedia.org/wiki/Electronic_stability_control
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-04
+tags: [brakes, brake hydraulics, Pascal's law, master cylinder, brake fluid, DOT 3, DOT 4, DOT 5.1, proportioning valve, metering valve, combination valve, brake booster, vacuum booster, hydro-boost, parking brake, electronic parking brake, drum brakes, wheel cylinder, disc brakes, caliper, rotor runout, thickness variation, pulsation, brake pull, ABS, wheel speed sensor, traction control, ESC, stability control, brake bleeding]
+---
+
+Brakes turn the car's motion into heat. The driver's foot supplies a small force, and the pedal
+lever, the booster and the hydraulic system multiply it into thousands of pounds of clamping force at
+the wheels. Friction between pads and rotors, or shoes and drums, does the rest. Wrapped around that
+is an electronic layer, anti-lock braking (ABS), traction control and stability control, that can
+apply and release each brake on its own. This chapter covers the hydraulic system and brake fluid,
+power assist, parking brakes, drum and disc brakes, and the electronic controls, with the tests that
+separate one cause from another.
+
+## The hydraulic system
+
+### Pascal's law: force, pressure and travel
+
+Pressure applied to a fluid in a closed system is the same everywhere in it. A piston turns force
+into pressure (pressure = force ÷ area), and another piston turns it back into force
+(force = pressure × area). A small master cylinder piston feeding large caliper pistons multiplies
+force, and it pays for that in travel: if the caliper piston has four times the area, it moves a
+quarter as far.
+
+A worked example, without a booster:
+
+| Step | Value |
+| --- | --- |
+| Driver's foot on the pedal (a moderate stop) | 70 lb (311 N) |
+| Pedal ratio 4:1, so force on the pushrod | 280 lb (1,246 N) |
+| Master cylinder bore 1.00 in (25.4 mm): piston area | 0.785 in² (5.07 cm²) |
+| Pressure in the lines (280 ÷ 0.785) | 357 psi (2,460 kPa) |
+| One caliper piston 2.00 in (50.8 mm): area | 3.14 in² (20.3 cm²) |
+| Clamping force from that piston (357 × 3.14) | 1,120 lb (4,980 N) |
+
+The caliper piston has four times the master cylinder's area, so it pushes with four times the force
+and moves a quarter of the distance. A smaller master cylinder bore would raise the pressure for the
+same push, but the pedal would travel farther. Engineers balance these sizes, the pad friction and
+the booster to get the pedal feel the car was designed with, which is why the wrong caliper, pads or
+master cylinder change how the brakes feel.
+
+The whole scheme depends on the fluid not compressing. Air in the lines, or fluid that has boiled
+into vapor, compresses, so the pedal goes soft and low and the brakes lose force.
+
+### The master cylinder
+
+Modern master cylinders are tandem: two pistons in one bore, feeding two separate circuits. The
+pushrod moves the primary piston, and the pressure it builds moves the secondary piston. The two
+circuits are split front/rear (common on rear-wheel-drive cars and trucks) or diagonally (left
+front with right rear, right front with left rear), which keeps one front brake working if a
+circuit fails.
+
+Each piston has two small holes from the reservoir:
+
+- The **compensating port** sits just ahead of the piston cup. At rest it lets fluid expand back to
+  the reservoir as it heats and lets air bubbles out. The moment the cup moves past it, pressure
+  builds.
+- The **replenishing (breather) port** sits behind the cup and lets fluid flow around the cup when
+  the pedal is pumped.
+
+Master cylinders for drum brakes may have residual check valves that hold a little pressure in the
+lines to keep the wheel cylinder cups sealed.
+
+| Symptom | What to check |
+| --- | --- |
+| Pedal sinks slowly under steady pressure; no external leak; reservoir level steady | Fluid bypassing a piston cup inside the master cylinder. Plug the outlets: if the pedal still sinks, it's the master cylinder |
+| Pedal sinks; reservoir level drops; no leak at the wheels | The rear seal leaking into the booster. Look for fluid in the booster and its vacuum hose, and wetness behind the master cylinder |
+| Brakes drag more as they heat up, all wheels | Pressure can't return through the compensating port: a pushrod adjusted too long, or swollen cups |
+| Low pedal that pumps up | Too much running clearance (drum adjusters, loose bearings) or air |
+| Red brake light and a low pedal | One circuit has lost pressure, or the fluid level is low |
+
+Two cautions. When bleeding an old master cylinder by pedal, don't push the pedal past its normal
+travel: the cups can tear on corrosion at the far end of the bore. And a swollen reservoir cap seal
+means petroleum got into the fluid; every rubber part in the system, including those in the ABS
+unit, has to be replaced, not just the fluid flushed. Bench-bleed a new master cylinder before
+installing it, which saves chasing air through an ABS unit afterward.
+
+### Valves and warning switches
+
+- **Metering valve**: on disc/drum cars, it holds off the front calipers for a moment so the rear
+  shoes, which have return springs to overcome, apply at about the same time.
+- **Proportioning valve**: limits pressure to the rear brakes in hard stops, when weight shifts
+  forward, so the rear wheels don't lock first. Trucks may use a height-sensing valve linked to the
+  axle, which allows more rear pressure as the load increases. A disconnected or misadjusted linkage
+  gives either early rear lockup when empty or weak rear brakes when loaded.
+- **Pressure differential switch**: a piston centered between the two circuits. If one circuit loses
+  pressure, the piston moves and turns on the red brake warning light.
+- **Combination valve**: two or three of these in one housing.
+
+On cars with ABS, the module usually limits rear pressure itself (electronic brake force
+distribution), so the proportioning valve disappears. A low fluid level on many ABS cars lights
+both the red brake light and the amber ABS light.
+
+### Lines, hoses and fluid
+
+Steel brake lines use double flares or ISO (bubble) flares, matched to the fittings. A damaged line
+is replaced with steel brake tubing and the same type of flare, routed and clipped like the
+original; never with compression fittings. Rubber hoses are checked for cracks, bulges and chafing.
+A hose that balloons under pressure gives a spongy pedal. A hose that has come apart inside can
+slow the flow to one wheel, which then brakes late, so the car pulls to the other side, or it can
+act as a one-way valve that holds pressure on one wheel, which drags and runs hot.
+
+Brake fluid grades are set by federal standard FMVSS 116, mainly by boiling point. "Wet" means
+after the fluid has absorbed a set amount of water, which is what happens in service:
+
+| Grade | Base | Minimum dry boiling point | Minimum wet boiling point |
+| --- | --- | --- | --- |
+| DOT 3 | Glycol ether | 205°C (401°F) | 140°C (284°F) |
+| DOT 4 | Glycol ether with borate esters | 230°C (446°F) | 155°C (311°F) |
+| DOT 5 grade | Silicone (DOT 5, purple) or glycol (DOT 5.1, labeled non-silicone base) | 260°C (500°F) | 180°C (356°F) |
+
+DOT 3, DOT 4 and DOT 5.1 are glycol fluids. They absorb water from the air, which lowers the boiling
+point and corrodes parts from inside, so containers must be kept tightly closed and fluid is changed
+on a schedule. They can be mixed, though the mix only meets the lower grade. DOT 5 silicone fluid
+doesn't mix with them, isn't meant for ABS systems, and is used only where a vehicle specifies it.
+Mineral-oil hydraulic fluids (green) are a different family again and need different seals. Use the
+fluid on the reservoir cap, and keep glycol fluid off paint.
+
+### Bleeding and flushing
+
+Air gets in whenever the system is opened, and old fluid holds water. You can push it out several
+ways: two-person manual (pedal) bleeding, a pressure bleeder on the reservoir, a vacuum bleeder at
+each bleeder screw, or gravity bleeding. The sequence comes from the service information. Many
+systems go from the wheel farthest from the master cylinder to the nearest, but ABS designs vary,
+and some need a scan tool to cycle the ABS valves and pump so that fluid trapped in the modulator is
+replaced too.
+
+When you push a caliper piston back to fit new pads, open the bleeder first so the old fluid goes
+out of the caliper, rather than backward into the ABS unit.
+
+## Power assist
+
+### Vacuum boosters
+
+A vacuum booster is a large diaphragm in a housing between the pedal and the master cylinder. With
+the pedal released, both sides of the diaphragm hold vacuum. Pressing the pedal opens a valve that
+lets outside air into the rear chamber, and the pressure difference pushes the diaphragm toward the
+master cylinder. The force adds up fast: a 7-in. (178 mm) diaphragm with about 8 psi (55 kPa) of
+pressure difference across it adds more than 300 lb (1.3 kN) of push. A one-way check valve in the
+vacuum hose holds vacuum in the booster after the engine stops, for a few assisted stops.
+
+Vacuum used to come straight from the intake manifold. Downsized engines, variable valve timing and
+turbocharging leave little manifold vacuum, and diesels have none, so many vehicles use a vacuum
+pump: mechanical, driven by the camshaft or timing chain, or electric, switched on by the engine
+module using a pressure sensor. A worn pump gives a hard pedal.
+
+The basic test:
+
+1. With the engine off, pump the pedal until all the vacuum is gone and the pedal is hard.
+2. Hold moderate pressure on the pedal and start the engine.
+3. The pedal should drop slightly as vacuum builds and the booster starts helping. That is the
+   correct result.
+
+If the pedal doesn't drop, check the vacuum supply at the booster hose (engine vacuum, a collapsed
+or cracked hose, the check valve, or the vacuum pump) before you condemn the booster. To test the
+check valve, run the engine, shut it off, wait a minute or two, then apply the brakes: the first
+application should still feel assisted. If the pedal is hard straight away, the check valve or the
+booster is losing vacuum.
+
+A hiss from under the dash while you hold the pedal means a leaking diaphragm or air valve. Brake
+fluid in the booster or its hose means the master cylinder's rear seal is leaking. Replace the master
+cylinder, and check the booster, because the fluid attacks its diaphragm.
+
+### Hydro-boost
+
+Hydro-boost uses power steering pump pressure instead of vacuum. A spool valve, moved by the pedal
+pushrod, meters fluid into a power chamber whose piston pushes on the master cylinder. It gives more
+boost in less space, which suits diesels, vans and heavy trucks. An accumulator stores a reserve of
+pressure for a few assisted stops if the engine stalls.
+
+- **Function test**: engine off, pump the pedal until it is hard; hold it and start the engine. The
+  pedal should sink and then push back up against your foot as the system reaches pressure.
+- **Normal noises**: some hissing and clunking when the pedal is worked in unusual ways.
+- **Leaks**: any leak from the unit's housing or end caps means replacement. Leaks cause a sinking or
+  long pedal.
+- **Fluid**: the spool valve has very tight clearances, so contaminated power steering fluid makes it
+  stick. When flushing the power steering, press and release the brake pedal slowly so the fluid in
+  the power chamber is replaced too. The system bleeds itself in normal driving.
+- **Pump and belt**: a worn belt or weak tensioner can't keep up under combined steering and braking
+  load, which shows as a low pedal and noise. Large tires and off-road use overheat the fluid; a
+  cooler helps.
+- **Rods**: the input and output rods must be the correct length for the spool valve and master
+  cylinder to work. Measure and compare before installing a replacement.
+
+### Electric boosters and integral systems
+
+Many hybrids, electric vehicles and newer cars build brake pressure with an electric motor or pump
+and give the driver a pedal simulator for feel, so the system can blend in regenerative braking (see
+"How regenerative braking works"). Some older integral ABS units and some of these newer systems
+store fluid in an accumulator at very high pressure, 3,625 to 5,075 psi (25 to 35 MPa) in one
+example. Depressurize them by the maker's procedure before opening any line: one older design calls
+for pumping the pedal 40 times with the key off.
+
+## Parking brakes
+
+A mechanical parking brake uses cables to pull a lever on the rear shoes, or on small shoes inside
+the hat of a rear rotor (drum-in-hat), or to turn a screw mechanism in a rear caliper. It bypasses
+the hydraulics, so it still works if the hydraulic system fails. Adjust the service brakes first,
+then the cable, so the cable doesn't hold the shoes on. Rusted cables and seized levers are the
+usual faults: the brake won't release fully and the wheel drags.
+
+Rear calipers with a built-in parking brake usually have a piston that screws in. It must be turned back
+with the proper tool, not pushed, or the mechanism is damaged.
+
+The parking brake also helps diagnose a low pedal. Apply it and press the pedal: if the pedal comes
+up higher, the extra clearance is at the parking-brake axle, typically drum shoes that aren't
+adjusting.
+
+### Electronic parking brakes
+
+An electronic parking brake (EPB) replaces the lever with a switch and a module. Two designs are
+common: a cable puller, a motor that pulls conventional cables, and calipers with a motor and gear on
+the back that drive the piston. The module sits on the CAN bus and uses vehicle speed, gear position,
+brake pedal and incline data. That gives it extra jobs, such as applying automatically in park,
+holding on hills, auto-hold at stops, and releasing when the driver pulls away.
+
+For service, the EPB must be put in its service (maintenance) mode with a scan tool to retract the
+caliper pistons before replacing pads, and then told to re-adjust afterward. Forcing it with
+improvised methods sets codes and can break the actuator. An intermittent "parking brake fault"
+message often traces to missing network data (vehicle speed, gear position, pedal switch) or a weak
+battery, so scan before you replace motors. If the brake won't release, check the basics the system
+requires first: doors shut, pedal pressed, sometimes the seat belt fastened. Owner's manuals give a
+manual release for towing.
+
+## Drum brakes
+
+### How they work
+
+Hydraulic pressure pushes the two pistons of a wheel cylinder apart, forcing the shoes against the
+drum. Drum brakes are self-energizing: the turning drum drags the shoe it meets first further into
+the drum, adding force without more pedal effort. In a duo-servo brake, common at the rear of
+cars and light trucks, the primary (front) shoe pushes the secondary (rear) shoe through the
+adjuster, and the secondary shoe does most of the work, so its lining is usually longer. Leading and
+trailing shoe designs have no linkage between the shoes and are common on smaller cars.
+
+A self-adjuster turns a star-wheel adjuster as the lining wears to keep the shoes close to the drum.
+Depending on the design it works when you brake in reverse or when you apply the parking brake.
+A seized adjuster, or one installed on the wrong side so it turns the wrong way, gives a low pedal
+and a weak parking brake.
+
+### Diagnosis
+
+| Symptom | Likely causes |
+| --- | --- |
+| Pull toward one side when braking | Fluid or grease on the linings on the other side (that brake grips less), a seized wheel cylinder piston, a misadjusted or seized adjuster |
+| Grabbing | Contaminated linings, loose or broken hardware, a backing plate worn with grooves |
+| Dragging, a hot drum | A wheel cylinder piston seized out, weak or broken return springs, an over-adjusted parking brake cable |
+| Low pedal, parking brake lever travels far | Adjusters not working, linings worn |
+| Pulsation felt in the pedal from the rear, or in the parking brake | An out-of-round drum |
+
+A leaking wheel cylinder soaks the linings, which lose grip, so the car pulls toward the opposite,
+good side. On a diagonally split system, losing one rear wheel cylinder also takes out the opposite
+front brake. Always pull the drums when the front pads are done: wet dust boots or fluid on the
+backing plate mean the cylinder needs replacing, and so do the soaked shoes.
+
+### Service
+
+Measure the drum with a drum micrometer. The maximum diameter is cast into the drum, and machining
+only makes it larger; since oversized shoes are rarely available, worn drums are usually replaced.
+Clean the hardware, lubricate the shoe contact pads on the backing plate and the adjuster threads
+with high-temperature brake lubricant, and replace springs that are stretched or discolored from
+heat. Preset the shoes to the drum diameter with a shoe gauge before fitting the drum.
+
+## Disc brakes
+
+### Calipers and pads
+
+A fixed caliper has pistons on both sides of the rotor and doesn't move. A floating (sliding)
+caliper has piston(s) on the inboard side only; the piston pushes the inner pad, and the caliper body
+slides on pins to pull the outer pad in. The square-cut seal around each piston twists slightly when
+the brake applies and pulls the piston back about a tenth of a millimeter when it releases. As the pad
+wears, the piston slides through the seal, so disc brakes adjust themselves.
+
+| Pad wear | Likely cause |
+| --- | --- |
+| Inner pad much thinner than outer (floating caliper) | Slides or pins seized, so only the piston side does the work |
+| Both pads thin on one wheel, the other side fine | That caliper's piston or slides stick and the brake drags, or the hose holds pressure |
+| Tapered pads (thinner at one end) | Worn or rusty abutments or slides letting the pad tip |
+| Pads glazed, blue rotor | Overheating from a drag, or hard use |
+
+### Pull and pulsation
+
+A pull when braking means one side brakes harder or sooner than the other. A seized caliper or slides
+on one side weakens that brake, and the car pulls to the other side. A drag from a sticking piston or
+a restricted hose makes that wheel hot. Measuring both rotors with an infrared thermometer after a
+drive shows it: a rotor at 400°F (204°C) and its partner at 200°F (93°C) tells you which side is
+working. Don't forget that the steering and suspension cause brake pulls too, through worn control
+arm bushings or a tire problem (see the chapter "Steering, suspension and alignment: geometry, wear
+and diagnosis").
+
+Pedal pulsation is almost always thickness variation: the rotor's two faces are no longer parallel,
+so the pads push the piston back and forth as the rotor turns, and that fluid movement reaches the
+pedal. "Warped rotors" usually aren't warped. Runout (side-to-side wobble) alone doesn't pulse the
+pedal on a floating caliper, because the caliper follows the wobble and the piston doesn't move. But
+a rotor with runout brushes the pads at the same spots every turn, and within a few thousand miles it
+wears or picks up uneven pad deposits into thickness variation. That's why pulsation comes back on
+new rotors fitted to a hub with runout.
+
+To tell brake vibration from tire and wheel vibration: if the shake comes only when you brake, it's
+the brakes; if it's there while coasting, look at the tires, wheels, bearings and driveline.
+
+### Measuring a rotor
+
+- **Lateral runout**: clean the hub face, install the rotor with all lug nuts torqued (use conical
+  washers to protect the rotor hat), mount a dial indicator square to the face near the outer edge of
+  the pad contact area, and turn the rotor. Typical limits are 0.001 to 0.003 in. (0.025 to 0.076 mm)
+  total indicated runout; use the vehicle's specification. If it's over, move the rotor one stud
+  position on the hub and measure again. If the high spot moves with the rotor, it's the rotor; if it
+  stays put, check the hub flange. Rust on the flange or a worn bearing causes runout too.
+- **Thickness variation (parallelism)**: measure with a micrometer at six to eight evenly spaced
+  points about 0.40 in. (10 mm) in from the outer edge. Maximum minus minimum is the variation;
+  typical limits are around 0.0005 in. (0.013 mm).
+- **Thickness**: compare with the minimum (discard) thickness cast into the rotor. The rotor must
+  stay above it after machining.
+
+A worked example. A car has a pulsating pedal 4,000 miles (6,400 km) after new front rotors. The
+left rotor's discard thickness is 26.0 mm (1.024 in.). Readings:
+
+| Position | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Thickness, mm | 27.10 | 27.11 | 27.12 | 27.13 | 27.12 | 27.10 | 27.09 | 27.10 |
+
+The variation is 27.13 − 27.09 = 0.04 mm (0.0016 in.), about three times a 0.013 mm limit, which
+explains the pulsation. Lateral runout with all nuts torqued is 0.08 mm (0.003 in.), just over the
+top of the typical range. Indexing the rotor one stud over, the high spot stays at the same stud: the hub
+flange is the source. Cleaning rust off the flange brings runout at the hub down to almost nothing.
+At 27.09 mm the rotor has about a millimeter of material above discard, so it can be machined on the
+car to cut both faces true to the hub, or replaced. Either way, fixing the flange is what stops the
+pulsation from coming back.
+
+### Service notes
+
+- Clean and lubricate slides and abutments, and replace pad hardware and boots that are torn.
+- Torque the caliper bracket bolts and the lug nuts to specification, in a star pattern with a torque
+  wrench; impact guns distort rotors and hubs.
+- Wash a new or freshly machined rotor with hot soapy water to remove machining particles.
+- Bed in new pads by the pad maker's procedure, often 15 to 20 firm stops from about 40 to 50 mph
+  (64 to 80 km/h), cooling between stops, to lay an even film of pad material on the rotor.
+- Pump the pedal before driving: after pistons are pushed back, the first press goes nearly to the
+  floor.
+
+## ABS, traction control and stability control
+
+### How ABS works
+
+ABS keeps the wheels turning in a hard stop so the driver can still steer. A wheel speed sensor at
+each wheel reports to a module that sees a wheel slowing much faster than the car, which means it's
+about to lock. The hydraulic control unit (HCU, or modulator) then works on that wheel's circuit in
+three steps:
+
+1. **Hold (isolate)**: a valve closes to stop more pressure reaching the brake.
+2. **Release (dump)**: a second valve lets some fluid out of the brake into a low-pressure
+   accumulator, so the wheel speeds up again.
+3. **Reapply**: the valves open again, and a pump returns the released fluid to the circuit.
+
+The cycle can repeat around 15 times a second. The driver feels it as a buzzing, pulsing pedal and
+hears the pump, which is normal during an ABS stop. Systems may have four channels (each wheel
+separate) or three (both rear wheels together). If the ABS fails, the module turns on the amber ABS
+light and the base brakes work as normal brakes without anti-lock. A red brake light is a base brake
+or fluid problem. At start-up the module checks itself; the lights come on for a bulb check and the
+pump may run briefly as the car first moves off.
+
+### Wheel speed sensors
+
+| | Passive (inductive) | Active (Hall-effect or magnetoresistive) |
+| --- | --- | --- |
+| Power | None: generates its own voltage | Supplied by the ABS module |
+| Signal | AC sine wave; both voltage and frequency rise with speed | Square wave; frequency rises with speed, amplitude stays the same |
+| Low speed | Signal too weak at a crawl | Reads down to almost zero speed |
+| Target | Toothed tone ring | Often a magnetic encoder in the bearing seal |
+| Bench test | Resistance with an ohmmeter, AC volts or a scope while turning the wheel | Supply voltage at the connector, then a scope; an ohmmeter can't test it |
+
+Air gap matters for both. A wider gap weakens a passive sensor's signal until the module can't read
+it, and can stop an active sensor's signal altogether, which the module sees as the wheel dropping to
+zero. Things that change the gap: a hub bearing with play (the gap changes as the wheel loads),
+rust building up under the sensor's mounting, and metal debris stuck to the magnetic tip or encoder.
+Codes that mention "erratic", "implausible" or "performance" often come from these rather than from a
+dead sensor. A cracked tone ring shows on a scope as a flat spot in an otherwise smooth wave.
+
+A classic comeback: after replacing one hub, the driver feels the ABS pulse at the end of slow stops
+on dry pavement with no light on. The new hub's sensor gives a strong signal and the old side's, with
+rust under the sensor or a worn bearing, a weak one, and the module reads the weak side as a wheel
+about to lock. Clean the other sensor's mounting, or replace hubs in pairs where the sensor is built
+in. Mismatched tire sizes cause similar speed-plausibility codes.
+
+### Traction control
+
+Traction control uses the same sensors and HCU. When a drive wheel spins faster than the others, the
+system brakes that wheel, which sends torque through the open differential to the wheel with grip,
+and it can ask the engine module to cut torque. Because it relies on the brakes, a faulty wheel speed
+signal usually switches traction control off along with ABS. Use the specified brake fluid (some
+systems need a low-viscosity DOT 4 to respond fast enough) and pads with friction similar to the
+originals.
+
+### Stability control
+
+Electronic stability control (ESC) adds a steering angle sensor, a yaw rate sensor (how fast the car
+is rotating) and a lateral acceleration sensor. It compares where the driver is steering with where
+the car is going. If the rear slides out (oversteer), it brakes the outside front wheel; if the front
+plows wide (understeer), it brakes the inside rear; and it can reduce engine torque. Federal
+standard FMVSS 126 has required ESC on all cars and light trucks rated at 10,000 lb (4,536 kg) gross
+vehicle weight or less built since September 1, 2011, with a warning light that stays on while a
+fault exists.
+
+Because ESC trusts its sensors, a steering angle sensor that wasn't calibrated after an alignment or
+steering repair can make it brake a wheel on a straight road. A yaw sensor that's loose or mounted
+crooked does the same. Check the steering angle reading with the wheels straight, and calibrate after
+alignment, steering or sensor work as the service information requires. When other modules lose
+communication with the ABS module (code U0121), the ABS, traction and stability lights usually come
+on together, and on many cars the speedometer quits too, because the vehicle speed signal comes from
+the wheel speed sensors.
+
+### Servicing electronic brake systems
+
+- Scan for codes and look at live wheel speed data: at a steady speed on a straight road, all four
+  should read nearly the same. One that drops out or reads low is your suspect.
+- Check sensors and wiring before replacing modules, and inspect the tone ring or encoder.
+- Depressurize integral accumulators before opening lines, and bleed with the scan tool's automated
+  procedure when the service information calls for it.
+- After a repair, clear codes and road test above the speed at which the system checks its sensors,
+  then scan again to verify.
+
+## Putting it together
+
+**A pedal that sinks at a stop light.** The pedal slowly sinks under steady pressure and sometimes
+reaches the floor. The reservoir level hasn't changed and there are no wet spots at the wheels or the
+lines. Plugging the master cylinder's outlets and pressing the pedal, it still sinks: fluid is
+bypassing a cup inside the master cylinder. If the pedal had held, the next step would be checking
+the hoses and the ABS unit. Install a bench-bled master cylinder, bleed the system, and check the
+booster for fluid if the old unit leaked at the rear.
+
+**Pulsation that keeps coming back.** Two sets of new rotors in a year, and the pedal pulses again.
+Runout measured with all nuts torqued is over the limit, and indexing the rotor shows the high spot
+stays at the hub. The hub flange has rust under the rotor and the bearing has slight play. A new hub
+bearing, a clean flange and an on-car cut to true the rotor to the hub end the comebacks. The rotors
+were never the problem.
+
+**ABS kicks in at the end of slow stops.** No warning light, but the pedal buzzes as the car rolls to
+a stop. Live data shows the right rear wheel speed dropping out briefly below a walking pace. The
+passive sensor's signal on a scope is much weaker than the left's. Rust has built up under the sensor
+mount and pushed the tip away from the tone ring. Cleaning the mounting surface restores the gap and
+the signal, and the false activation stops.

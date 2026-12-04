@@ -1,0 +1,199 @@
+---
+/**
+ * "Your vehicle" on a procedure page. The steps are general. Once the reader has picked their
+ * vehicle (here, on the home page, a vehicle page or the VIN decoder), this adds to them:
+ * - the vehicle's values for the job's spec keys, and each step's torque line;
+ * - a note when the job may not apply (an alternator job on a hybrid);
+ * - the vehicle's notes for this procedure, and links to write-ups and videos of it.
+ * The data comes from /api/v1/vehicle/<id>.json. ?vehicle=<id> shows a vehicle without saving it.
+ */
+import { CATALOG_FIRST_YEAR } from "../lib/config";
+import { genericLabel, getData, issueUrl, url, type Procedure } from "../lib/data";
+interface Props { procedure: Procedure }
+const { procedure: p } = Astro.props;
+const d = await getData();
+const cfg = {
+  procedure: p.id,
+  requires: p.data.applies_to.generic ? (p.data.applies_to.requires ?? null) : null,
+  appliesLabel: genericLabel(p.data.applies_to).replace(/ \(general\)$/, "").replace(/^Vehicles/, "vehicles"),
+  specs: p.data.specs.map((k) => ({
+    key: k,
+    label: d.specKey.get(k)!.data.label,
+    torque: d.specKey.get(k)!.data.group === "Torque specifications",
+    // Filled in per vehicle: __ID__ and __LABEL__.
+    add: issueUrl("spec", { title: `[Spec] __LABEL__: ${d.specKey.get(k)!.data.label}`, vehicle: "__ID__", spec_key: k }),
+  })),
+  // The same years as the home page's picker.
+  firstYear: Math.min(CATALOG_FIRST_YEAR, ...d.vehicles.map((v) => v.data.years.from)),
+  api: url("api/v1/vehicle/"),
+  picker: url("picker.json"),
+  vin: url("vin/"),
+};
+---
+<section class="for-vehicle" id="your-vehicle" data-for-vehicle data-cfg={JSON.stringify(cfg)}>
+  <div class="for-vehicle-head">
+    <h2>Your vehicle</h2>
+    <span class="for-vehicle-actions no-print" data-fv-actions></span>
+  </div>
+  <div data-fv-body>
+    <p class="muted small">
+      The steps below are general. Pick your vehicle to add its specs for this job, and any notes and
+      photos we have for it. <a href={url("vin/")}>Decode a VIN</a> instead.
+    </p>
+  </div>
+  <form class="picker compact no-print" data-fv-picker hidden onsubmit="return false">
+    <div class="field"><label for="fv-y">Year</label><select id="fv-y"><option value="">Select year</option></select></div>
+    <div class="field"><label for="fv-m">Make</label><select id="fv-m" disabled><option value="">Select make</option></select></div>
+    <div class="field"><label for="fv-d">Model</label><select id="fv-d" disabled><option value="">Select model</option></select></div>
+    <button class="btn primary" id="fv-go" disabled>Use this vehicle</button>
+  </form>
+</section>
+
+<script>
+  import { getMyVehicle, onMyVehicleChange, setMyVehicle, shortName, type MyVehicle } from "../lib/my-vehicle";
+  import { mountPicker, type PickerRow } from "../lib/vehicle-picker";
+
+  type Spec = { key: string; label: string; torque: boolean; add: string };
+  type Cfg = { procedure: string; requires: string | null; appliesLabel: string; specs: Spec[]; firstYear: number; api: string; picker: string; vin: string };
+  type Value = { value: string; qualifier?: string; status: string };
+  type Details = {
+    id: string; label: string; make: string; model: string; generation: string; url: string; manual: boolean;
+    has: Record<string, boolean> | null; specs: Record<string, Value[]>; notes: Record<string, string>;
+    references: { procedure: string; title: string; url: string; publisher?: string; notes?: string }[];
+  };
+
+  const root = document.querySelector<HTMLElement>("[data-for-vehicle]");
+  if (root) {
+    const cfg = JSON.parse(root.dataset.cfg!) as Cfg;
+    const body = root.querySelector<HTMLElement>("[data-fv-body]")!;
+    const actions = root.querySelector<HTMLElement>("[data-fv-actions]")!;
+    const form = root.querySelector<HTMLFormElement>("[data-fv-picker]")!;
+    const el = (tag: string, props: Record<string, string> = {}, ...kids: (Node | string)[]) => {
+      const n = document.createElement(tag);
+      for (const [k, v] of Object.entries(props)) n.setAttribute(k, v);
+      n.append(...kids);
+      return n;
+    };
+    const button = (label: string, onClick: () => void, cls = "linkish") => {
+      const b = el("button", { type: "button", class: cls }, label);
+      b.addEventListener("click", onClick);
+      return b;
+    };
+    const format = (vals: Value[]) => vals.map((x) => x.value + (x.qualifier ? ` (${x.qualifier})` : "")).join("; ");
+
+    // A vehicle in the address (a link from its page) is shown, not saved, until the reader keeps it.
+    const fromUrl = new URLSearchParams(location.search).get("vehicle");
+    let shown: MyVehicle | null = fromUrl ? { id: fromUrl, make: "", model: "", generation: "" } : getMyVehicle();
+    let temporary = !!fromUrl && getMyVehicle()?.id !== fromUrl;
+    const cache = new Map<string, Promise<Details | null>>();
+    const details = (id: string) => {
+      if (!cache.has(id)) cache.set(id, fetch(`${cfg.api}${id}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+      return cache.get(id)!;
+    };
+
+    let picker: ReturnType<typeof mountPicker> | undefined;
+    async function showPicker() {
+      form.hidden = false;
+      if (picker) return;
+      const rows = (await fetch(cfg.picker).then((r) => r.json())) as PickerRow[];
+      const els = {
+        year: form.querySelector<HTMLSelectElement>("#fv-y")!,
+        make: form.querySelector<HTMLSelectElement>("#fv-m")!,
+        model: form.querySelector<HTMLSelectElement>("#fv-d")!,
+        go: form.querySelector<HTMLButtonElement>("#fv-go")!,
+      };
+      const max = Math.max(...rows.map((r) => r[4]));
+      for (let y = max; y >= cfg.firstYear; y--) els.year.add(new Option(String(y), String(y)));
+      picker = mountPicker(els, rows, { initial: shown });
+      els.go.addEventListener("click", () => {
+        const v = picker!.vehicle();
+        if (!v) return;
+        temporary = false;
+        setMyVehicle(v); // re-renders through onMyVehicleChange
+      });
+    }
+
+    function stepValues(d: Details | null) {
+      for (const p of document.querySelectorAll<HTMLElement>("[data-step-spec]")) {
+        const vals = d?.specs[p.dataset.stepSpec!];
+        p.hidden = !vals?.length;
+        p.querySelector("[data-v]")!.textContent = vals?.length ? format(vals) : "";
+      }
+    }
+
+    async function render() {
+      form.hidden = true;
+      actions.replaceChildren();
+      if (!shown) {
+        stepValues(null);
+        body.replaceChildren(el("p", { class: "muted small" },
+          "The steps below are general. Pick your vehicle to add its specs for this job, and any notes and photos we have for it, or ",
+          el("a", { href: cfg.vin }, "decode a VIN"), "."));
+        void showPicker();
+        return;
+      }
+      body.replaceChildren(el("p", { class: "muted small" }, "Loading your vehicle…"));
+      const d = await details(shown.id);
+      if (!d) {
+        // Not a page we know (removed or renamed): forget it.
+        if (!temporary) setMyVehicle(null);
+        shown = null;
+        return render();
+      }
+      const name = shortName({ year: shown.year, make: shown.make || d.make, model: shown.model || d.model });
+      const out: Node[] = [el("p", { class: "for-vehicle-name" }, el("a", { href: d.url }, name), el("span", { class: "muted" }, ` · ${d.generation}`))];
+
+      if (cfg.requires && d.has && !d.has[cfg.requires]) {
+        out.push(el("aside", { class: "callout caution", role: "note" }, el("span", { class: "label" }, "May not apply"),
+          `This procedure is for ${cfg.appliesLabel}. The engines and transmissions listed for this vehicle don't include one.`));
+      }
+      const note = d.notes[cfg.procedure];
+      if (note) out.push(el("aside", { class: "callout note", role: "note" }, el("span", { class: "label" }, "For this vehicle"), note));
+
+      if (cfg.specs.length) {
+        if (d.manual) {
+          const rows = cfg.specs.map((s) => {
+            const vals = d.specs[s.key] ?? [];
+            const add = s.add.replace("__ID__", encodeURIComponent(d.id)).replace("__LABEL__", encodeURIComponent(d.label));
+            return el("tr", {}, el("th", { scope: "row" }, s.label),
+              el("td", {}, vals.length ? el("span", { class: "val" }, format(vals))
+                : el("span", { class: "gap" }, "Not recorded yet · ", el("a", { href: add, rel: "nofollow" }, "add it"))));
+          });
+          out.push(el("div", { class: "table-scroll" }, el("table", { class: "spec-table" },
+            el("caption", {}, "Specifications for this job"), el("tbody", {}, ...rows))));
+        } else {
+          out.push(el("p", { class: "small" },
+            `There's no manual for this vehicle yet, so its specs for this job aren't recorded: ${cfg.specs.map((s) => s.label.toLowerCase() + (s.torque ? " (torque)" : "")).join(", ")}. Its owner's manual gives fluids, capacities and the lug nut torque. `,
+            el("a", { href: d.url }, "Help start its manual"), "."));
+        }
+      }
+
+      const refs = d.references.filter((r) => r.procedure === cfg.procedure);
+      if (refs.length) {
+        out.push(el("h3", {}, "Photos & video of this job on your vehicle"),
+          el("ul", { class: "sources" }, ...refs.map((r) => el("li", {},
+            el("a", { href: r.url, rel: "noopener nofollow", target: "_blank" }, r.title),
+            r.publisher ? el("span", { class: "muted" }, ` · ${r.publisher}`) : "",
+            r.notes ? el("div", { class: "small muted" }, r.notes) : ""))),
+          el("p", { class: "small muted" }, "Linked, not copied: credit and copyright stay with their authors."));
+      }
+      body.replaceChildren(...out);
+      stepValues(d);
+
+      if (temporary) {
+        actions.append(button("Make this my vehicle", () => {
+          temporary = false;
+          setMyVehicle({ id: d.id, make: d.make, model: d.model, generation: d.generation });
+        }, "btn small"));
+      }
+      actions.append(button("Change vehicle", () => void showPicker()));
+    }
+
+    onMyVehicleChange(() => {
+      if (temporary) return;
+      shown = getMyVehicle();
+      void render();
+    });
+    void render();
+  }
+</script>

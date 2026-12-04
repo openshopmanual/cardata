@@ -7,6 +7,7 @@
 import Base from "../layouts/Base.astro";
 import Difficulty from "./Difficulty.astro";
 import EditBar from "./EditBar.astro";
+import SetMyVehicle from "./SetMyVehicle.astro";
 import NhtsaLive from "./NhtsaLive.astro";
 import { alsoSoldAs, generationLabel, genericLabel, getData, issueUrl, links, slugify, url, yearsLabel, type Generation } from "../lib/data";
 
@@ -37,6 +38,7 @@ const wiki = g.wikipedia && `https://en.wikipedia.org/wiki/${encodeURIComponent(
       <p class="lede"><strong>{yearsLabel(g.years)}</strong> · {g.name}</p>
       {g.notes && <p class="small muted">{g.notes}</p>}
       {aliases.length > 0 && <p class="small muted">Also sold as {aliases.map((a) => `${a.make} ${a.model} (${yearsLabel(a.years)})`).join(", ")}.</p>}
+      <SetMyVehicle id={g.id} make={g.make} model={g.model} generation={g.name} />
       {siblings.length > 1 && (
         <nav class="no-print" aria-label={`${g.make} ${g.model} generations`} data-pagefind-ignore>
           <ul class="chips" style="margin-top:1rem">
@@ -78,7 +80,7 @@ const wiki = g.wikipedia && `https://en.wikipedia.org/wiki/${encodeURIComponent(
       <ul class="toc-items" style="margin-left:0">
         {general.map((p) => (
           <li>
-            <a href={links.procedure(p)}>{p.data.title}</a>
+            <a href={`${links.procedure(p)}?vehicle=${encodeURIComponent(g.id)}`}>{p.data.title}</a>
             <Difficulty level={p.data.difficulty} showLabel={false} />
             {p.data.applies_to.requires && <span class="small muted">{genericLabel(p.data.applies_to).replace(/ \(general\)$/, "")}</span>}
           </li>

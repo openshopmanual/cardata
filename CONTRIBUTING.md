@@ -151,6 +151,10 @@ references:
     notes: Shows the 14 mm guide pin bolts and the bracket bolts.
 ```
 
+Give every reference a `publisher`: the site, forum member or YouTube channel whose work it is.
+A reader who has chosen that vehicle sees it on the procedure, under "Photos & video of this job
+on your vehicle".
+
 ### Finding openly licensed photos and leads
 
 ```sh
@@ -191,6 +195,9 @@ Wikimedia throttles anonymous scripts. Set `CARDATA_CONTACT` to a URL or address
 - Leave out faces and licence plates.
 - JPEG, around 1600 px on the long side. The site makes smaller copies itself.
 - By adding them you license them under CC BY-SA 4.0. Your name goes in `contributors`.
+- Every photo on a step needs `image_alt`, a few words on what it shows ("Socket on the lower guide
+  pin bolt"), and `image_credit`, who took it. The issue importer fills both in; the build fails
+  without them.
 
 ## Writing style
 
@@ -198,7 +205,13 @@ Wikimedia throttles anonymous scripts. Set `CARDATA_CONTACT` to a URL or address
 - Give every value in both unit systems: `80 ft-lb (108 N·m)`, `4.4 US qt (4.2 L)`.
 - Put anything that can hurt someone or damage the car in `warnings` or a `callout`, not in the
   middle of a paragraph.
-- Name the vehicle when a step is vehicle-specific. Generic procedures should work on most cars.
+- A generic procedure gives no vehicle's values. Torques, capacities and fluid types go in spec
+  keys (`specs:`, and `torque:` on the step that needs one), and the page shows the reader's own
+  vehicle's value there. Notes for one vehicle go in its `applies_to.vehicles` entry.
+- Pro tips (`tips:`) are what experienced technicians do to test faster or more surely. Say how it
+  works in `why`, the physics or electronics behind the reading, and put any risk of its own in
+  `caution`. An old trick that does harm or proves nothing gets `avoid: true`, with why it
+  misleads in `why` and what to do instead in `text`. Cite them in `sources`.
 
 ## Licenses
 

@@ -18,6 +18,7 @@ diagnosis:
   - Check for related ABS codes.
 related_codes:
   - P0715
-related_procedures: []
+related_procedures:
+  - wheel-hub-bearing-replacement
 vehicle_notes: []
 status: draft

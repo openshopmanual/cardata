@@ -1,0 +1,520 @@
+---
+title: "Automotive electrical systems: circuits, batteries, starting, charging and networks"
+kind: in-depth
+summary: >-
+  How a car's 12 V system works and how to diagnose it: Ohm's law, voltage drop, opens and shorts,
+  relays and wiring diagrams, then battery, starter, alternator and parasitic-draw testing, lighting,
+  body electrical, and the CAN network and module programming.
+system: chassis-electrical
+related_procedures: [battery-and-charging-system-test, reading-obd2-trouble-codes, fuse-and-relay-testing, parasitic-battery-drain-test, battery-replacement, starter-replacement, alternator-replacement, serpentine-belt-replacement, headlight-bulb-replacement, door-trim-panel-removal-and-installation]
+related_codes: [P0562, U0100, U0121]
+related_articles: [jump-starting-a-car, checking-and-replacing-fuses, reading-check-engine-codes, engine-performance-diagnosis, heating-and-air-conditioning]
+status: draft
+contributors: [cardata-maintainers]
+last_reviewed: 2026-12-04
+tags: [electrical, ohms law, voltage drop, multimeter, dmm, open circuit, short to ground, short to power, wiring diagram, relay, fuse, battery test, load test, state of charge, starter, current draw, alternator, charging system, ripple, parasitic draw, key-off drain, lighting, turn signal, can bus, u-code, network, module programming, j2534, body control module, power windows]
+sources:
+  - title: Voltage drop
+    url: https://en.wikipedia.org/wiki/Voltage_drop
+    publisher: Wikipedia
+    type: wiki
+    notes: V = I × R for the drop across a resistance; in a DC circuit the drops around the loop add up to the supply voltage; drops across contacts and connectors waste energy as heat.
+    accessed: 2026-12-04
+  - title: "Tech Tip: Checking Voltage Drops"
+    url: https://www.delcoremy.com/the-latest/2013/june/tech-tip-checking-voltage-drops
+    publisher: Delco Remy
+    type: parts-maker
+    notes: June 2013. Starter and alternator circuits tested under a carbon-pile load (500 A for the starter, rated output for the alternator); 0.500 V maximum total loss, positive plus negative side, for a 12 V system; charging voltage at least 0.5 V above base with loads on at 1,500–2,000 rpm.
+    accessed: 2026-12-04
+  - title: Starting Systems
+    url: https://www.boschautoparts.com/documents/647135/1488079/Starting%20Systems.pdf
+    publisher: Bosch Auto Parts
+    type: parts-maker
+    notes: Open-circuit voltage 12.6 V at 100% and 12.4 V at 75% (the minimum to test the system); at least 9.6 V at the starter while cranking; more than 0.1 V from starter case to battery negative means a bad ground cable; 8 V minimum solenoid pull-in; starter that spins on after the key is released has a bad drive.
+    accessed: 2026-12-04
+  - title: "BU-903: How to Measure State-of-charge"
+    url: https://batteryuniversity.com/article/how-to-measure-state-of-charge
+    publisher: Battery University (Cadex Electronics)
+    type: article
+    locator: Table of BCI readings for a 12 V starter battery
+    notes: Open-circuit voltage and specific gravity at 100/75/50/25/0% charge, read at 26°C (78°F) after a 24-hour rest; at least 4 hours of rest needed.
+    accessed: 2026-12-04
+  - title: Load Testing Your Battery
+    url: https://discoverbattery.com/support/learning-center/battery-101/load-testing-your-battery
+    publisher: Discover Battery
+    type: parts-maker
+    notes: Recharge first if below 75% charge; load at half the CCA rating for 15 seconds; voltage should stay above 9.6 V; recharge, retest, and replace if it fails again.
+    accessed: 2026-12-04
+  - title: Testing Automotive Batteries and Starters
+    url: https://www.knowyourparts.com/technical-resources/starting-and-charging/testing-automotive-batteries-starters/
+    publisher: KnowYourParts
+    type: article
+    notes: Measured cranking current of a 3.0 L V6 with a permanent-magnet starter (114 A average, 161 A peak) and a 2.8 L V6 with a field-coil starter (180 A average, 205 A peak); displacement and compression raise cranking current.
+    accessed: 2026-12-04
+  - title: Testing the Charging System
+    url: https://www.phoenix-alternator.com/ProductNewsPDF/Testing-Charging-System.pdf
+    publisher: Phoenix Alternator
+    type: parts-maker
+    notes: Most systems 13.8–14.2 V at fast idle (some 13.5–13.8 V); 12.6 V or less means no output; no more than 0.250 V AC ripple at the battery; if low at the battery but in range at the alternator, the fault is resistance in the charging circuit.
+    accessed: 2026-12-04
+  - title: Here's How To Test a Relay
+    url: https://www.thedrive.com/maintenance-repair/36048/how-to-test-a-relay
+    publisher: The Drive
+    type: article
+    notes: Rob Stumpf, 2020 (updated 2025). Terminal 30 battery feed, 85 and 86 coil, 87 switched output, 87a normally closed; coil about 50–120 Ω; 30–87 open at rest and closed when the coil is powered.
+    accessed: 2026-12-04
+  - title: Parasitic Draw Diagnosis
+    url: https://www.snapon.com/EN/UK/Diagnostics/News-Centre/technical-focus/Parasitic-Draw-Diagnosis
+    publisher: Snap-on
+    type: parts-maker
+    notes: Under 50 mA is a good guide; modules stay awake after shutdown and current cycles before the network sleeps; a scan tool on the DLC and a nearby key fob keep the car awake; a faulty module can draw 150 mA.
+    accessed: 2026-12-04
+  - title: "Automotive Communication Networks, Part II: CAN Bus"
+    url: https://www.snapon.com/EN/US/Diagnostics/News-Center/CAN-Bus
+    publisher: Snap-on
+    type: parts-maker
+    notes: Two 120 Ω terminating resistors in parallel; recessive both lines 2.5 V, dominant CAN high 3.5 V and CAN low 1.5 V (2 V difference); a shorted network traced by unplugging modules one at a time.
+    accessed: 2026-12-04
+  - title: Diagnosing Faults in High Speed Communications
+    url: https://vehicleservicepros.com/service-repair/article/53089732/diagnosing-faults-in-high-speed-communications-2021-04-05
+    publisher: Vehicle Service Pros
+    type: article
+    notes: Jeff Taylor, April 2021. Resistance across DLC pins 6 and 14 with the battery disconnected, 58–64 Ω normal, 116–128 Ω an open (one terminator), OL an open before the first terminator, 0–2 Ω the lines shorted together; pins 6 and 14 to pins 16 and 4 should read OL; isolate a module by unplugging one at a time.
+    accessed: 2026-12-04
+  - title: "The great programming 'uh-oh' — when voltage drops below the line"
+    url: https://www.vehicleservicepros.com/training-and-resources/guest-blogs/blog/55375852/clore-automotive-the-great-programming-uh-oh-when-voltage-drops-below-the-line
+    publisher: Vehicle Service Pros (guest blog by Clore Automotive)
+    type: article
+    notes: May 2026. Programming needs a steady voltage set by the vehicle maker; loads such as blowers and fans pull it down; a drop mid-flash can abort the event or leave the module unusable, and recovery differs by maker.
+    accessed: 2026-12-04
+  - title: Automotive lighting
+    url: https://en.wikipedia.org/wiki/Automotive_lighting
+    publisher: Wikipedia
+    type: wiki
+    locator: Turn signals
+    notes: Turn signals flash at 60–120 per minute, and the driver is warned of a failed lamp by much faster or slower flashing; incandescent bulbs are still used in turn signals to stop hyperflash.
+    accessed: 2026-12-04
+---
+
+Every circuit on a car, from a dome lamp to the engine computer's network, is the same loop: a
+source, protection, a control, a load, and a path back to the battery. This chapter starts there,
+with Ohm's law and the voltage drop test that finds most electrical faults. Then it works through
+the battery, the starter and the alternator, lighting, and the body electrical systems, which today
+are mostly modules talking to each other over a network. It ends with two worked diagnoses.
+
+## Circuit fundamentals
+
+### Ohm's law, series and parallel
+
+Voltage is electrical pressure, current is the flow it pushes, and resistance opposes the flow.
+Ohm's law ties them together: V = I × R, so current = voltage ÷ resistance. A 2 Ω load on 12 V draws
+6 A, and any added resistance in the loop cuts the current. Power is voltage times current
+(P = V × I). Most faults are one value gone wrong: resistance too high (corrosion), too low (a
+short), or infinite (an open).
+
+In a **series** circuit the same current flows through every part, the resistances add, and the
+voltage drops add up to the source voltage. That rule is the basis of voltage drop testing: if a
+connector takes 2 V, the load gets 2 V less. In a **parallel** circuit each branch gets full source
+voltage and the branch currents add, so adding a branch lowers total resistance and raises total
+current. Most car loads are parallel, which is why one dead bulb doesn't darken the others. Real
+circuits mix the two: two headlamps in parallel, fed through a switch, relay and connector in series
+with both. A bad connection in the shared part dims both lamps; one in a branch dims only that lamp.
+
+### Voltage drop: the test that finds bad connections
+
+An ohmmeter pushes a tiny current through a wire, so a cable with a few strands left can read
+nearly 0 Ω and still be unable to carry 100 A. A voltage drop test measures the circuit under its
+real current. Put the voltmeter across the section you suspect, one lead on each end, and turn the
+circuit on: the meter shows the voltage lost in that section. Delco Remy's limit for a whole 12 V
+starting or charging circuit is 0.5 V, positive and ground sides together, under load. Bosch flags
+more than 0.1 V between the starter case and the battery negative post while cranking.
+
+**Worked example: dim fog lamps.** Both fog lamps are dim. With the engine off, lamps on and the
+battery at 12.6 V, the readings are:
+
+| Meter leads across | Reading | What it says |
+| --- | --- | --- |
+| Battery positive post to lamp feed terminal | 0.3 V | Positive side (fuse, relay contacts, wiring) is fine |
+| Lamp feed terminal to lamp ground terminal | 9.4 V | The lamps only get 9.4 V |
+| Lamp ground terminal to battery negative post | 2.9 V | Ground side is losing almost 3 V |
+| Total | 12.6 V | The drops add up to the source voltage |
+
+The ground side should lose a few tenths of a volt at most. Move the ground-side lead along the
+path (splice, body eyelet, body-to-battery strap) until the reading falls: the bad joint lies between
+the last high reading and the first low one. New lamps or a new relay would not have helped.
+
+### Opens, shorts and high resistance
+
+| Fault | What it does | How it shows up | How to find it |
+| --- | --- | --- | --- |
+| **Open** (broken wire, burned contact, unplugged connector) | No current flows | The load is dead. Source voltage appears on both sides of a switch or load that sits upstream of the break | With the circuit on, follow voltage from the source: the open is between the last point with voltage and the first without |
+| **High resistance** (corrosion, loose pin, frayed strands) | Less current flows | Dim lamps, slow motors, connectors that get warm | Voltage drop test with the circuit on |
+| **Short to ground** (feed wire touching metal before the load) | Current bypasses the load | The fuse blows, often instantly, as soon as the circuit is energized | Replace the fuse with a test lamp or a short finder, then unplug sections until the lamp goes out |
+| **Short to power** (feed wire touching another live wire) | The load runs when it shouldn't, or two circuits work together | A lamp stays on with the switch off; brake lights flash with the turn signal | Unplug the switch: if the load still has voltage, the feed is shorted to another circuit |
+| **Wire-to-wire short** | Two circuits share current | Odd combinations: one switch works two loads | Check for voltage on the dead circuit while operating the other one |
+
+The classic trap: a voltmeter across an open reads full source voltage, because the meter completes
+the circuit through its own high resistance. Twelve volts to ground on both sides of a lamp that is
+switched on means the lamp's ground is open, not that the lamp is fine.
+
+### Reading a wiring diagram
+
+Wiring diagrams draw each circuit from power at the top to ground at the bottom. Read one in the
+order current flows and say it in words: where the power comes from (hot at all times, hot in run,
+or a module output), what protects it, what controls it (a switch, relay or module, on the power
+side or the ground side), what the load is, and how it reaches ground (a ground point, often shared,
+or a module). Then pick test points you can reach: connectors, splices and grounds.
+
+A circuit described as "the 15 A fuse feeds terminal 30 of the fog lamp relay, the switch grounds
+terminal 85, and terminal 87 feeds both lamps, which share one ground at the left headlamp" tells you
+that a fault affecting both lamps lives in the shared part (fuse, relay, feed or ground), and a
+fault affecting one lamp lives in its own branch.
+
+### Circuit protection
+
+- **Fuses** melt open when current exceeds their rating. A larger fuse moves the weak point into
+  the wiring.
+- **Fusible links** protect heavy feeds such as the alternator output: a short piece of smaller-gauge
+  wire that burns through on a dead short. Replacing one with ordinary wire leaves the circuit
+  unprotected.
+- **Circuit breakers** open when hot and reset, by themselves or when power is removed. They suit
+  motors that can stall, such as power windows. Many **modules** also shut down an output that is
+  overloaded, so a dead output may be protecting itself from a shorted load.
+- **Diodes** pass current one way. They isolate circuits and absorb the spike a relay or clutch coil
+  makes when it switches off. A shorted diode can blow a fuse; an open one lets the spike through.
+
+### Relays
+
+A relay lets a small current through a coil switch a large current through its contacts. The
+numbers on most automotive relays follow the same scheme:
+
+| Terminal | Job |
+| --- | --- |
+| 30 | Input from the power source (usually fused battery power) |
+| 85 | One end of the coil (usually the ground side, or the side the switch or module grounds) |
+| 86 | The other end of the coil (usually the positive side) |
+| 87 | Output: connected to 30 when the coil is energized |
+| 87a | On five-pin relays: connected to 30 when the coil is off |
+
+To test one, measure the coil resistance across 85 and 86. The Drive gives about 50 to 120 Ω as
+typical. Check that 30 to 87 is open at rest, then power the coil and check that 30 to 87 closes.
+Better still, test it in the car: with the circuit commanded on, check for power and ground at 86
+and 85, then for voltage at 87. If the load works when you jumper 30 to 87 with a fused jumper, the
+load side is good and the fault is the relay or its control circuit. If the coil has power and
+ground but 87 stays dead, the relay is bad.
+
+### Meters and scan tools
+
+Voltage is measured in parallel (across something) with the circuit on. Current is measured in
+series, with the meter carrying it; a DMM's fused amp input handles only modest current, so use a
+clamp probe for starter or alternator current. Resistance is measured with the circuit off and the
+part disconnected, or the meter reads every parallel path. Watch the units: 3 A is 3,000 mA, and
+50 mA is 0.050 A. Min/max catches dropouts, and a lab scope shows signals too fast for a DMM.
+
+A scan tool shows each module's view of its inputs and can command its outputs. That splits a
+fault in half: if the module sees the switch press but commanding the motor does nothing, the fault
+is on the output side.
+
+## Batteries
+
+### State of charge
+
+A lead-acid battery's resting voltage tracks its state of charge. These are Battery Council
+International figures for a 12 V starter battery, after a 24-hour rest at 78°F (26°C), as Battery
+University reproduces them:
+
+| State of charge | Open-circuit voltage | Specific gravity |
+| --- | --- | --- |
+| 100% | 12.65 V | 1.265 |
+| 75% | 12.45 V | 1.225 |
+| 50% | 12.24 V | 1.190 |
+| 25% | 12.06 V | 1.155 |
+| 0% | 11.89 V | 1.120 |
+
+Two things follow. The whole range from full to flat is under 0.8 V, so read to two decimal places.
+And the battery must rest first: Battery University says at least four hours, and a battery just off
+the charger or just driven carries a surface charge that reads high. Bosch wants at least 12.4 V
+(75%) before testing a starting or charging system, because a weak battery makes good parts look bad.
+
+Batteries come as flooded, enhanced flooded (EFB) and absorbed glass mat (AGM) types, and
+start-stop cars generally use EFB or AGM. Many late-model cars also have a battery sensor and a
+charging strategy that depends on the battery type, so a replacement must match, some cars need it
+registered with a scan tool, and a charger must be set for the type. Disconnecting a battery can
+erase memory such as radio presets, window limits and idle learning; a memory saver prevents that.
+Jump-starting has its own Learn tutorial, Jump-starting a car.
+
+### Load and conductance tests
+
+A load test checks whether a charged battery can deliver current. Discover Battery's version:
+charge it first if it is below 75%, apply a load of half the CCA rating for 15 seconds, and the
+voltage should stay above 9.6 V. If it doesn't, recharge and test again, and replace it if it fails
+a second time. A battery that reads 12.6 V at rest but collapses under load has a bad cell or lost
+capacity. Electronic testers estimate the battery's cranking ability from its internal conductance
+without a heavy load. They are quicker and gentler, but they still need a charged battery to give
+a meaningful result.
+
+### Parasitic draw
+
+Some current flows with the key off: clocks, alarm, keyless entry receivers, module memory. A
+stuck relay, a lamp that stays on, or a module that won't go to sleep adds to it and flattens the
+battery in a few days.
+
+Measure it with an ammeter in series with the negative battery cable, connected so the circuit is
+never broken (or the modules wake and start their timers again), doors closed with the latches
+fooled shut, and the key fob well away. Snap-on's guidance: modules stay awake after shutdown and
+current cycles up and down, at around half an amp, before the network sleeps, so wait out the
+maker's sleep time. A scan tool on the data link connector stays powered from pin 16 and keeps the
+network awake, so unplug it. Under 50 mA is a good guide for a sleeping car; one faulty module can
+draw 150 mA.
+
+To find the circuit, pull one fuse at a time and watch the meter, or, without disturbing anything,
+measure the small voltage across each fuse: a fuse that shows a few millivolts is carrying current.
+
+## Starting system
+
+### How it works
+
+The starting system is two circuits. The **control circuit** carries a few amps through the
+ignition switch or start button, a clutch or park/neutral switch, often a relay or module output,
+and the solenoid windings. The **high-current circuit** is the battery cables and the solenoid
+contacts that feed the motor. The solenoid pushes the pinion into the ring gear and closes the heavy
+contacts. Bosch gives 8 V as the minimum the solenoid needs to pull in.
+
+### Cranking tests
+
+1. **Cranking voltage.** With a charged battery, crank (with the engine disabled from starting) and
+   read the voltage at the solenoid's battery terminal. Bosch wants at least 9.6 V. If it's lower
+   at the starter than at the battery, the cables are losing it.
+2. **Current draw.** An inductive ammeter on the battery cable while cranking. Compare to the
+   vehicle's specification. As a sense of scale, one published test measured a 3.0 L V6 with a
+   permanent-magnet starter averaging 114 A and a 2.8 L V6 with a field-coil starter averaging
+   180 A. Bigger, higher-compression engines draw more.
+3. **Voltage drop.** Positive side from the battery post to the starter's battery terminal, ground
+   side from the starter case to the battery negative post, both while cranking.
+
+| Reading | Meaning |
+| --- | --- |
+| High current, slow cranking | Starter or engine: dragging armature, worn bushings, a shorted winding, or an engine that is hard to turn (hydrolocked cylinder, seized accessory, wrong oil, overadvanced timing) |
+| Low current, slow cranking | Resistance: corroded or loose cables, bad ground, burned solenoid contacts, or a weak battery |
+| Normal current and voltage, slow cranking | Look past the starter: engine mechanical drag or a battery that is fine but undersized |
+| Zero current, no crank | Open in the high-current path or the control circuit |
+
+**Worked example: slow crank.** A car cranks slowly but the battery tests good. Readings while
+cranking:
+
+| Meter leads across | Reading |
+| --- | --- |
+| Battery posts | 10.6 V |
+| Battery positive post to starter battery terminal | 1.2 V |
+| Starter case to battery negative post | 0.1 V |
+| Starter battery terminal to starter case | 9.4 V |
+
+The starter only gets 9.4 V, under Bosch's 9.6 V minimum, and the positive cable path loses 1.2 V,
+far past the 0.5 V that Delco Remy allows for the whole circuit. The ground side is fine. Split the
+positive side next: post to cable clamp, then cable clamp to starter terminal. The fix is a cable
+end or the cable itself, not a starter.
+
+### Symptoms
+
+| Symptom | Likely causes |
+| --- | --- |
+| No click, no crank | Dead battery, open control circuit: fuse, relay, park/neutral or clutch switch, ignition switch, immobilizer inhibiting the start, or an open solenoid winding |
+| Single click, no crank | Low battery voltage, a bad cable connection, burned solenoid contacts, a seized engine or starter |
+| Rapid clicking | Battery too weak to hold the solenoid in: the solenoid pulls in, voltage collapses, it drops out, and so on |
+| Starter spins but engine doesn't turn | Starter drive (one-way clutch) slipping, or pinion not engaging |
+| Grinding on engagement | Damaged pinion or ring gear teeth, loose starter mounting |
+| Starter keeps spinning briefly after the key is released | Bosch: a defective starter drive |
+| Cranks normally but doesn't start | Not a starting-system fault: fuel, ignition, compression, or an immobilizer that allows cranking |
+
+## Charging system
+
+### How it works
+
+The regulator feeds a controlled field current through brushes to the rotor, an electromagnet.
+Spinning inside the stator, it induces alternating current, which a bridge of diodes rectifies to
+direct current; the regulator varies the field to hold system voltage. On many newer cars a computer
+commands the regulator, lowering voltage when the battery is full to save fuel. On these "smart
+charging" systems a low-looking reading may be normal, so check what the module is commanding.
+
+### Output tests
+
+- **Voltage.** At fast idle, at the battery posts. Phoenix Alternator gives 13.8 to 14.2 V for most
+  systems and 13.5 to 13.8 V for some. A running reading of 12.6 V or less means the alternator isn't
+  charging at all.
+- **Under load.** Delco Remy's check: with all accessories on at 1,500 to 2,000 rpm, charging
+  voltage should still be at least 0.5 V above the battery's resting voltage. A carbon pile can load
+  the alternator to its rated output to test current output directly.
+- **Ripple.** Switch the meter to AC volts at the battery with the engine running. Phoenix allows
+  no more than 0.250 V AC. More means a failed diode or stator winding. An alternator with a leaking
+  or shorted diode can't reach its rated output, and the ripple can upset lights and modules.
+- **Voltage drop.** Positive side from the alternator output terminal to the battery positive post,
+  ground side from the alternator case to the battery negative post, both under load.
+
+**Worked example: battery keeps going flat, alternator "tests good."** At 2,000 rpm with the
+headlamps and blower on, the readings are:
+
+| Meter leads across | Reading |
+| --- | --- |
+| Battery posts | 12.9 V |
+| Alternator output terminal to alternator case | 14.3 V |
+| Alternator output terminal to battery positive post | 1.3 V |
+| Alternator case to battery negative post | 0.1 V |
+
+The alternator is producing 14.3 V, but the battery only gets 12.9 V. Phoenix's rule applies: low at
+the battery and normal at the alternator means resistance in the charging circuit. The positive
+side is losing 1.3 V. Look at the output cable, its fusible link or mega fuse, and the eyelets at each
+end. A bench test of the alternator would have passed, and a new one would have changed nothing.
+
+### Symptoms
+
+| Condition | Likely causes |
+| --- | --- |
+| No charge | Broken or slipping belt, open fusible link in the output cable, no field (worn brushes, open regulator or field circuit), no turn-on signal from the module |
+| Undercharge | Slipping or glazed belt, failed diode or stator phase (check ripple), resistance in the output or ground circuit, a load larger than the alternator's output |
+| Overcharge | Failed regulator, poor regulator voltage sensing (a high-resistance sense wire makes the regulator see low voltage and charge harder), wrong battery type set on a smart-charging car |
+| Warning lamp on, voltage normal | Lamp circuit or module fault, or a phase/diode fault the regulator detects |
+| Whine that follows engine speed | Bearing or diode noise; the second shows up as ripple |
+
+Check the belt and tensioner before condemning an alternator: a loose or glazed belt slips under
+load and undercharges with a perfectly good alternator.
+
+## Lighting
+
+### Exterior lamps
+
+Headlamps, tail lamps and markers are parallel loads switched by relays or a body control module
+(BCM). Many are LEDs with their own electronics. High-intensity discharge (HID) lamps use a ballast
+that makes a very high voltage to strike the arc, so follow the service procedure. Adaptive lamps
+that swivel or level themselves have motors and sensors and may need a scan-tool calibration. Aim
+headlamps on level ground, with correct tire pressures and a normal load, to the service pattern.
+
+### Turn signals and hazards
+
+Turn signals flash 60 to 120 times a minute, and the system is designed to warn of a failed lamp by
+flashing much faster or slower than normal. A thermal flasher speeds up when a bulb burns out
+because the current through it changes. A BCM that watches lamp current does the same on purpose.
+That's also why LED replacement bulbs, which draw far less current than the incandescent bulbs
+they replace, can cause fast flashing ("hyperflash") on systems that expect a bulb's load.
+
+### Classic lighting faults
+
+| Symptom | Think about |
+| --- | --- |
+| One lamp out, its partner fine | Bulb, socket, or that branch's feed or ground |
+| Both lamps on a circuit out | Shared fuse, relay, switch, feed or ground |
+| Lamps dim | Voltage drop, usually on a shared ground; low charging voltage |
+| Lamps brighter than normal and bulbs failing often | Overcharging |
+| A dual-filament lamp lights dimly with another circuit, or two circuits work together | Open ground at a shared lamp socket: current back-feeds through the other filament to find a ground |
+| Turn signal flashes fast on one side | A bulb out on that side, a bad ground at one lamp, or an LED bulb on a system expecting incandescent load |
+| Lamps flicker with engine speed | Charging ripple from a failed diode |
+| Lamp stays on with switch off | Relay stuck closed, short to power, module output stuck on |
+
+## Body electrical and networks
+
+### How modules talk: CAN and other networks
+
+A modern car has dozens of modules that share information over networks instead of each needing a
+wire to every sensor. The cluster's speedometer, for instance, may show wheel speed that the ABS
+module reads and sends as a network message.
+
+The main network is usually high-speed CAN: two twisted wires, CAN high and CAN low. Snap-on
+describes the signal: at rest (recessive) both wires sit at about 2.5 V; to send a bit (dominant),
+CAN high rises to about 3.5 V and CAN low falls to about 1.5 V. Receivers read the difference, so
+noise that hits both wires cancels out. A 120 Ω terminating resistor sits at each end of the bus,
+often inside two modules. Slower networks such as LIN link switches and small actuators to a master
+module, and a gateway module often bridges networks.
+
+When a module stops hearing an expected message, it sets a U-code (network code), such as U0100
+for lost communication with the engine computer or U0121 for the ABS module. U-codes stored in
+several modules that all point at one module are a strong clue that the one module, its power, its
+ground, or its network connection is the problem.
+
+### Diagnosing a network
+
+Start with a full scan of every module: which ones don't respond, and which set codes about whom.
+The network diagram shows whether the silent ones share a branch, connector or power feed. At the
+data link connector, pin 6 is CAN high, pin 14 CAN low, pin 16 battery power and pin 4 ground.
+
+Resistance between pins 6 and 14, battery disconnected and modules asleep, per Vehicle Service Pros:
+
+| Reading | Meaning |
+| --- | --- |
+| 58–64 Ω | Normal: the two 120 Ω terminators in parallel |
+| 116–128 Ω | An open in the bus: the meter sees only one terminator |
+| OL | An open between the connector and the first terminator |
+| 0–2 Ω | CAN high and CAN low shorted together |
+
+Pins 6 and 14 should each read OL to pins 16 and 4; anything else is a short to power or ground.
+With the key on, both lines sit near 2.5 V and move apart as traffic flows, mirror images on a
+scope. If one module drags the bus down, unplug modules one at a time until the readings return to
+normal. And before blaming a silent module, check its power and grounds: the fault may be a fuse.
+
+### Module replacement and programming
+
+A replacement module is often blank or set up for a different car. It may need to be programmed
+(flashed) with the right software, from the maker's service site or through a J2534 pass-through
+interface; configured with the car's options; given the car's VIN and immobilizer or key data before
+the car will start; and initialized or relearned (window pinch protection, steering angle, camera
+aim).
+
+Programming needs steady voltage. Clore Automotive's article explains that the vehicle maker sets
+the target voltage, and that loads such as the blower and cooling fans pull system voltage down. A
+drop below the maker's threshold mid-flash can abort the update or leave the module unusable, and
+how to recover differs by maker. Use a power supply that holds a set voltage, turn off loads, unplug
+other devices from the data link connector, and don't interrupt the process. Check for technical
+service bulletins and newer software before replacing a module: some module complaints are fixed by
+an update.
+
+### Inputs, outputs and motors
+
+Most body modules read switches through a pull-up: the module holds the input at a reference voltage
+and pressing the switch pulls it to ground. If the scan tool shows the module doesn't see the
+press, check the switch and its wiring. If it sees the press but nothing moves, check the output.
+
+Permanent-magnet motors in windows, locks, mirrors and seats run backward when their polarity
+reverses. The switch or module puts power on one motor wire and ground on the other, and swaps them
+for the other direction; at rest both wires usually sit at ground. A fault in that rest path makes a
+motor work one way but not the other, or from one switch but not another. Measure at the motor
+connector in both directions: voltage with no movement means a bad motor or a jammed mechanism, no
+voltage puts the fault upstream. Slow windows are often a dry or worn regulator, not electrical, and
+auto-up windows need their limits relearned after a battery disconnect.
+
+### Comfort, security and safety systems
+
+- **Keyless entry and locks**: if the fob fails but the door switch works, suspect the fob battery,
+  its programming or the receiver. If nothing locks, check the module output and its fuse.
+- **Heated glass, mirrors, seats and steering wheels** are resistive heaters switched by a relay or
+  module. A broken rear-glass grid line leaves a band that stays fogged; a voltmeter run along the
+  line shows a jump where it is broken.
+- **Immobilizers** read a transponder in the key and allow a start only if the code matches. A
+  rejected key gives a security lamp and either no crank or a start that dies at once. Try the
+  spare key before condemning anything; new keys and modules must be programmed to the car.
+- **Airbags (SRS)**: disable the system the way the service information says, usually by
+  disconnecting the battery and waiting the stated time, and never probe airbag circuits with a test
+  lamp or ohmmeter.
+- **Wipers, horns and cruise control** are ordinary circuits. A wiper that stops anywhere instead of
+  parking has a park-switch fault. Cameras and radar need calibrating after windshield, bumper or
+  alignment work.
+- **Clusters and infotainment** mostly display data from the network. If the engine computer reports
+  the right coolant temperature but the gauge doesn't, the fault is the cluster or the network.
+  Several gauges dropping out together point to the network or the cluster's power and ground.
+
+## Putting it together
+
+**A battery that goes flat over a weekend.** The battery tests good after a charge and the charging
+system puts out 14.1 V with low ripple, so the drain is the suspect. The technician connects an
+ammeter at the negative cable without breaking the circuit, unplugs the scan tool, closes the doors
+with the latches fooled shut, and waits. The current falls from about half an amp to 0.32 A and
+stays there, well above the 50 mA guide. Measuring millivolts across each fuse finds the interior
+lamp fuse carrying current. The wiring diagram shows it feeds the dome, map, vanity and glove box
+lamps. Unplugging the glove box lamp drops the draw to 30 mA: its switch is bent, so the lamp stays
+lit with the door shut, out of sight. A new switch fixes it.
+
+**Several warning lamps and a dead speedometer.** The ABS, traction and brake lamps are on, the
+speedometer reads zero, and the engine computer, transmission module and cluster all store U-codes
+for lost communication with the ABS module. That points at one module, so the technician checks
+it before anything else. Resistance between DLC pins 6 and 14 reads 61 Ω, so the bus itself is
+intact. At the ABS connector, the module has battery power but the ground terminal shows 3 V to the
+battery negative with the key on: a voltage drop on the ground. The module's ground eyelet at the
+body is corroded. After cleaning and tightening it, the module talks, the codes clear and the
+speedometer works. The module was never at fault.

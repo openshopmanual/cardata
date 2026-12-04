@@ -1,16 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
 import ProcedureCard from "../components/ProcedureCard.astro";
-import { generationPages, getData, issueUrl, links, url } from "../lib/data";
+import { generationPages, getData, issueUrl, links, pickerRows, url } from "../lib/data";
 import { CATALOG_FIRST_YEAR } from "../lib/config";
 
 const d = await getData();
-// Every generation, compact: [make, model, generation name, first year, last year, page id, has a manual].
-const thisYear = new Date().getFullYear();
-const pickerData = d.generations.map((g) => {
-  const page = g.see ?? g.id;
-  return [g.make, g.model, g.name, g.years.from, g.years.to ?? thisYear + 1, page, d.generation.get(page)?.vehicle ? 1 : 0] as const;
-});
+// Every generation, compact (see pickerRows).
+const pickerData = pickerRows(d);
 const minYear = Math.min(CATALOG_FIRST_YEAR, ...d.vehicles.map((v) => v.data.years.from));
 const maxYear = Math.max(...pickerData.map((v) => v[4]));
 const years = Array.from({ length: maxYear - minYear + 1 }, (_, i) => maxYear - i);
@@ -21,7 +17,7 @@ const photosWanted = d.procedures.reduce((n, p) => n + p.data.steps.filter((s) =
 <Base>
   <section class="hero">
     <div class="wrap">
-      <h1>Fix it yourself. <em>Share what you learn.</em></h1>
+      <h1><span>Fix it yourself.</span> <em>Share what you learn.</em></h1>
       <p class="lede">
         A free, open repair manual with step-by-step procedures, photos, specs, wiring and
         component diagrams, and trouble codes. Written and checked by the people who do the work.
@@ -50,11 +46,6 @@ const photosWanted = d.procedures.reduce((n, p) => n + p.data.steps.filter((s) =
         for any vehicle, or <a href={issueUrl("new-vehicle")} rel="nofollow">start a manual for it</a>.
       </p>
 
-      <form class="hero-search" action={url("search/")} method="get" role="search">
-        <label class="visually-hidden" for="q-hero">Search</label>
-        <input id="q-hero" name="q" type="search" placeholder="Or search everything: “squealing brakes”, “P0171”, “oil capacity”…" />
-        <button class="btn" type="submit">Search</button>
-      </form>
     </div>
   </section>
 
@@ -109,46 +100,25 @@ const photosWanted = d.procedures.reduce((n, p) => n + p.data.steps.filter((s) =
 
   <script is:inline type="application/json" id="picker-data" set:html={JSON.stringify({ base: url("vehicles/"), generations: pickerData })} />
   <script>
-    type G = [make: string, model: string, gen: string, from: number, to: number, page: string, manual: 0 | 1];
-    const { base, generations: data } = JSON.parse(document.getElementById("picker-data")!.textContent!) as { base: string; generations: G[] };
-    const y = document.getElementById("py") as HTMLSelectElement;
-    const m = document.getElementById("pm") as HTMLSelectElement;
-    const md = document.getElementById("pd") as HTMLSelectElement;
-    const go = document.getElementById("pgo") as HTMLButtonElement;
-    const reset = (sel: HTMLSelectElement, placeholder: string) => {
-      sel.replaceChildren(new Option(placeholder, ""));
-      sel.disabled = true;
+    import { getMyVehicle, setMyVehicle } from "../lib/my-vehicle";
+    import { mountPicker, type PickerRow } from "../lib/vehicle-picker";
+    const { base, generations } = JSON.parse(document.getElementById("picker-data")!.textContent!) as { base: string; generations: PickerRow[] };
+    const els = {
+      year: document.getElementById("py") as HTMLSelectElement,
+      make: document.getElementById("pm") as HTMLSelectElement,
+      model: document.getElementById("pd") as HTMLSelectElement,
+      go: document.getElementById("pgo") as HTMLButtonElement,
     };
-    const inYear = () => data.filter((v) => !y.value || (+y.value >= v[3] && +y.value <= v[4]));
-    const update = () => {
-      const v = data.find((x) => x[5] === md.value);
-      go.disabled = !v;
-      go.textContent = v && !v[6] ? "Open vehicle page" : "Open manual";
-    };
-    y.addEventListener("change", () => {
-      reset(m, "Select make");
-      for (const make of [...new Set(inYear().map((v) => v[0]))].sort((a, b) => a.localeCompare(b))) m.add(new Option(make, make));
-      m.disabled = m.options.length === 1;
-      reset(md, "Select model");
-      update();
+    const picker = mountPicker(els, generations, {
+      goLabel: (v) => (v[6] ? "Open manual" : "Open vehicle page"),
+      initial: getMyVehicle(),
     });
-    m.addEventListener("change", () => {
-      reset(md, "Select model");
-      const models = inYear().filter((v) => v[0] === m.value).sort((a, b) => a[1].localeCompare(b[1]) || a[3] - b[3]);
-      // Manuals first; the rest open a page with recalls and the general procedures.
-      const groups = [["Manuals", models.filter((v) => v[6])], ["No manual yet", models.filter((v) => !v[6])]] as const;
-      for (const [label, list] of groups) {
-        if (!list.length) continue;
-        const parent = groups.every(([, l]) => l.length) ? md.appendChild(Object.assign(document.createElement("optgroup"), { label })) : md;
-        for (const v of list) parent.append(new Option(`${v[1]} — ${v[2]}`, v[5]));
-      }
-      md.disabled = !models.length;
-      if (models.length === 1) md.value = models[0][5];
-      update();
-    });
-    md.addEventListener("change", update);
-    go.addEventListener("click", () => {
-      if (md.value) location.href = `${base}${md.value}/`;
+    els.go.addEventListener("click", () => {
+      const v = picker.vehicle();
+      if (!v) return;
+      // Choosing a vehicle here makes it "my vehicle": procedures then show its specs.
+      setMyVehicle(v);
+      location.href = `${base}${v.id}/`;
     });
   </script>
 </Base>
