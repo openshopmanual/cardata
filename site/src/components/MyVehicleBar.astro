@@ -1,0 +1,29 @@
+---
+/** A strip under the masthead naming the reader's vehicle (lib/my-vehicle.ts), when they've picked one. */
+import { url } from "../lib/data";
+---
+<div class="my-vehicle-bar no-print" data-my-vehicle-bar data-vehicles={url("vehicles/")} hidden>
+  <div class="wrap">
+    <span class="k">My vehicle</span>
+    <a data-mv-link></a>
+    <a href={`${url()}#picker`}>Change</a>
+    <button type="button" class="linkish" data-mv-forget>Forget</button>
+  </div>
+</div>
+<script>
+  import { getMyVehicle, onMyVehicleChange, setMyVehicle, shortName } from "../lib/my-vehicle";
+  const bar = document.querySelector<HTMLElement>("[data-my-vehicle-bar]");
+  if (bar) {
+    const link = bar.querySelector<HTMLAnchorElement>("[data-mv-link]")!;
+    const show = () => {
+      const v = getMyVehicle();
+      bar.hidden = !v;
+      if (!v) return;
+      link.href = `${bar.dataset.vehicles}${v.id}/`;
+      link.textContent = [shortName(v), v.generation].filter(Boolean).join(" · ");
+    };
+    bar.querySelector("[data-mv-forget]")!.addEventListener("click", () => setMyVehicle(null));
+    onMyVehicleChange(show);
+    show();
+  }
+</script>

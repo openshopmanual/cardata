@@ -27,5 +27,8 @@ related_codes:
   - P0300
 related_procedures:
   - reading-obd2-trouble-codes
+  - spark-plug-replacement
+  - ignition-coil-replacement
+  - engine-compression-test
 vehicle_notes: []
 status: draft

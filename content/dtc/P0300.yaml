@@ -31,5 +31,9 @@ related_codes:
   - P0174
 related_procedures:
   - reading-obd2-trouble-codes
+  - spark-plug-replacement
+  - ignition-coil-replacement
+  - engine-compression-test
+  - fuel-pressure-test
 vehicle_notes: []
 status: draft

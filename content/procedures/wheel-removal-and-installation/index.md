@@ -60,6 +60,17 @@ steps:
   - title: Lower and recheck
     photo_query: torque wrench wheel
     text: Remove the jack stand, lower the vehicle fully and make one final pass with the torque wrench. Recheck the torque after 50–100 miles (80–160 km), especially with alloy wheels.
+tips:
+  - title: Stop at the click, and store the wrench wound down
+    text: >-
+      With a click-type torque wrench, pull steadily and stop as soon as it clicks. When you're done, turn the setting
+      down to its lowest value before you put the wrench away, and have it checked once a year.
+    why: >-
+      Inside the handle, a spring holds a ball in a detent, and turning the handle's scale sets how hard the spring
+      presses. At the set torque the ball clicks out of its seat, but the wrench doesn't slip, so if you keep pulling,
+      you keep tightening the nut past the setting. A spring left compressed in storage can take a permanent set, which
+      changes the torque at which the wrench clicks. Torque wrenches can drift up to 10% out of calibration in their
+      first year, which is why the ISO standard calls for a check every year or every 5,000 uses.
 status: draft
 contributors: [cardata-maintainers]
 last_reviewed: 2026-12-03
@@ -75,6 +86,16 @@ sources:
     publisher: 1A Auto
     type: video
     accessed: 2026-12-03
+  - title: Torque wrench
+    url: https://en.wikipedia.org/wiki/Torque_wrench
+    publisher: Wikipedia
+    type: wiki
+    locator: "Types: Click; Using torque wrenches: Storage, Calibration"
+    accessed: 2026-12-04
+    notes: >-
+      Ball detent and spring preloaded by a screw; the wrench keeps applying torque after the click; store click
+      wrenches at the lowest setting to avoid a permanent set in the spring; up to 10% drift in the first year;
+      recalibrate every 5000 operations or yearly.
 tags: [wheel, tire, lug nut, flat tire, rotation]
 ---
 

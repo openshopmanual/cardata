@@ -17,6 +17,7 @@ diagnosis:
   - Check for 12 V supply on the heater feed with the key on.
 related_codes:
   - P0133
-related_procedures: []
+related_procedures:
+  - oxygen-sensor-replacement
 vehicle_notes: []
 status: draft

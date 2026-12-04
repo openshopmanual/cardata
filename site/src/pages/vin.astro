@@ -4,6 +4,8 @@ import { generationLabel, getData, issueUrl, links } from "../lib/data";
 const d = await getData();
 // Every generation, manual or not, so a decoded VIN can open its page.
 const vehicles = d.generations.map((g) => ({
+  id: g.see ?? g.id,
+  generation: g.name,
   make: g.make,
   model: g.model,
   nhtsaMake: g.nhtsa?.make ?? g.make,
@@ -40,7 +42,8 @@ const newVehicle = issueUrl("new-vehicle");
 
   <script is:inline type="application/json" id="vin-data" set:html={JSON.stringify({ vehicles, newVehicle })} />
   <script>
-    type V = { make: string; model: string; nhtsaMake: string; nhtsaModel: string; from: number; to: number; label: string; href: string; manual: boolean };
+    import { getMyVehicle, setMyVehicle } from "../lib/my-vehicle";
+    type V = { id: string; generation: string; make: string; model: string; nhtsaMake: string; nhtsaModel: string; from: number; to: number; label: string; href: string; manual: boolean };
     const { vehicles, newVehicle } = JSON.parse(document.getElementById("vin-data")!.textContent!) as { vehicles: V[]; newVehicle: string };
     const form = document.getElementById("vin-form") as HTMLFormElement;
     const input = document.getElementById("vin") as HTMLInputElement;
@@ -98,6 +101,21 @@ const newVehicle = issueUrl("new-vehicle");
             ...(match ? [el("a", { class: "btn primary", href: match.href }, "Recalls and procedures →")] : []),
             el("a", { class: match ? "btn" : "btn primary", href: issue, rel: "nofollow" }, "Start this vehicle"),
             el("a", { class: "btn ghost", href: `https://www.nhtsa.gov/recalls?vin=${vin}` }, "Check recalls on NHTSA")));
+      }
+      if (match) {
+        // Remember it, so procedures show this vehicle's specs.
+        const mine = { id: match.id, make: match.make, model: match.model, generation: match.generation, year: year || undefined };
+        const set = el("button", { type: "button", class: "btn small" }, "Set as my vehicle");
+        const state = el("span", { class: "small muted" });
+        const show = () => {
+          const saved = getMyVehicle();
+          const same = saved?.id === mine.id && saved?.year === mine.year;
+          set.hidden = same;
+          state.textContent = same ? "This is your vehicle: procedures show its specs." : "Procedures will show its specs alongside the steps.";
+        };
+        set.addEventListener("click", () => { setMyVehicle(mine); show(); });
+        show();
+        side.append(el("div", { class: "my-vehicle-set" }, set, state));
       }
       out.replaceChildren(el("div", { class: "two-col" }, el("div", { class: "table-scroll" }, table), side));
       if (r.ErrorCode && r.ErrorCode !== "0") out.append(el("p", { class: "small muted" }, `Decoder note: ${r.ErrorText}`));

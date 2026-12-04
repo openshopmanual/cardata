@@ -20,7 +20,8 @@ diagnosis:
   - Watch desired vs. actual boost under a full-throttle pull.
 related_codes:
   - P0234
-related_procedures: []
+related_procedures:
+  - exhaust-leak-inspection
 vehicle_notes:
   - vehicle: ford/f-150/13th-gen
     engines:

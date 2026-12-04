@@ -8,6 +8,7 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/600.css";
 import "../styles/global.css";
 import Wrench from "../components/Wrench.astro";
+import MyVehicleBar from "../components/MyVehicleBar.astro";
 import { CONTENT_LICENSE, GITHUB_REPO, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "../lib/config";
 import { url } from "../lib/data";
 
@@ -66,6 +67,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         </form>
       </div>
     </header>
+    <MyVehicleBar />
     <main>
       <slot />
     </main>
@@ -85,7 +87,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
             <li><a href={url("procedures/")}>Procedures by chapter</a></li>
             <li><a href={url("codes/")}>OBD-II trouble codes</a></li>
             <li><a href={url("diagrams/")}>Diagrams</a></li>
-            <li><a href={url("learn/")}>Learn: how it works &amp; tutorials</a></li>
+            <li><a href={url("learn/")}>Learn: how it works, tutorials &amp; in depth</a></li>
           </ul>
         </div>
         <div>

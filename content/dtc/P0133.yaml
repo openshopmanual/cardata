@@ -20,6 +20,8 @@ related_codes:
   - P0135
   - P0171
   - P0420
-related_procedures: []
+related_procedures:
+  - oxygen-sensor-replacement
+  - exhaust-leak-inspection
 vehicle_notes: []
 status: draft

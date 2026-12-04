@@ -16,6 +16,7 @@ diagnosis:
 related_codes:
   - P0715
   - P0741
-related_procedures: []
+related_procedures:
+  - automatic-transmission-fluid-level-check
 vehicle_notes: []
 status: draft

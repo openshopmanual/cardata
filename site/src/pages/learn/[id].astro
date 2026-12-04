@@ -5,7 +5,7 @@ import EditBar from "../../components/EditBar.astro";
 import SourceList from "../../components/SourceList.astro";
 import StatusBadge from "../../components/StatusBadge.astro";
 import { learnComponents } from "../../components/interactive";
-import { getData, links, url, type Article } from "../../lib/data";
+import { getData, inDepth, links, url, type Article } from "../../lib/data";
 
 export async function getStaticPaths() {
   const d = await getData();
@@ -18,7 +18,12 @@ const sys = d.system.get(a.data.system)!;
 const procedures = a.data.related_procedures.map((p) => d.procedure.get(p)!);
 const codes = a.data.related_codes.map((c) => d.code.get(c.toUpperCase()) ?? d.code.get(c)!);
 const articles = a.data.related_articles.map((r) => d.article.get(r)!);
-const KIND = { "how-it-works": "How it works", tutorial: "Tutorial" } as const;
+const KIND = { "how-it-works": "How it works", tutorial: "Tutorial", "in-depth": "In depth" } as const;
+// In-depth chapters link to the one before and after, in the manual's chapter order.
+const series = a.data.kind === "in-depth" ? inDepth(d) : [];
+const at = series.findIndex((x) => x.id === a.id);
+const prev = at > 0 ? series[at - 1] : undefined;
+const next = at >= 0 ? series[at + 1] : undefined;
 ---
 <Base title={a.data.title} section="learn" description={a.data.summary}>
   <div class="wrap" data-pagefind-body>
@@ -36,6 +41,12 @@ const KIND = { "how-it-works": "How it works", tutorial: "Tutorial" } as const;
     <div class="layout-side section">
       <article class="prose learn-body">
         <Content components={learnComponents} />
+        {(prev || next) && (
+          <nav class="guide-nav section" aria-label="In-depth chapters">
+            {prev ? <a class="btn" href={links.article(prev)}>← {prev.data.title}</a> : <span />}
+            {next && <a class="btn" href={links.article(next)}>{next.data.title} →</a>}
+          </nav>
+        )}
         {a.data.sources.length > 0 && (
           <section class="section">
             <div class="section-head"><h2>Sources &amp; further reading</h2></div>

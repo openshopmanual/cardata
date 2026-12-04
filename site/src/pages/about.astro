@@ -12,15 +12,41 @@ import { url } from "../lib/data";
 
     <h2>Where the data comes from</h2>
     <ul>
-      <li><strong>Community contributions.</strong> Procedures, photos, specs, diagrams and trouble-code write-ups, reviewed in public on GitHub.</li>
+      <li><strong>Community contributions.</strong> Procedures, specs, diagrams and trouble-code write-ups, reviewed in public on GitHub.</li>
       <li><strong>NHTSA vPIC</strong> (US Department of Transportation). VIN decoding and make/model lists. Public domain.</li>
       <li><strong>NHTSA recalls and complaints APIs.</strong> Shown live on vehicle pages. Public domain.</li>
-      <li><strong>EPA fueleconomy.gov.</strong> Engine and transmission listings used to scaffold new vehicle pages. Public domain.</li>
+      <li><strong>EPA fueleconomy.gov.</strong> The list of vehicles, and the engines and transmissions used to scaffold new vehicle pages. Public domain.</li>
     </ul>
     <p>
       We do not copy proprietary repair databases or published manuals (AllData, Mitchell, Haynes,
       Chilton, factory service manuals). Facts such as torque values and capacities can be recorded with
-      a citation. Text, photos and drawings are original to this project.
+      a citation. The text is written for this project, and so are the diagrams.
+    </p>
+
+    <h2 id="photos">Photos and video</h2>
+    <p>A photo or video here is one of three kinds, and each says whose it is:</p>
+    <ul>
+      <li>
+        <strong>Contributors' own photos.</strong> Sent in with the <a href={url("contribute/")}>GitHub forms</a>,
+        then stored in the project's GitHub repository next to the procedure, with their location data
+        removed. Each is credited to the person who took it and links to the issue it came in on. They
+        are shared under {CONTENT_LICENSE.name}.
+      </li>
+      <li>
+        <strong>Openly licensed photos</strong> from Wikimedia Commons and Flickr (CC BY, CC BY-SA, CC0
+        or public domain). They load from those sites, which allow it, rather than being copied here.
+        Under each one are the photographer, its license and a link to the original.
+      </li>
+      <li>
+        <strong>Photos and videos elsewhere.</strong> Write-ups on forums and blogs, and videos on
+        YouTube, are linked, never copied, with their title and the site, author or channel. Choose your
+        vehicle and a procedure lists the ones for that job on that vehicle. A video plays here only
+        when you tap it, from youtube-nocookie.com. Copyright stays with the people who made them.
+      </li>
+    </ul>
+    <p>
+      Every photo has a text description for screen readers. If a photo is wrong, gone or yours and
+      shouldn't be here, use <strong>Report photo</strong> under it.
     </p>
 
     <h2>How much to trust a page</h2>
@@ -46,8 +72,10 @@ import { url } from "../lib/data";
 
     <h2>Licensing</h2>
     <p>
-      Content (text, photos, diagrams, data) is available under <a href={CONTENT_LICENSE.url}>{CONTENT_LICENSE.name}</a>.
-      You may share and adapt it, with attribution, under the same license. Source code is MIT licensed.
+      Text, data, diagrams and contributors' own photos are available under <a href={CONTENT_LICENSE.url}>{CONTENT_LICENSE.name}</a>.
+      You may share and adapt them, with attribution, under the same license. Photos from Wikimedia
+      Commons and Flickr keep their own licenses, shown under each one, and linked pages and videos
+      belong to their authors. Source code is MIT licensed.
     </p>
 
     <h2>For developers &amp; AI assistants</h2>
