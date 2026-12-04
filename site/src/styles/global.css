@@ -928,6 +928,11 @@ select:disabled {
   max-width: 22ch;
   margin-bottom: 0.4rem;
 }
+/* One sentence per line, one colour each. */
+.hero h1 span,
+.hero h1 em {
+  display: block;
+}
 .hero h1 em {
   font-style: normal;
   color: var(--accent);
@@ -1553,6 +1558,7 @@ select:disabled {
 }
 .learn-group > .muted {
   margin: 0 0 0.75rem;
+}
 
 /* ---------- Photo zoom (lib/photo-zoom.ts) ---------- */
 button.zoom {
@@ -1648,4 +1654,160 @@ html:has(dialog.photo-zoom[open]) {
   align-self: center;
   font-size: 0.85rem;
   color: #c9c4b8;
+}
+
+/* ---------- In-depth chapters: previous / next ---------- */
+
+.guide-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- My vehicle (lib/my-vehicle.ts) ---------- */
+
+.my-vehicle-bar {
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9rem;
+}
+.my-vehicle-bar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+.my-vehicle-bar .k {
+  font: 700 0.8rem var(--font-head);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.linkish {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.btn.small {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+}
+.for-vehicle {
+  margin-top: 1.5rem;
+  border: 2px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 0.9rem 1rem;
+}
+.for-vehicle-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.for-vehicle-head h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.for-vehicle-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.for-vehicle-name {
+  font-weight: 600;
+  margin: 0.4rem 0 0.6rem;
+}
+.for-vehicle h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.3rem;
+}
+.for-vehicle .spec-table {
+  margin: 0.5rem 0 0;
+}
+.picker.compact {
+  margin-top: 0.75rem;
+  box-shadow: none;
+  border-width: 1px;
+  max-width: none;
+  padding: 0.75rem;
+}
+.my-vehicle-set {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.75rem;
+}
+
+/* ---------- Pro tips (ProTips.astro) ---------- */
+
+.tip-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.tip-list > li {
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--blue);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 0.75rem 1rem;
+}
+.tip-list.dont > li {
+  border-left-color: var(--accent);
+}
+.tip-list h3 {
+  font-size: 1.25rem;
+  margin: 0 0 0.35rem;
+}
+.tip-list p {
+  margin: 0.35rem 0;
+  font-size: 1rem;
+}
+.tip-why,
+.tip-instead {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+.tip-why .k,
+.tip-instead .k {
+  display: block;
+  font: 700 0.75rem var(--font-head);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.tip-caution {
+  font-size: 0.9rem;
+  border-top: 1px dashed var(--rule);
+  padding-top: 0.4rem;
+}
+.dont-label {
+  display: inline-block;
+  font: 700 0.75rem var(--font-head);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 3px;
+  padding: 0.1rem 0.4rem;
+  vertical-align: 0.15em;
+  margin-right: 0.25rem;
+}
+.tip-dont-head {
+  margin: 1.5rem 0 0;
+  font-size: 1.4rem;
 }

@@ -18,6 +18,7 @@ diagnosis:
   - Inspect the connector, then test the sensor.
 related_codes:
   - P0700
-related_procedures: []
+related_procedures:
+  - automatic-transmission-fluid-level-check
 vehicle_notes: []
 status: draft

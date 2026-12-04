@@ -21,7 +21,9 @@ diagnosis:
   - Smell the oil for fuel; check the ECT sensor reading against actual temperature.
 related_codes:
   - P0175
-related_procedures: []
+related_procedures:
+  - fuel-pressure-test
+  - maf-sensor-cleaning
 vehicle_notes:
   - vehicle: honda/civic/10th-gen
     engines:

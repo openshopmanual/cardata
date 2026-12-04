@@ -17,6 +17,8 @@ diagnosis:
   - When both banks read rich, look for a shared cause such as fuel pressure or the MAF.
 related_codes:
   - P0172
-related_procedures: []
+related_procedures:
+  - fuel-pressure-test
+  - maf-sensor-cleaning
 vehicle_notes: []
 status: draft

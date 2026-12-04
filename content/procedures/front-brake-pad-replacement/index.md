@@ -110,6 +110,20 @@ steps:
   - title: Bed in the pads
     photo_query: car disc brake
     text: Follow the pad manufacturer's bed-in procedure. A typical one is 8–10 moderate stops from about 35 mph (55 km/h) down to 5 mph without coming to a complete stop, then a few minutes of driving with little braking to cool the brakes. Avoid hard stops for the first 200 miles (300 km).
+tips:
+  - title: Measure runout before you blame a warped rotor
+    text: >-
+      If the pedal pulses, check the rotor before you replace it. Fit all the lug nuts, with washers so they clamp
+      the rotor to the hub, and tighten them evenly. Set a dial indicator about 1/2 in (10–15 mm) in from the rotor's
+      outer edge and turn the rotor through several revolutions, then compare the reading with the vehicle's
+      specification. If it is too high, take the rotor off and check the hub face the same way.
+    why: >-
+      Most rotors called "warped" aren't bent. The pulse comes from thickness variation: each time the thicker part
+      of the rotor passes through the caliper, it pushes the pads apart and the pedal rises slightly. Uneven pad
+      deposits cause much of it, and a rotor that wobbles on the hub (lateral runout) also wears into thick and thin
+      spots the longer it runs. Rust or dirt between the rotor and the hub is a common cause of that wobble, and any
+      runout at the hub is about doubled at the rotor's outer edge. That is why new rotors on a rusty or untrue hub
+      can start to pulse again.
 status: draft
 contributors: [cardata-maintainers]
 last_reviewed: 2026-12-03
@@ -118,8 +132,27 @@ sources:
     url: https://en.wikipedia.org/wiki/Disc_brake
     publisher: Wikipedia
     type: wiki
-    locator: Calipers
-    accessed: 2026-12-03
+    locator: Calipers; Run-out
+    accessed: 2026-12-04
+    notes: >-
+      Most discs diagnosed as warped have uneven pad transfer; the pedal rises as the thicker section passes between
+      the pads; hub face runout or contamination shows one high and one low point per revolution.
+  - title: Checking the brakes
+    url: https://www.hella.com/techworld/en/technical/brakes/checking-the-brakes/
+    publisher: HELLA Tech World
+    type: parts-maker
+    locator: "Checking concentricity and non-uniform thickness: Checking the concentricity of the brake disc; Checking the concentricity of the wheel hub"
+    accessed: 2026-12-04
+    notes: >-
+      Dial gauge 10–15 mm below the disc's outer radius, disc held by all wheel nuts with washers, read over several
+      revolutions; then check the hub. Hub eccentricity doubles the runout at the disc's outer edge.
+  - title: Diagnosing brake problems
+    url: https://www.hella.com/techworld/en/technical/brakes/diagnosing-brake-problems/
+    publisher: HELLA Tech World
+    type: parts-maker
+    locator: "Failure modes for brake discs: Different disc thickness; Subsurface corrosion of the contact surface"
+    accessed: 2026-12-04
+    notes: Thickness variation from long use with excessive axial runout causes judder; rust on the hub contact surface causes runout.
 tags: [brakes, pads, caliper, rotor, squeal, grinding]
 ---
 

@@ -19,5 +19,8 @@ diagnosis:
 related_codes: []
 related_procedures:
   - battery-and-charging-system-test
+  - alternator-replacement
+  - serpentine-belt-replacement
+  - battery-replacement
 vehicle_notes: []
 status: draft

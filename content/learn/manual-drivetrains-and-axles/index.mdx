@@ -1,0 +1,561 @@
+---
+title: "Manual drivetrains and axles: clutches, gearboxes, driveshafts, differentials and 4WD"
+kind: in-depth
+summary: >-
+  How a technician diagnoses and repairs everything between a manual car's engine and its wheels,
+  and the axles, joints and transfer cases every car shares: clutch faults, synchronizers,
+  transaxles, U-joint angles, CV joints, ring and pinion setup, limited-slip and 4WD/AWD systems.
+system: driveline
+related_procedures: [clutch-hydraulic-bleeding, manual-transmission-fluid-change, differential-fluid-change, cv-axle-replacement, wheel-hub-bearing-replacement, wheel-removal-and-installation, tire-rotation, engine-mount-inspection-and-replacement]
+related_codes: [P0500]
+related_articles: [transmissions, automatic-transmissions-in-depth, tire-pressure-and-tread]
+status: draft
+contributors: [cardata-maintainers]
+last_reviewed: 2026-12-04
+sources:
+  - title: "LuK Failure Diagnosis: Guidelines for Evaluating Clutch System Malfunctions"
+    url: https://www.phoenixfriction.com/images/LuK%20Failure%20Guide.pdf
+    publisher: Schaeffler Automotive Aftermarket (copy hosted by Phoenix Friction)
+    type: parts-maker
+    locator: "1.1 Slipping, p. 10; 1.2 Grabbing, p. 16; 1.3 Will not disengage, p. 23; 1.4 Noise, p. 30; 2 Tips for replacing a clutch, pp. 39–41"
+    notes: "Clutch disc lateral runout max. 0.5 mm; release bearing play 2–3 mm and preload 80–100 N; DMF slipping-clutch wear mistaken for clutch slip."
+    accessed: 2026-12-04
+  - title: Diagnosing a Clutch Bearing or Bushing Noise
+    url: https://www.knowyourparts.com/technical-resources/drive-train/diagnosing-clutch-bearing-bushing-noise
+    publisher: Know Your Parts
+    type: parts-maker
+    accessed: 2026-12-04
+  - title: Manual transmission
+    url: https://en.wikipedia.org/wiki/Manual_transmission
+    publisher: Wikipedia
+    type: wiki
+    locator: "Synchromesh; Dog clutch; Reverse gear; Transaxles"
+    accessed: 2026-12-04
+  - title: Universal joint
+    url: https://en.wikipedia.org/wiki/Universal_joint
+    publisher: Wikipedia
+    type: wiki
+    locator: "Equation of motion; Double Cardan shaft"
+    accessed: 2026-12-04
+  - title: Driveline Operating Angle Calculator
+    url: https://spicerparts.com/node/202
+    publisher: Spicer Parts (Dana Incorporated)
+    type: parts-maker
+    notes: "U-joint operating angles at least 1/2 degree, equal within 1 degree, no more than 3 degrees for vibration-free running; measure to 1/4 degree."
+    accessed: 2026-12-04
+  - title: "CV joint tech: A primer on constant velocity drive joints and diagnostic tips"
+    url: https://www.vehicleservicepros.com/industry-news/article/53090023/cv-joint-tech-a-primer-on-constant-velocity-drive-joints-and-diagnostic-tips-2011-08-17
+    publisher: Vehicle Service Pros (Mike Mavrigian, August 2011)
+    type: article
+    accessed: 2026-12-04
+  - title: "Ring & Pinion Setup Basics"
+    url: https://www.motor.com/magazine/pdfs/102015-8.pdf
+    publisher: MOTOR Magazine (Jim Gibson, October 2015)
+    type: article
+    locator: pp. 30–35
+    notes: "Pinion depth within .002 in; preload 15 in-lb used and 25 in-lb new bearings (West Coast Differentials); backlash moves about .007 in per .010 in of carrier movement; limited-slip friction modifier."
+    accessed: 2026-12-04
+  - title: "How To Create & Read Ring Gear Patterns"
+    url: https://www.randysworldwide.com/blogs/how-to-create-read-ring-gear-patterns
+    publisher: RANDYS Worldwide
+    type: parts-maker
+    accessed: 2026-12-04
+  - title: The Basics of Automotive Driveline Noise Diagnostics
+    url: https://www.vehicleservicepros.com/service-repair/article/55260097/the-basics-of-automotive-driveline-noise-diagnostics
+    publisher: Vehicle Service Pros (Erik Screeden, February 2025)
+    type: article
+    accessed: 2026-12-04
+  - title: Limited-slip differential
+    url: https://en.wikipedia.org/wiki/Limited-slip_differential
+    publisher: Wikipedia
+    type: wiki
+    accessed: 2026-12-04
+  - title: Axle
+    url: https://en.wikipedia.org/wiki/Axle
+    publisher: Wikipedia
+    type: wiki
+    locator: "Drive axles: full-floating vs semi-floating"
+    accessed: 2026-12-04
+  - title: AWD Deceptions
+    url: https://gearsmagazine.com/magazine/awd-deceptions/
+    publisher: GEARS Magazine (Aaron Golas, March 2025)
+    type: article
+    notes: "System types; most AWD systems allow up to 1/4 in tire circumference variance; a mismatch that felt like a transmission shudder."
+    accessed: 2026-12-04
+tags: [manual transmission, transaxle, clutch, pressure plate, dual-mass flywheel, release bearing, pilot bearing, clutch hydraulics, synchronizer, blocker ring, shift fork, jumping out of gear, gear clash, driveshaft, u-joint, driveline angle, phasing, cv joint, cv boot, wheel bearing, differential, ring and pinion, pinion depth, backlash, contact pattern, crush sleeve, limited slip, friction modifier, locker, axle shaft, c-clip, transfer case, 4wd, awd, tire circumference]
+---
+
+The driveline carries the engine's torque from the flywheel to the tire tread. On a manual car that
+means a clutch, a gearbox or transaxle, and then the parts every car has: driveshafts or half-shafts
+with their joints, a differential and axles, and on 4WD and AWD vehicles a transfer case or coupling.
+"How transmissions work" explains how a clutch and a gearbox work in principle. This chapter goes
+further, at a technician's level: how each part fails, how to find out which one is making the noise
+or the vibration, and the measurements that set them up correctly.
+
+Most driveline diagnosis comes down to one question: what changes the symptom? Pressing the clutch,
+changing gear, turning, accelerating against coasting, and road speed against engine speed each
+bring a different set of parts into play. Learn which parts each one affects and most faults fall
+out quickly.
+
+## The clutch
+
+### What each part does
+
+The **pressure plate's** diaphragm spring clamps the **disc** against the **flywheel**. The disc
+has cushion springs between its facings, so it engages progressively, and torsion damper springs in
+its hub to soak up engine pulses. A **dual-mass flywheel** (DMF) moves that damping into the
+flywheel. Its two masses are joined by long arc springs, and many have a small slipping clutch inside
+to protect the driveline from torque peaks.
+
+The release system pushes the diaphragm spring's fingers to lift the plate off the disc. On older
+cars it's a cable or rods and a fork. Most cars now use hydraulics: a master cylinder at the pedal
+and either an external slave cylinder working a fork, or a concentric slave cylinder (CSC) around
+the input shaft with the bearing built in. Most hydraulic clutches run on brake fluid, often from
+the brake reservoir. Schaeffler's LuK guide says to replace that fluid at least every two to three
+years. It also warns that even a trace of mineral oil destroys the seals, so never lubricate the
+cylinders or their connectors.
+
+Some release bearings run with a small clearance to the fingers, and others are kept in constant
+light contact. LuK gives 2 to 3 mm (0.08 to 0.12 in) of play for the first kind and a preload of 80
+to 100 N (18 to 22 lbf) for the second. Free play matters at the pedal too. Too little holds the
+plate partly off the disc, so the clutch slips and burns. Too much means the plate never lifts fully,
+so the clutch drags.
+
+### Symptoms and where to look
+
+The LuK guide groups clutch complaints into five: slipping, grabbing, not disengaging, noise and
+heavy operation. Its first rule is to check everything outside the bellhousing before pulling the
+gearbox.
+
+| Symptom | Check first, outside the bellhousing | Possible causes inside |
+| --- | --- | --- |
+| **Slips**: revs rise but the car doesn't accelerate. With the parking brake on, a slipping clutch won't stall the engine when you try to pull away in third | No free play in the cable or hydraulics; oil leaking into the bellhousing | Oil or grease on the facings; facings worn or burnt; pressure plate overheated or its spring broken; worn slipping clutch inside a DMF |
+| **Grabs or judders** pulling away, often worst reversing uphill | Engine management faults; engine and transmission mounts; worn driveshaft joints or flex disc; air in the hydraulics | Oil or excess grease on the facings; glazed facings; disc runout over 0.5 mm (0.020 in); bent pressure plate straps; damaged flywheel surface; excessive crankshaft end play |
+| **Won't release**: the car creeps with the pedal down, gears crunch | Floor mats limiting pedal travel; worn or misadjusted cable; air in the system or low fluid | Rusted or tight hub splines; distorted disc or disc fitted backwards; input shaft seized in the pilot bearing; engine and gearbox misaligned on damaged dowels |
+| **Noise** | Pedal pivots, cable, master and slave cylinders | Release bearing; pilot bearing; broken damper springs; worn DMF |
+| **Heavy pedal** | Pedal pivots, cable, release shaft, cylinders | A stiff release bearing or worn guide sleeve |
+
+Two of LuK's points deserve emphasis. A DMF whose internal slipping clutch is worn can't pass full
+engine torque. That feels exactly like a slipping clutch, and a new clutch won't cure it. And
+judder doesn't come from the DMF: LuK says plainly that replacing a DMF won't fix a grabbing clutch.
+
+### Pinning down clutch-area noise
+
+Pressing the pedal and changing gear stops and starts different shafts, and that isolates the
+bearings. The Know Your Parts sequence:
+
+| Test, engine running | Result | Points to |
+| --- | --- | --- |
+| In gear with the car stopped, pedal to the floor | Noise | Release bearing or pilot bearing |
+| Keep the pedal down and shift to neutral | Noise continues | Release bearing |
+| Keep the pedal down and shift to neutral | Noise stops | Pilot bearing |
+| Neutral, pedal released | Noise that stops when the pedal is pressed | Transmission input shaft bearing |
+
+The reasoning: in gear with the pedal down, the input shaft is held still while the crankshaft
+turns, so the pilot bearing is spinning and the release bearing is loaded. In neutral, the input
+shaft can spin with the disc, so the pilot bearing almost stops turning, but the release bearing is
+still loaded. With the pedal up in neutral, the release bearing is unloaded, while the input shaft,
+its bearing and the gears it drives are all turning. (A constant-contact release bearing still
+spins then, but barely loaded.)
+
+### Measurements and installation
+
+- **Disc runout**: LuK's limit is 0.5 mm (0.020 in) of lateral runout, worth checking if the
+  packaging is damaged, because lightweight discs bend easily.
+- **Flywheel**: check the friction surface for scoring, hot spots, cracks and discoloration, and
+  measure runout with a dial indicator. A solid flywheel may be resurfaced within the maker's
+  limits. LuK points out that the pressure plate's mounting face must then be machined by the same
+  amount, or the clamping force changes. A DMF's friction surface must not be machined at all.
+- **Crankshaft end play**: push the crankshaft forward, zero a dial indicator, pry it rearward and
+  read. Excessive end play is one of LuK's causes of judder.
+- **Pilot bearing**: inspect and usually replace it with every clutch.
+- **Alignment**: dowels and centering sleeves locate the gearbox on the engine. A damaged dowel
+  lets the gearbox sit off-center, which leads to noise, release problems and fast wear.
+- **Lubrication**: a light film on the input shaft splines, with the excess wiped off. Too much
+  grease flings onto the facings and causes judder or slip. LuK notes that nickel-plated hubs must
+  not be greased at all.
+- **Installation**: support the gearbox until it's bolted up. LuK lists letting the gearbox hang
+  on the input shaft in the disc hub as a cause of a grabbing clutch.
+
+Also look for oil before you close it up. A weeping rear main seal or gearbox input seal will
+contaminate a new disc quickly.
+
+## Manual transmissions
+
+### Inside the synchronizer
+
+A synchronizer has a **hub** splined to the shaft, a **sleeve** that slides on the hub, three
+**keys** (inserts or struts) held out by springs, and a **blocker ring** on each side. The blocker
+ring has a cone that rubs on a matching cone on the gear. The shift happens in stages:
+
+1. The fork moves the sleeve, and the keys push the blocker ring onto the gear's cone.
+2. Friction between the cones starts to bring the gear to the shaft's speed. The same drag turns
+   the ring slightly against the keys, so the chamfered teeth on the ring sit in the way of the
+   sleeve's teeth. That blocks the sleeve while the speeds differ.
+3. When the speeds match, the drag disappears. The sleeve's chamfers turn the ring back into line,
+   and the sleeve slides through to lock onto the gear's dog teeth.
+
+Blocker rings are brass or steel, sometimes with a friction lining. As the cones wear, the ring
+sits farther onto the gear cone, and the gap between the ring and the gear's dog teeth shrinks.
+Measuring that gap with a feeler gauge, with the ring pressed onto its cone, is the standard check.
+Below the maker's minimum, the ring can't stop the sleeve in time and the gear clashes. The
+friction grooves in the cone wear too. Reverse often has no synchronizer: Wikipedia notes that it
+typically uses straight-cut spur gears slid into mesh with an idler, which is why reverse whines
+and why it grinds if you select it before the gears stop.
+
+### Forks, detents and interlocks
+
+Shift forks ride in a groove in each sleeve and are moved by rails or a shift shaft. **Detents**,
+spring-loaded balls or plungers dropping into notches, hold each rail in position. **Interlocks**
+stop two rails from moving at once, so the box can't engage two gears. A broken interlock can lock
+the transmission solid.
+
+### Diagnosis
+
+| Complaint | Reasoning | Likely causes |
+| --- | --- | --- |
+| Grinds into every gear, worse when warm | Something keeps the input shaft turning | The clutch isn't fully releasing |
+| Grinds going into one gear, especially on quick shifts | That gear's synchronizer can't match speeds in time | Worn blocker ring or gear cone, weak key springs, wrong fluid |
+| Hard to shift when cold, fine when warm | The oil is too thick for the synchronizers | Wrong fluid or viscosity |
+| Hard to shift all the time | Look outside the box first | Binding cable or linkage, worn bushings, a dragging clutch, mounts letting the engine move |
+| Jumps out of one gear | Something lets the sleeve walk off the dog teeth | Worn dog teeth or sleeve teeth, worn fork or groove, weak detent, too much gear end play |
+| Jumps out of several gears | Something common moves the shafts or pulls the linkage | Worn bearings, gearbox misaligned to the engine, broken mounts |
+| Noise in neutral, pedal up, that stops when the pedal is pressed | Only parts driven by the input shaft are turning | Input shaft bearing, countershaft bearings, gear rattle |
+| Noise in one gear only | Only that gear pair carries the load | That gear pair or its bearing |
+
+What you find in the drained oil tells you which parts are wearing. Brass or bronze particles come
+from blocker rings, bushings or thrust washers, and steel from gear teeth and bearings. Use the
+specified fluid: depending on the box it may be a gear oil, a special manual transmission fluid, an
+ATF or even engine oil. A wrong fluid changes how the synchronizer cones grip.
+
+### Overhaul measurements and electrical parts
+
+On the bench, measure shaft and gear end play with a dial indicator or feeler gauge, check the
+blocker ring gaps, and look at every dog tooth, synchronizer key, fork pad and bearing. Tapered
+bearings are set to a preload, and other shafts to an end play, using selective shims, spacers or
+snap rings chosen from measurements. The case's sealing faces, bores, dowels and vent all need
+checking: a blocked vent pushes oil out past the seals.
+
+The electrical side is small but it causes real complaints. A reversing lamp switch, a neutral
+position sensor (used by start-stop), a clutch pedal switch or position sensor (starter interlock,
+cruise control cancel, start-stop) and the vehicle speed sensor. P0500 is the vehicle speed sensor
+circuit code, and its symptoms can include a dead speedometer.
+
+## Transaxles
+
+### Layout
+
+A transaxle puts the gearbox and the differential in one case. Wikipedia describes the usual
+transverse layout: two shafts, the input and a countershaft, with a pinion on the end of the
+countershaft driving the differential's ring gear. That final drive is usually a helical gear pair,
+not a hypoid set, and in most transaxles it shares the gearbox oil. Synchronizers, forks and detents
+work just as in a rear-drive gearbox.
+
+### Diagnosis
+
+The differential in a transaxle fails the same way as in an axle. Noise only in turns points to the
+differential's pinion and side gears. A clunk as you get on and off the throttle can come from
+several places with play in them: worn differential gears or a loose differential pinion shaft,
+worn inner CV joints, or worn engine and transmission mounts. Drive in reverse, accelerating and
+decelerating, to separate them (see "CV joints" below), and watch the engine move while someone
+loads it against the brakes.
+
+Worn mounts also cause shift complaints. When the engine rocks, the cables or rods to the shifter
+change length, so gears get harder to select or the box jumps out of gear under load. If the subframe
+or cradle has been dropped, align it to its locating holes on reinstallation. A misaligned cradle
+puts the half-shaft joints at the wrong angles.
+
+### Preload and end play
+
+Transaxle differentials and output shafts usually run on tapered roller bearings preloaded by a
+selective shim. The procedure measures the gap or turning torque with a known shim, then calculates
+the shim needed. Aluminum cases grow more than the steel shafts when hot, so preload set wrongly
+cold can turn into end play when warm, and bearing noise follows.
+
+## Driveshafts, U-joints and CV joints
+
+### Why Cardan joints need equal angles
+
+A Cardan (cross-and-yoke) U-joint working at an angle doesn't turn its output at a steady speed. The
+output speeds up and slows down twice every revolution, and the swing grows with the angle. A
+driveshaft with a joint at each end cancels this when two conditions are met:
+
+- **The two operating angles are equal**, so the second joint undoes the first joint's speed
+  variation.
+- **The joints are phased correctly**: on a normal driveshaft the yokes at the two ends of the tube
+  lie in the same plane, which puts the two crosses 90° apart. A slip yoke assembled one spline off
+  breaks the phasing.
+
+When the angles differ or the phasing is wrong, the shaft and its bearings are driven with a
+twisting vibration at twice driveshaft speed. That's why the symptom tracks road speed (and so
+driveshaft speed), regardless of gear, and usually gets worse under load.
+
+### Measuring and correcting angles
+
+Spicer's basic rules for a two-joint driveshaft:
+
+- Each U-joint operating angle should be at least 1/2°. With no angle at all, the needle bearings
+  never roll and wear into the cross in one spot.
+- The two angles should be equal within 1°.
+- For vibration-free running, neither should be more than 3°.
+
+Measure with a digital protractor or spirit level accurate to 1/4°, on machined surfaces, with the
+vehicle at its normal ride height and loaded on its wheels. Each operating angle is the difference
+between the slopes of the two parts it connects, when they slope the same way.
+
+**Worked example.** A rear-drive pickup has a vibration at 50 to 65 mph (80 to 105 km/h) after its
+rear springs were replaced. All three slopes are rear-down:
+
+| Component | Slope (rear down) | Operating angle |
+| --- | --- | --- |
+| Transmission output | 3.0° | n/a |
+| Driveshaft | 6.0° | Front joint: 6.0 − 3.0 = 3.0° |
+| Axle pinion | 0.5° | Rear joint: 6.0 − 0.5 = 5.5° |
+
+The front joint is at 3.0°, and the rear joint at 5.5°. They differ by 2.5°, more than Spicer's 1°,
+and the rear angle is also over 3°. The new springs have let the axle rotate so that the pinion
+points down. Tapered shims between the springs and the axle that bring the pinion back to 3.0°
+make both operating angles 3.0°. They are then equal, and the variation cancels. On two-piece
+shafts, shims under the center bearing set the angle of the front shaft in the same way.
+
+### Phasing, balance, runout and center bearings
+
+A driveshaft vibration that isn't an angle problem is usually balance, runout or wear. Check for
+missing balance weights, undercoating or dents on the tube, and runout measured with a dial indicator
+at the front, middle and rear of the tube. Mark the shaft before removing it so it goes back in the
+same position on the companion flange or yoke. Check U-joints by trying to move each yoke against the
+cross: any play or roughness means the joint is worn. A dry joint often squeaks at low speed before
+it clunks. On two-piece shafts, a center support bearing with a split or soaked rubber mount lets the
+shaft whip.
+
+### CV joints
+
+Front-drive half-shafts use two kinds of joint. Mike Mavrigian's primer:
+
+- The **outer joint** is usually a fixed ball (Rzeppa) type, articulating about 47 to 50°
+  so the wheel can steer.
+- The **inner joint** plunges in and out as the suspension moves, typically by about 50 mm (2 in).
+  It works through roughly 22 to 31°. Tripod (three rollers) and double offset (balls) are the
+  common types.
+
+| Symptom | Likely source |
+| --- | --- |
+| Clicking or popping on tight turns | Outer joint. Drive in circles in reverse: louder with the wheel turned right points to the right outer joint |
+| Clunk on shifting, or on getting on and off the throttle | Inner joint. Differential backlash and worn mounts do the same, so check those too |
+| Shudder or vibration when accelerating | Inner plunging joint, or engine and transmission mounts |
+| Vibration that starts at a road speed and grows with speed | Usually not a CV joint: wheel balance, tire runout, a bent wheel |
+| Steady growl or hum, even going straight | Usually a wheel bearing; a dry CV joint is possible |
+
+Mavrigian calls a damaged boot "almost always the root cause" of CV joint problems. Once the grease
+is gone or water and grit are in, the joint is on borrowed time. If a joint is already noisy, or you
+can't tell how long the boot has been split, replace the shaft assembly rather than just booting it.
+When you remove a shaft, pull on the inner joint housing, not the shaft, so the inner joint doesn't
+come apart. Press the outer stub out of the hub rather than hammering it.
+
+### Wheel bearings and hubs
+
+A worn wheel bearing makes a growl or rumble whose pitch changes with load. Swerving gently left loads
+the right-side bearings, and swerving right loads the left. Erik Screeden's advice is to listen for
+the pitch that gets louder as you load a bearing and quieter as you unload it. On a lift, feel each
+wheel for roughness and play. Sealed hub units are replaced as an assembly and tightened to their
+torque, with the vehicle's weight on the wheels if the procedure says so. An under-torqued axle nut
+lets a new bearing fail quickly.
+
+## Drive axles
+
+### The language of a hypoid gearset
+
+On a rear axle, the pinion meshes with the ring gear below its centerline (that's what makes it a
+hypoid set). To read a pattern you need these terms:
+
+- **Heel**: the outer, larger end of a ring gear tooth. **Toe**: the inner end.
+- **Face** (top land): the ridge of the tooth. **Flank**: down toward the root.
+- **Drive side**: the convex side, pushed by the pinion under acceleration. **Coast side**: the
+  concave side, loaded when the car coasts.
+
+Ring and pinion gears are made and lapped as a matched pair. Check that the numbers etched on both
+match, and never mix gears from two sets.
+
+### Setting up a ring and pinion
+
+Jim Gibson's article in MOTOR lists four critical adjustments: pinion depth, pinion bearing preload,
+backlash and carrier (side) bearing preload. Set pinion depth first, because the others depend on it.
+
+- **Pinion depth** is set by a shim under the rear pinion bearing cup or on the pinion behind the
+  rear bearing cone. Measure it against the specification with a depth gauge and keep it within
+  0.002 in (0.05 mm).
+- **Pinion bearing preload** is set by a crushable spacer (crush sleeve) or by a solid spacer and
+  shims. It is measured as the torque needed to turn the pinion, in inch-pounds, at the pinion nut.
+  West Coast Differentials, quoted in the article, sets 15 in-lb (1.7 N·m) for used bearings and 25
+  in-lb (2.8 N·m) for new ones, but use the axle maker's figures. A crush sleeve gives no preload
+  until the bearings seat, and then preload rises very fast. Tighten in small steps and check after
+  each. If you overshoot, fit a new sleeve: backing the nut off leaves the bearings loose. The same
+  applies when you replace only a pinion seal on a crush-sleeve axle.
+- **Backlash** is the free play between ring and pinion teeth. Measure it with a dial indicator on
+  a ring gear tooth near the outside diameter, perpendicular to the tooth, while holding the pinion
+  still. Screeden gives a typical range for new gears of 0.006 to 0.012 in (0.15 to 0.30 mm).
+  Gibson notes that backlash changes by about 0.007 in for every 0.010 in the carrier moves (0.18
+  mm per 0.25 mm). It's set by moving the carrier sideways with shims or threaded adjusters,
+  keeping the total preload the same.
+- **Carrier bearing preload**: on shim-type axles, the carrier should need tapping into the housing
+  with a dead-blow hammer. Gibson notes that too little carrier preload lets the carrier move under
+  load, which opens up the backlash.
+- **Runout**: measure ring gear runout on the back face with a dial indicator before blaming the
+  gears for a pattern that changes around the gear. A burr or debris under the ring gear causes it,
+  and so do a bent carrier and worn carrier bearings.
+
+### Reading the contact pattern
+
+Paint a few teeth in two or three places with gear-marking compound, roll the ring gear several turns
+each way under light drag, and read where the gears made contact, on both drive and coast sides. RANDYS
+Worldwide's guide gives the rules:
+
+- **Up and down the tooth (face to flank) shows pinion depth.** A pattern up toward the face means
+  the pinion is too far from the ring gear: move it toward the ring gear's centerline. A pattern
+  down toward the flank means the pinion is too close: move it away. A pattern centered between face
+  and flank means the depth is right. Which way a thicker shim moves the pinion depends on where
+  the shim sits, so check the axle's instructions.
+- **Along the tooth (heel to toe)** is affected by backlash, and much of it is built into the
+  housing. RANDYS warns that a perfectly centered heel-to-toe pattern is often impossible without
+  machining. Don't chase it once depth is right and backlash is within specification.
+- **Adjust in big steps, then small.** The guide counts 0.005 to 0.015 in (0.13 to 0.38 mm) as a
+  large change and 0.002 to 0.004 in (0.05 to 0.10 mm) as small. Deliberately overshoot: when the
+  pattern jumps from one extreme to the other, the right setting lies in between.
+
+Every pinion depth change also changes backlash, so recheck backlash after each move. A pattern that
+sits hard at one edge of the tooth runs noisy and wears quickly. Gibson's article shows a new set
+ruined quickly by a bad setup or poor lubrication.
+
+### Axle noise
+
+Separate gear noise from bearing noise by load and speed. Gear noise changes when you go from drive
+to coast. Bearing noise follows road speed whatever you do with the throttle.
+
+| Noise | Likely source |
+| --- | --- |
+| Whirr or whine, mostly on deceleration | Pinion bearings, or pinion preload lost as a crush sleeve relaxes. Screeden notes it is often misdiagnosed as worn gears |
+| Howl or whine under load that changes or stops on the coast | Worn ring and pinion, or a gear set that was set up wrong |
+| Rumble or growl above about 20 mph (32 km/h), growing with speed and loudest accelerating | Carrier (side) bearings |
+| Noise only when turning | Differential pinion (spider) and side gears, or their thrust washers |
+| A growl whose pitch changes as you load one side | A wheel or axle shaft bearing on the loaded side |
+| A clunk, the same going forward and in reverse | Chipped or broken gear teeth |
+| Chatter or shudder in tight turns, on a limited-slip axle | Wrong oil or missing friction modifier |
+
+On a lift, a stethoscope or clamp-on microphones help. Screeden's way to isolate spider gear noise
+on an open differential: an assistant holds one wheel while you turn the other. On 4WD vehicles,
+check in both 2WD and 4WD.
+
+### Limited-slip and locking differentials
+
+An open differential always gives both wheels the same torque. When one wheel spins on ice, the
+other gets no more than the slipping wheel can use. A limited-slip differential limits that:
+
+- **Clutch-type**: clutch packs between the side gears and the case, often preloaded by springs. The
+  more the packs are squeezed, the more the wheels are coupled. These need the right oil. Gibson
+  notes that a limited-slip axle needs friction modifier added to the gear oil, generally 4 to 8 oz
+  (about 120 to 240 mL). Without it the clutches stick and slip, and the axle chatters, most
+  noticeably when reversing with the wheel turned. Screeden adds that some units need a specific
+  non-synthetic oil, because a synthetic can make the clutches grab.
+- **Gear-type (torque-sensing)**: the gears' own friction against the case biases torque to the
+  wheel with grip. There are no clutches to wear out, but they still depend on some grip at the
+  spinning wheel.
+- **Viscous**: plates in silicone fluid. Wikipedia notes that sustained overheating ruins the
+  silicone and permanently ends the limited-slip effect.
+- **Lockers** join the two axles solidly, automatically or on command by air, cable or electric
+  actuators. Electric lockers have a control module, a switch and a feedback signal. Diagnose them
+  like any actuator circuit: power, ground and command with a meter while someone works the switch.
+
+A clutch-type unit that has worn out stops limiting slip. Some service information gives a turning
+torque to check it: with one wheel off the ground and the other held, the torque needed to turn the
+raised wheel shows whether the packs still grip.
+
+### Axle shafts, seals and housings
+
+On a **semi-floating** axle, the axle shaft itself carries the vehicle's weight, on a bearing near
+its outer end. Many such axles retain the shaft with a C-clip inside the differential, so the
+differential cover and the pinion shaft come out before the axle can. Others use a retainer plate at
+the wheel end. Wikipedia notes the danger: if a semi-floating shaft breaks, the wheel will most
+likely come off. On a **full-floating** axle, the hub runs on two bearings on the housing, the
+housing carries the weight, and the shaft only transmits torque. A broken shaft leaves the wheel in
+place.
+
+An axle seal leaking gear oil onto the brakes is usually a symptom, not the fault. Look for a worn
+bearing letting the shaft move, a groove worn in the shaft where the seal rides, or a blocked axle
+vent letting pressure build in the housing. Measure axle flange runout and shaft end play where the
+service information gives limits. Damaged wheel studs are pressed out and new ones pressed in, never
+hammered.
+
+## Four-wheel drive and all-wheel drive
+
+### System types
+
+GEARS Magazine sorts them like this:
+
+- **Part-time 4WD**: a transfer case locks the front and rear driveshafts together, usually with a
+  high range and a low (reduction) range. With no center differential, the axles can't turn at
+  different speeds, so in turns on dry pavement the driveline binds and the tires scrub. That's
+  normal for part-time systems, and it damages the driveline if it continues. Some need the front hubs
+  locked by hand or by vacuum or electric actuators.
+- **Full-time AWD**: power goes to both axles all the time through a center differential, a viscous
+  coupling or an electronically controlled clutch, any of which allows a speed difference between
+  axles.
+- **On-demand AWD**: normally drives one axle and engages the other through a coupling when sensors
+  detect slip.
+- **Automatic 4WD and torque-vectoring systems** add modes or use the brakes to move torque between
+  wheels.
+
+### Tires come first
+
+Any system that couples the axles is sensitive to tire size. A larger tire covers more ground per
+turn, so mismatched tires make the axles want different speeds all the time. A viscous unit or clutch
+coupling sees that as slip and keeps working. GEARS Magazine says most AWD systems tolerate up to 1/4 in
+(6 mm) of difference in circumference between tires. Measure it by rolling the vehicle one turn of
+each tire against marks on the floor, or by measuring diameter with a stagger gauge and multiplying
+by 3.14. Check that all four tires are the same size, brand and model, at the correct pressure,
+and similarly worn. A single replaced tire can be enough to cause trouble.
+
+### Transfer cases, couplings and actuators
+
+Many transfer cases drive the front output with a chain, which stretches and slaps with age, and
+get low range from a planetary gearset. Shifting is by a floor lever or an electric motor with a
+position encoder. Electric shift motors, encoders, hub and axle-disconnect actuators and coupling
+solenoids are diagnosed with a meter and a scan tool. After replacing a module, motor or coupling,
+many systems need a calibration or initialization with the scan tool.
+
+Use the specified fluid. Transfer cases variously take ATF, gear oil or a dedicated fluid, and some
+couplings need their own fluid. Some systems also track fluid life and need a service reminder reset
+after a change. Check the transfer case and axle vents whenever you find a seal leak.
+
+### Diagnosis
+
+| Symptom | Likely causes |
+| --- | --- |
+| Noise or vibration only with 4WD engaged | Front driveshaft or its joints, front differential, front wheel bearings, transfer case chain |
+| Binding, hopping or scrubbing in turns, part-time 4WD on pavement | Normal for a part-time system: it isn't meant for dry pavement |
+| Binding or shudder in turns, AWD | Mismatched tire sizes; a coupling or center differential locked or dragging; wrong fluid |
+| Won't shift into or out of 4WD | Shift motor, encoder or its circuit, hub or axle-disconnect actuator (vacuum leak or electrical fault), worn shift fork, low battery voltage |
+| Pops out of 4WD or low range | Worn shift fork or engagement teeth, worn mounts or linkage |
+| Burnt or dark fluid in the transfer case or coupling | Prolonged slip from mismatched tires, or a coupling working too hard |
+| Pulls or steers oddly in 4WD | Tire mismatch front to rear, a dragging hub, or front axle U-joints on solid-axle trucks |
+
+## Putting it together
+
+**A noise at idle.** A manual hatchback has a rattling growl at idle in neutral. It stops the moment
+the driver presses the clutch pedal. With the pedal down in gear and the car stationary, it's
+silent, so the release and pilot bearings are unlikely: they work hardest in that condition. With
+the pedal up in neutral, the only things turning that are stopped by the pedal are the input shaft,
+its bearing and the gears it drives. The oil level is correct and the oil has a fine metallic sheen.
+The gearbox comes out. The input shaft bearing turns roughly and has radial play. The other bearings
+are checked while the box is apart, and the drained oil tells whether anything else has worn.
+Many shops replace the clutch while the box is out, but the diagnosis itself came from the pedal,
+before any parts were ordered.
+
+**A shudder that wasn't the transmission.** An AWD SUV has a shudder in gentle turns and on light
+acceleration, felt through the floor like a clutch or converter judder. The transmission data is
+normal, and the shudder doesn't change with lock-up disabled or with another gear selected. The fluid
+in the rear drive unit smells burnt. One tire was replaced after a puncture, and measuring rolling
+circumference shows the new tire 1/2 in (13 mm) larger than the others, twice the typical 1/4 in
+(6 mm) allowance. The coupling has been slipping all the time to make up the difference. Matching
+the tires so all four agree, and fresh fluid in the drive unit, cure it. GEARS Magazine describes a
+similar case, a Jeep whose front and rear tires differed by more than 1.25 in (32 mm) in
+circumference. Measure the tires before blaming a transmission.

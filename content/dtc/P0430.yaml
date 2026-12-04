@@ -17,6 +17,8 @@ diagnosis:
   - Diagnose as for P0420, on the bank 2 side.
 related_codes:
   - P0420
-related_procedures: []
+related_procedures:
+  - exhaust-leak-inspection
+  - oxygen-sensor-replacement
 vehicle_notes: []
 status: draft

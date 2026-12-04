@@ -106,6 +106,8 @@ export interface Procedure {
   parts: { name: string; notes?: string; part_numbers: { brand: string; number: string; fits?: string }[] }[];
   warnings: string[];
   steps: Step[];
+  /** Pro tips; `avoid` marks an old trick not to use. */
+  tips?: { title: string; text: string; why?: string; caution?: string; avoid: boolean }[];
   status: Status;
   sources: Source[];
   contributors: string[];
@@ -356,13 +358,13 @@ export function appliesTo(applies: AppliesTo, v: Vehicle): boolean {
   return applies.vehicles.some((a) => a.vehicle === v.id) || (applies.generic && vehicleHas(v, applies.requires));
 }
 
-export type Requires = "combustion" | "conventional" | "automatic";
+export type Requires = "combustion" | "conventional" | "automatic" | "manual";
 const AUTOMATIC = new Set(["automatic", "cvt", "ecvt", "dct"]);
 const NOT_CONVENTIONAL = new Set(["electric", "hybrid", "plug-in-hybrid"]);
 
 /**
  * Whether a vehicle has what a spec key or a generic procedure needs: `combustion` (an engine that
- * burns fuel), `conventional` (one without a hybrid system) or `automatic`. Same rule as the site.
+ * burns fuel), `conventional` (one without a hybrid system), `automatic` or `manual`. Same rule as the site.
  */
 export function vehicleHas(v: Vehicle, requires: Requires | undefined): boolean {
   switch (requires) {
@@ -372,6 +374,8 @@ export function vehicleHas(v: Vehicle, requires: Requires | undefined): boolean 
       return !v.engines.length || v.engines.some((e) => !NOT_CONVENTIONAL.has(e.fuel ?? ""));
     case "automatic":
       return !v.transmissions.length || v.transmissions.some((t) => AUTOMATIC.has(t.type));
+    case "manual":
+      return !v.transmissions.length || v.transmissions.some((t) => t.type === "manual");
     default:
       return true;
   }

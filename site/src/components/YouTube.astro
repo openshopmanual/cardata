@@ -10,7 +10,8 @@ import ReportLink from "./ReportLink.astro";
 interface Props {
   url: string;
   title: string;
-  channel?: string;
+  /** Who made it: shown on the card, so the video is credited before anyone plays it. */
+  channel: string;
   /** Start here (seconds); a t= in the URL works too. */
   start?: number;
   caption?: string;
@@ -19,6 +20,7 @@ const { url: watch, title, channel, start, caption } = Astro.props;
 const u = new URL(watch);
 const id = u.hostname === "youtu.be" ? u.pathname.slice(1) : /^\/(shorts|embed|live)\//.test(u.pathname) ? u.pathname.split("/")[2] : u.searchParams.get("v");
 if (!id || !/^[\w-]{11}$/.test(id)) throw new Error(`<YouTube>: can't find a video id in ${watch}`);
+if (!channel?.trim()) throw new Error(`<YouTube>: give the channel that made ${watch}`);
 const t = start ?? (Number.parseInt(u.searchParams.get("t") ?? "", 10) || undefined);
 const embed = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${t ? `&start=${t}` : ""}`;
 ---
@@ -27,7 +29,7 @@ const embed = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${t 
     <button type="button" class="video-play">
       <svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="12" /><path d="M27 15v18l16-9z" /></svg>
       <span class="video-title">{title}</span>
-      {channel && <span class="video-channel">{channel} · YouTube</span>}
+      <span class="video-channel">{channel} · YouTube</span>
       <span class="video-note">Tap to play. Nothing loads from YouTube until you do.</span>
     </button>
   </div>
