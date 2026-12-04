@@ -2,7 +2,7 @@
 /** A strip under the masthead naming the reader's vehicle (lib/my-vehicle.ts), when they've picked one. */
 import { url } from "../lib/data";
 ---
-<div class="my-vehicle-bar no-print" data-my-vehicle-bar data-vehicles={url("vehicles/")} hidden>
+<div class="my-vehicle-bar no-print" data-my-vehicle-bar data-vehicles={url("vehicles/")} data-api={url("api/v1/vehicle/")} hidden>
   <div class="wrap">
     <span class="k">My vehicle</span>
     <a data-mv-link></a>
@@ -11,7 +11,7 @@ import { url } from "../lib/data";
   </div>
 </div>
 <script>
-  import { getMyVehicle, onMyVehicleChange, setMyVehicle, shortName } from "../lib/my-vehicle";
+  import { getMyVehicle, migrateOldVehicle, onMyVehicleChange, setMyVehicle, shortName } from "../lib/my-vehicle";
   const bar = document.querySelector<HTMLElement>("[data-my-vehicle-bar]");
   if (bar) {
     const link = bar.querySelector<HTMLAnchorElement>("[data-mv-link]")!;
@@ -25,5 +25,6 @@ import { url } from "../lib/data";
     bar.querySelector("[data-mv-forget]")!.addEventListener("click", () => setMyVehicle(null));
     onMyVehicleChange(show);
     show();
+    void migrateOldVehicle(bar.dataset.api!);
   }
 </script>
